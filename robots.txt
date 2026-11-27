@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://pablopacaut17-sudo.github.io/dix-mille-escales/sitemap.xml
+Sitemap: https://pablopacaut17-sudo.github.io/cotes-et-routes/sitemap.xml
