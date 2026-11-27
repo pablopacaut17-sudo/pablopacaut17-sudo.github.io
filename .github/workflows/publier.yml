@@ -1,0 +1,55 @@
+name: "Publier le site racine et le deuxième espace de Dix Mille Escales"
+# Ce dépôt sert de page d'accueil commune (index.html) et de deuxième espace de 1 Go pour Dix Mille Escales :
+# les gros fichiers des villes (lieux, données) préparés par Dix Mille Escales sur sa branche publique « espace2 » sont
+# publiés ici sous https://pablopacaut17-sudo.github.io/dme-donnees/. Le site de Dix Mille Escales les lit à cette adresse
+# en priorité, et à son ancienne adresse si besoin. Réglage nécessaire (une fois) : Settings → Pages → Source : GitHub Actions.
+
+on:
+  schedule:
+    - cron: "20 1,9,14 * * *"   # après les publications de Dix Mille Escales (vers 1 h et 9 h à Paris) et une fois l'après-midi
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: { group: pages, cancel-in-progress: false }
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Assembler le site (page d'accueil + deuxième espace)
+        id: assembler
+        run: |
+          mkdir -p _site
+          rsync -a --exclude .git --exclude .github --exclude _site ./ _site/
+          if git clone -q --depth 1 --branch espace2 https://github.com/pablopacaut17-sudo/dix-mille-escales.git /tmp/e2; then
+            rm -rf /tmp/e2/.git; mkdir -p _site/dme-donnees; cp -a /tmp/e2/. _site/dme-donnees/
+            echo "Deuxième espace : $(cat _site/dme-donnees/version.txt 2>/dev/null) ; $(find _site/dme-donnees -type f | wc -l) fichiers"
+          else
+            echo "Branche espace2 pas encore créée : seule la page d'accueil est publiée."
+          fi
+          T=$(du -sm _site | cut -f1); echo "Taille : $T Mo"
+          if [ "$T" -gt 1000 ]; then echo "::error::Plus de 1 000 Mo : GitHub refuserait la publication."; exit 1; fi
+          # Inutile de republier si rien n'a changé
+          EN_LIGNE=$(curl -fsS https://pablopacaut17-sudo.github.io/dme-donnees/version.txt 2>/dev/null || true)
+          LOCAL=$(cat _site/dme-donnees/version.txt 2>/dev/null || true)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$LOCAL" ] && [ "$EN_LIGNE" = "$LOCAL" ]; then echo "identique=1" >> $GITHUB_OUTPUT; echo "Déjà à jour."; fi
+      - uses: actions/configure-pages@v5
+        if: steps.assembler.outputs.identique != '1'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.assembler.outputs.identique != '1'
+        with:
+          path: _site
+      - id: deploy
+        if: steps.assembler.outputs.identique != '1'
+        uses: actions/deploy-pages@v4
