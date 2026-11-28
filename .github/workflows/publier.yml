@@ -38,7 +38,7 @@ jobs:
           else
             echo "Branche espace2 pas encore créée : seule la page d'accueil est publiée."
           fi
-          T=$(du -sm _site | cut -f1); echo "Taille : $T Mo"
+          T=$(du -sm --apparent-size _site | cut -f1); echo "Taille réelle : $T Mo"  # --apparent-size : la vraie taille des fichiers (sans l’arrondi par blocs du disque)
           if [ "$T" -gt 1000 ]; then echo "::error::Plus de 1 000 Mo : GitHub refuserait la publication."; exit 1; fi
           # Inutile de republier si rien n'a changé
           EN_LIGNE=$(curl -fsS https://pablopacaut17-sudo.github.io/dme-donnees/version.txt 2>/dev/null || true)
