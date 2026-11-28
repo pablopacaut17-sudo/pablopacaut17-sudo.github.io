@@ -6,7 +6,7 @@ name: "Publier le site racine et le deuxième espace de Dix Mille Escales"
 
 on:
   schedule:
-    - cron: "20 1,9,14 * * *"   # après les publications de Dix Mille Escales (vers 1 h et 9 h à Paris) et une fois l'après-midi
+    - cron: "20 * * * *"   # toutes les heures : republie seulement si Dix Mille Escales a envoyé une nouvelle version
   push:
     branches: [main]
   workflow_dispatch:
