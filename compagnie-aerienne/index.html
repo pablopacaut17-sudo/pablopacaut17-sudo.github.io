@@ -107,10 +107,10 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,5
 .dest{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;gap:2px 10px;font-weight:400;background:none;border-top:1px solid var(--trait);border-radius:0;padding:10px 0}.dest:first-child{border:0}
 </style>
 <main id="jeu" hidden>
-  <header id="tete"><div class="w rg"><div><h1 id="cie"></h1><p class="s" id="date"></p></div><div style="text-align:right"><p class="cs n" id="caisse"></p><p class="s" id="rep"></p></div></div></header>
+  <header id="tete"><div class="w rg"><div><h1 id="cie"></h1><p class="s" id="date"></p></div><div style="text-align:right;flex:none"><p class="cs n" id="caisse" style="white-space:nowrap"></p><p class="s" id="rep"></p></div></div></header>
   <div class="carte" id="cjeu"></div>
   <div id="defile"><section class="w" id="corps" role="tabpanel"></section></div>
-  <div id="bas"><div class="w rg jo"><div><p class="s d">Prévision</p><p class="n" id="prev" style="font-size:19px;font-weight:700;line-height:1.1"></p></div><div class="fx" style="flex-wrap:nowrap"><button id="trois" data-a="jouer" data-v="3">3 mois</button><button class="go" id="jouer" data-a="jouer" data-v="1"></button></div></div>
+  <div id="bas"><div class="w rg jo"><div><p class="s d">Prévision</p><p class="n" id="prev" style="font-size:19px;font-weight:700;line-height:1.1"></p></div><div class="fx" style="flex-wrap:nowrap"><button id="trois" style="white-space:nowrap;padding-inline:12px" data-a="jouer" data-v="3">3 mois</button><button class="go" id="jouer" data-a="jouer" data-v="1"></button></div></div>
     <div id="onglets" role="tablist"></div></div>
 </main>
 <dialog id="dlg"><div id="feuille"></div></dialog>
