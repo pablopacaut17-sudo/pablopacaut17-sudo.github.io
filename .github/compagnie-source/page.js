@@ -386,7 +386,7 @@ function vMis(){
   if(d?.id==='jour')h+=`<div class="bloc" style="margin-top:0"><b>Défi du jour, ${dateJ(d.j)}</b><p class="s">${DEFIS.jour.txt}</p>${jauge(d.f||S.mois,DUREEJ,'cl')}<p class="s d">${d.f?'Terminé : '+eur(d.s)+'. Tu peux continuer à jouer.':'Valeur actuelle : '+eur(valeur(S))+', encore '+(DUREEJ-S.mois)+' mois.'}</p>${d.f?'<button data-a="partager" style="margin-top:8px">Partager mon score</button>':''}</div>`;
   if(an)h+=`<div class="bloc" style="margin-top:0"><b>Objectif de l’année : ${bas(ETAN[an.i][0])}</b>${jauge(an.fait,an.but,'cl')}<p class="s d">${nb(an.fait)} passagers sur ${nb(an.but)}, encore ${an.n} mois. ${et(ETAN[an.i][1])}</p></div>`;
   if(S.contrat)h+=`<div class="bloc" style="margin-top:0"><b>Contrat vers ${nomV(S.contrat.c)}</b>${suivi(S.contrat)}</div>`;
-  h=(d?.id==='jour'&&!d.f?'':vChap())+h+(d?.id==='jour'&&!d.f?'':vRivale());
+  const enD=D&&!d.f;h=(enD||d?.id==='jour'&&!d.f?'':vChap())+h+(enD?vChap():'')+(d?.id==='jour'&&!d.f?'':vRivale());
   const F=(m,v)=>m.t==='loin'?eurF(v):nb(v);
   h+=x.mis.map((m,i)=>{const M=MISSIONS[m.t];return`<div class="li"><div class="rg"><h3>${M.nom(m)}</h3><b>${et(m.e)}</b></div><p class="s" style="margin-top:4px">${M.txt(m)}</p>${jauge(m.fait,m.but)}<div class="rg s d"><span>${m.but>1?F(m,Math.max(0,m.fait))+' sur '+F(m,m.but)+' · ':''}encore ${m.n} mois · ${eur(m.m)}</span>${x.ch===S.mois?'':`<button data-a="changer" data-v="${i}" class="s" style="flex:none">Changer</button>`}</div></div>`}).join('')
     ||`<p>${S.hist.length<2?'Tes premières missions arrivent après deux mois de jeu.':'De nouvelles missions arrivent le mois prochain.'}</p>`;

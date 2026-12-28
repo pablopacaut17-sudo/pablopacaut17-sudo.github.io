@@ -372,7 +372,7 @@ function vMis(){
   if(d?.id==='jour')h+=`<div class="bloc" style="margin-top:0">${TR(763,dateJ(d.j))}<p class="s">${DEFIS.jour.txt}</p>${jauge(d.f||S.mois,DUREEJ,'cl')}<p class="s d">${d.f?TR(800,eur(d.s)):TR(801,eur(valeur(S)),DUREEJ-S.mois)}</p>${d.f?`<button data-a="partager" style="margin-top:8px">${TR(764)}</button>`:''}</div>`;
   if(an)h+=`<div class="bloc" style="margin-top:0">${TR(802,bas(ETAN[an.i][0]),jauge(an.fait,an.but,'cl'))}<p class="s d">${TR(803,nb(an.fait),nb(an.but),an.n,et(ETAN[an.i][1]))}</p></div>`;
   if(S.contrat)h+=`<div class="bloc" style="margin-top:0">${TR(521,nomV(S.contrat.c),suivi(S.contrat))}</div>`;
-  h=(d?.id==='jour'&&!d.f?'':vChap())+h+(d?.id==='jour'&&!d.f?'':vRivale());
+  const enD=D&&!d.f;h=(enD||d?.id==='jour'&&!d.f?'':vChap())+h+(enD?vChap():'')+(d?.id==='jour'&&!d.f?'':vRivale());
   const F=(m,v)=>m.t==='loin'?eurF(v):nb(v);
   h+=x.mis.map((m,i)=>{const M=MISSIONS[m.t];return`<div class="li"><div class="rg"><h3>${M.nom(m)}</h3><b>${et(m.e)}</b></div><p class="s" style="margin-top:4px">${M.txt(m)}</p>${jauge(m.fait,m.but)}<div class="rg s d"><span>${TR(804,m.but>1?`${TR(805,F(m,Math.max(0,m.fait)),F(m,m.but))} `:'',m.n,eur(m.m))}</span>${x.ch===S.mois?'':`<button data-a="changer" data-v="${i}" class="s" style="flex:none">${TR(806)}</button>`}</div></div>`}).join('')
     ||`<p>${S.hist.length<2?TR(807):TR(808)}</p>`;
