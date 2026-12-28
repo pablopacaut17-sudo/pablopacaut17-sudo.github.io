@@ -25,6 +25,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--vif);margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:345px){[id^="o-"]{font-size:.7rem!important;padding-inline:0!important}}
 .liens a{display:inline-flex;align-items:center;min-height:44px;padding-right:14px}
+#btq{all:unset;box-sizing:border-box;flex:none;display:grid;justify-items:end;min-height:44px;align-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}#btq:disabled{cursor:default}#btq:focus-visible{outline:3px solid #8fd0ff;outline-offset:3px;border-radius:6px}#panier{width:20px;height:20px;fill:none;stroke:#ffc94d;stroke-width:2;stroke-linejoin:round;margin-right:6px;vertical-align:-1px}#panier[hidden]{display:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="omb" x2="0" y2="1"><stop stop-color="#0b1622" stop-opacity=".1"/><stop offset=".2" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#0b1622" stop-opacity=".16"/><stop offset="1" stop-color="#0b1622" stop-opacity=".5"/></linearGradient><linearGradient id="aile" x2="0" y2="1"><stop stop-color="#dde4ea"/><stop offset="1" stop-color="#9aa7b3"/></linearGradient></defs></svg>
 <style>
@@ -107,12 +108,12 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,5
 .dest{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;gap:2px 10px;font-weight:400;background:none;border-top:1px solid var(--trait);border-radius:0;padding:10px 0}.dest:first-child{border:0}
 </style>
 <main id="jeu" hidden>
-  <header id="tete"><div class="w rg"><div><h1 id="cie"></h1><p class="s" id="date"></p></div><div style="text-align:right;flex:none"><p class="cs n" id="caisse" style="white-space:nowrap"></p><p class="s" id="rep"></p></div></div></header>
+  <header id="tete"><div class="w rg"><div><h1 id="cie"></h1><p class="s" id="date"></p></div><button id="btq" data-a="boutique"><span class="cs n" style="white-space:nowrap"><svg id="panier" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6ZM9 8V7a3 3 0 0 1 6 0v1"/></svg><span id="caisse"></span></span><span class="s" id="rep"></span></button></div></header>
   <div class="carte" id="cjeu"></div>
   <div id="defile"><section class="w" id="corps" role="tabpanel"></section></div>
   <div id="bas"><div class="w rg jo"><div><p class="s d">Prévision</p><p class="n" id="prev" style="font-size:19px;font-weight:700;line-height:1.1"></p></div><div class="fx" style="flex-wrap:nowrap"><button id="trois" style="white-space:nowrap;padding-inline:12px" data-a="jouer" data-v="3">3 mois</button><button class="go" id="jouer" data-a="jouer" data-v="1"></button></div></div>
     <div id="onglets" role="tablist"></div></div>
 </main>
 <dialog id="dlg"><div id="feuille"></div></dialog>
-<script src="terres.js"></script><script src="aeroports.js"></script><script src="avions.js"></script><script src="compagnies.js"></script><script src="calendrier.js"></script><script src="moteur.js"></script><script src="edition.js"></script><script src="sauvegarde.js"></script><script src="dessins.js"></script><script src="firebase.js"></script><script src="comptes.js"></script><script src="page.js"></script>
+<script src="terres.js"></script><script src="aeroports.js"></script><script src="avions.js"></script><script src="compagnies.js"></script><script src="calendrier.js"></script><script src="moteur.js"></script><script src="edition.js"></script><script src="boutique.js"></script><script src="sauvegarde.js"></script><script src="dessins.js"></script><script src="firebase.js"></script><script src="comptes.js"></script><script src="page.js"></script>
 </body></html>

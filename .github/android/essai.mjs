@@ -14,8 +14,9 @@ if(quoi==='partie'){
   await clic('#dessus button');await js('(()=>{const q=document.getElementById("d-q");q.value="lisbonne";q.dispatchEvent(new Event("input",{bubbles:true}))})()');await dors(500);
   await clic('#d-l .dest');await clic('[data-a=ouvrirL]');await clic('[data-a=louerici]');await clic('dialog .x');await clic('#jouer');await dors(2500);
   ok('un mois joué : '+(await js('document.querySelector("dialog").innerText')).slice(0,90).replace(/\n+/g,' / '),await js('document.querySelector("dialog").open'));
+  ok('pas de boutique tant que les achats sont fermés',await js('document.getElementById("btq").disabled'));
   ok('pas de débordement',await js('document.documentElement.scrollWidth<=innerWidth'));
 }
-if(quoi==='retour')ok('la touche retour ferme la feuille',!(await js('document.querySelector("dialog").open')));
+if(quoi==='retour'){let v=true;for(let i=0;i<20&&v;i++){v=await js('document.querySelector("dialog").open');if(v)await dors(500)}ok('la touche retour ferme la feuille',!v)}
 if(quoi==='horsligne'){ok('sans connexion : la compagnie est retrouvée',!!(await js('document.querySelector("[data-a=reprendre]")!==null')));ok('page de confidentialité incluse',await js('fetch("confidentialite.html").then(r=>r.ok)'))}
 process.exit(0);

@@ -109,7 +109,7 @@ function creer(){
 }
 function majCreer(){
   const v=neuf;$('apercu').innerHTML=avionSVG('A21N',v,v.nom);
-  for(const [id,k] of[['te1','teinte'],['te2','teinte2']])$(id).innerHTML=TEINTES.map((t,i)=>`<button id="${id}${i}" data-a="peindre" data-v="${k}:${i}" aria-label="${t[0]}" aria-pressed="${v[k]===i}" style="background:${t[1]}"></button>`).join('');
+  for(const [id,k] of[['te1','teinte'],['te2','teinte2']])$(id).innerHTML=TEINTES.map((t,i)=>i>=COULEURS_LIBRES&&!Droits.a('directeur')?'':`<button id="${id}${i}" data-a="peindre" data-v="${k}:${i}" aria-label="${t[0]}" aria-pressed="${v[k]===i}" style="background:${t[1]}"></button>`).join('');
   $('mot').innerHTML=MOTIFS.map((m,i)=>`<button id="mo${i}" data-a="peindre" data-v="motif:${i}" aria-label="${m}" aria-pressed="${v.motif===i}"><svg viewBox="-20 -18 40 36" width="46" height="42"><path d="M-18 17L-2-17H16L10 17Z" fill="${TEINTES[v.teinte][1]}"/>${motif(i,v.teinte===v.teinte2?'#fff':TEINTES[v.teinte2][1])}</svg></button>`).join('');
   const H=hubInfo(v.hub),V=VILLES[v.hub],j=(n,x)=>`<span class="s">${n}</span><i style="width:${Math.round(x*100)}%"></i>`;
   const pr=Object.keys(VILLES).filter(c=>c!==v.hub&&dist(v.hub,c)<4000).length;
@@ -134,7 +134,7 @@ function entrer(){montrer('jeu');tab='carte';dernTab='';cacheInfo=-1;
   jeu();mapJeu.cadrer([...S.hubs,...S.lignes.map(l=>l.c)]);if(S.fin)fRapport([S.der].filter(Boolean));
 }
 function jeu(){
-  $('cie').textContent=S.nom;$('date').textContent=cap(nomMois(S.mois,1))+' · '+RANGS[rang(S)][0];$('caisse').textContent=eur(S.caisse);$('rep').textContent='réputation '+S.rep+'/100';
+  $('cie').textContent=S.nom;$('date').textContent=cap(nomMois(S.mois,1))+' · '+RANGS[rang(S)][0];$('caisse').textContent=eur(S.caisse);$('btq').disabled=!Caisse.visible();$('btq').setAttribute('aria-label','En caisse '+eur(S.caisse)+', réputation '+S.rep+' sur 100'+(Caisse.visible()?'. Ouvrir la boutique':''));$('panier').toggleAttribute('hidden',!Caisse.visible());$('rep').textContent='réputation '+S.rep+'/100';
   $('onglets').innerHTML=Object.keys(NOMT).map(t=>`<button role="tab" id="o-${t}" data-a="onglet" data-v="${t}" aria-selected="${t===tab}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[t]}"/></svg>${NOMT[t]}</button>`).join('');
   const p=calculMois(S);$('prev').textContent=sg(p.net);$('prev').className='n '+cl(p.net);$('jouer').textContent=S.choix?'Répondre':'Jouer '+nomMois(S.mois);$('trois').hidden=!S.hist.length||!!S.choix;
   $('cjeu').hidden=tab!=='carte';$('defile').hidden=tab==='carte';
@@ -178,6 +178,8 @@ function vCompagnie(){
   const r=rang(S),mx=Math.max(0,...S.hist.map(h=>h.pax)),sv=RANGS[r+1],pf=plafond(S);
   const moi=parAn(S),rg0=place(S),cls=[...CLASSEMENT.map((x,i)=>({...x,r:i+(x.m*1e6<moi?2:1)})),{nom:S.nom,m:moi/1e6,r:rg0,moi:1}].sort((a,b)=>a.r-b.r).filter(x=>x.r<=10||Math.abs(x.r-rg0)<=4);
   return `${avionSVG('A350',S,S.nom)}<h2>${RANGS[r][0]}</h2>${sv?`<p class="s d">Prochain rang, ${sv[0].toLowerCase()} : ${nb(sv[1])} passagers en un mois (record : ${nb(mx)}).</p><div class="jauge"><i style="width:${Math.min(100,mx/sv[1]*100)}%"></i></div>`:'<p class="s d">Tu es tout en haut.</p>'}<p>Valeur de la compagnie : <b>${eur(valeur(S))}</b></p>
+  ${Droits.a('directeur')?`<div class="sec"><h2>Bureau du directeur</h2><div class="fx" style="margin-top:10px"><button data-a="jouer" data-v="12" ${S.choix||S.fin?'disabled':''}>Jouer 12 mois</button><button data-a="toutprix" ${S.lignes.length?'':'disabled'}>Meilleur prix partout</button></div></div>`:''}
+  ${Caisse.visible()?'<div class="sec"><h2>Boutique</h2><p class="s d">De l’argent du jeu, des avions ou des outils en plus. Rien n’est obligatoire : tout le jeu se joue sans payer.</p><button data-a="boutique" style="margin-top:8px">Voir la boutique</button></div>':''}
   <div class="sec"><h2>Service à bord</h2><div class="opt" style="margin-top:10px">${Object.entries(SERVICES).map(([k,x])=>`<button data-a="service" data-v="${k}" aria-pressed="${S.service===k}"><b>${x.nom}</b><br><span class="s d">${x.txt}</span></button>`).join('')}</div></div>
   <div class="sec"><h2>Tes hubs</h2><p class="s d">Plusieurs lignes au départ d’un même hub attirent des clients en correspondance. Ton rang permet ${pl(r+1,'hub')}.</p>${S.hubs.map((h,i)=>`<div class="li rg"><b>${nomV(h)}</b><span class="s d">${i?'':'siège · '}${pl(S.lignes.filter(l=>l.o===h).length,'ligne')} · +${pct(reseau(S,h))}</span></div>`).join('')}<button data-a="hub2" ${S.hubs.length>r||S.caisse<REGLES.hub?'disabled':''}>Ouvrir un hub (${eur0(REGLES.hub)})</button>${S.hubs.length>r?'<p class="s d" style="margin-top:6px">Monte en rang pour en ouvrir un de plus.</p>':''}</div>
   <div class="sec"><h2>Améliorations</h2><div class="gr">${Object.entries(AMELIOS).map(([k,x])=>{const o=S.amel.includes(k);return`<div><div class="rg"><h3>${x.nom}</h3>${o?'<b class="plus s">Acquise</b>':''}</div><p class="s">${x.txt}</p>${o?'':`<button data-a="amel" data-v="${k}" ${S.caisse<x.prix?'disabled':''}>Acheter · ${eur0(x.prix)}</button>`}</div>`}).join('')}</div></div>
@@ -296,6 +298,20 @@ function fRapport(R){
   +(S.fin?`<div class="bloc" style="margin:0"><h2>Faillite</h2><p style="margin-top:8px">Le découvert dépasse ${eur(-REGLES.decouvert)} : la banque arrête tout après ${S.mois} mois.</p></div><button class="go" data-a="accueil">Mes compagnies</button>`
    :(S.info?`<p class="s"><b>En ${nomMois(S.mois)} :</b> ${esc(S.info.t)}. ${esc(S.info.d)}</p>`:'')+(S.caisse<0?`<p class="moins"><b>Attention :</b> au-delà de ${eur(-REGLES.decouvert)} de découvert, c’est la faillite.</p>`:'')+`<button class="go" data-a="${S.choix?'choix':'fermer'}">${S.choix?'Une décision t’attend':'Continuer en '+nomMois(S.mois)}</button>`));
 }
+function fBoutique(){
+  vueF=null;const ok=Caisse.prete();
+  ouvrir(tete('Boutique')+(ok?'':'<p class="pech"><b>Bientôt disponible.</b> Les achats ne sont pas ouverts : rien ne peut être payé pour l’instant. Prix prévus.</p>')
+  +ARTICLES.map(x=>{const eu=x.unique&&Droits.a(x.id);return`<div style="border-top:1px solid var(--trait);padding-block:12px"><div class="rg"><h3>${x.nom}</h3><b class="n">${eu?'Acquis':Caisse.prix(x)}</b></div><p class="s">${x.txt}</p>${eu?'':`<button data-a="achat" data-v="${x.id}" ${ok?'':'disabled'} style="margin-top:8px">${ok?'Acheter pour '+Caisse.prix(x):'Bientôt'}</button>`}</div>`}).join('')
+  +'<p class="s d">Prix en euros réels. L’argent et les avions du jeu sont fictifs : ils n’ont aucune valeur réelle et ne s’échangent pas. Pas de tirage au sort. Si tu es mineur, demande à un parent.</p>');
+}
+function fChoixAvion(x){
+  ouvrir(tete('Choisis ton avion')+`<p class="s d">Le paiement vient après ton choix.</p>`+Object.entries(AVIONS).filter(([,a])=>x.choix(a)).sort((a,b)=>b[1].s-a[1].s).map(([t,a])=>`<button class="dest" data-a="achatM" data-v="${x.id}:${t}"><b>${a.nom}</b><span class="n">${a.s} sièges</span><span class="s d">${nb(a.r)} km d’autonomie</span></button>`).join(''));
+}
+async function payer(id,modele){
+  if(!Caisse.prete())return;const m=S;let r;try{r=await window.AchatsAndroid.acheter(id)}catch{}
+  if(!r?.ok)return ouvrir(tete('Achat non effectué')+'<p>Rien n’a été débité.</p><button data-a="boutique">Retour à la boutique</button>');
+  const t=livrer(m,id,modele);noter(m,'Boutique : '+t);S=m;fini();await r.fini?.();ouvrir(tete('Merci !')+`<p>${t}</p><button class="go" data-a="fermer">Continuer</button>`);
+}
 const envol=fini=>tab==='carte'?mapJeu.accelerer(1200,fini):fini();
 
 // ================= actions
@@ -343,8 +359,10 @@ const ACT={
   emprunt:v=>{S.dette+=v*1e6;S.caisse+=v*1e6;fini()}, rembourse:()=>{const m=Math.max(0,Math.min(S.dette,S.caisse));S.dette-=m;S.caisse-=m;fini()},
   hub2:()=>{ouvrir(tete('Un nouveau hub')+`<p class="s d">${eur0(REGLES.hub)}, puis 300 k€ de frais par mois.</p><input type="search" id="h-q" placeholder="Chercher une ville" aria-label="Chercher une ville"><div id="h-l"></div>`);listeHub2('')},
   hub2ok:c=>{if(S.caisse<REGLES.hub||S.hubs.length>rang(S))return;S.caisse-=REGLES.hub;S.hubs.push(c);noter(S,'Nouveau hub : '+nomV(c)+'.');dlg.close();fini()},
+  boutique:()=>{if(Caisse.visible())fBoutique()},achat:id=>{const x=ARTICLES.find(a=>a.id===id);x.choix?fChoixAvion(x):payer(id)},achatM:v=>{const[i,t]=v.split(':');payer(i,t)},
+  toutprix:()=>{if(!Droits.a('directeur'))return;for(const l of S.lignes)l.prix=prixConseil(S,l);noter(S,'Meilleur prix réglé sur toutes les lignes.');fini()},
   decider:i=>{const m=choisir(S,+i);noter(S,m);fini();ouvrir(tete('C’est décidé')+`<p>${m}</p><p>En caisse : ${eur(S.caisse)}.</p><button class="go" data-a="fermer">Continuer</button>`)},
-  jouer:v=>{if(S.fin)return fRapport([S.der]);if(S.choix)return fChoix();enVol=true;$('jouer').disabled=$('trois').disabled=true;
+  jouer:v=>{if(+v>3&&!Droits.a('directeur'))return;if(S.fin)return fRapport([S.der]);if(S.choix)return fChoix();enVol=true;$('jouer').disabled=$('trois').disabled=true;
     envol(()=>{const R=[];for(let i=0;i<+v;i++){R.push(jouerMois(S));if(S.fin||S.choix||S.caisse<0)break}enVol=false;$('jouer').disabled=$('trois').disabled=false;fini();fRapport(R)})}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||enVol)return;const id=b.id;ACT[b.dataset.a](b.dataset.v);if(id&&$(id)&&document.activeElement===document.body)$(id).focus({preventScroll:true})});

@@ -1,6 +1,6 @@
 // Avions (dessinés à l'échelle à partir de leurs vraies dimensions) et carte satellite
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const TEINTES=[['Vermillon','#cf3314'],['Pétrole','#0f6a75'],['Framboise','#b3265e'],['Bleu roi','#2350b8'],['Safran','#e39a12'],['Violet','#6a3d9a'],['Vert sapin','#1d6b45'],['Bleu nuit','#17233f'],['Turquoise','#19a5a0'],['Rose','#e87ba4'],['Gris acier','#75838a'],['Blanc','#f4f6f6']];
+const TEINTES=[['Vermillon','#cf3314'],['Pétrole','#0f6a75'],['Framboise','#b3265e'],['Bleu roi','#2350b8'],['Safran','#e39a12'],['Violet','#6a3d9a'],['Vert sapin','#1d6b45'],['Bleu nuit','#17233f'],['Turquoise','#19a5a0'],['Rose','#e87ba4'],['Gris acier','#75838a'],['Blanc','#f4f6f6'],['Or','#c9a227'],['Bordeaux','#6d1026'],['Menthe','#7fd1ae'],['Lavande','#a99be0'],['Cuivre','#b56a3a'],['Noir','#14161a']];
 const MOTIFS=['Uni','Soleil','Bandes','Étoile','Vague','Montagne','Cœur','Damier'];
 const motif=(i,c)=>['',`<circle r="8" fill="${c}"/>`,`<path d="M-13 8L9-14M-8 13L14-9" stroke="${c}" stroke-width="5"/>`,`<path d="M0-10L2.6-3.4 9.6-3 4.200 1.400 6 8.200 0 4.400-6 8.200-4.200 1.400-9.600-3-2.600-3.400Z" fill="${c}"/>`,
  `<path d="M-12-3q6-7 12 0t12 0M-12 6q6-7 12 0t12 0" stroke="${c}" stroke-width="3.500" fill="none"/>`,`<path d="M-13 9L-3-8 2 1 5-4 13 9Z" fill="${c}"/>`,`<path d="M0 9C-14-1-8-11 0-4 8-11 14-1 0 9Z" fill="${c}"/>`,`<path d="M-9-9h6v6h-6ZM3-9h6v6H3ZM-3-3h6v6h-6ZM-9 3h6v6h-6ZM3 3h6v6H3Z" fill="${c}"/>`][i]||'';
