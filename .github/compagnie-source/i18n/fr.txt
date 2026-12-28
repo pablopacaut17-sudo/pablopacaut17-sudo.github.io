@@ -1011,3 +1011,19 @@ Tout comprendre sur mes pertes
 <b>Le compte de la ligne</b>{0}
 Cette ligne redeviendra rentable après les événements du moment. Réduis ses vols en attendant.
 {0} pourrait rapporter {1} de plus
+<b>Attention :</b> loué, il te ferait perdre de l’argent sur toutes tes lignes actuelles. Au mieux {0} par mois.
+<b>Attention :</b> même avec l’avion le mieux adapté, cette ligne te ferait perdre environ <b>{0}</b> par mois.
+<b>Bonne idée :</b> avec un {0} et un billet à {1} €, cette ligne te rapporterait environ <b>{2}</b> par mois.
+<b>Choisis ta première ligne. Les plus rentables pour toi :</b>{0}
+<b>Conseillées pour toi</b>{0}
+<b>Danger :</b> à ce rythme, c’est la faillite en {0}.
+Aucune de tes lignes ne lui convient : il resterait au sol et te coûterait {0} par mois.
+Avant : {0}. Maintenant : <b>{1}</b> par mois.
+Dépôt pour louer l’avion : {0}.
+Loué, il serait le plus utile ici : <b>{0}</b>, environ <b>{1}</b> par mois.
+Premiers pas, 1 sur 4
+Ta caisse ne permet pas encore de louer un avion pour cette ligne.
+Tu as déjà cet avion au sol.
+Voir toutes les villes
+{0} Moyenne sur un an, une fois la ligne connue.
+{0} Règle tes lignes, rends un avion ou emprunte à la banque.

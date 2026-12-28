@@ -1011,3 +1011,19 @@ Pahami kerugianku
 <b>Hitungan rute</b>{0}
 Rute ini akan untung lagi setelah peristiwa saat ini. Kurangi penerbangannya dulu.
 {0} bisa menghasilkan {1} lebih banyak
+<b>Awas:</b> jika disewa, pesawat ini merugi di semua rutemu saat ini. Paling baik {0} per bulan.
+<b>Awas:</b> bahkan dengan pesawat paling cocok, rute ini merugikanmu sekitar <b>{0}</b> per bulan.
+<b>Ide bagus:</b> dengan {0} dan tiket {1} €, rute ini menghasilkan sekitar <b>{2}</b> per bulan.
+<b>Pilih rute pertamamu. Yang paling untung untukmu:</b>{0}
+<b>Disarankan untukmu</b>{0}
+<b>Bahaya:</b> jika begini terus, kamu bangkrut pada {0}.
+Tak ada rutemu yang cocok: pesawat ini akan menganggur dan memakan {0} per bulan.
+Sebelum: {0}. Sekarang: <b>{1}</b> per bulan.
+Deposit sewa pesawat: {0}.
+Jika disewa, paling berguna di sini: <b>{0}</b>, sekitar <b>{1}</b> per bulan.
+Langkah awal, 1 dari 4
+Kasmu belum cukup untuk menyewa pesawat bagi rute ini.
+Kamu sudah punya pesawat ini di darat.
+Lihat semua kota
+{0} Rata-rata setahun, setelah rutenya dikenal.
+{0} Atur rutemu, kembalikan pesawat, atau pinjam dari bank.

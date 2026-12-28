@@ -264,3 +264,34 @@ function diagnostic(S,p=calculMois(S)){
   aj(p.inter,'Dette','Les intérêts te coûtent '+mtP(p.inter)+' par mois. Rembourse dès que ta caisse le permet.','onglet','banque','Voir la banque');
   return(C.length?C:petits).sort((x,y)=>y.v-x.v).slice(0,C.length?4:1);
 }
+
+// ================= prévenir avant : ce qu'une ligne ou un avion changerait, en moyenne sur un an, une fois la ligne connue
+const prudent=g=>g>0?g*.75:g; // concurrence, révisions et imprévus rognent environ un quart du bénéfice théorique (mesuré par simulation)
+const mures=L=>L.map(l=>({...l,age:Math.max(3,l.age)}));
+function moyenne(S,lignes,avions,n=12){let t=0;for(let i=0;i<12;i+=12/n)t+=calculMois(Object.assign(Object.create(S),{lignes,avions,fx:[],mois:S.mois+i})).net/n;return t}
+function projet(S,o,c,rapide){ // meilleur avion pour une ligne pas encore ouverte
+  const ref=prixRef(dist(o,c)),l={...nouvelleLigne(o,c),age:3},L=[...mures(S.lignes),l],T=Object.assign(Object.create(S),{fx:[],lignes:L,caisse:S.caisse-REGLES.ouverture});
+  const X=[...S.avions.filter(x=>!x.l&&peut(x.t,o,c)).slice(0,3).map(x=>({x,t:x.t})),...meilleurs(T,l,rapide?2:4).map(m=>({t:m.t}))];if(!X.length)return null;
+  const base=moyenne(S,mures(S.lignes),S.avions,4);let b=null;
+  for(const q of X){const av=q.x?S.avions.map(y=>y===q.x?{...y,l:l.k}:y):[...S.avions,{t:q.t,l:l.k,cab:'S',age:0,u:0}];
+    for(const r of[1,1.1,1.2]){l.prix=Math.round(ref*r);const g=moyenne(S,L,av,4)-base;if(!b||g>b.net+Math.abs(b.net)*(r>1?.05:0))b={t:q.t,x:q.x,net:g,prix:l.prix}}}
+  b.net=prudent(b.net);return b;
+}
+const memI={};
+function idees(S,o){ // les trois lignes les plus rentables à ouvrir depuis un hub
+  const cl=[S.pid,S.nom,o,S.mois,S.lignes.map(l=>l.k),S.avions.length,Math.round(S.caisse/2e5)].join();if(memI.cl===cl)return memI.v;
+  const pris=c=>S.lignes.some(l=>l.o===o&&l.c===c||l.o===c&&l.c===o);
+  const V=Object.keys(VILLES).filter(c=>c!==o&&!S.hubs.includes(c)&&!pris(c)).map(c=>[c,dist(o,c)]).filter(x=>x[1]>300&&x[1]<6500).map(([c,d])=>[c,potentiel(S,o,c)*Math.min(prixRef(d),260)]).sort((a,b)=>b[1]-a[1]).slice(0,10)
+    .map(([c])=>[c,meilleurs(S,{...nouvelleLigne(o,c),age:3},1)[0]?.net||0]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  memI.cl=cl;return memI.v=V.map(([c])=>({c,...projet(S,o,c,1)})).filter(x=>x.net>0).sort((a,b)=>b.net-a.net).slice(0,3);
+}
+function apports(S,x,L){ // idem pour plusieurs lignes : seuls la ligne, les ventes et le siège bougent
+  const sans=Object.assign(Object.create(S),{fx:[],avions:S.avions.filter(y=>y!==x)}),G=L.map(()=>0);
+  for(let i=0;i<12;i+=3){sans.mois=S.mois+i;const b=calculMois(sans),e=b.rec+b.fret,adm=q=>q*.16*(1-Math.exp(-q/8.5e7));
+    L.forEach((l0,k)=>{const l={...l0,age:Math.max(3,l0.age)},T=Object.create(sans);T.avions=[...sans.avions,{...x,l:l.k}];const u=calculLigne(sans,l),v=calculLigne(T,l);
+      G[k]+=(v.net-u.net-(adm(e+v.rec+v.fret-u.rec-u.fret)-adm(e))-(siege(T)-siege(sans)))/4})}
+  return G.map(prudent);
+}
+function faillite(S){ // mois où le découvert autorisé serait dépassé si rien ne change
+  let c=S.caisse;for(let i=0;i<12;i++){c+=calculMois(Object.assign(Object.create(S),{mois:S.mois+i,fx:S.fx.filter(e=>e.n>i)})).net;if(c<REGLES.decouvert)return S.mois+i}return-1;
+}

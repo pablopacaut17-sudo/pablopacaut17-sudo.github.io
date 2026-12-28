@@ -1011,3 +1011,19 @@ Entender minhas perdas
 <b>As contas da rota</b>{0}
 Esta rota voltará a dar lucro depois dos acontecimentos do momento. Reduza os voos enquanto isso.
 {0} poderia render {1} a mais
+<b>Atenção:</b> alugado, ele daria prejuízo em todas as suas rotas atuais. No máximo {0} por mês.
+<b>Atenção:</b> mesmo com o avião mais adequado, esta rota daria um prejuízo de cerca de <b>{0}</b> por mês.
+<b>Boa ideia:</b> com um {0} e passagem a {1} €, esta rota renderia cerca de <b>{2}</b> por mês.
+<b>Escolha sua primeira rota. As mais lucrativas para você:</b>{0}
+<b>Recomendadas para você</b>{0}
+<b>Perigo:</b> neste ritmo, a falência chega em {0}.
+Nenhuma das suas rotas serve para ele: ficaria no chão e custaria {0} por mês.
+Antes: {0}. Agora: <b>{1}</b> por mês.
+Depósito para alugar o avião: {0}.
+Alugado, seria mais útil aqui: <b>{0}</b>, cerca de <b>{1}</b> por mês.
+Primeiros passos, 1 de 4
+Seu caixa ainda não permite alugar um avião para esta rota.
+Você já tem este avião no chão.
+Ver todas as cidades
+{0} Média de um ano, quando a rota já é conhecida.
+{0} Ajuste suas rotas, devolva um avião ou pegue um empréstimo no banco.

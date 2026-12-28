@@ -1011,3 +1011,19 @@ Meine Verluste verstehen
 <b>Die Rechnung der Strecke</b>{0}
 Diese Strecke wird nach den aktuellen Ereignissen wieder rentabel. Fliege sie solange seltener.
 {0} könnte {1} mehr einbringen
+<b>Achtung:</b> Gemietet würde es auf allen deinen jetzigen Strecken Verlust machen. Bestenfalls {0} im Monat.
+<b>Achtung:</b> Selbst mit dem passendsten Flugzeug würdest du auf dieser Strecke etwa <b>{0}</b> im Monat verlieren.
+<b>Gute Idee:</b> Mit dem Modell {0} und einem Ticketpreis von {1} € brächte dir diese Strecke etwa <b>{2}</b> im Monat.
+<b>Wähle deine erste Strecke. Die rentabelsten für dich:</b>{0}
+<b>Für dich empfohlen</b>{0}
+<b>Gefahr:</b> Bei diesem Tempo bist du pleite: {0}.
+Keine deiner Strecken passt: Es bliebe am Boden und würde dich {0} im Monat kosten.
+Vorher: {0}. Jetzt: <b>{1}</b> im Monat.
+Anzahlung für die Miete: {0}.
+Gemietet wäre es hier am nützlichsten: <b>{0}</b>, etwa <b>{1}</b> im Monat.
+Erste Schritte, 1 von 4
+Deine Kasse reicht noch nicht, um ein Flugzeug für diese Strecke zu mieten.
+Dieses Flugzeug steht bereits bei dir am Boden.
+Alle Städte ansehen
+{0} Jahresdurchschnitt, sobald die Strecke bekannt ist.
+{0} Passe deine Strecken an, gib ein Flugzeug zurück oder leihe dir Geld bei der Bank.

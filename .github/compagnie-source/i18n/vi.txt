@@ -1011,3 +1011,19 @@ Hiểu rõ khoản lỗ của tôi
 <b>Sổ sách của đường bay</b>{0}
 Đường bay này sẽ có lãi trở lại sau các sự kiện hiện tại. Tạm giảm chuyến của nó.
 {0} có thể lãi thêm {1}
+<b>Chú ý:</b> nếu thuê, nó sẽ lỗ trên mọi đường bay hiện tại của bạn. Tốt nhất là {0} mỗi tháng.
+<b>Chú ý:</b> ngay cả với máy bay phù hợp nhất, đường bay này làm bạn lỗ khoảng <b>{0}</b> mỗi tháng.
+<b>Ý hay:</b> với {0} và giá vé {1} €, đường bay này mang về khoảng <b>{2}</b> mỗi tháng.
+<b>Chọn đường bay đầu tiên. Có lãi nhất cho bạn:</b>{0}
+<b>Gợi ý cho bạn</b>{0}
+<b>Nguy hiểm:</b> cứ thế này, bạn sẽ phá sản vào {0}.
+Không đường bay nào hợp với nó: nó sẽ nằm đất và tốn {0} mỗi tháng.
+Trước: {0}. Bây giờ: <b>{1}</b> mỗi tháng.
+Tiền cọc thuê máy bay: {0}.
+Nếu thuê, nó hữu ích nhất ở đây: <b>{0}</b>, khoảng <b>{1}</b> mỗi tháng.
+Bước đầu, 1 trên 4
+Quỹ của bạn chưa đủ để thuê máy bay cho đường bay này.
+Bạn đã có máy bay này đang nằm đất.
+Xem mọi thành phố
+{0} Trung bình một năm, khi đường bay đã được biết đến.
+{0} Chỉnh đường bay, trả máy bay hoặc vay ngân hàng.

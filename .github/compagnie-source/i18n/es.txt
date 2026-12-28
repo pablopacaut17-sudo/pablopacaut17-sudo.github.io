@@ -1011,3 +1011,19 @@ Entender mis pérdidas
 <b>Las cuentas de la ruta</b>{0}
 Esta ruta volverá a ser rentable tras los acontecimientos del momento. Reduce sus vuelos mientras tanto.
 {0} podría ganar {1} más
+<b>Atención:</b> alquilado, te haría perder dinero en todas tus rutas actuales. Como mucho {0} al mes.
+<b>Atención:</b> incluso con el avión más adecuado, esta ruta te haría perder unos <b>{0}</b> al mes.
+<b>Buena idea:</b> con un {0} y un billete a {1} €, esta ruta te daría unos <b>{2}</b> al mes.
+<b>Elige tu primera ruta. Las más rentables para ti:</b>{0}
+<b>Recomendadas para ti</b>{0}
+<b>Peligro:</b> a este ritmo, quiebras en {0}.
+Ninguna de tus rutas le conviene: se quedaría en tierra y te costaría {0} al mes.
+Antes: {0}. Ahora: <b>{1}</b> al mes.
+Depósito para alquilar el avión: {0}.
+Alquilado, sería más útil aquí: <b>{0}</b>, unos <b>{1}</b> al mes.
+Primeros pasos, 1 de 4
+Tu caja aún no permite alquilar un avión para esta ruta.
+Ya tienes este avión en tierra.
+Ver todas las ciudades
+{0} Media de un año, cuando la ruta ya es conocida.
+{0} Ajusta tus rutas, devuelve un avión o pide un préstamo al banco.

@@ -1011,3 +1011,19 @@ Understand my losses
 <b>The route's accounts</b>{0}
 This route will be profitable again after the current events. Cut its flights in the meantime.
 {0} could earn {1} more
+<b>Warning:</b> leased, it would lose you money on all your current routes. At best {0} a month.
+<b>Warning:</b> even with the best-suited aircraft, this route would lose you about <b>{0}</b> a month.
+<b>Good idea:</b> with a {0} and a fare of €{1}, this route would earn you about <b>{2}</b> a month.
+<b>Choose your first route. The most profitable for you:</b>{0}
+<b>Recommended for you</b>{0}
+<b>Danger:</b> at this rate, you go bankrupt in {0}.
+None of your routes suits it: it would stay on the ground and cost you {0} a month.
+Before: {0}. Now: <b>{1}</b> a month.
+Deposit to lease the aircraft: {0}.
+Leased, it would be most useful here: <b>{0}</b>, about <b>{1}</b> a month.
+First steps, 1 of 4
+You can't yet afford to lease an aircraft for this route.
+You already have this aircraft on the ground.
+See all cities
+{0} Average over a year, once the route is known.
+{0} Adjust your routes, return an aircraft or borrow from the bank.
