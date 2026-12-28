@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /joueurs/{uid}/compagnies/{id} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.partie is string
+        && request.resource.data.partie.size() < 200000;
+    }
+    function jour(t) {
+      return 'j' + string(t.year() * 10000 + t.month() * 100 + t.day());
+    }
+    match /classements/{tab}/scores/{uid} {
+      allow read: if true;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['p', 's', 'h', 't'])
+        && request.resource.data.keys().hasAll(['p', 's', 'h', 't'])
+        && request.resource.data.t == request.time
+        && request.resource.data.h is string && request.resource.data.h.matches('[A-Z]{3}')
+        && request.resource.data.p is list && request.resource.data.p.size() == 3
+        && request.resource.data.p[0] is int && request.resource.data.p[0] >= 0 && request.resource.data.p[0] < 5
+        && request.resource.data.p[1] is int && request.resource.data.p[1] >= 0 && request.resource.data.p[1] < 16
+        && request.resource.data.p[2] is int && request.resource.data.p[2] >= 1 && request.resource.data.p[2] < 100
+        && request.resource.data.s is int && request.resource.data.s > 0
+        && (resource == null || request.resource.data.s >= resource.data.s)
+        && ((tab == 'monde' && request.resource.data.s < 1000000000)
+          || (request.resource.data.s < 400000000
+            && tab in [jour(request.time), jour(request.time - duration.value(1, 'd')), jour(request.time + duration.value(14, 'h'))]));
+    }
+  }
+}

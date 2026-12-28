@@ -1,44 +1,44 @@
 // Règles du jeu, sans lien avec la page. Pour rééquilibrer, modifier les tableaux.
-const REGIONS={EU:'Europe',AF:'Afrique',AS:'Asie et Golfe',AM:'Amériques',OC:'Océanie'};
+const REGIONS={EU:TR(43),AF:TR(44),AS:TR(45),AM:TR(46),OC:TR(47)};
 // Prévisions IATA de décembre 2026 pour 2027 : kérosène à 162 $ le baril (127 kg), soit environ 1,10 € le kg ;
 // carburant 34 % des coûts ; avions remplis à 83,5 % ; aller-retour moyen 499 $ ; marge nette du secteur autour de 1 %.
 const KEROSENE=1.1;
 const MODES={
-  detente:{nom:'Détente',caisse:10e6,dem:1.15,txt:'10 M€ au départ, clients nombreux.'},
-  normal:{nom:'Normal',caisse:5e6,dem:1,txt:'5 M€ au départ. L’équilibre.'},
-  expert:{nom:'Expert',caisse:3.5e6,dem:.88,txt:'3,5 M€ au départ, marché difficile.'}
+  detente:{nom:TR(48),caisse:10e6,dem:1.15,txt:TR(49)},
+  normal:{nom:TR(50),caisse:5e6,dem:1,txt:TR(51)},
+  expert:{nom:TR(52),caisse:3.5e6,dem:.88,txt:TR(53)}
 };
 const CABINES={
-  D:{nom:'Dense',s:1.14,rec:1,gene:.06,serv:0,txt:'14 % de sièges en plus, mais les clients acceptent moins de payer.'},
-  S:{nom:'Standard',s:1,rec:1,gene:0,serv:0,txt:'Le bon compromis.'},
-  A:{nom:'Affaires',s:.78,rec:1.2,gene:-.03,serv:9,txt:'22 % de sièges en moins, billets plus rentables. Idéal vers les villes d’affaires et au long cours.'}
+  D:{nom:TR(54),s:1.14,rec:1,gene:.06,serv:0,txt:TR(55)},
+  S:{nom:TR(56),s:1,rec:1,gene:0,serv:0,txt:TR(57)},
+  A:{nom:TR(58),s:.78,rec:1.2,gene:-.03,serv:9,txt:TR(59)}
 };
 const SERVICES={
-  eco:{nom:'Tout payant',cout:4,rep:-14,gene:.03,txt:'4 € par passager. Pas cher, mais mal noté.'},
-  std:{nom:'Classique',cout:9,rep:0,gene:0,txt:'9 € par passager. Boisson et sourire.'},
-  plus:{nom:'Aux petits soins',cout:20,rep:16,gene:-.05,txt:'20 € par passager. Meilleure réputation, billets plus chers acceptés.'}
+  eco:{nom:TR(60),cout:4,rep:-14,gene:.03,txt:TR(61)},
+  std:{nom:TR(62),cout:9,rep:0,gene:0,txt:TR(63)},
+  plus:{nom:TR(64),cout:20,rep:16,gene:-.05,txt:TR(65)}
 };
 const AMELIOS={
-  tarif:{nom:'Équipe tarifs',prix:2e6,txt:'Un bouton trouve le meilleur prix de chaque ligne.'},
-  appli:{nom:'Appli mobile',prix:4e6,txt:'4 % de clients en plus partout.'},
-  eco:{nom:'Éco-pilotage',prix:5e6,txt:'7 % de carburant en moins.'},
-  fidel:{nom:'Programme de fidélité',prix:6e6,txt:'6 % de clients en plus partout.'},
-  couv:{nom:'Contrats carburant',prix:7e6,txt:'Les flambées du kérosène font deux fois moins mal.'},
-  salon:{nom:'Salons en aéroport',prix:8e6,txt:'La réputation visée monte de 8 points.'},
-  sol:{nom:'Équipes au sol',prix:9e6,txt:'Escales 25 % plus courtes, donc plus de vols.'},
-  ops:{nom:'Centre d’opérations',prix:10e6,txt:'Grèves et météo annulent deux fois moins de vols.'},
-  fret:{nom:'Fret en soute',prix:12e6,txt:'Recettes de fret sur les lignes de plus de 1 500 km.'},
-  ecole:{nom:'École de pilotes',prix:14e6,txt:'Équipages et entretien 8 % moins chers.'},
-  corr:{nom:'Billets en correspondance',prix:16e6,txt:'L’effet de réseau de tes hubs est doublé.'},
-  bio:{nom:'Carburant durable',prix:20e6,txt:'La réputation visée monte de 6 points, 3 % de clients en plus.'}
+  tarif:{nom:TR(66),prix:2e6,txt:TR(67)},
+  appli:{nom:TR(68),prix:4e6,txt:TR(69)},
+  eco:{nom:TR(70),prix:5e6,txt:TR(71)},
+  fidel:{nom:TR(72),prix:6e6,txt:TR(73)},
+  couv:{nom:TR(74),prix:7e6,txt:TR(75)},
+  salon:{nom:TR(76),prix:8e6,txt:TR(77)},
+  sol:{nom:TR(78),prix:9e6,txt:TR(79)},
+  ops:{nom:TR(80),prix:10e6,txt:TR(81)},
+  fret:{nom:TR(82),prix:12e6,txt:TR(83)},
+  ecole:{nom:TR(84),prix:14e6,txt:TR(85)},
+  corr:{nom:TR(86),prix:16e6,txt:TR(87)},
+  bio:{nom:TR(88),prix:20e6,txt:TR(89)}
 };
-const RANGS=[['Compagnie locale',0],['Compagnie régionale',2e4],['Compagnie nationale',8e4],['Compagnie internationale',2e5],['Compagnie continentale',5e5],['Compagnie mondiale',1e6],['Géant mondial',5e6]];
+const RANGS=[[TR(90),0],[TR(91),2e4],[TR(92),8e4],[TR(93),2e5],[TR(94),5e5],[TR(95),1e6],[TR(96),5e6]];
 const REGLES={decouvert:-3e6,ouverture:150e3,occasion:85,neuf:130,revente:.75,depot:3,heures:390,revision:1.5,taux:.007,hub:12e6};
-const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const MOIS=['janvier',TR(97),'mars','avril','mai','juin','juillet',TR(98),'septembre','octobre','novembre',TR(99)];
 const SAISON={base:[.82,.84,.95,1,1.02,1.1,1.25,1.25,1.02,.98,.85,1.02],h:[1.25,1.2,1.1,1,.88,.82,.92,.92,.86,1,1.15,1.28]};
 
-const nomV=c=>VILLES[c][0], nomL=l=>nomV(l.o)+' – '+nomV(l.c), cle=(o,c)=>o+'-'+c;
-const nomMois=(m,an)=>MOIS[m%12]+(an?' '+(2027+Math.floor(m/12)):'');
+const nomV=c=>LANGUE==='fr'?VILLES[c][0]:VILLES_EN[c]||VILLES[c][0], nomL=l=>nomV(l.o)+' – '+nomV(l.c), cle=(o,c)=>o+'-'+c;
+const nomMois=(m,an)=>LANGUE==='fr'?MOIS[m%12]+(an?' '+(2027+Math.floor(m/12)):''):new Date(2027+Math.floor(m/12),m%12,1).toLocaleDateString(LOC,an?{month:'long',year:'numeric'}:{month:'long'});
 function dist(a,b){
   const R=Math.PI/180,[,la,lo]=VILLES[a],[,lb,lp]=VILLES[b];
   return Math.round(12742*Math.asin(Math.sqrt(Math.sin((lb-la)*R/2)**2+Math.cos(la*R)*Math.cos(lb*R)*Math.sin((lp-lo)*R/2)**2)));
@@ -118,71 +118,71 @@ const nouvelleLigne=(o,c)=>({k:cle(o,c),o,c,prix:prixRef(dist(o,c)),age:0,f:1,pu
 
 const net=S=>S.der?S.der.lignes:[], actives=S=>S.lignes.filter(l=>avionsDe(S,l.k).length);
 const OBJECTIFS=[
-  ['gain','Finir un mois en bénéfice',S=>S.hist.some(h=>h.net>0),4e5],
-  ['l3','Exploiter 3 lignes',S=>actives(S).length>=3,4e5],
-  ['p50','50 000 passagers en un mois',S=>S.hist.some(h=>h.pax>=5e4),6e5],
-  ['achat','Acheter un avion',S=>S.avions.some(x=>x.achat),6e5],
-  ['long','Gagner de l’argent à plus de 5 000 km',S=>net(S).some(x=>x.net>0&&x.d>5000),6e5],
-  ['serie','6 mois de suite en bénéfice',S=>S.hist.length>=6&&S.hist.slice(-6).every(h=>h.net>0),8e5],
-  ['am1','Acheter une première amélioration',S=>S.amel.length>=1,5e5],
-  ['rep75','Atteindre 75 de réputation',S=>S.rep>=75,1e6],
-  ['c20','Avoir 30 M€ en caisse',S=>S.caisse>=30e6,1e6],
-  ['a10','Réunir 10 avions',S=>S.avions.length>=10,1e6],
-  ['reg3','Desservir 3 régions du monde',S=>new Set(actives(S).map(l=>VILLES[l.c][5])).size>=3,1e6],
-  ['hub2','Ouvrir un deuxième hub',S=>S.hubs.length>=2,15e5],
-  ['fam','Posséder ou louer 5 modèles différents',S=>new Set(S.avions.map(x=>x.t)).size>=5,1e6],
-  ['contrat','Réussir un contrat',S=>!!S.ctok,1e6],
-  ['m5','Gagner 5 M€ en un mois',S=>S.hist.some(h=>h.net>=5e6),2e6],
-  ['l15','Exploiter 15 lignes',S=>actives(S).length>=15,2e6],
-  ['p200','200 000 passagers en un mois',S=>S.hist.some(h=>h.pax>=2e5),2e6],
-  ['c100','Avoir 100 M€ en caisse',S=>S.caisse>=100e6,3e6],
-  ['cl100','Entrer dans les 100 premières compagnies du monde',S=>place(S)<=100,5e6],
-  ['reg5','Desservir les 5 régions du monde',S=>new Set(actives(S).map(l=>VILLES[l.c][5])).size>=5,3e6],
-  ['tour','Une ligne de plus de 12 000 km',S=>net(S).some(x=>x.places&&x.d>12000),2e6],
-  ['am12','Acheter toutes les améliorations',S=>S.amel.length>=12,5e6],
-  ['cl50','Entrer dans les 50 premières du monde',S=>place(S)<=50,20e6],
-  ['cl10','Entrer dans les 10 premières du monde',S=>place(S)<=10,80e6],
-  ['cl1','Devenir la première compagnie du monde',S=>place(S)===1,200e6],
-  ['p1m','Un million de passagers en un mois',S=>S.hist.some(h=>h.pax>=1e6),15e6]
+  ['gain',TR(100),S=>S.hist.some(h=>h.net>0),4e5],
+  ['l3',TR(101),S=>actives(S).length>=3,4e5],
+  ['p50',TR(102),S=>S.hist.some(h=>h.pax>=5e4),6e5],
+  ['achat',TR(103),S=>S.avions.some(x=>x.achat),6e5],
+  ['long',TR(104),S=>net(S).some(x=>x.net>0&&x.d>5000),6e5],
+  ['serie',TR(105),S=>S.hist.length>=6&&S.hist.slice(-6).every(h=>h.net>0),8e5],
+  ['am1',TR(106),S=>S.amel.length>=1,5e5],
+  ['rep75',TR(107),S=>S.rep>=75,1e6],
+  ['c20',TR(108),S=>S.caisse>=30e6,1e6],
+  ['a10',TR(109),S=>S.avions.length>=10,1e6],
+  ['reg3',TR(110),S=>new Set(actives(S).map(l=>VILLES[l.c][5])).size>=3,1e6],
+  ['hub2',TR(111),S=>S.hubs.length>=2,15e5],
+  ['fam',TR(112),S=>new Set(S.avions.map(x=>x.t)).size>=5,1e6],
+  ['contrat',TR(113),S=>!!S.ctok,1e6],
+  ['m5',TR(114),S=>S.hist.some(h=>h.net>=5e6),2e6],
+  ['l15',TR(115),S=>actives(S).length>=15,2e6],
+  ['p200',TR(116),S=>S.hist.some(h=>h.pax>=2e5),2e6],
+  ['c100',TR(117),S=>S.caisse>=100e6,3e6],
+  ['cl100',TR(118),S=>place(S)<=100,5e6],
+  ['reg5',TR(119),S=>new Set(actives(S).map(l=>VILLES[l.c][5])).size>=5,3e6],
+  ['tour',TR(120),S=>net(S).some(x=>x.places&&x.d>12000),2e6],
+  ['am12',TR(121),S=>S.amel.length>=12,5e6],
+  ['cl50',TR(122),S=>place(S)<=50,20e6],
+  ['cl10',TR(123),S=>place(S)<=10,80e6],
+  ['cl1',TR(124),S=>place(S)===1,200e6],
+  ['p1m',TR(125),S=>S.hist.some(h=>h.pax>=1e6),15e6]
 ];
 const paxDer=S=>S.hist.at(-1)?.pax||0, parAn=S=>S.hist.slice(-12).reduce((x,h)=>x+h.pax,0), place=S=>CLASSEMENT.filter(c=>c.m*1e6>=parAn(S)).length+1;
 
 // Actualités : [condition, effet qui renvoie [titre, texte, bonne nouvelle ?]]
 const hiver=S=>[11,0,1].includes(S.mois%12), ete=S=>[5,6,7].includes(S.mois%12);
 const ACTUS=[
-  [()=>1,S=>{S.fx.push({k:'fuel',m:1.25,n:2});return['Le carburant flambe','+25 % sur le kérosène pendant 2 mois.',0]}],
-  [()=>1,S=>{S.fx.push({k:'fuel',m:.82,n:2});return['Le carburant baisse','−18 % sur le kérosène pendant 2 mois.',1]}],
-  [()=>1,S=>{S.fx.push({k:'rot',m:.85,n:1});return['Grève au contrôle aérien','15 % des vols sont annulés ce mois-ci.',0]}],
-  [S=>hiver(S)&&VILLES[S.hub][1]>40,S=>{S.fx.push({k:'rot',m:.88,n:1});return['Tempêtes de neige','12 % des vols sont annulés ce mois-ci.',0]}],
-  [()=>1,S=>{S.fx.push({k:'rot',m:.9,n:1});return['Brouillard tenace sur ton hub','10 % des vols sont annulés ce mois-ci.',0]}],
-  [()=>1,S=>{S.rep=Math.min(100,S.rep+8);return['Beau reportage sur ta compagnie','Ta réputation gagne 8 points.',1]}],
-  [()=>1,S=>{S.rep=Math.max(0,S.rep-6);return['Panne informatique','Des heures d’attente à l’enregistrement : 6 points de réputation en moins.',0]}],
-  [()=>1,(S,t)=>{const r=t(Object.keys(REGIONS));S.fx.push({k:'reg',c:r,m:1.2,n:3});return['Envie d’ailleurs : '+REGIONS[r],'20 % de clients en plus vers cette région pendant 3 mois.',1]}],
-  [()=>1,(S,t)=>{const r=t(Object.keys(REGIONS));S.fx.push({k:'reg',c:r,m:.82,n:2});return['Tourisme en baisse : '+REGIONS[r],'18 % de clients en moins vers cette région pendant 2 mois.',0]}],
-  [()=>1,S=>{S.fx.push({k:'taxe',m:1.2,n:4});return['Les taxes d’aéroport augmentent','+20 % pendant 4 mois. Les lignes courtes souffrent le plus.',0]}],
-  [()=>1,S=>{S.fx.push({k:'taxe',m:.85,n:4});return['Remise des aéroports','−15 % sur les taxes pendant 4 mois.',1]}],
-  [ete,S=>{S.fx.push({k:'tous',m:1.12,n:2});return['Un été record','12 % de clients en plus partout pendant 2 mois.',1]}],
-  [()=>1,S=>{S.fx.push({k:'tous',m:.9,n:2});return['Budget vacances en berne','10 % de clients en moins partout pendant 2 mois.',0]}],
-  [()=>1,S=>{S.fx.push({k:'tous',m:1.1,n:1});return['Un mois plein de ponts','10 % de clients en plus partout ce mois-ci.',1]}]
+  [()=>1,S=>{S.fx.push({k:'fuel',m:1.25,n:2});return[TR(126),TR(127),0]}],
+  [()=>1,S=>{S.fx.push({k:'fuel',m:.82,n:2});return[TR(128),TR(129),1]}],
+  [()=>1,S=>{S.fx.push({k:'rot',m:.85,n:1});return[TR(130),TR(131),0]}],
+  [S=>hiver(S)&&VILLES[S.hub][1]>40,S=>{S.fx.push({k:'rot',m:.88,n:1});return[TR(132),TR(133),0]}],
+  [()=>1,S=>{S.fx.push({k:'rot',m:.9,n:1});return[TR(134),TR(135),0]}],
+  [()=>1,S=>{S.rep=Math.min(100,S.rep+8);return[TR(136),TR(137),1]}],
+  [()=>1,S=>{S.rep=Math.max(0,S.rep-6);return[TR(138),TR(139),0]}],
+  [()=>1,(S,t)=>{const r=t(Object.keys(REGIONS));S.fx.push({k:'reg',c:r,m:1.2,n:3});return[TR(140,REGIONS[r]),TR(141),1]}],
+  [()=>1,(S,t)=>{const r=t(Object.keys(REGIONS));S.fx.push({k:'reg',c:r,m:.82,n:2});return[TR(142,REGIONS[r]),TR(143),0]}],
+  [()=>1,S=>{S.fx.push({k:'taxe',m:1.2,n:4});return[TR(144),TR(145),0]}],
+  [()=>1,S=>{S.fx.push({k:'taxe',m:.85,n:4});return[TR(146),TR(147),1]}],
+  [ete,S=>{S.fx.push({k:'tous',m:1.12,n:2});return[TR(148),TR(149),1]}],
+  [()=>1,S=>{S.fx.push({k:'tous',m:.9,n:2});return[TR(150),TR(151),0]}],
+  [()=>1,S=>{S.fx.push({k:'tous',m:1.1,n:1});return[TR(152),TR(153),1]}]
 ];
 // Décisions : titre, texte, options [bouton, conséquence affichée, effet]. m = montant proportionnel à la taille.
 const rep=(S,n)=>S.rep=Math.max(0,Math.min(100,S.rep+n));
 const DECISIONS={
-  salaire:['Les équipages demandent une prime','L’été a été long, les équipages sont fatigués.',[['Accorder la prime','Ça coûte, mais l’ambiance est excellente.',(S,m)=>{S.caisse-=m;rep(S,5)}],['Refuser','10 % des vols annulés le mois suivant.',S=>{S.fx.push({k:'rot',m:.9,n:1});rep(S,-4)}]]],
-  sport:['Un club de sport te propose son maillot','Ton nom devant des milliers de supporters.',[['Sponsoriser','6 % de clients en plus pendant 5 mois.',(S,m)=>{S.caisse-=m;S.fx.push({k:'tous',m:1.06,n:5})}],['Décliner','Le club comprend.',()=>{}]]],
-  film:['Un tournage dans ton avion','Une équipe de cinéma veut louer un appareil quelques jours.',[['Accepter','Un beau chèque, 5 % de vols en moins ce mois-ci.',(S,m)=>{S.caisse+=m;S.fx.push({k:'rot',m:.95,n:1})}],['Refuser','Les horaires d’abord.',S=>rep(S,1)]]],
-  bagage:['Des centaines de valises égarées','Un tapis roulant en panne et tout a mal tourné.',[['Indemniser tout le monde','Les clients saluent le geste.',(S,m)=>{S.caisse-=m;rep(S,4)}],['Faire le minimum','La colère monte en ligne.',S=>rep(S,-9)]]],
-  petrole:['Un contrat de carburant','Un fournisseur propose 10 % de remise pendant 6 mois, payée d’avance.',[['Signer','−10 % sur le kérosène pendant 6 mois.',(S,m)=>{S.caisse-=m;S.fx.push({k:'fuel',m:.9,n:6})}],['Laisser passer','Tu restes au prix du marché.',()=>{}]]],
-  chef:['Un chef étoilé pour tes plateaux','Il veut signer la carte à bord.',[['Le recruter','9 points de réputation en plus.',(S,m)=>{S.caisse-=m;rep(S,9)}],['Garder les plateaux actuels','Personne n’en parlera.',()=>{}]]],
-  retard:['Un avion bloqué toute la nuit','200 passagers attendent dans le terminal.',[['Hôtel et repas pour tous','Une histoire qui finit bien.',(S,m)=>{S.caisse-=m*.6;rep(S,5)}],['Des couvertures et des excuses','Les photos font le tour du web.',S=>rep(S,-7)]]],
-  livree:['Un avion décoré par des enfants','Une école propose de peindre un de tes avions.',[['Oui, avec plaisir','Tout le monde veut le voir.',(S,m)=>{S.caisse-=m*.5;rep(S,6)}],['Non merci','La flotte reste uniforme.',()=>{}]]],
-  arbre:['Un programme pour le climat','Une association propose de financer des forêts à ton nom.',[['Participer','7 points de réputation en plus.',(S,m)=>{S.caisse-=m*.8;rep(S,7)}],['Pas cette année','L’association reviendra.',S=>rep(S,-1)]]],
-  promo:['Grande braderie du web','Un site de voyages veut mettre tes vols en une.',[['Jouer le jeu','15 % de clients en plus pendant 2 mois.',(S,m)=>{S.caisse-=m*.7;S.fx.push({k:'tous',m:1.15,n:2})}],['Rester discret','Rien ne change.',()=>{}]]],
-  forma:['Un congrès de mécaniciens','Tes équipes voudraient y aller.',[['Envoyer tout le monde','Tous les avions repartent comme révisés.',(S,m)=>{S.caisse-=m;S.avions.forEach(x=>x.u=Math.max(0,x.u-15))}],['Garder les équipes ici','Pas de changement.',()=>{}]]]
+  salaire:[TR(154),TR(155),[[TR(156),TR(157),(S,m)=>{S.caisse-=m;rep(S,5)}],[TR(158),TR(159),S=>{S.fx.push({k:'rot',m:.9,n:1});rep(S,-4)}]]],
+  sport:[TR(160),TR(161),[[TR(162),TR(163),(S,m)=>{S.caisse-=m;S.fx.push({k:'tous',m:1.06,n:5})}],[TR(164),TR(165),()=>{}]]],
+  film:[TR(166),TR(167),[[TR(168),TR(169),(S,m)=>{S.caisse+=m;S.fx.push({k:'rot',m:.95,n:1})}],[TR(158),TR(170),S=>rep(S,1)]]],
+  bagage:[TR(171),TR(172),[[TR(173),TR(174),(S,m)=>{S.caisse-=m;rep(S,4)}],[TR(175),TR(176),S=>rep(S,-9)]]],
+  petrole:[TR(177),TR(178),[[TR(179),TR(180),(S,m)=>{S.caisse-=m;S.fx.push({k:'fuel',m:.9,n:6})}],[TR(181),TR(182),()=>{}]]],
+  chef:[TR(183),TR(184),[[TR(185),TR(186),(S,m)=>{S.caisse-=m;rep(S,9)}],[TR(187),TR(188),()=>{}]]],
+  retard:[TR(189),TR(190),[[TR(191),TR(192),(S,m)=>{S.caisse-=m*.6;rep(S,5)}],[TR(193),TR(194),S=>rep(S,-7)]]],
+  livree:[TR(195),TR(196),[[TR(197),TR(198),(S,m)=>{S.caisse-=m*.5;rep(S,6)}],[TR(199),TR(200),()=>{}]]],
+  arbre:[TR(201),TR(202),[[TR(203),TR(204),(S,m)=>{S.caisse-=m*.8;rep(S,7)}],[TR(205),TR(206),S=>rep(S,-1)]]],
+  promo:[TR(207),TR(208),[[TR(209),TR(210),(S,m)=>{S.caisse-=m*.7;S.fx.push({k:'tous',m:1.15,n:2})}],[TR(211),TR(212),()=>{}]]],
+  forma:[TR(213),TR(214),[[TR(215),TR(216),(S,m)=>{S.caisse-=m;S.avions.forEach(x=>x.u=Math.max(0,x.u-15))}],[TR(217),TR(218),()=>{}]]]
 };
 function choisir(S,i){
   const x=S.choix;S.choix=null;let mot;
-  if(x.id==='contrat'){ if(i===0){S.contrat={c:x.c,but:x.but,fait:0,n:x.n,prime:x.m};mot='Contrat signé vers '+nomV(x.c)+'.'}else mot='Contrat refusé.' }
+  if(x.id==='contrat'){ if(i===0){S.contrat={c:x.c,but:x.but,fait:0,n:x.n,prime:x.m};mot=TR(219,nomV(x.c))}else mot=TR(220) }
   else if(x.id==='annee'||x.id==='crise'){S.choix=x;mot=choisirSuite(S,i);S.choix=null}
   else{const o=DECISIONS[x.id][2][i];o[2](S,x.m);mot=o[1]}
   return mot;
@@ -193,13 +193,13 @@ function tirerMois(S,rnd){
   if(S.mois<2)return;
   if(rnd()<.5){const [t,d,bon]=tir(ACTUS.filter(x=>x[0](S)))[1](S,tir);S.info={t,d,bon};noter(S,t+'. '+d)}
   const fete=Object.entries(evenements(S.mois)).filter(([c])=>S.lignes.some(l=>l.c===c)||(!S.info&&dist(S.hub,c)<7000)).sort((x,y)=>S.lignes.some(l=>l.c===y[0])-S.lignes.some(l=>l.c===x[0])||y[1].x-x[1].x)[0];
-  if(fete&&(!S.info||S.lignes.some(l=>l.c===fete[0])&&rnd()<.6)){const [c,e]=fete;S.info={t:e.nom,d:Math.round((e.x-1)*100)+' % de clients en plus vers '+nomV(c)+' ce mois-ci.',bon:1}}
+  if(fete&&(!S.info||S.lignes.some(l=>l.c===fete[0])&&rnd()<.6)){const [c,e]=fete;S.info={t:e.nom,d:TR(221,Math.round((e.x-1)*100),nomV(c)),bon:1}}
   // de vraies compagnies présentes sur la ligne, ou aux deux bouts, renforcent leurs vols
   for(const k in S.conc){const c=S.conc[k];if(--c.n<1||!ligne(S,k))delete S.conc[k]}
   for(let tour=0;tour<1+Math.floor(S.lignes.length/14);tour++)if(S.mois>4&&rnd()<.35+rang(S)*.04){
     const L=net(S).filter(x=>x.net>4e5&&!S.conc[x.k]&&ligne(S,x.k)?.age>3).map(x=>ligne(S,x.k)).filter(l=>presentes(l.o,l.c).length);
     if(L.length&&Object.keys(S.conc).length<S.lignes.length*.45+1){const l=tir(L),P=presentes(l.o,l.c).filter(c=>!estAl(S,c));if(!P.length)continue;const r=tir(P);S.conc[l.k]={r,p:.85+rnd()*.3,n:6+Math.floor(rnd()*9)};
-      const t=COMPAGNIES[r][0]+' renforce ses vols '+nomL(l);noter(S,t+'.');if(!S.info)S.info={t,d:'Un prix plus bas que le sien limite la casse.',bon:0}}
+      const t=TR(222,COMPAGNIES[r][0],nomL(l));noter(S,t+'.');if(!S.info)S.info={t,d:TR(223),bon:0}}
   }
   // décision ou contrat
   if(rnd()<.32){
@@ -220,11 +220,11 @@ function jouerMois(S,rnd=Math.random){
   for(const x of S.avions){x.neuf=false;x.age++;if(S.revauto&&x.u>=30)x.u=0;else if(x.l)x.u++}
   r.msg=[];
   if(S.contrat){const c=S.contrat;c.fait+=S.lignes.reduce((x,l,i)=>x+(l.c===c.c?r.lignes[i].pax:0),0);c.n--;
-    if(c.fait>=c.but){S.caisse+=c.prime;S.ctok=true;r.msg.push(['Contrat réussi','Vers '+nomV(c.c)+'.',c.prime]);S.contrat=null}
-    else if(c.n<1){rep(S,-6);r.msg.push(['Contrat manqué','6 points de réputation en moins.',0]);S.contrat=null}}
-  for(const o of OBJECTIFS)if(!S.obj.includes(o[0])&&o[2](S)){S.obj.push(o[0]);S.caisse+=o[3];r.msg.push(['Objectif atteint',o[1]+'.',o[3]])}
+    if(c.fait>=c.but){S.caisse+=c.prime;S.ctok=true;r.msg.push([TR(224),TR(225,nomV(c.c)),c.prime,1]);S.contrat=null}
+    else if(c.n<1){rep(S,-6);r.msg.push([TR(226),TR(227),0]);S.contrat=null}}
+  for(const o of OBJECTIFS)if(!S.obj.includes(o[0])&&o[2](S)){S.obj.push(o[0]);S.caisse+=o[3];r.msg.push([TR(228),o[1]+'.',o[3],1])}
   suiteMois(S,r,rnd);
-  const ap=rang(S);if(ap>avant){r.msg.push(['Promotion',RANGS[ap][0]+' ! Tu peux avoir '+(ap+1)+' hubs.',0])}
+  const ap=rang(S);if(ap>avant){r.msg.push([TR(229),TR(230,RANGS[ap][0],ap+1),0,1])}
   r.msg.forEach(x=>noter(S,x[0]+' : '+x[1]));
   S.fx=S.fx.map(e=>({...e,n:e.n-1})).filter(e=>e.n>0);
   S.fuel=Math.max(.8,Math.min(1.3,S.fuel+(rnd()-.5)*.1));
@@ -233,14 +233,14 @@ function jouerMois(S,rnd=Math.random){
 }
 function conseils(S){
   const C=[],sol=S.avions.filter(x=>!x.l);
-  if(sol.length&&S.lignes.length)C.push([sol.length>1?sol.length+' avions dorment au sol. Affecte-les ou rends-les.':'Un avion dort au sol. Affecte-le ou rends-le.','flotte']);
+  if(sol.length&&S.lignes.length)C.push([sol.length>1?TR(231,sol.length):TR(232),'flotte']);
   for(const l of actives(S)){const r=calculLigne(S,l),ref=prixRef(r.d);
-    if(r.net<0&&l.age>1)C.push([nomL(l)+' perd de l’argent : essaie un avion plus petit, moins de vols ou un autre prix.',l.k]);
-    else if(r.taux<.62)C.push([nomL(l)+' n’est remplie qu’à '+Math.round(r.taux*100)+' % : baisse le prix ou le nombre de vols.',l.k]);
-    else if(l.age>32&&!l.pub)C.push([nomL(l)+' s’essouffle : une publicité la relancerait.',l.k]);
-    else if(r.dem>r.places*1.3)C.push([nomL(l)+' refuse du monde : monte le prix ou ajoute un avion.',l.k])}
-  if(!S.revauto&&S.avions.some(x=>x.u>36))C.push(['Des avions ont besoin d’une révision, ils annulent des vols.','flotte']);
-  if(S.caisse>8e6&&S.amel.length<2)C.push(['Tu as de quoi acheter une amélioration.','dev']);
+    if(r.net<0&&l.age>1)C.push([TR(233,nomL(l)),l.k]);
+    else if(r.taux<.62)C.push([TR(234,nomL(l),Math.round(r.taux*100)),l.k]);
+    else if(l.age>32&&!l.pub)C.push([TR(235,nomL(l)),l.k]);
+    else if(r.dem>r.places*1.3)C.push([TR(236,nomL(l)),l.k])}
+  if(!S.revauto&&S.avions.some(x=>x.u>36))C.push([TR(237),'flotte']);
+  if(S.caisse>8e6&&S.amel.length<2)C.push([TR(238),'dev']);
   return C;
 }
 const memA={},aisance=o=>memA[o]??=hubInfo(o).dem*Object.keys(VILLES).reduce((x,c)=>{const d=dist(o,c);return x+(c!==o&&d<7000?VILLES[c][3]*(d<350?.4:d<4500?1:.6):0)},0)/hubInfo(o).taxe;

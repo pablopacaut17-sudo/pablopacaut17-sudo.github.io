@@ -304,7 +304,7 @@ Hindustan HAL-748|48|1700|450|1966|h|||20.4|30|7.6|2.7|1000||`.split('\n').forEa
   const h=(he?430+s*4.8:320+s*11)*(s>300?.95:1)*(1+Math.min(.8,vieux*.012))*(mult?1.08:1)*(k==='c'?2.4:1);
   const l=(s*(1850+r*.075)+3e4)*Math.max(.28,1-Math.max(0,2016-y)*.02)*(k==='c'?6:1);
   if(AVIONS[t])throw Error('doublon '+t);
-  AVIONS[t]={nom,fam:y<1980?'Historique':he?'À hélices':s<=135&&r<5500?'Régional':r<9000?'Moyen-courrier':s>345?'Très gros porteur':'Long-courrier',mar:marque(nom),s,r,v:+v0*(he?.93:.985),vr:+v0,y,k,neuf:n==='N',
+  AVIONS[t]={nom,fam:y<1980?TR(0):he?TR(1):s<=135&&r<5500?TR(2):r<9000?TR(3):s>345?TR(4):TR(5),mar:marque(nom),s,r,v:+v0*(he?.93:.985),vr:+v0,y,k,neuf:n==='N',
     L:+lo,E:+en,H:+ha,D:+di,p:+pi,
     f:Math.round(f*100)/100,fs:!!fr,ve:!!ve,h:Math.round(h/10)*10,e:Math.min(3,.4+s*.0045+(s>200?.4:0)),l:Math.round(l/1e3)*1e3,rec:k==='c'?2.1:1};
 });

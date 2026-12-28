@@ -41,50 +41,51 @@ dialog.haute{height:90dvh}
 .motifs{display:flex;gap:8px;flex-wrap:wrap}.motifs button{width:62px;height:58px;padding:4px}.peche .motifs [aria-pressed=true]{background:#f2f6fa}
 .carte{position:relative;overflow:hidden;background:var(--mer)}.carte svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.carte canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .carte text{font-weight:600;fill:#fff;paint-order:stroke;stroke:#0b1622;stroke-linejoin:round;pointer-events:none}
-.zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}.zoom button{width:46px;padding:0;font-size:22px;background:#fff;color:#0e1c2a}
+.zoom{position:absolute;inset-inline-end:10px;bottom:10px;display:grid;gap:6px}.zoom button{width:46px;padding:0;font-size:22px;background:#fff;color:#0e1c2a}
 #chub{height:clamp(260px,42vh,420px);border-radius:14px;margin-bottom:12px}
 #fiche{background:#17293c;color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}.jl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;align-items:center;margin-top:10px}.jl i{display:block;height:8px;border-radius:4px;background:#e8562f}
 #lhub{max-height:290px;overflow-y:auto;background:#17293c;border-radius:14px;padding:6px 14px;margin-top:8px}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}.modes button{text-align:left;font-weight:400;padding:12px 14px}.modes [aria-pressed=true]{background:#f2f6fa;color:#0e1c2a}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}.modes button{text-align:start;font-weight:400;padding:12px 14px}.modes [aria-pressed=true]{background:#f2f6fa;color:#0e1c2a}
 .colle{position:fixed;inset:auto 0 0;background:#0b1622;border-top:1px solid #38506a;padding-block:10px max(10px,env(safe-area-inset-bottom,0px));z-index:3}
 </style>
 <main id="accueil" class="peche" hidden>
   <div class="aff"><img id="heros" src="avion.webp" width="1500" height="418" alt="Airbus A350-900 de Turkish Airlines en vol au-dessus des Alpes"></div>
   <div class="w">
-    <h1>Crée ta compagnie aérienne</h1>
-    <p>Un hub, une flotte, le monde entier. À toi de faire décoller les bénéfices.</p>
+    <button id="blangue" data-a="langues" style="margin-top:14px;background:#17293c"></button>
+    <h1><span data-t="946">Crée ta compagnie aérienne</span></h1>
+    <p><span data-t="948">Un hub, une flotte, le monde entier. À toi de faire décoller les bénéfices.</span></p>
     <div id="compte"></div>
     <div class="cie" id="jour" style="margin-top:18px"></div>
     <div class="cies" id="cies"></div>
-    <button class="go grand" id="neuve" data-a="creer0" style="margin-top:12px">Créer ma compagnie</button>
-    <button class="grand" data-a="defis" style="margin-top:8px">Relever un défi</button>
-    <button class="grand" data-a="code0" style="margin-top:8px">J’ai un code de sauvegarde</button>
+    <button class="go grand" id="neuve" data-a="creer0" style="margin-top:12px"><span data-t="474">Créer ma compagnie</span></button>
+    <button class="grand" data-a="defis" style="margin-top:8px"><span data-t="949">Relever un défi</span></button>
+    <button class="grand" data-a="code0" style="margin-top:8px"><span data-t="950">J’ai un code de sauvegarde</span></button>
     <p class="s" id="etat" role="status" style="margin-top:14px"></p>
-    <h2>Comment ça marche</h2>
-    <p><b>Installe-toi.</b> Choisis ta base parmi les 4 211 aéroports du monde qui ont des vols réguliers et peins tes avions.</p>
-    <p style="margin-top:8px"><b>Fais voler.</b> Loue ou achète 294 vrais avions de ligne, du DC-3 à l’A380, ouvre des lignes, règle prix, cabines et nombre de vols.</p>
-    <p style="margin-top:8px"><b>Grandis.</b> Remplis des missions, gagne des étoiles, crée des filiales, noue des alliances, traverse les crises mondiales et vise la première place.</p>
-    <p class="s" style="margin-top:20px">Jeu indépendant, sans lien avec les compagnies, les constructeurs ni les aéroports cités. La concurrence, les prix et les résultats sont simulés.</p>
-    <p class="s" style="margin-top:12px"><b>Tes données.</b> Si tu crées un compte, ton e-mail et tes parties sont enregistrés chez Firebase, un service de Google, uniquement pour te faire retrouver tes compagnies.</p>
-    <p class="fx liens" style="margin-top:10px"><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales et crédits</a><a href="supprimer-compte.html">Supprimer mon compte</a></p>
+    <h2><span data-t="951">Comment ça marche</span></h2>
+    <p><span data-t="952"><b>Installe-toi.</b> Choisis ta base parmi les 4 211 aéroports du monde qui ont des vols réguliers et peins tes avions.</span></p>
+    <p style="margin-top:8px"><span data-t="953"><b>Fais voler.</b> Loue ou achète 294 vrais avions de ligne, du DC-3 à l’A380, ouvre des lignes, règle prix, cabines et nombre de vols.</span></p>
+    <p style="margin-top:8px"><span data-t="954"><b>Grandis.</b> Remplis des missions, gagne des étoiles, crée des filiales, noue des alliances, traverse les crises mondiales et vise la première place.</span></p>
+    <p class="s" style="margin-top:20px"><span data-t="955">Jeu indépendant, sans lien avec les compagnies, les constructeurs ni les aéroports cités. La concurrence, les prix et les résultats sont simulés.</span></p>
+    <p class="s" style="margin-top:12px"><span data-t="956"><b>Tes données.</b> Si tu crées un compte, ton e-mail et tes parties sont enregistrés chez Firebase, un service de Google, uniquement pour te faire retrouver tes compagnies.</span></p>
+    <p class="fx liens" style="margin-top:10px"><a href="confidentialite.html"><span data-t="448">Confidentialité</span></a><a href="mentions-legales.html"><span data-t="957">Mentions légales et crédits</span></a><a href="supprimer-compte.html"><span data-t="440">Supprimer mon compte</span></a></p>
   </div>
 </main>
 <main id="creer" class="peche" hidden>
   <div class="w">
-    <div class="rg" style="padding-top:12px"><button data-a="retour0">Retour</button></div>
-    <h1>Ta compagnie</h1>
+    <div class="rg" style="padding-top:12px"><button data-a="retour0"><span data-t="958">Retour</span></button></div>
+    <h1><span data-t="959">Ta compagnie</span></h1>
     <div id="apercu"></div>
-    <h2><label for="nom">Son nom</label></h2>
-    <div class="fx" style="flex-wrap:nowrap"><input id="nom" maxlength="18" autocomplete="off"><button data-a="hasard">Au hasard</button></div><p class="s" id="nomsg" role="alert" style="font-weight:700;color:#ffb4a2"></p>
-    <h2>Couleur principale</h2><div class="teintes" id="te1"></div>
-    <h2>Deuxième couleur</h2><div class="teintes" id="te2"></div>
-    <h2>Dessin sur la queue</h2><div class="motifs" id="mot"></div>
-    <h2>Ton hub</h2><p style="margin-bottom:10px">Touche une ville. Déplace la carte avec le doigt, zoome avec les boutons.</p>
+    <h2><label for="nom"><span data-t="960">Son nom</span></label></h2>
+    <div class="fx" style="flex-wrap:nowrap"><input id="nom" maxlength="18" autocomplete="off"><button data-a="hasard"><span data-t="961">Au hasard</span></button></div><p class="s" id="nomsg" role="alert" style="font-weight:700;color:#ffb4a2"></p>
+    <h2><span data-t="962">Couleur principale</span></h2><div class="teintes" id="te1"></div>
+    <h2><span data-t="963">Deuxième couleur</span></h2><div class="teintes" id="te2"></div>
+    <h2><span data-t="964">Dessin sur la queue</span></h2><div class="motifs" id="mot"></div>
+    <h2><span data-t="965">Ton hub</span></h2><p style="margin-bottom:10px"><span data-t="966">Touche une ville. Déplace la carte avec le doigt, zoome avec les boutons.</span></p>
     <div class="carte" id="chub"></div>
     <div id="fiche"></div>
     <input type="search" enterkeyhint="search" id="qhub" placeholder="Chercher une ville" aria-label="Chercher une ville">
     <div class="puces" id="rhub" style="margin-top:6px"></div><div id="lhub"></div>
-    <h2>Difficulté</h2><div class="modes" id="modes"></div>
+    <h2><span data-t="967">Difficulté</span></h2><div class="modes" id="modes"></div>
   </div>
   <div class="colle"><div class="w"><button class="go grand" id="lancer" data-a="fonder"></button></div></div>
 </main>
@@ -98,27 +99,27 @@ dialog.haute{height:90dvh}
 #onglets{display:grid;grid-template-columns:repeat(6,1fr);max-width:760px;margin:auto}#onglets button{position:relative;background:none;border-radius:0;padding:4px 0 7px;font-size:13px;display:grid;justify-items:center;gap:2px;color:var(--doux)}#onglets svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#onglets [aria-selected=true]{color:light-dark(#cf3314,#ff9c84)}
 .jauge+.s,.jauge+.rg{margin-top:5px}.conf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}.conf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:conf 2.1s cubic-bezier(.3,.2,.7,1) both}@keyframes conf{to{transform:translate(var(--x),105vh) rotate(var(--r));opacity:.2}}
 #onglets .pt{position:absolute;top:3px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#e0a100}.et{width:17px;height:17px;fill:#e0a100;vertical-align:-3px;margin-right:4px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.jauge.cl{background:var(--bg)}.jauge.ko i{background:var(--vif)}.mods{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mods button{padding:8px;font-weight:400}
-.li{border-top:1px solid var(--trait);padding-block:12px}.li button.lg,button.lg{display:block;width:100%;text-align:left;background:none;padding:0;font-weight:400;border-radius:4px}
+.li{border-top:1px solid var(--trait);padding-block:12px}.li button.lg,button.lg{display:block;width:100%;text-align:start;background:none;padding:0;font-weight:400;border-radius:4px}
 .jauge{height:8px;border-radius:4px;background:var(--pan);margin-block:7px 3px;overflow:hidden}.jauge i{display:block;height:100%;background:var(--plus)}.jauge .bas{background:var(--vif)}
 .bloc{background:var(--pan);border-radius:14px;padding:16px;margin-block:12px}.sec{margin-top:30px}
 .avion{display:block;width:100%;max-width:300px;height:auto}
 .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:12px}.gr>div{background:var(--pan);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}.gr .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.gr button{background:var(--bg);padding-inline:4px;line-height:1.2}
-.opt{display:grid;gap:8px}.opt button{text-align:left;font-weight:400}.opt [aria-pressed=true]{background:var(--ink);color:var(--bg)}.opt [aria-pressed=true] .d{color:inherit}
+.opt{display:grid;gap:8px}.opt button{text-align:start;font-weight:400}.opt [aria-pressed=true]{background:var(--ink);color:var(--bg)}.opt [aria-pressed=true] .d{color:inherit}
 #barres{width:100%;height:190px;display:block;margin-block:12px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;padding:9px 0 9px 6px;border-top:1px solid var(--trait)}th{border:0;color:var(--doux);font-weight:500}th:first-child,td:first-child{text-align:left;padding-left:0}tr.moi td{font-weight:700;color:var(--plus)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:end;padding:9px 0 9px 6px;border-top:1px solid var(--trait)}th{border:0;color:var(--doux);font-weight:500}th:first-child,td:first-child{text-align:start;padding-left:0}tr.moi td{font-weight:700;color:var(--plus)}
 .obj{list-style:none;padding:0;margin:12px 0}.obj li{display:flex;gap:10px;padding:7px 0}.obj svg{flex:none;width:22px;height:22px}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,580px);max-width:100%;max-height:90dvh;margin:auto auto 0;border-radius:20px 20px 0 0}dialog::backdrop{background:#04191dbb}@media(min-width:620px){dialog{margin:auto;border-radius:20px}}
 #feuille{padding:20px 16px 24px;display:grid;gap:14px}#feuille .rg>h2{overflow-wrap:anywhere}.x{width:44px;padding:0;flex:none;font-size:22px}
 .photo img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px}.photo a{display:block;color:var(--doux);margin-top:6px;overflow-wrap:anywhere}.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tri button{padding-inline:4px;line-height:1.2}.gros{font-size:40px;font-weight:700;line-height:1.05}.pech{background:light-dark(#fff0e2,#3a2a1e);color:light-dark(#3b1e0c,#ffe2cc);border-radius:10px;padding:12px}
-.dest{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;gap:2px 10px;font-weight:400;background:none;border-top:1px solid var(--trait);border-radius:0;padding:10px 0}.dest:first-child{border:0}
+.dest{display:grid;grid-template-columns:1fr auto;width:100%;text-align:start;gap:2px 10px;font-weight:400;background:none;border-top:1px solid var(--trait);border-radius:0;padding:10px 0}.dest:first-child{border:0}
 </style>
 <main id="jeu" hidden>
   <header id="tete"><div class="w rg"><div><h1 id="cie"></h1><p class="s" id="date"></p></div><button id="btq" data-a="boutique"><span class="cs n" style="white-space:nowrap"><svg id="panier" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6ZM9 8V7a3 3 0 0 1 6 0v1"/></svg><span id="caisse"></span></span><span class="s" id="rep"></span></button></div></header>
   <div class="carte" id="cjeu"></div>
   <div id="defile"><section class="w" id="corps" role="tabpanel"></section></div>
-  <div id="bas"><div class="w rg jo"><div><p class="s d">Prévision</p><p class="n" id="prev" style="font-size:19px;font-weight:700;line-height:1.1"></p></div><div class="fx" style="flex-wrap:nowrap"><button id="trois" style="white-space:nowrap;padding-inline:12px" data-a="jouer" data-v="3">3 mois</button><button class="go" id="jouer" data-a="jouer" data-v="1"></button></div></div>
+  <div id="bas"><div class="w rg jo"><div><p class="s d"><span data-t="968">Prévision</span></p><p class="n" id="prev" style="font-size:19px;font-weight:700;line-height:1.1"></p></div><div class="fx" style="flex-wrap:nowrap"><button id="trois" style="white-space:nowrap;padding-inline:12px" data-a="jouer" data-v="3"><span data-t="969">3 mois</span></button><button class="go" id="jouer" data-a="jouer" data-v="1"></button></div></div>
     <div id="onglets" role="tablist"></div></div>
 </main>
 <dialog id="dlg"><div id="feuille"></div></dialog>
-<script src="terres.js"></script><script src="aeroports.js"></script><script src="avions.js"></script><script src="compagnies.js"></script><script src="calendrier.js"></script><script src="moteur.js"></script><script src="suite.js"></script><script src="edition.js"></script><script src="boutique.js"></script><script src="sauvegarde.js"></script><script src="dessins.js"></script><script src="firebase.js"></script><script src="comptes.js"></script><script src="page.js"></script>
+<script src="langue.js"></script><script src="terres.js"></script><script src="aeroports.js"></script><script src="villes-en.js"></script><script src="avions.js"></script><script src="compagnies.js"></script><script src="calendrier.js"></script><script src="moteur.js"></script><script src="suite.js"></script><script src="edition.js"></script><script src="boutique.js"></script><script src="sauvegarde.js"></script><script src="dessins.js"></script><script src="firebase.js"></script><script src="comptes.js"></script><script src="page.js"></script>
 </body></html>

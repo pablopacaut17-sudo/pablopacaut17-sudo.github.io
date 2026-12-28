@@ -1,7 +1,7 @@
 // Avions (dessinés à l'échelle à partir de leurs vraies dimensions) et carte satellite
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const TEINTES=[['Vermillon','#cf3314'],['Pétrole','#0f6a75'],['Framboise','#b3265e'],['Bleu roi','#2350b8'],['Safran','#e39a12'],['Violet','#6a3d9a'],['Vert sapin','#1d6b45'],['Bleu nuit','#17233f'],['Turquoise','#19a5a0'],['Rose','#e87ba4'],['Gris acier','#75838a'],['Blanc','#f4f6f6'],['Or','#c9a227'],['Bordeaux','#6d1026'],['Menthe','#7fd1ae'],['Lavande','#a99be0'],['Cuivre','#b56a3a'],['Noir','#14161a']];
-const MOTIFS=['Uni','Soleil','Bandes','Étoile','Vague','Montagne','Cœur','Damier'];
+const TEINTES=[[TR(397),'#cf3314'],[TR(398),'#0f6a75'],[TR(399),'#b3265e'],[TR(400),'#2350b8'],[TR(401),'#e39a12'],[TR(402),'#6a3d9a'],[TR(403),'#1d6b45'],[TR(404),'#17233f'],[TR(405),'#19a5a0'],[TR(406),'#e87ba4'],[TR(407),'#75838a'],[TR(408),'#f4f6f6'],[TR(350),'#c9a227'],[TR(409),'#6d1026'],[TR(410),'#7fd1ae'],[TR(411),'#a99be0'],[TR(412),'#b56a3a'],[TR(413),'#14161a']];
+const MOTIFS=[TR(414),TR(415),TR(416),TR(417),TR(418),TR(419),TR(420),TR(421)];
 const motif=(i,c)=>['',`<circle r="8" fill="${c}"/>`,`<path d="M-13 8L9-14M-8 13L14-9" stroke="${c}" stroke-width="5"/>`,`<path d="M0-10L2.6-3.4 9.6-3 4.200 1.400 6 8.200 0 4.400-6 8.200-4.200 1.400-9.600-3-2.600-3.400Z" fill="${c}"/>`,
  `<path d="M-12-3q6-7 12 0t12 0M-12 6q6-7 12 0t12 0" stroke="${c}" stroke-width="3.500" fill="none"/>`,`<path d="M-13 9L-3-8 2 1 5-4 13 9Z" fill="${c}"/>`,`<path d="M0 9C-14-1-8-11 0-4 8-11 14-1 0 9Z" fill="${c}"/>`,`<path d="M-9-9h6v6h-6ZM3-9h6v6H3ZM-3-3h6v6h-6ZM-9 3h6v6h-6ZM3 3h6v6H3Z" fill="${c}"/>`][i]||'';
 // ---------- Avion vu de profil, en mètres : nez à gauche, y vers le haut, axe du fuselage à 0
@@ -79,7 +79,7 @@ function arc(a,b){
 // Images : NASA Blue Marble. Une copie est embarquée ; le détail vient du service public GIBS de la NASA quand il y a du réseau.
 const GLYPHE=new Path2D('M0-9C1-9 1.300-7 1.300-5V-2.200L9 2.600V4.400L1.300 2.200V6L3.600 7.800V9L0 8-3.600 9V7.800L-1.300 6V2.200L-9 4.400V2.600L-1.300-2.200V-5C-1.300-7-1-9 0-9Z');
 function Carte(boite,donnees,toucher){
-  boite.innerHTML=`<svg role="group" aria-label="Carte du monde"><image href="terre.jpg" x="-180" y="-112.5" width="360" height="225" preserveAspectRatio="none"/><g></g><path d="${FRONTIERES}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8" vector-effect="non-scaling-stroke"/><g></g></svg><canvas aria-hidden="true"></canvas><div class="zoom"><button type="button" data-z=".6" aria-label="Zoomer">+</button><button type="button" data-z="1.667" aria-label="Dézoomer">−</button></div>`;
+  boite.innerHTML=`<svg role="group" aria-label="${TR(422)}"><image href="terre.jpg" x="-180" y="-112.5" width="360" height="225" preserveAspectRatio="none"/><g></g><path d="${FRONTIERES}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8" vector-effect="non-scaling-stroke"/><g></g></svg><canvas aria-hidden="true"></canvas><div class="zoom"><button type="button" data-z=".6" aria-label="${TR(423)}">+</button><button type="button" data-z="1.667" aria-label="${TR(424)}">−</button></div>`;
   const el=boite.firstChild,tu=el.children[1],g=el.lastChild,cv=boite.querySelector('canvas'),ctx=cv.getContext('2d');let cx=8,cy=-55,w=40,att=0,mem={},vols=[],vit=1,mt=0;
   const taille=()=>[el.clientWidth||360,el.clientHeight||300], ech=()=>w/taille()[0], seuil=()=>w>150?6:w>90?5:w>55?4:w>32?3:w>18?2:w>9?1:w>5?.5:0;
   const vis=(c,D)=>VILLES[c][3]>=seuil()||D.hubs.includes(c)||D.lignes.some(l=>l.c===c);
