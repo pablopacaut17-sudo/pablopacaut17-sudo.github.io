@@ -1228,3 +1228,129 @@ Before opening a route, check the expected result. If it is red, change the fare
 Keep enough to pay two months of costs before leasing another aircraft.
 A loan buys time but does not fix a route that loses money. Fix it or close it.
 If the month's forecast is red, tap it: the game explains why.
+Extreme
+€3M to start, competition everywhere, heavy taxes and no rescue plan.
+Price war on your routes
+Several airlines cut their fares at the same time.
+Hit back with advertising
+It is expensive, but you keep your customers.
+Wait for the storm to pass
+12% fewer customers for 4 months.
+Pilots are in short supply
+The whole industry is hiring. Your rosters no longer hold.
+Train new pilots
+It is expensive, but every flight is covered.
+Wait
+10% fewer flights for 4 months.
+Cyberattack
+Your bookings are blocked.
+Pay experts
+Everything is running again overnight.
+Fix it with your own teams
+15% fewer flights for 2 months and 5 reputation points lost.
+A new noise rule
+People living near airports have been heard.
+Upgrade your aircraft
+Expensive once, then you are done with it.
+Pay the fines
+Airport taxes 15% higher for 8 months.
+The golden month
+Earn {0} in one month.
+No route in the red
+Finish a month with at least {0} routes, all profitable.
+New horizons
+Open {0} new routes.
+A good run
+Stay profitable for {0} months in a row.
+Modern fleet
+Fly {0} aircraft of models still built today.
+Bigger and bigger
+Fly {0} aircraft with at least {1} seats.
+Customers in a hurry
+Fly {0} aircraft with a Business cabin.
+Low fares, real profits
+Finish a month in profit with fares averaging {0}% of the market price or less.
+Star route
+Carry {0} passengers in one month on a single route.
+A second home
+Carry {0} passengers in one month from your other hubs.
+Good manager
+Keep {0}% of your revenue as profit for one month.
+The endless flight
+Keep a route of more than 12,000 km open for {0} months.
+Little wings
+Only aircraft with 80 seats or fewer. Reach 130,000 passengers in one month.
+Giants only
+Only aircraft with 250 seats or more. Earn €20M in one month.
+The end of the world
+From Ushuaia, serve 6 countries at the same time and finish the month in profit.
+The race for millions
+Carry three million passengers in twelve months.
+Research levels: {0}
+Trophies won: {0}
+Fame: {0}
+Aircraft models flown: {0}
+Unique airports visited: {0}
+Cash in hand: {0}
+The age of science
+The call of far away
+Aircraft collector
+Stronger than any crisis
+Every route in the world
+Everyone's favourite airline
+Ten billion
+To the edge of the map
+Master builder
+The sky is yours
+Keeper of history
+Nothing stops you
+The tour of nations
+The laboratory in the sky
+A name everyone knows
+Among the greatest
+Seen it all
+The greatest adventure in the sky
+Frugal engines
+Fuel 1.5% cheaper per level.
+Predictive maintenance
+Crews and maintenance 1.5% cheaper per level.
+Cabin of the future
+1% more customers everywhere, per level.
+Smart schedules
+1% more flights with the same aircraft, per level.
+Quiet aircraft
+Airport taxes 2% cheaper per level.
+Travel without queues
+Early crisis warning
+World crises do 3% less damage, per level.
+Automated holds
+5% more cargo revenue per level, with belly cargo.
+Platinum
+Chapters completed: {0}
+Months played: {0}
+Passengers carried: {0}
+New routes opened: {0}
+Stars earned: {0}
+Research complete
+{0}, level {1}. {2}.
+New trophies: {0}
+New trophy
+Weekly goal reached
+Perfect week
+All three goals are reached.
+Trophies
+{0} won out of {1}. Each tier gives stars: bronze, silver, gold, platinum, then diamond.
+Until {0}
+Goals of the week
+Perfect week. New goals arrive on Monday.
+3 stars per goal, 8 more for all three.
+<b>A story in 30 chapters,</b> 100 trophies and goals every week, in the Missions tab.
+<b>Research:</b> 80 levels to discover, in the HQ tab.
+<b>A tougher world:</b> more competition, more frequent crises and costs that rise over the years.
+Research
+Over the years, everything costs more. Research keeps you ahead: 8 fields, {0} levels each. {1}
+Laboratories in use: {0} of {1}.
+From rank: {0}.
+{0} more months of research.
+Research · {0}, {1} months
+Research started: {0}.

@@ -1228,3 +1228,129 @@ Antes de abrir una ruta, mira el resultado previsto. Si está en rojo, cambia el
 Guarda lo suficiente para pagar dos meses de gastos antes de alquilar otro avión.
 Un préstamo da tiempo, pero no arregla una ruta que pierde dinero. Corrígela o ciérrala.
 Si la previsión del mes está en rojo, tócala: el juego te explica por qué.
+Extremo
+3 M€ al empezar, competencia en todas partes, impuestos altos y ningún plan de rescate.
+Guerra de precios en tus rutas
+Varias compañías bajan sus precios a la vez.
+Responder con publicidad
+Es caro, pero conservas a tus clientes.
+Dejar pasar la tormenta
+12 % menos de clientes durante 4 meses.
+Faltan pilotos
+Todo el sector los busca. Tus turnos ya no aguantan.
+Formar nuevos pilotos
+Es caro, pero todos los vuelos están cubiertos.
+Esperar
+10 % menos de vuelos durante 4 meses.
+Ataque informático
+Tus reservas están bloqueadas.
+Pagar a expertos
+Todo vuelve a funcionar en una noche.
+Repararlo con tus equipos
+15 % menos de vuelos durante 2 meses y 5 puntos de reputación menos.
+Una nueva norma sobre el ruido
+Se ha escuchado a los vecinos de los aeropuertos.
+Equipar tus aviones
+Caro una vez, y luego tranquilidad.
+Pagar las multas
+Tasas de aeropuerto 15 % más caras durante 8 meses.
+El mes de oro
+Gana {0} en un mes.
+Ninguna ruta en pérdidas
+Termina un mes con al menos {0} rutas, todas rentables.
+Nuevos horizontes
+Abre {0} rutas nuevas.
+La buena racha
+Mantén beneficios {0} meses seguidos.
+Flota moderna
+Haz volar {0} aviones de modelos que aún se fabrican.
+Cada vez más grande
+Haz volar {0} aviones de al menos {1} asientos.
+Clientes con prisa
+Haz volar {0} aviones con cabina Business.
+Precios bajos, beneficios reales
+Termina un mes con beneficios y billetes al {0} % del precio de mercado o menos, de media.
+Ruta estrella
+Transporta {0} pasajeros en un mes en una sola ruta.
+Una segunda casa
+Transporta {0} pasajeros en un mes desde tus otros hubs.
+Buen gestor
+Conserva el {0} % de tus ingresos como beneficio durante un mes.
+El vuelo sin fin
+Mantén abierta una ruta de más de 12 000 km durante {0} meses.
+Alas pequeñas
+Solo aviones de 80 asientos o menos. Alcanza 130 000 pasajeros en un mes.
+Solo gigantes
+Solo aviones de 250 asientos o más. Gana 20 M€ en un mes.
+El fin del mundo
+Desde Ushuaia, sirve 6 países a la vez y termina el mes con beneficios.
+La carrera de los millones
+Transporta tres millones de pasajeros en doce meses.
+Niveles de investigación: {0}
+Trofeos ganados: {0}
+Fama: {0}
+Modelos de avión utilizados: {0}
+Aeropuertos únicos visitados: {0}
+Dinero en caja: {0}
+La hora de la ciencia
+La llamada de lo lejano
+Coleccionista de aviones
+Más fuerte que las crisis
+Todas las rutas del mundo
+La compañía preferida
+Diez mil millones
+Hasta el borde del mapa
+Maestro constructor
+El cielo es tuyo
+Guardián de la historia
+Nada te detiene
+La vuelta a las naciones
+El laboratorio del cielo
+Un nombre que todos conocen
+Entre los más grandes
+Haberlo visto todo
+La mayor aventura del cielo
+Motores sobrios
+Queroseno 1,5 % más barato por nivel.
+Mantenimiento previsto
+Tripulaciones y mantenimiento 1,5 % más baratos por nivel.
+Cabina del futuro
+1 % más de clientes en todas partes, por nivel.
+Horarios inteligentes
+1 % más de vuelos con los mismos aviones, por nivel.
+Aviones silenciosos
+Tasas de aeropuerto 2 % más baratas por nivel.
+Viaje sin esperas
+Alerta antes de las crisis
+Las crisis mundiales hacen un 3 % menos de daño, por nivel.
+Bodegas automáticas
+5 % más de ingresos de carga por nivel, con la carga en bodega.
+Platino
+Capítulos terminados: {0}
+Meses jugados: {0}
+Pasajeros transportados: {0}
+Nuevas rutas abiertas: {0}
+Estrellas ganadas: {0}
+Investigación terminada
+{0}, nivel {1}. {2}.
+Nuevos trofeos: {0}
+Nuevo trofeo
+Meta de la semana alcanzada
+Semana perfecta
+Las tres metas están alcanzadas.
+Trofeos
+{0} ganados de {1}. Cada rango da estrellas: bronce, plata, oro, platino y diamante.
+Hasta el {0}
+Las metas de la semana
+Semana perfecta. El lunes llegan nuevas metas.
+3 estrellas por meta, 8 más por las tres.
+<b>Una historia de 30 capítulos,</b> 100 trofeos y metas cada semana, en la pestaña Misiones.
+<b>La investigación:</b> 80 niveles por descubrir, en la pestaña Sede.
+<b>Un mundo más difícil:</b> más competencia, crisis más frecuentes y gastos que suben con los años.
+Investigación
+Con los años, todo cuesta más. La investigación te mantiene por delante: 8 campos, {0} niveles cada uno. {1}
+Laboratorios ocupados: {0} de {1}.
+Desde el rango: {0}.
+{0} meses más de investigación.
+Investigar · {0}, {1} meses
+Investigación iniciada: {0}.

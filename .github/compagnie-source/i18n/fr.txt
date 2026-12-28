@@ -1228,3 +1228,129 @@ Avant d’ouvrir une ligne, regarde le résultat prévu. S’il est en rouge, ch
 Garde de quoi payer deux mois de frais avant de louer un avion de plus.
 Un emprunt donne du temps, mais ne répare pas une ligne qui perd de l’argent. Corrige-la ou ferme-la.
 Si la prévision du mois est en rouge, touche-la : le jeu t’explique pourquoi.
+Extrême
+3 M€ au départ, concurrence partout, impôts lourds et aucun plan de sauvetage.
+Guerre des prix sur tes lignes
+Plusieurs compagnies baissent leurs prix en même temps.
+Riposter par la publicité
+Ça coûte cher, mais tu gardes tes clients.
+Laisser passer l’orage
+12 % de clients en moins pendant 4 mois.
+Il manque des pilotes
+Tout le secteur en cherche. Tes plannings ne tiennent plus.
+Former de nouveaux pilotes
+C’est cher, mais tous les vols sont assurés.
+Attendre
+10 % de vols en moins pendant 4 mois.
+Attaque informatique
+Tes réservations sont bloquées.
+Payer des experts
+Tout repart en une nuit.
+Réparer avec tes équipes
+15 % de vols en moins pendant 2 mois et 5 points de réputation en moins.
+Une nouvelle règle sur le bruit
+Les riverains des aéroports ont été entendus.
+Équiper tes avions
+Cher une fois, puis tu es tranquille.
+Payer les amendes
+Taxes d’aéroport 15 % plus chères pendant 8 mois.
+Le mois en or
+Gagne {0} en un mois.
+Aucune ligne en perte
+Finis un mois avec au moins {0} lignes, toutes bénéficiaires.
+Nouveaux horizons
+Ouvre {0} nouvelles lignes.
+La bonne série
+Reste en bénéfice {0} mois de suite.
+Flotte moderne
+Fais voler {0} avions de modèles encore fabriqués aujourd’hui.
+Toujours plus grand
+Fais voler {0} avions d’au moins {1} sièges.
+Clients pressés
+Fais voler {0} avions en cabine Affaires.
+Petits prix, vrais bénéfices
+Finis un mois en bénéfice avec des billets à {0} % du prix du marché ou moins, en moyenne.
+Ligne vedette
+Transporte {0} passagers en un mois sur une seule ligne.
+Une deuxième maison
+Transporte {0} passagers en un mois depuis tes autres hubs.
+Bon gestionnaire
+Garde {0} % de tes recettes en bénéfice pendant un mois.
+Le vol sans fin
+Garde une ligne de plus de 12 000 km ouverte pendant {0} mois.
+Petites ailes
+Seulement des avions de 80 sièges ou moins. Atteins 130 000 passagers en un mois.
+Que des géants
+Seulement des avions de 250 sièges ou plus. Gagne 20 M€ en un mois.
+Le bout du monde
+Depuis Ushuaïa, dessers 6 pays en même temps et finis le mois en bénéfice.
+La course aux millions
+Transporte trois millions de passagers en douze mois.
+Niveaux de recherche : {0}
+Trophées gagnés : {0}
+Renommée : {0}
+Modèles d’avions exploités : {0}
+Aéroports uniques visités : {0}
+Argent en caisse : {0}
+L’heure de la science
+L’appel du lointain
+Collectionneur d’avions
+Plus fort que les crises
+Toutes les routes du monde
+La compagnie préférée
+Dix milliards
+Jusqu’au bout de la carte
+Maître bâtisseur
+Le ciel est à toi
+Gardien de l’histoire
+Rien ne t’arrête
+Le tour des nations
+Le laboratoire du ciel
+Un nom que tout le monde connaît
+Parmi les plus grands
+Avoir tout vu
+La plus grande aventure du ciel
+Moteurs sobres
+Kérosène 1,5 % moins cher par niveau.
+Entretien prévu à l’avance
+Équipages et entretien 1,5 % moins chers par niveau.
+Cabine du futur
+1 % de clients en plus partout, par niveau.
+Horaires intelligents
+1 % de vols en plus avec les mêmes avions, par niveau.
+Avions silencieux
+Taxes d’aéroport 2 % moins chères par niveau.
+Voyage sans attente
+Alerte avant les crises
+Les crises mondiales font 3 % de dégâts en moins, par niveau.
+Soutes automatiques
+5 % de recettes de fret en plus par niveau, avec le fret en soute.
+Platine
+Chapitres terminés : {0}
+Mois joués : {0}
+Passagers transportés : {0}
+Nouvelles lignes ouvertes : {0}
+Étoiles gagnées : {0}
+Recherche terminée
+{0}, niveau {1}. {2}.
+Nouveaux trophées : {0}
+Nouveau trophée
+But de la semaine atteint
+Semaine parfaite
+Les trois buts sont atteints.
+Trophées
+{0} gagnés sur {1}. Chaque rang donne des étoiles : bronze, argent, or, platine, puis diamant.
+Jusqu’au {0}
+Les buts de la semaine
+Semaine parfaite. De nouveaux buts arrivent lundi.
+3 étoiles par but, 8 de plus pour les trois.
+<b>Une histoire de 30 chapitres,</b> 100 trophées et des buts chaque semaine, dans l’onglet Missions.
+<b>La recherche :</b> 80 niveaux à découvrir, dans l’onglet Siège.
+<b>Un monde plus difficile :</b> plus de concurrence, des crises plus fréquentes et des frais qui montent avec les années.
+Recherche
+Avec les années, tout coûte plus cher. La recherche te garde en avance : 8 domaines, {0} niveaux chacun. {1}
+Laboratoires occupés : {0} sur {1}.
+À partir du rang : {0}.
+Encore {0} mois de recherche.
+Chercher · {0}, {1} mois
+Recherche lancée : {0}.

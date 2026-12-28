@@ -1228,3 +1228,129 @@ Trước khi mở đường bay, hãy xem kết quả dự kiến. Nếu màu đ
 Giữ đủ tiền trả hai tháng chi phí trước khi thuê thêm máy bay.
 Khoản vay cho bạn thời gian nhưng không sửa được đường bay thua lỗ. Hãy chỉnh lại hoặc đóng nó.
 Nếu dự báo tháng màu đỏ, hãy chạm vào: trò chơi sẽ giải thích lý do.
+Cực khó
+Khởi đầu với €3M, cạnh tranh khắp nơi, thuế nặng và không có kế hoạch giải cứu.
+Cuộc chiến giá vé trên đường bay của bạn
+Nhiều hãng cùng lúc giảm giá.
+Đáp trả bằng quảng cáo
+Tốn kém, nhưng bạn giữ được khách.
+Chờ bão qua
+Ít hơn 12% khách trong 4 tháng.
+Thiếu phi công
+Cả ngành đang tìm người. Lịch bay của bạn không còn đủ người.
+Đào tạo phi công mới
+Tốn kém, nhưng mọi chuyến bay đều được đảm bảo.
+Chờ đợi
+Ít hơn 10% chuyến bay trong 4 tháng.
+Tấn công mạng
+Hệ thống đặt vé của bạn bị khóa.
+Thuê chuyên gia
+Mọi thứ hoạt động lại sau một đêm.
+Tự sửa bằng đội của bạn
+Ít hơn 15% chuyến bay trong 2 tháng và mất 5 điểm uy tín.
+Quy định mới về tiếng ồn
+Người dân quanh sân bay đã được lắng nghe.
+Trang bị cho máy bay
+Tốn một lần rồi yên tâm.
+Nộp phạt
+Thuế sân bay đắt hơn 15% trong 8 tháng.
+Tháng vàng
+Kiếm {0} trong một tháng.
+Không đường bay nào lỗ
+Kết thúc tháng với ít nhất {0} đường bay, tất cả đều có lãi.
+Chân trời mới
+Mở {0} đường bay mới.
+Chuỗi thành công
+Có lãi {0} tháng liên tiếp.
+Đội bay hiện đại
+Cho bay {0} máy bay thuộc mẫu vẫn còn sản xuất.
+Ngày càng lớn
+Cho bay {0} máy bay có ít nhất {1} ghế.
+Khách hàng vội vã
+Cho bay {0} máy bay có khoang Thương gia.
+Giá rẻ, lãi thật
+Kết thúc tháng có lãi với giá vé trung bình bằng {0}% giá thị trường hoặc thấp hơn.
+Đường bay ngôi sao
+Chở {0} hành khách trong một tháng trên một đường bay duy nhất.
+Ngôi nhà thứ hai
+Chở {0} hành khách trong một tháng từ các trung tâm khác.
+Nhà quản lý giỏi
+Giữ {0}% doanh thu làm lợi nhuận trong một tháng.
+Chuyến bay bất tận
+Giữ một đường bay dài hơn 12.000 km trong {0} tháng.
+Đôi cánh nhỏ
+Chỉ máy bay từ 80 ghế trở xuống. Đạt 130.000 hành khách trong một tháng.
+Toàn khổng lồ
+Chỉ máy bay từ 250 ghế trở lên. Kiếm €20M trong một tháng.
+Tận cùng thế giới
+Từ Ushuaia, bay đến 6 quốc gia cùng lúc và kết thúc tháng có lãi.
+Cuộc đua hàng triệu
+Chở ba triệu hành khách trong mười hai tháng.
+Cấp nghiên cứu: {0}
+Cúp đã giành: {0}
+Danh tiếng: {0}
+Mẫu máy bay đã dùng: {0}
+Sân bay độc đáo đã đến: {0}
+Tiền trong quỹ: {0}
+Thời đại khoa học
+Tiếng gọi phương xa
+Nhà sưu tập máy bay
+Mạnh hơn khủng hoảng
+Mọi đường bay trên thế giới
+Hãng được yêu thích nhất
+Mười tỷ
+Đến tận mép bản đồ
+Bậc thầy xây dựng
+Bầu trời là của bạn
+Người giữ lịch sử
+Không gì cản nổi
+Vòng quanh các quốc gia
+Phòng thí nghiệm trên trời
+Cái tên ai cũng biết
+Giữa những hãng lớn nhất
+Đã thấy tất cả
+Cuộc phiêu lưu lớn nhất bầu trời
+Động cơ tiết kiệm
+Nhiên liệu rẻ hơn 1,5% mỗi cấp.
+Bảo dưỡng dự đoán
+Phi hành đoàn và bảo dưỡng rẻ hơn 1,5% mỗi cấp.
+Khoang của tương lai
+Thêm 1% khách ở mọi nơi, mỗi cấp.
+Lịch bay thông minh
+Thêm 1% chuyến bay với cùng số máy bay, mỗi cấp.
+Máy bay êm
+Thuế sân bay rẻ hơn 2% mỗi cấp.
+Du lịch không chờ đợi
+Cảnh báo sớm khủng hoảng
+Khủng hoảng thế giới gây ít hơn 3% thiệt hại, mỗi cấp.
+Khoang hàng tự động
+Thêm 5% doanh thu hàng hóa mỗi cấp, khi có hàng dưới khoang.
+Bạch kim
+Chương đã hoàn thành: {0}
+Tháng đã chơi: {0}
+Hành khách đã chở: {0}
+Đường bay mới mở: {0}
+Sao đã nhận: {0}
+Nghiên cứu hoàn tất
+{0}, cấp {1}. {2}.
+Cúp mới: {0}
+Cúp mới
+Đạt mục tiêu tuần
+Tuần hoàn hảo
+Đã đạt cả ba mục tiêu.
+Cúp
+Đã giành {0} trên {1}. Mỗi hạng cho sao: đồng, bạc, vàng, bạch kim, rồi kim cương.
+Đến {0}
+Mục tiêu trong tuần
+Tuần hoàn hảo. Mục tiêu mới đến vào thứ Hai.
+3 sao mỗi mục tiêu, thêm 8 sao khi đạt cả ba.
+<b>Câu chuyện 30 chương,</b> 100 cúp và mục tiêu mỗi tuần, trong thẻ Nhiệm vụ.
+<b>Nghiên cứu:</b> 80 cấp để khám phá, trong thẻ Trụ sở.
+<b>Thế giới khó hơn:</b> nhiều cạnh tranh hơn, khủng hoảng thường xuyên hơn và chi phí tăng theo năm.
+Nghiên cứu
+Theo năm tháng, mọi thứ đắt hơn. Nghiên cứu giúp bạn dẫn trước: 8 lĩnh vực, mỗi lĩnh vực {0} cấp. {1}
+Phòng thí nghiệm đang dùng: {0} trên {1}.
+Từ hạng: {0}.
+Còn {0} tháng nghiên cứu.
+Nghiên cứu · {0}, {1} tháng
+Đã bắt đầu nghiên cứu: {0}.

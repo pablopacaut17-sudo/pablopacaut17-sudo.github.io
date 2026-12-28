@@ -4,9 +4,10 @@ const REGIONS={EU:'Europe',AF:'Afrique',AS:'Asie et Golfe',AM:'Amériques',OC:'O
 // carburant 34 % des coûts ; avions remplis à 83,5 % ; aller-retour moyen 499 $ ; marge nette du secteur autour de 1 %.
 const KEROSENE=1.1;
 const MODES={
-  detente:{nom:'Détente',caisse:10e6,dem:1.15,txt:'10 M€ au départ, clients nombreux.'},
-  normal:{nom:'Normal',caisse:5e6,dem:1,txt:'5 M€ au départ. L’équilibre.'},
-  expert:{nom:'Expert',caisse:3.5e6,dem:.88,txt:'3,5 M€ au départ, marché difficile.'}
+  detente:{nom:'Détente',caisse:10e6,dem:1.12,txt:'10 M€ au départ, clients nombreux.'},
+  normal:{nom:'Normal',caisse:5e6,dem:.9,txt:'5 M€ au départ. L’équilibre.'},
+  expert:{nom:'Expert',caisse:3.5e6,dem:.79,txt:'3,5 M€ au départ, marché difficile.'},
+  extreme:{nom:'Extrême',caisse:3e6,dem:.72,txt:'3 M€ au départ, concurrence partout, impôts lourds et aucun plan de sauvetage.'}
 };
 const CABINES={
   D:{nom:'Dense',s:1.14,rec:1,gene:.06,serv:0,txt:'14 % de sièges en plus, mais les clients acceptent moins de payer.'},
@@ -80,9 +81,9 @@ function calculLigne(S,l,alea=1){
     const t=AVIONS[x.t],cb=CABINES[x.cab],n=Math.floor(rotations(d,x.t,S)*ann*fiab(x)*l.f*B.rot(S)),p=n*2*sieges(x);
     rot+=n;places+=p;carb+=n*2*d*t.f*KEROSENE*S.fuel*ef*(a(S,'eco')?.93:1)*B.fuel(S);
     vol+=n*2*duree(d,x.t)*t.h*(1+x.age/500)*(a(S,'ecole')?.92:1)*B.vol(S);
-    aero+=n*2*t.s*6*H.taxe*effet(S,'taxe')*(fini(S,'terminal')?.8:1)*(l.o===S.hub?1-.04*nivB(S,'term'):1); if(!x.achat)loyer+=t.l*B.loyer(S);
+    aero+=n*2*t.s*6*H.taxe*effet(S,'taxe')*(fini(S,'terminal')?.8:1)*(l.o===S.hub?1-.04*nivB(S,'term'):1)*(1-.02*nivR(S,'bruit')); if(!x.achat)loyer+=t.l*B.loyer(S);
     gene+=p*cb.gene;qual+=p*(t.rec*cb.rec+(x.cab==='A'?(VILLES[l.c][4]==='a'?.1:0)+(d>3000?.08:0):0));sup+=p*cb.serv;
-    if(a(S,'fret')&&d>1500)fret+=n*2*t.s*d*.0035;
+    if(a(S,'fret')&&d>1500)fret+=n*2*t.s*d*.0035*(1+.05*nivR(S,'soute'));
   }
   const r=l.prix/prixRef(d),perc=r+(places?gene/places:0)+sv.gene;
   const dem=potentiel(S,l.o,l.c)*([.7,.85][l.age]??1)*(.75+S.rep/200)*appetit(perc)*partConc(S,l,r)*(l.pub>0?1.22:1)*usure(l)*B.dem(S,l,d)*alea;
@@ -184,6 +185,10 @@ const DECISIONS={
   tempete:['Une tempête approche de ton hub','La météo hésite encore.',[['Annuler des vols','12 % de vols en moins, mais personne n’est bloqué.',S=>{S.fx.push({k:'rot',m:.88,n:1});rep(S,3)}],['Parier sur le beau temps','Une chance sur deux : rien, ou 25 % des vols annulés.',S=>{if(Math.random()<.5){S.fx.push({k:'rot',m:.75,n:1});rep(S,-4)}}]]],
   debauche:['Une rivale débauche tes équipages','Elle leur promet de meilleurs salaires.',[['Augmenter les salaires','Tout le monde reste, et l’ambiance est bonne.',(S,m)=>{S.caisse-=m;rep(S,3)}],['Les laisser partir','6 % de vols en moins pendant 3 mois.',S=>S.fx.push({k:'rot',m:.94,n:3})]]],
   secours:['Des habitants bloqués par un cyclone','On te demande deux avions pour les ramener.',[['Envoyer les avions','6 % de vols en moins ce mois-ci, 10 points de réputation en plus.',S=>{S.fx.push({k:'rot',m:.94,n:1});rep(S,10)}],['Refuser','Une autre compagnie y va.',S=>rep(S,-3)]]],
+  guerre:['Guerre des prix sur tes lignes','Plusieurs compagnies baissent leurs prix en même temps.',[['Riposter par la publicité','Ça coûte cher, mais tu gardes tes clients.',(S,m)=>{S.caisse-=m*2}],['Laisser passer l’orage','12 % de clients en moins pendant 4 mois.',S=>{S.fx.push({k:'tous',m:.88,n:4})}]]],
+  pilotes:['Il manque des pilotes','Tout le secteur en cherche. Tes plannings ne tiennent plus.',[['Former de nouveaux pilotes','C’est cher, mais tous les vols sont assurés.',(S,m)=>{S.caisse-=m*1.8}],['Attendre','10 % de vols en moins pendant 4 mois.',S=>{S.fx.push({k:'rot',m:.9,n:4})}]]],
+  pirate:['Attaque informatique','Tes réservations sont bloquées.',[['Payer des experts','Tout repart en une nuit.',(S,m)=>{S.caisse-=m*1.6}],['Réparer avec tes équipes','15 % de vols en moins pendant 2 mois et 5 points de réputation en moins.',S=>{S.fx.push({k:'rot',m:.85,n:2});rep(S,-5)}]]],
+  norme:['Une nouvelle règle sur le bruit','Les riverains des aéroports ont été entendus.',[['Équiper tes avions','Cher une fois, puis tu es tranquille.',(S,m)=>{S.caisse-=m*2;rep(S,3)}],['Payer les amendes','Taxes d’aéroport 15 % plus chères pendant 8 mois.',S=>{S.fx.push({k:'taxe',m:1.15,n:8})}]]],
   forma:['Un congrès de mécaniciens','Tes équipes voudraient y aller.',[['Envoyer tout le monde','Tous les avions repartent comme révisés.',(S,m)=>{S.caisse-=m;S.avions.forEach(x=>x.u=Math.max(0,x.u-15))}],['Garder les équipes ici','Pas de changement.',()=>{}]]]
 };
 function choisir(S,i){
@@ -202,9 +207,9 @@ function tirerMois(S,rnd){
   if(fete&&(!S.info||S.lignes.some(l=>l.c===fete[0])&&rnd()<.6)){const [c,e]=fete;S.info={t:e.nom,d:Math.round((e.x-1)*100)+' % de clients en plus vers '+nomV(c)+' ce mois-ci.',bon:1}}
   // de vraies compagnies présentes sur la ligne, ou aux deux bouts, renforcent leurs vols
   for(const k in S.conc){const c=S.conc[k];if(--c.n<1||!ligne(S,k))delete S.conc[k]}
-  for(let tour=0;tour<1+Math.floor(S.lignes.length/14);tour++)if(S.mois>4&&rnd()<.35+rang(S)*.04){
+  for(let tour=0;tour<1+Math.floor(S.lignes.length/(S.mode==='extreme'?7:10));tour++)if(S.mois>4&&rnd()<.35+rang(S)*.06+(S.mode==='extreme'?.15:0)){
     const L=net(S).filter(x=>x.net>4e5&&!S.conc[x.k]&&ligne(S,x.k)?.age>3).map(x=>ligne(S,x.k)).filter(l=>presentes(l.o,l.c).length);
-    if(L.length&&Object.keys(S.conc).length<S.lignes.length*.45+1){const l=tir(L),P=presentes(l.o,l.c).filter(c=>!estAl(S,c));if(!P.length)continue;const r=tir(P);S.conc[l.k]={r,p:.85+rnd()*.3,n:6+Math.floor(rnd()*9)};
+    if(L.length&&Object.keys(S.conc).length<S.lignes.length*(S.mode==='extreme'?.75:S.mode==='detente'?.45:.55)+1){const l=tir(L),P=presentes(l.o,l.c).filter(c=>!estAl(S,c));if(!P.length)continue;const r=tir(P);S.conc[l.k]={r,p:.85+rnd()*.3,n:6+Math.floor(rnd()*9)};
       const t=COMPAGNIES[r][0]+' renforce ses vols '+nomL(l);noter(S,t+'.');if(!S.info)S.info={t,d:'Un prix plus bas que le sien limite la casse.',bon:0}}
   }
   // décision ou contrat

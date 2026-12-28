@@ -1,6 +1,6 @@
 // La vie d'une grande compagnie : missions, objectif annuel, crises, filiales, alliances, talents, album et défis.
 // Tout est rangé dans S.x. Les anciennes parties reçoivent un S.x neuf la première fois.
-const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0,dir:[],sou:[],ev:null,ach:0});
+const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0,dir:[],sou:[],ev:null,ach:0,rech:{},labo:[],tro:{},sem:null});
 const ext=S=>{if(!S.x)S.x=X0();return S.x};
 const nomP=(()=>{const D=new Intl.DisplayNames([LOC],{type:'region'}),M={};return c=>M[c]??=(()=>{try{return D.of(c)}catch{return c}})()})();
 
@@ -68,15 +68,15 @@ const partAl=(S,r)=>S.x?Math.round((r.rec+r.fret)*.012*S.x.al.length):0;
 
 // ---------- effets sur les règles de base
 const B={
-  dem:(S,l,d)=>{if(!S.x)return 1;const t=VILLES[l.c][4];return(evV.has(l.c)&&evActif(S)?1.15:1)*(1+.01*(S.x.ren||0))*(tal(S,'marque')?1.05:1)*(fini(S,'musee')?1.04:1)*(fini(S,'aeroport')&&l.o===S.hub?1.15:1)*(d<1500?1+.02*nivF(S,'eco'):1)*(t==='a'?1:1+.02*nivF(S,'hotel'))*(l.o===S.hub?1+.02*nivB(S,'gare'):1)*(1+.06*Math.min(3,S.x.al.filter(x=>villesDe(x.c).has(l.c)).length))},
-  vol:S=>(1-.02*nivF(S,'atelier'))*(1+Math.min(.15,S.mois/12*.015)),
-  rot:S=>(tal(S,'ponct')?1.04:1)*(1+.01*nivF(S,'ecole'))*(1+.01*nivB(S,'piste')),
+  dem:(S,l,d)=>{if(!S.x)return 1;const t=VILLES[l.c][4];return(S.x.defi?1.11:1)*(evV.has(l.c)&&evActif(S)?1.15:1)*(1+.01*(S.x.ren||0))*(tal(S,'marque')?1.05:1)*(1+.01*nivR(S,'cabine'))*(fini(S,'musee')?1.04:1)*(fini(S,'aeroport')&&l.o===S.hub?1.15:1)*(d<1500?1+.02*nivF(S,'eco'):1)*(t==='a'?1:1+.02*nivF(S,'hotel'))*(l.o===S.hub?1+.02*nivB(S,'gare'):1)*(1+.06*Math.min(3,S.x.al.filter(x=>villesDe(x.c).has(l.c)).length))},
+  vol:S=>(1-.02*nivF(S,'atelier'))*(1+Math.min(.25,S.mois/12*.0175))*(1-.015*nivR(S,'maint')),
+  rot:S=>(tal(S,'ponct')?1.04:1)*(1+.01*nivF(S,'ecole'))*(1+.01*nivR(S,'horaire'))*(1+.01*nivB(S,'piste')),
   loyer:S=>tal(S,'nego')?.94:1,
-  rep:S=>(tal(S,'accueil')?5:0)+(fini(S,'siege')?3:0)+(fini(S,'musee')?3:0)+nivF(S,'jets'),
-  fuel:S=>fini(S,'solaire')?.9:1,
+  rep:S=>(tal(S,'accueil')?5:0)+(fini(S,'siege')?3:0)+(fini(S,'musee')?3:0)+nivF(S,'jets')+nivR(S,'accueil'),
+  fuel:S=>(fini(S,'solaire')?.9:1)*(1-.015*nivR(S,'moteur')),
   depot:S=>Math.min(8,REGLES.depot+Math.max(0,S.avions.length-8)*.08)
 };
-const tauxImpot=S=>({detente:.18,normal:.25,expert:.3})[S.mode]-(tal(S,'fisc')?.05:0);
+const tauxImpot=S=>({detente:.18,normal:.27,expert:.31,extreme:.35})[S.mode]-(tal(S,'fisc')?.05:0);
 
 // ---------- missions
 const paysDe=l=>VILLES[l.c][6];
@@ -109,7 +109,20 @@ const MISSIONS={
     txt:m=>TR(302,nbF(m.but)),fait:(S,r,m)=>m.fait+lignesOk(S,r).reduce((x,y)=>x+(VILLES[ligne(S,y.k).c][5]===m.p?y.pax:0),0)},
   estime:{si:S=>S.rep<80,cree:S=>({but:Math.min(92,S.rep+8),n:7,e:1}),nom:()=>TR(303),txt:m=>TR(304,m.but),direct:1,fait:S=>S.rep},
   lieu:{si:S=>S.avions.length>=4,cree(S,rnd){const L=LIEUX().filter(x=>!ext(S).lieux.includes(x.c)&&!S.lignes.some(l=>l.c===x.c)&&dist(S.hub,x.c)<5000+rang(S)*2500);return L.length?{p:alea(L,rnd).c,but:2,n:9,e:3}:null},
-    nom:m=>TR(305,nomV(m.p)),txt:m=>TR(306,LIEUX().find(x=>x.c===m.p)?.t||'',m.but),fait:(S,r,m)=>m.fait+(lignesOk(S,r).some(x=>ligne(S,x.k).c===m.p)?1:0)}
+    nom:m=>TR(305,nomV(m.p)),txt:m=>TR(306,LIEUX().find(x=>x.c===m.p)?.t||'',m.but),fait:(S,r,m)=>m.fait+(lignesOk(S,r).some(x=>ligne(S,x.k).c===m.p)?1:0)},
+  gagne:{si:S=>S.hist.length>=5&&Math.max(...S.hist.map(h=>h.net))>4e5,cree:(S,rnd)=>({but:Math.ceil(Math.max(...S.hist.slice(-24).map(h=>h.net))*(1.08+rnd()*.12)/1e5)*1e5,n:9,e:2}),eur:1,nom:()=>TR(1256),txt:m=>TR(1257,eurF(m.but)),direct:1,fait:(S,r)=>r.net},
+  vert:{si:S=>actives(S).length>=6,cree:S=>({q:actives(S).length,but:1,n:7,e:3}),nom:()=>TR(1258),txt:m=>TR(1259,m.q),direct:1,fait:(S,r,m)=>{const L=lignesOk(S,r);return L.length>=m.q&&L.every(x=>x.net>=0)?1:0}},
+  ouvre:{si:S=>S.lignes.length>=2,cree:(S,rnd)=>({but:2+Math.min(4,rang(S))+Math.round(rnd()),n:7,e:2}),nom:()=>TR(1260),txt:m=>TR(1261,m.but),fait:(S,r,m)=>m.fait+S.lignes.filter(l=>l.age===1).length},
+  serie:{si:S=>S.hist.length>=3,cree:()=>({but:6,n:11,e:2}),nom:()=>TR(1262),txt:m=>TR(1263,m.but),fait:(S,r,m)=>r.net>0?m.fait+1:0},
+  moderne:{si:S=>S.avions.length>=5,cree:(S,rnd)=>({but:S.avions.filter(x=>x.l&&AVIONS[x.t].neuf).length+2+Math.round(rnd()*2),n:8,e:2}),nom:()=>TR(1264),txt:m=>TR(1265,m.but),direct:1,fait:S=>S.avions.filter(x=>x.l&&AVIONS[x.t].neuf).length},
+  grands:{si:S=>rang(S)>=3,cree(S,rnd){const q=alea([200,250,300],rnd);return{q,but:S.avions.filter(x=>x.l&&AVIONS[x.t].s>=q).length+2,n:9,e:3}},nom:()=>TR(1266),txt:m=>TR(1267,m.but,m.q),direct:1,fait:(S,r,m)=>S.avions.filter(x=>x.l&&AVIONS[x.t].s>=m.q).length},
+  affaires:{si:S=>S.avions.length>=5,cree:(S,rnd)=>({but:S.avions.filter(x=>x.l&&x.cab==='A').length+2+Math.round(rnd()),n:7,e:1}),nom:()=>TR(1268),txt:m=>TR(1269,m.but),direct:1,fait:S=>S.avions.filter(x=>x.l&&x.cab==='A').length},
+  petitprix:{si:S=>S.lignes.length>=5&&S.hist.at(-1)?.net>0,cree:(S,rnd)=>({q:alea([90,93,96],rnd),but:1,n:7,e:3}),nom:()=>TR(1270),txt:m=>TR(1271,m.q),direct:1,
+    fait:(S,r,m)=>{if(!r.pax||r.net<=0)return 0;return lignesOk(S,r).reduce((x,y)=>x+ligne(S,y.k).prix/prixRef(y.d)*y.pax,0)/r.pax*100<=m.q?1:0}},
+  vedette:{si:S=>S.der&&S.lignes.length>=4,cree:(S,rnd)=>({but:Math.ceil(Math.max(3e3,...net(S).map(x=>x.pax))*(1.15+rnd()*.25)/1e3)*1e3,n:9,e:2}),nom:()=>TR(1272),txt:m=>TR(1273,nbF(m.but)),direct:1,fait:(S,r)=>Math.max(0,...r.lignes.map(x=>x.pax))},
+  maison:{si:S=>S.hubs.length>=2&&S.der,cree(S,rnd){const v=net(S).filter(x=>!x.k.startsWith(S.hub+'-')).reduce((x,y)=>x+y.pax,0);return{but:Math.ceil(Math.max(8e3,v*(1.15+rnd()*.25))/1e3)*1e3,n:8,e:2}},nom:()=>TR(1274),txt:m=>TR(1275,nbF(m.but)),direct:1,fait:(S,r)=>r.lignes.filter(x=>!x.k.startsWith(S.hub+'-')).reduce((x,y)=>x+y.pax,0)},
+  marge:{si:S=>S.hist.length>=6&&S.der?.rec>5e6,cree(S,rnd){const h=S.hist.slice(-6),v=100*h.reduce((x,y)=>x+y.net,0)/h.reduce((x,y)=>x+y.rec,1);return{q:Math.max(5,Math.min(40,Math.round(v+3+rnd()*4))),but:1,n:8,e:3}},nom:()=>TR(1276),txt:m=>TR(1277,m.q),direct:1,fait:(S,r,m)=>r.net/(r.rec+r.fret)*100>=m.q?1:0},
+  ultra:{si:S=>rang(S)>=3,cree:()=>({but:4,n:10,e:3}),nom:()=>TR(1278),txt:m=>TR(1279,m.but),fait:(S,r,m)=>m.fait+(lignesOk(S,r).some(x=>x.d>12e3)?1:0)}
 };
 // Texte au singulier ou au pluriel dans la langue choisie
 const nbF=x=>Math.round(x).toLocaleString(LOC), eurF=x=>x>=1e6?(x/1e6).toLocaleString(LOC,{maximumFractionDigits:2})+' M€':nbF(x/1e3)+' k€';
@@ -142,7 +155,7 @@ const REPONSES=[
   [TR(327),TR(328),1.6,.85]
 ];
 const doux=(m,q)=>1+(m-1)*q;
-const garde=(S,k,q)=>q*(k==='fuel'&&fini(S,'solaire')?.67:1)*(tal(S,'sangfroid')?.67:1);
+const garde=(S,k,q)=>q*(k==='fuel'&&fini(S,'solaire')?.67:1)*(tal(S,'sangfroid')?.67:1)*(1-.03*nivR(S,'meteo'));
 function creerCrise(S,rnd){const x=ext(S),id=alea(Object.keys(CRISES).filter(k=>k!==x.dc1),rnd);x.dc1=id;x.dc=S.mois;S.choix={id:'crise',c:id,m:Math.round(Math.max(1e6,(S.der?.rec||0)*.3)/1e5)*1e5}}
 
 // ---------- objectif de l'année
@@ -155,14 +168,18 @@ const ETAN=[[TR(329),2,.02],[TR(330),4,.05],[TR(331),8,.1]];
 // ---------- défis : un départ imposé, un but, des médailles
 const HEL=t=>'hHmn'.includes(AVIONS[t].k);
 const DEFIS={
-  iles:{nom:TR(332),hub:'PPT',caisse:18e6,txt:TR(333),val:S=>new Set(actives(S).map(paysDe)).size,but:6,ds:[24,40,64]},
-  dette:{nom:TR(334),hub:'MRS',caisse:9e6,dette:25e6,txt:TR(335),val:S=>Math.max(0,25-Math.ceil(S.dette/1e6)),but:25,ds:[10,16,28],flotte:[['Boeing 737-300',4],['ATR 72-500',2]]},
-  helices:{nom:TR(336),hub:'LYS',caisse:5e6,txt:TR(337),ok:HEL,val:S=>paxDer(S),but:6e4,ds:[20,30,48]},
-  retro:{nom:TR(338),hub:'CDG',caisse:9e6,txt:TR(339),ok:t=>AVIONS[t].y<1980,val:S=>S.hist.at(-1)?.net||0,but:3e6,ds:[15,26,45]},
-  monde:{nom:TR(340),hub:'DXB',caisse:15e6,txt:TR(341),val:S=>new Set(actives(S).map(paysDe)).size,but:40,ds:[36,50,80]},
-  sommet:{nom:TR(342),hub:'LPB',caisse:12e6,txt:TR(343),val:S=>paxDer(S),but:6e4,ds:[26,40,64]},
-  nord:{nom:TR(344),hub:'TOS',caisse:14e6,txt:TR(345),val:S=>actives(S).filter(l=>VILLES[l.c][3]<1).length,but:5,ds:[20,32,52]},
-  prestige:{nom:TR(346),hub:'GVA',caisse:8e6,txt:TR(347),val:S=>actives(S).length>=15?S.rep:Math.min(S.rep,91),but:92,ds:[24,36,56]}
+  iles:{nom:TR(332),hub:'PPT',caisse:18e6,txt:TR(333),val:S=>new Set(actives(S).map(paysDe)).size,but:6,ds:[18,30,48]},
+  dette:{nom:TR(334),hub:'MRS',caisse:9e6,dette:25e6,txt:TR(335),val:S=>Math.max(0,25-Math.ceil(S.dette/1e6)),but:25,ds:[8,14,24],flotte:[['Boeing 737-300',4],['ATR 72-500',2]]},
+  helices:{nom:TR(336),hub:'LYS',caisse:5e6,txt:TR(337),ok:HEL,val:S=>paxDer(S),but:6e4,ds:[9,15,26]},
+  retro:{nom:TR(338),hub:'CDG',caisse:9e6,txt:TR(339),eur:1,ok:t=>AVIONS[t].y<1980,val:S=>S.hist.at(-1)?.net||0,but:3e6,ds:[9,16,28]},
+  monde:{nom:TR(340),hub:'DXB',caisse:15e6,txt:TR(341),val:S=>new Set(actives(S).map(paysDe)).size,but:40,ds:[28,40,64]},
+  sommet:{nom:TR(342),hub:'LPB',caisse:12e6,txt:TR(343),val:S=>paxDer(S),but:6e4,ds:[9,16,28]},
+  nord:{nom:TR(344),hub:'TOS',caisse:14e6,txt:TR(345),val:S=>actives(S).filter(l=>VILLES[l.c][3]<1).length,but:5,ds:[14,24,40]},
+  petites:{nom:TR(1280),hub:'CPH',caisse:7e6,txt:TR(1281),ok:t=>AVIONS[t].s<=80,val:S=>paxDer(S),but:13e4,ds:[14,24,40]},
+  geants:{nom:TR(1282),hub:'SIN',caisse:4e7,txt:TR(1283),eur:1,ok:t=>AVIONS[t].s>=250,val:S=>S.hist.at(-1)?.net||0,but:2e7,ds:[14,24,40]},
+  sud:{nom:TR(1284),hub:'USH',caisse:18e6,txt:TR(1285),val:S=>{const n=new Set(actives(S).map(paysDe)).size;return S.hist.at(-1)?.net>0?n:Math.min(n,5)},but:6,ds:[14,24,40]},
+  million:{nom:TR(1286),hub:'ATL',caisse:15e6,txt:TR(1287),val:S=>parAn(S),but:3e6,ds:[18,26,40]},
+  prestige:{nom:TR(346),hub:'GVA',caisse:8e6,txt:TR(347),val:S=>actives(S).length>=15?S.rep:Math.min(S.rep,91),but:92,ds:[18,28,44]}
 };
 // Défi du jour : même départ pour tout le monde, calculé à partir de la date, donc sans serveur ni connexion
 const jourJ=(d=new Date())=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();
@@ -215,7 +232,7 @@ function suiteTirage(S,rnd){
   const x=ext(S);remplirMissions(S,rnd);
   if(x.cr){const C=CRISES[x.cr.id];S.fx.push({k:C.k,m:doux(C.ph[x.cr.i],garde(S,C.k,x.cr.q)),n:1});S.info={t:C.nom,d:TR(377,x.cr.i+1,C.ph.length,({fuel:TR(378),tous:TR(379),rot:TR(380)})[C.k],C.k==='fuel'?'+':'−',Math.abs(Math.round((S.fx.at(-1).m-1)*100))),bon:0}}
   if(S.mois%12===0&&S.mois>=12&&!x.an){S.choix=null;creerAnnee(S)}
-  else if(!x.cr&&!S.choix&&S.mois>=20&&S.mois-x.dc>22&&rnd()<.07)creerCrise(S,rnd);
+  else if(!x.cr&&!S.choix&&S.mois>=(S.mode==='extreme'?10:20)&&S.mois-x.dc>({extreme:12,expert:17,detente:24}[S.mode]||20)&&rnd()<.08)creerCrise(S,rnd);
 }
 function choisirSuite(S,i){
   const x=ext(S),c=S.choix;
@@ -297,7 +314,7 @@ function faillite(S){ // mois où le découvert autorisé serait dépassé si ri
   let c=S.caisse;for(let i=0;i<12;i++){c+=calculMois(Object.assign(Object.create(S),{mois:S.mois+i,fx:S.fx.filter(e=>e.n>i)})).net;if(c<REGLES.decouvert)return S.mois+i}return-1;
 }
 // Après une faillite : la banque propose un plan de sauvetage, une seule fois par compagnie et jamais pendant un défi
-const enDefi=S=>!!S.x?.defi&&!S.x.defi.f,peutSauver=S=>!!S.fin&&!S.x?.sauv&&!enDefi(S);
+const enDefi=S=>!!S.x?.defi&&!S.x.defi.f,peutSauver=S=>!!S.fin&&S.mode!=='extreme'&&!S.x?.sauv&&!enDefi(S);
 function sauver(S){
   if(!peutSauver(S))return null;const x=ext(S),n0=S.lignes.length,a0=S.avions.length;
   x.sauv=S.mois||1;x.cr=null;S.choix=null;

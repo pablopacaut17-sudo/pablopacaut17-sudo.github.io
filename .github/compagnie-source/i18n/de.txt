@@ -1228,3 +1228,129 @@ Schau vor dem Eröffnen einer Strecke auf das erwartete Ergebnis. Ist es rot, ä
 Behalte genug Geld für zwei Monate Kosten, bevor du ein weiteres Flugzeug least.
 Ein Kredit verschafft Zeit, repariert aber keine Verluststrecke. Verbessere oder schließe sie.
 Ist die Monatsprognose rot, tippe darauf: Das Spiel erklärt dir, warum.
+Extrem
+3 M€ zum Start, Konkurrenz überall, hohe Steuern und kein Rettungsplan.
+Preiskampf auf deinen Strecken
+Mehrere Airlines senken gleichzeitig ihre Preise.
+Mit Werbung zurückschlagen
+Das ist teuer, aber du behältst deine Kunden.
+Den Sturm vorüberziehen lassen
+12 % weniger Kunden für 4 Monate.
+Es fehlen Piloten
+Die ganze Branche sucht. Deine Dienstpläne gehen nicht mehr auf.
+Neue Piloten ausbilden
+Das ist teuer, aber alle Flüge sind gesichert.
+Warten
+10 % weniger Flüge für 4 Monate.
+Cyberangriff
+Deine Buchungen sind blockiert.
+Experten bezahlen
+Über Nacht läuft alles wieder.
+Mit eigenen Teams reparieren
+15 % weniger Flüge für 2 Monate und 5 Ansehenspunkte weniger.
+Eine neue Lärmregel
+Die Anwohner der Flughäfen wurden gehört.
+Deine Flugzeuge umrüsten
+Einmal teuer, danach hast du Ruhe.
+Die Strafen zahlen
+Flughafengebühren 15 % teurer für 8 Monate.
+Der goldene Monat
+Verdiene {0} in einem Monat.
+Keine Strecke im Minus
+Beende einen Monat mit mindestens {0} Strecken, alle mit Gewinn.
+Neue Horizonte
+Eröffne {0} neue Strecken.
+Die gute Serie
+Bleib {0} Monate in Folge im Plus.
+Moderne Flotte
+Lass {0} Flugzeuge fliegen, deren Modell noch gebaut wird.
+Immer größer
+Lass {0} Flugzeuge mit mindestens {1} Sitzen fliegen.
+Eilige Kunden
+Lass {0} Flugzeuge mit Business-Kabine fliegen.
+Kleine Preise, echter Gewinn
+Beende einen Monat mit Gewinn bei Preisen von im Schnitt höchstens {0} % des Marktpreises.
+Starstrecke
+Befördere {0} Passagiere in einem Monat auf einer einzigen Strecke.
+Ein zweites Zuhause
+Befördere {0} Passagiere in einem Monat ab deinen anderen Hubs.
+Guter Verwalter
+Behalte einen Monat lang {0} % deiner Einnahmen als Gewinn.
+Der endlose Flug
+Halte eine Strecke von mehr als 12 000 km {0} Monate lang offen.
+Kleine Flügel
+Nur Flugzeuge mit höchstens 80 Sitzen. Erreiche 130 000 Passagiere in einem Monat.
+Nur Riesen
+Nur Flugzeuge mit mindestens 250 Sitzen. Verdiene 20 M€ in einem Monat.
+Das Ende der Welt
+Bediene ab Ushuaia 6 Länder gleichzeitig und beende den Monat mit Gewinn.
+Das Rennen um Millionen
+Befördere drei Millionen Passagiere in zwölf Monaten.
+Forschungsstufen: {0}
+Gewonnene Trophäen: {0}
+Ruhm: {0}
+Geflogene Flugzeugmodelle: {0}
+Besuchte besondere Flughäfen: {0}
+Geld in der Kasse: {0}
+Die Stunde der Wissenschaft
+Der Ruf der Ferne
+Flugzeugsammler
+Stärker als jede Krise
+Alle Strecken der Welt
+Die beliebteste Airline
+Zehn Milliarden
+Bis an den Rand der Karte
+Meisterbauer
+Der Himmel gehört dir
+Hüter der Geschichte
+Nichts hält dich auf
+Die Reise der Nationen
+Das Labor am Himmel
+Ein Name, den jeder kennt
+Unter den Größten
+Alles gesehen
+Das größte Abenteuer am Himmel
+Sparsame Triebwerke
+Kerosin 1,5 % billiger pro Stufe.
+Vorausschauende Wartung
+Crews und Wartung 1,5 % billiger pro Stufe.
+Kabine der Zukunft
+1 % mehr Kunden überall, pro Stufe.
+Kluge Flugpläne
+1 % mehr Flüge mit denselben Flugzeugen, pro Stufe.
+Leise Flugzeuge
+Flughafengebühren 2 % billiger pro Stufe.
+Reisen ohne Warten
+Frühwarnung vor Krisen
+Weltkrisen richten 3 % weniger Schaden an, pro Stufe.
+Automatische Frachträume
+5 % mehr Frachteinnahmen pro Stufe, mit Beiladefracht.
+Platin
+Abgeschlossene Kapitel: {0}
+Gespielte Monate: {0}
+Beförderte Passagiere: {0}
+Neu eröffnete Strecken: {0}
+Verdiente Sterne: {0}
+Forschung abgeschlossen
+{0}, Stufe {1}. {2}.
+Neue Trophäen: {0}
+Neue Trophäe
+Wochenziel erreicht
+Perfekte Woche
+Alle drei Ziele sind erreicht.
+Trophäen
+{0} von {1} gewonnen. Jeder Rang gibt Sterne: Bronze, Silber, Gold, Platin, dann Diamant.
+Bis {0}
+Die Ziele der Woche
+Perfekte Woche. Am Montag kommen neue Ziele.
+3 Sterne pro Ziel, 8 weitere für alle drei.
+<b>Eine Geschichte in 30 Kapiteln,</b> 100 Trophäen und jede Woche neue Ziele, im Tab Missionen.
+<b>Die Forschung:</b> 80 Stufen zu entdecken, im Tab Zentrale.
+<b>Eine härtere Welt:</b> mehr Konkurrenz, häufigere Krisen und Kosten, die mit den Jahren steigen.
+Forschung
+Mit den Jahren wird alles teurer. Forschung hält dich vorn: 8 Bereiche, je {0} Stufen. {1}
+Belegte Labore: {0} von {1}.
+Ab Rang: {0}.
+Noch {0} Monate Forschung.
+Forschen · {0}, {1} Monate
+Forschung gestartet: {0}.

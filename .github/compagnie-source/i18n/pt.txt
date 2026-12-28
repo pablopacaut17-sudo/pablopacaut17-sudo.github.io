@@ -1228,3 +1228,129 @@ Antes de abrir uma rota, veja o resultado previsto. Se estiver em vermelho, mude
 Guarde o suficiente para pagar dois meses de despesas antes de alugar mais um avião.
 Um empréstimo dá tempo, mas não conserta uma rota que perde dinheiro. Corrija-a ou feche-a.
 Se a previsão do mês estiver em vermelho, toque nela: o jogo explica por quê.
+Extremo
+3 M€ no início, concorrência em toda parte, impostos pesados e nenhum plano de resgate.
+Guerra de preços nas suas rotas
+Várias companhias baixam os preços ao mesmo tempo.
+Responder com publicidade
+É caro, mas você mantém seus clientes.
+Deixar a tempestade passar
+12 % menos clientes por 4 meses.
+Faltam pilotos
+Todo o setor procura. Suas escalas não fecham mais.
+Formar novos pilotos
+É caro, mas todos os voos ficam garantidos.
+Esperar
+10 % menos voos por 4 meses.
+Ataque cibernético
+Suas reservas estão bloqueadas.
+Pagar especialistas
+Tudo volta a funcionar em uma noite.
+Consertar com suas equipes
+15 % menos voos por 2 meses e 5 pontos de reputação a menos.
+Uma nova regra sobre o ruído
+Os vizinhos dos aeroportos foram ouvidos.
+Equipar seus aviões
+Caro uma vez, depois é só tranquilidade.
+Pagar as multas
+Taxas de aeroporto 15 % mais caras por 8 meses.
+O mês de ouro
+Ganhe {0} em um mês.
+Nenhuma rota no prejuízo
+Termine um mês com pelo menos {0} rotas, todas lucrativas.
+Novos horizontes
+Abra {0} novas rotas.
+A boa sequência
+Fique no lucro por {0} meses seguidos.
+Frota moderna
+Coloque em voo {0} aviões de modelos ainda fabricados.
+Cada vez maior
+Coloque em voo {0} aviões de pelo menos {1} assentos.
+Clientes apressados
+Coloque em voo {0} aviões com cabine Executiva.
+Preços baixos, lucros de verdade
+Termine um mês no lucro com passagens a {0} % do preço de mercado ou menos, em média.
+Rota estrela
+Transporte {0} passageiros em um mês em uma única rota.
+Uma segunda casa
+Transporte {0} passageiros em um mês a partir dos seus outros hubs.
+Bom gestor
+Guarde {0} % das receitas como lucro durante um mês.
+O voo sem fim
+Mantenha aberta uma rota de mais de 12 000 km por {0} meses.
+Pequenas asas
+Somente aviões de 80 assentos ou menos. Alcance 130 000 passageiros em um mês.
+Só gigantes
+Somente aviões de 250 assentos ou mais. Ganhe 20 M€ em um mês.
+O fim do mundo
+De Ushuaia, atenda 6 países ao mesmo tempo e termine o mês no lucro.
+A corrida dos milhões
+Transporte três milhões de passageiros em doze meses.
+Níveis de pesquisa: {0}
+Troféus ganhos: {0}
+Fama: {0}
+Modelos de avião usados: {0}
+Aeroportos únicos visitados: {0}
+Dinheiro em caixa: {0}
+A hora da ciência
+O chamado do longe
+Colecionador de aviões
+Mais forte que as crises
+Todas as rotas do mundo
+A companhia preferida
+Dez bilhões
+Até a borda do mapa
+Mestre construtor
+O céu é seu
+Guardião da história
+Nada detém você
+A volta das nações
+O laboratório do céu
+Um nome que todos conhecem
+Entre os maiores
+Já viu de tudo
+A maior aventura do céu
+Motores econômicos
+Querosene 1,5 % mais barato por nível.
+Manutenção preditiva
+Tripulações e manutenção 1,5 % mais baratas por nível.
+Cabine do futuro
+1 % mais clientes em toda parte, por nível.
+Horários inteligentes
+1 % mais voos com os mesmos aviões, por nível.
+Aviões silenciosos
+Taxas de aeroporto 2 % mais baratas por nível.
+Viagem sem espera
+Alerta antes das crises
+As crises mundiais causam 3 % menos danos, por nível.
+Porões automáticos
+5 % mais receita de carga por nível, com a carga no porão.
+Platina
+Capítulos concluídos: {0}
+Meses jogados: {0}
+Passageiros transportados: {0}
+Novas rotas abertas: {0}
+Estrelas ganhas: {0}
+Pesquisa concluída
+{0}, nível {1}. {2}.
+Novos troféus: {0}
+Novo troféu
+Meta da semana alcançada
+Semana perfeita
+As três metas foram alcançadas.
+Troféus
+{0} ganhos de {1}. Cada nível dá estrelas: bronze, prata, ouro, platina e diamante.
+Até {0}
+As metas da semana
+Semana perfeita. Novas metas chegam na segunda-feira.
+3 estrelas por meta, mais 8 pelas três.
+<b>Uma história em 30 capítulos,</b> 100 troféus e metas toda semana, na aba Missões.
+<b>A pesquisa:</b> 80 níveis para descobrir, na aba Sede.
+<b>Um mundo mais difícil:</b> mais concorrência, crises mais frequentes e custos que sobem com os anos.
+Pesquisa
+Com os anos, tudo fica mais caro. A pesquisa mantém você à frente: 8 áreas, {0} níveis cada. {1}
+Laboratórios ocupados: {0} de {1}.
+A partir do nível: {0}.
+Mais {0} meses de pesquisa.
+Pesquisar · {0}, {1} meses
+Pesquisa iniciada: {0}.

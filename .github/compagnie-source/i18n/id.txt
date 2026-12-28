@@ -1228,3 +1228,129 @@ Sebelum membuka rute, lihat hasil perkiraannya. Jika merah, ubah harga, jumlah p
 Simpan cukup uang untuk dua bulan biaya sebelum menyewa pesawat lagi.
 Pinjaman memberi waktu, tetapi tidak memperbaiki rute yang rugi. Perbaiki atau tutup rute itu.
 Jika perkiraan bulan ini merah, ketuk: permainan menjelaskan sebabnya.
+Ekstrem
+Modal awal €3M, persaingan di mana-mana, pajak berat, dan tanpa rencana penyelamatan.
+Perang harga di rutemu
+Beberapa maskapai menurunkan harga bersamaan.
+Balas dengan iklan
+Mahal, tetapi pelangganmu tetap setia.
+Tunggu badai berlalu
+Pelanggan berkurang 12% selama 4 bulan.
+Kekurangan pilot
+Seluruh industri mencari pilot. Jadwalmu berantakan.
+Latih pilot baru
+Mahal, tetapi semua penerbangan terjamin.
+Menunggu
+Penerbangan berkurang 10% selama 4 bulan.
+Serangan siber
+Pemesananmu terblokir.
+Bayar para ahli
+Semua berjalan lagi dalam semalam.
+Perbaiki dengan timmu sendiri
+Penerbangan berkurang 15% selama 2 bulan dan reputasi turun 5 poin.
+Aturan kebisingan baru
+Suara warga di sekitar bandara telah didengar.
+Lengkapi pesawatmu
+Mahal sekali saja, lalu tenang.
+Bayar denda
+Pajak bandara naik 15% selama 8 bulan.
+Bulan emas
+Raih {0} dalam satu bulan.
+Tidak ada rute merugi
+Akhiri bulan dengan setidaknya {0} rute, semuanya untung.
+Cakrawala baru
+Buka {0} rute baru.
+Rentetan bagus
+Tetap untung {0} bulan berturut-turut.
+Armada modern
+Terbangkan {0} pesawat dari model yang masih diproduksi.
+Makin besar
+Terbangkan {0} pesawat dengan setidaknya {1} kursi.
+Pelanggan terburu-buru
+Terbangkan {0} pesawat dengan kabin Bisnis.
+Harga murah, untung nyata
+Akhiri bulan dengan untung dan harga rata-rata {0}% dari harga pasar atau kurang.
+Rute bintang
+Angkut {0} penumpang dalam sebulan di satu rute.
+Rumah kedua
+Angkut {0} penumpang dalam sebulan dari hub lainnya.
+Pengelola andal
+Simpan {0}% pendapatanmu sebagai laba selama satu bulan.
+Penerbangan tanpa akhir
+Pertahankan rute lebih dari 12.000 km selama {0} bulan.
+Sayap kecil
+Hanya pesawat dengan 80 kursi atau kurang. Capai 130.000 penumpang dalam sebulan.
+Hanya raksasa
+Hanya pesawat dengan 250 kursi atau lebih. Raih €20M dalam sebulan.
+Ujung dunia
+Dari Ushuaia, layani 6 negara sekaligus dan akhiri bulan dengan untung.
+Perlombaan jutaan
+Angkut tiga juta penumpang dalam dua belas bulan.
+Tingkat riset: {0}
+Trofi diraih: {0}
+Ketenaran: {0}
+Model pesawat yang dipakai: {0}
+Bandara unik yang dikunjungi: {0}
+Uang kas: {0}
+Zaman sains
+Panggilan dari jauh
+Kolektor pesawat
+Lebih kuat dari krisis
+Semua rute di dunia
+Maskapai favorit
+Sepuluh miliar
+Sampai ujung peta
+Ahli bangunan
+Langit milikmu
+Penjaga sejarah
+Tak terhentikan
+Keliling bangsa-bangsa
+Laboratorium di langit
+Nama yang dikenal semua orang
+Di antara yang terbesar
+Sudah melihat semuanya
+Petualangan terbesar di langit
+Mesin hemat
+Avtur 1,5% lebih murah per tingkat.
+Perawatan prediktif
+Awak dan perawatan 1,5% lebih murah per tingkat.
+Kabin masa depan
+Pelanggan bertambah 1% di mana saja, per tingkat.
+Jadwal cerdas
+Penerbangan bertambah 1% dengan pesawat yang sama, per tingkat.
+Pesawat senyap
+Pajak bandara 2% lebih murah per tingkat.
+Perjalanan tanpa antre
+Peringatan dini krisis
+Krisis dunia berdampak 3% lebih kecil, per tingkat.
+Ruang kargo otomatis
+Pendapatan kargo naik 5% per tingkat, dengan kargo di perut pesawat.
+Platinum
+Bab selesai: {0}
+Bulan dimainkan: {0}
+Penumpang diangkut: {0}
+Rute baru dibuka: {0}
+Bintang diraih: {0}
+Riset selesai
+{0}, tingkat {1}. {2}.
+Trofi baru: {0}
+Trofi baru
+Target mingguan tercapai
+Minggu sempurna
+Ketiga target tercapai.
+Trofi
+{0} diraih dari {1}. Tiap peringkat memberi bintang: perunggu, perak, emas, platinum, lalu berlian.
+Sampai {0}
+Target minggu ini
+Minggu sempurna. Target baru datang hari Senin.
+3 bintang per target, 8 lagi untuk ketiganya.
+<b>Kisah 30 bab,</b> 100 trofi, dan target tiap minggu, di tab Misi.
+<b>Riset:</b> 80 tingkat untuk ditemukan, di tab Pusat.
+<b>Dunia lebih sulit:</b> lebih banyak persaingan, krisis lebih sering, dan biaya yang naik tiap tahun.
+Riset
+Seiring tahun, semua makin mahal. Riset membuatmu tetap unggul: 8 bidang, masing-masing {0} tingkat. {1}
+Laboratorium terpakai: {0} dari {1}.
+Mulai peringkat: {0}.
+Riset selama {0} bulan lagi.
+Riset · {0}, {1} bulan
+Riset dimulai: {0}.
