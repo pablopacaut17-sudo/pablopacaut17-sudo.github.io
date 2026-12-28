@@ -1,5 +1,8 @@
 // Règles du jeu, sans lien avec la page. Pour rééquilibrer, modifier les tableaux.
 const REGIONS={EU:'Europe',AF:'Afrique',AS:'Asie et Golfe',AM:'Amériques',OC:'Océanie'};
+// Prévisions IATA de décembre 2026 pour 2027 : kérosène à 162 $ le baril (127 kg), soit environ 1,10 € le kg ;
+// carburant 34 % des coûts ; avions remplis à 83,5 % ; aller-retour moyen 499 $ ; marge nette du secteur autour de 1 %.
+const KEROSENE=1.1;
 const MODES={
   detente:{nom:'Détente',caisse:10e6,dem:1.15,txt:'10 M€ au départ, clients nombreux.'},
   normal:{nom:'Normal',caisse:5e6,dem:1,txt:'5 M€ au départ. L’équilibre.'},
@@ -45,7 +48,7 @@ const hubInfo=c=>{const t=VILLES[c][3];return{dem:t<1?1.6+3.3*t:4.4+.5*t,taxe:.7
 const besoinPiste=(t,c)=>Math.round(AVIONS[t].p*(1+VILLES[c][7].alt*.00012)/10)*10;
 const posable=(t,c)=>{const i=VILLES[c][7],l=i.piste||1200;return besoinPiste(t,c)*.93<=l&&(i.rev||!i.piste||'hHmn'.includes(AVIONS[t].k))};
 const peut=(t,o,c)=>AVIONS[t].r>=dist(o,c)&&posable(t,o)&&posable(t,c);
-const prixRef=d=>Math.round(44+.058*Math.min(d,3000)+.043*Math.max(0,d-3000));
+const prixRef=d=>Math.round(48+.062*Math.min(d,3000)+.055*Math.max(0,d-3000));
 const duree=(d,t)=>d/AVIONS[t].v+.5;
 const a=(S,k)=>!!S&&S.amel.includes(k);
 const rotations=(d,t,S)=>Math.min(260,Math.floor(REGLES.heures/(2*duree(d,t)+2*AVIONS[t].e*(a(S,'sol')?.75:1))));
@@ -56,9 +59,11 @@ const fiab=x=>1-Math.min(.25,Math.max(0,x.u-24)*.006);
 const sieges=x=>Math.round(AVIONS[x.t].s*CABINES[x.cab].s);
 const rang=S=>{const p=Math.max(0,...S.hist.map(h=>h.pax));let r=0;RANGS.forEach((x,i)=>{if(p>=x[1])r=i});return r};
 const reseau=(S,o)=>Math.min(.3,Math.max(0,S.lignes.filter(l=>l.o===o&&avionsDe(S,l.k).length).length-1)*.015)*(a(S,'corr')?2:1);
+// Marché réel : une ligne que des compagnies exploitent vraiment attire plus de monde qu'une ligne que personne n'ouvre
+const attrait=(o,c)=>desservie(o,c)?1+.07*Math.min(5,presentes(o,c).length):.85;
 function potentiel(S,o,c){               // clients intéressés au prix du marché ce mois-ci
   const d=dist(o,c), f=d<350?.5:d<2500?1:Math.max(.3,1-(d-2500)/10000);
-  return 290*MODES[S.mode].dem*hubInfo(o).dem*VILLES[c][3]*f*saison(c,S.mois)*effet(S,'dem',c)*(evenements(S.mois)[c]?.x||1)*effet(S,'reg',VILLES[c][5])*effet(S,'tous')
+  return 310*attrait(o,c)*MODES[S.mode].dem*hubInfo(o).dem*VILLES[c][3]*f*saison(c,S.mois)*effet(S,'dem',c)*(evenements(S.mois)[c]?.x||1)*effet(S,'reg',VILLES[c][5])*effet(S,'tous')
     *(1+reseau(S,o))*(a(S,'appli')?1.04:1)*(a(S,'fidel')?1.06:1)*(a(S,'bio')?1.03:1);
 }
 const appetit=r=>2/(1+Math.exp(2.3*(r-1)));
@@ -71,7 +76,7 @@ function calculLigne(S,l,alea=1){
   let ef=effet(S,'fuel'); if(ef>1&&a(S,'couv')) ef=1+(ef-1)/2;
   for(const x of av){
     const t=AVIONS[x.t],cb=CABINES[x.cab],n=Math.floor(rotations(d,x.t,S)*ann*fiab(x)*l.f),p=n*2*sieges(x);
-    rot+=n;places+=p;carb+=n*2*d*t.f*S.fuel*ef*(a(S,'eco')?.93:1);
+    rot+=n;places+=p;carb+=n*2*d*t.f*KEROSENE*S.fuel*ef*(a(S,'eco')?.93:1);
     vol+=n*2*duree(d,x.t)*t.h*(1+x.age/500)*(a(S,'ecole')?.92:1);
     aero+=n*2*t.s*6*H.taxe*effet(S,'taxe'); if(!x.achat)loyer+=t.l;
     gene+=p*cb.gene;qual+=p*(t.rec*cb.rec+(x.cab==='A'?(VILLES[l.c][4]==='a'?.1:0)+(d>3000?.08:0):0));sup+=p*cb.serv;

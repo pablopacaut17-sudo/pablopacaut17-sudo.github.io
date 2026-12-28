@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Crée ta compagnie aérienne</title>
-<meta name="description" content="Dirige ta compagnie aérienne : 4 007 aéroports réels, 294 vrais avions, tes lignes, tes prix et tes bénéfices mois par mois. Gratuit, sur téléphone.">
+<meta name="description" content="Dirige ta compagnie aérienne : 4 211 aéroports réels, 294 vrais avions, tes lignes, tes prix et tes bénéfices mois par mois. Gratuit, sur téléphone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="theme-color" content="#0d2236">
 <style>
@@ -23,12 +23,13 @@ input[type=range]{width:100%;height:40px;accent-color:var(--vif);margin:0}
 .w{max-width:760px;width:100%;margin:auto;padding-inline:16px}.rg{display:flex;justify-content:space-between;align-items:center;gap:12px}.fx{display:flex;flex-wrap:wrap;gap:8px}.d{color:var(--doux)}.s{font-size:14px}.plus{color:var(--plus)}.moins{color:var(--moins)}.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .puces{display:flex;gap:6px;overflow-x:auto;padding-block:4px}.puces button{flex:none;padding-inline:14px}[aria-pressed=true].p,.puces [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:345px){[id^="o-"]{font-size:.7rem!important;padding-inline:0!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="omb" x2="0" y2="1"><stop stop-color="#0b1622" stop-opacity=".1"/><stop offset=".2" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#0b1622" stop-opacity=".16"/><stop offset="1" stop-color="#0b1622" stop-opacity=".5"/></linearGradient><linearGradient id="aile" x2="0" y2="1"><stop stop-color="#dde4ea"/><stop offset="1" stop-color="#9aa7b3"/></linearGradient></defs></svg>
 <style>
 .peche{background:#0b1622;color:#f2f6fa;min-height:100vh;--bg:#0f1e2e;--ink:#f2f6fa;--pan:#17293c;--trait:#38506a;--doux:#a9bacb;--plus:#6fdcc4;--moins:#ff9c84;color-scheme:dark}
 .aff{position:relative;overflow:hidden;height:clamp(260px,40vh,460px);background:#4a7cc4 url(ciel.jpg) 45% 38%/cover}
-#heros{position:absolute;left:50%;top:14%;width:min(94%,680px);height:auto;translate:-50% 0;animation:vol 9s ease-in-out infinite alternate}@keyframes vol{from{transform:translate(-4px,5px)}to{transform:translate(5px,-5px) rotate(-.7deg)}}@media(prefers-reduced-motion:reduce){#heros{animation:none}}
+#heros{position:absolute;left:50%;top:14%;width:min(94%,680px);height:auto;translate:-50% 0;animation:vol 9s ease-in-out infinite alternate}@keyframes vol{from{transform:translate(-4px,5px)}to{transform:translate(5px,-5px) rotate(-.7deg)}}#heros svg{width:100%;max-width:none}@media(prefers-reduced-motion:reduce){#heros{animation:none}}
 .peche h1{font-size:clamp(34px,9vw,52px);margin:20px 0 6px}.peche h2{margin:28px 0 10px}
 #accueil{padding-bottom:40px}.cies{display:grid;gap:10px;margin-top:18px}.cie{background:#17293c;border-radius:14px;padding:14px}.cie .avion{max-width:210px;margin-bottom:-8px}
 .grand{width:100%;min-height:54px;font-size:18px}#creer{padding-bottom:110px}.ch{width:100%;height:50px;border:2px solid var(--trait);border-radius:10px;background:var(--bg);padding:0 14px}.puces button{white-space:nowrap}
@@ -55,10 +56,10 @@ input[type=range]{width:100%;height:40px;accent-color:var(--vif);margin:0}
     <button class="grand" data-a="code0" style="margin-top:8px">J’ai un code de sauvegarde</button>
     <p class="s" id="etat" role="status" style="margin-top:14px"></p>
     <h2>Comment ça marche</h2>
-    <p><b>Installe-toi.</b> Choisis ta base parmi les 4 007 aéroports du monde qui ont des vols réguliers et peins tes avions.</p>
+    <p><b>Installe-toi.</b> Choisis ta base parmi les 4 211 aéroports du monde qui ont des vols réguliers et peins tes avions.</p>
     <p style="margin-top:8px"><b>Fais voler.</b> Loue ou achète 294 vrais avions de ligne, du DC-3 à l’A380, ouvre des lignes, règle prix, cabines et nombre de vols.</p>
     <p style="margin-top:8px"><b>Grandis.</b> Réponds aux imprévus, affronte les vraies compagnies, améliore ta compagnie et vise la première place mondiale.</p>
-    <p class="s" style="margin-top:20px">Aéroports et pistes : OurAirports, classés d’après OpenFlights (licence ODbL). Images satellite : NASA Blue Marble et NASA GIBS. Frontières : Natural Earth. Image d’accueil : Airbus A350-900 TC-LGR par <a href="https://commons.wikimedia.org/wiki/File:Turkish_Airlines_Airbus_A350-900_TC-LGR_on_final_approach_to_Boston_June_2026_1.jpg">4300streetcar</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) et vue des Alpes suisses par <a href="https://commons.wikimedia.org/wiki/File:Interlaken20250510_3.jpg">Xonqnopp</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) ; montage et retouches, sous licence CC BY-SA 4.0. Photos des avions : Wikimedia Commons. Jeu indépendant, sans lien avec les constructeurs ni les compagnies cités. Lignes des compagnies : OpenFlights, relevé de 2014. Passagers : derniers totaux publiés par les compagnies.</p>
+    <p class="s" style="margin-top:20px">Aéroports et pistes : OurAirports, classés d’après leur nombre de lignes. Images satellite : NASA Blue Marble et NASA GIBS. Frontières : Natural Earth. Image d’accueil : Airbus A350-900 TC-LGR par <a href="https://commons.wikimedia.org/wiki/File:Turkish_Airlines_Airbus_A350-900_TC-LGR_on_final_approach_to_Boston_June_2026_1.jpg">4300streetcar</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) et vue des Alpes suisses par <a href="https://commons.wikimedia.org/wiki/File:Interlaken20250510_3.jpg">Xonqnopp</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) ; montage et retouches, sous licence CC BY-SA 4.0. Photos des avions : Wikimedia Commons. Jeu indépendant, sans lien avec les constructeurs ni les compagnies cités. Lignes des compagnies : <a href="https://github.com/Jonty/airline-route-data">airline-route-data</a>, relevé de septembre 2026. Avions : fiches techniques et consommations publiées sur Wikipédia. Prix du kérosène et tarifs calés sur les <a href="https://www.iata.org/en/publications/economics/reports/global-outlook-for-air-transport-december-2026/">prévisions de l’IATA pour 2027</a>. Passagers : derniers totaux publiés par les compagnies.</p>
     <p class="s" style="margin-top:12px"><b>Tes données.</b> Si tu crées un compte, ton e-mail et tes parties sont enregistrés chez Firebase, un service de Google. Ils servent uniquement à te faire retrouver tes compagnies. Tu peux tout effacer avec « Supprimer mon compte ».</p>
   </div>
 </main>
