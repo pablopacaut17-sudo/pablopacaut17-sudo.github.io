@@ -28,14 +28,14 @@ jobs:
           cp app/build/reports/lint-results-release.txt /tmp/sortie/ || true
       - uses: actions/upload-artifact@v4
         with: { name: application, path: /tmp/sortie, retention-days: 14 }
-  # Même essai sur plusieurs versions d'Android : si une seule échoue, le téléphone simulé est en cause ; si toutes échouent, c'est l'application.
+  # Même essai sur quatre versions d’Android. Moteur swangle : swiftshader_indirect arrête le téléphone simulé quand la carte s’affiche (défaut du simulateur, vérifié sur Android 35 et 36).
   essayer:
     needs: fabriquer
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      matrix: { android: [35, 36], gpu: [swangle_indirect, swiftshader_indirect, guest] }
+      matrix: { android: [33, 34, 35, 36], gpu: [swangle_indirect] }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
