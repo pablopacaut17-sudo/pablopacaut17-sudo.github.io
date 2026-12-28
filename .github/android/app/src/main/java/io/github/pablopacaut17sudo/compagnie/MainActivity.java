@@ -2,6 +2,7 @@ package io.github.pablopacaut17sudo.compagnie;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -30,6 +31,8 @@ public class MainActivity extends ComponentActivity {
     protected void onCreate(Bundle etat) {
         super.onCreate(etat);
         EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT));
+        // Version d'essai seulement : permet au test automatique de lire la page
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
         page = new WebView(this);
         page.setBackgroundColor(Color.rgb(11, 22, 34));
         setContentView(page);
