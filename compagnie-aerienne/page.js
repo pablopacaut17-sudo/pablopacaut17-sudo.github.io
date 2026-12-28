@@ -6,10 +6,10 @@ const eur0=x=>x%1e6?eur(x):nb(x/1e6)+'\u00a0M€';
 const sg=x=>(x>0?'+':'')+eur(x), cl=x=>x<0?'moins':'plus', cap=s=>s[0].toUpperCase()+s.slice(1), pct=x=>nb(x*100)+'\u00a0%', pl=(n,m)=>nb(n)+' '+m+(n>1?'s':'');
 const PAYS={};let noms=null;try{noms=new Intl.DisplayNames(['fr'],{type:'region'})}catch{}
 const pays=c=>{const p=VILLES[c][6];return PAYS[p]??=(()=>{try{return noms.of(p)}catch{return p}})()};
-const REC={},rech=c=>REC[c]??=plat(nomV(c)+' '+pays(c)+' '+c),trouve=(c,q)=>{const r=rech(c);return r.startsWith(q)||r.includes(' '+q)||r.includes('-'+q)||c.toLowerCase()===q};
+const REC={},rech=c=>REC[c]??=plat(nomV(c)+' '+pays(c)+' '+c+' '+VILLES[c][7].nom),trouve=(c,q)=>{const r=rech(c);return r.startsWith(q)||r.includes(' '+q)||r.includes('-'+q)||c.toLowerCase()===q};
 const parTaille=(x,y)=>VILLES[y][3]-VILLES[x][3]||nomV(x).localeCompare(nomV(y),'fr');
 const heures=h=>{const m=Math.round(h*60);return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
-const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/[-'’‘–.]/g,' ').replace(/ +/g,' ').trim();
 let S=null,tab='carte',enVol=false,parties=[],tri='net',fam='Tous',courbe='net',cacheInfo=-1,neuf=null;
 const dlg=$('dlg');
 
@@ -207,7 +207,7 @@ function barres(){
 
 // ================= feuilles
 let vueF=null;
-const ouvrir=(h,haut=true)=>{$('feuille').innerHTML=h;if(!dlg.open)dlg.showModal();if(haut)dlg.scrollTop=0};
+const ouvrir=(h,haut=true)=>{$('feuille').innerHTML=h;dlg.classList.toggle('haute',h.includes('type="search"'));if(!dlg.open)dlg.showModal();if(haut)dlg.scrollTop=0};
 const tete=t=>`<div class="rg"><h2>${t}</h2><button class="x" data-a="fermer" aria-label="Fermer">×</button></div>`;
 const existe=(o,c)=>S.lignes.find(l=>(l.o===o&&l.c===c)||(l.o===c&&l.c===o));
 const listeHub2=q=>{$('h-l').innerHTML=Object.keys(VILLES).filter(c=>!S.hubs.includes(c)&&!verrou('hub',c)&&(!q||trouve(c,q))).sort(parTaille).slice(0,40).map(c=>`<button class="dest" data-a="hub2ok" data-v="${c}"><span><b>${nomV(c)}</b> <span class="s d">${pays(c)}</span></span><span class="s d">${niveau(c)[0]}</span></button>`).join('')||'<p>Aucune ville trouvée.</p>'};
@@ -215,14 +215,15 @@ let dOpt={o:null,q:'',r:'',tri:'dist'};
 function fDest(){
   if(!S.hubs.includes(dOpt.o))dOpt.o=S.hub;dOpt.q='';
   ouvrir(tete('Où voler ?')+`${S.hubs.length>1?`<label>Au départ de<select id="d-o">${S.hubs.map(h=>`<option value="${h}" ${h===dOpt.o?'selected':''}>${nomV(h)}</option>`).join('')}</select></label>`:''}
-   <input type="search" id="d-q" placeholder="Chercher une ville" aria-label="Chercher une ville"><div class="rg"><select id="d-r" aria-label="Région"><option value="">Toutes les régions</option>${Object.entries(REGIONS).map(([k,n])=>`<option value="${k}" ${k===dOpt.r?'selected':''}>${n}</option>`).join('')}</select><select id="d-tri" aria-label="Trier">${[['dist','Les plus proches'],['pot','Le plus de clients'],['nom','Par nom']].map(([k,n])=>`<option value="${k}" ${k===dOpt.tri?'selected':''}>${n}</option>`).join('')}</select></div>
+   <input type="search" enterkeyhint="search" id="d-q" placeholder="Chercher une ville" aria-label="Chercher une ville"><div class="rg"><select id="d-r" aria-label="Région"><option value="">Toutes les régions</option>${Object.entries(REGIONS).map(([k,n])=>`<option value="${k}" ${k===dOpt.r?'selected':''}>${n}</option>`).join('')}</select><select id="d-tri" aria-label="Trier">${[['dist','Les plus proches'],['pot','Le plus de clients'],['nom','Par nom']].map(([k,n])=>`<option value="${k}" ${k===dOpt.tri?'selected':''}>${n}</option>`).join('')}</select></div>
    <p class="s d">Ouvrir une ligne coûte ${eur(REGLES.ouverture)}.</p><div id="d-l"></div>`);listeDest();
 }
 function listeDest(){
   const o=dOpt.o,q=plat(dOpt.q.trim()),max=Math.max(0,...S.avions.map(x=>AVIONS[x.t].r));
   const L=Object.keys(VILLES).filter(c=>c!==o&&!existe(o,c)&&(!q||trouve(c,q))&&(q||!dOpt.r||VILLES[c][5]===dOpt.r)).map(c=>({c,d:dist(o,c),p:potentiel(S,o,c)}));
   L.sort({dist:(a,b)=>a.d-b.d,pot:(a,b)=>b.p-a.p,nom:(a,b)=>nomV(a.c).localeCompare(nomV(b.c),'fr')}[dOpt.tri]);
-  $('d-l').innerHTML=`<p class="s d">${pl(L.length,'aéroport')}${L.length>60?', les 60 premiers affichés':''}</p>`+L.slice(0,60).map(x=>`<button class="dest" data-a="ville" data-v="${o}:${x.c}"><span><b>${nomV(x.c)}</b> <span class="s d">${pays(x.c)}</span></span><span class="n">${nb(x.d)} km</span><span class="s d">${nb(Math.round(x.p/100)*100)} clients ce mois-ci</span><span class="s d">${x.d>16000?'Hors de portée':max&&x.d>max?'Trop loin pour ta flotte':''}</span></button>`).join('')||'';
+  if(q)L.sort((a,b)=>plat(nomV(b.c)).startsWith(q)-plat(nomV(a.c)).startsWith(q)||VILLES[b.c][3]-VILLES[a.c][3]);
+  $('d-l').innerHTML=`<p class="s d">${!L.length?'Aucune ville trouvée. Vérifie l’orthographe, ou essaie le code de l’aéroport.':pl(L.length,'aéroport')}${L.length>60?', les 60 premiers affichés':''}</p>`+L.slice(0,60).map(x=>`<button class="dest" data-a="ville" data-v="${o}:${x.c}"><span><b>${nomV(x.c)}</b> <span class="s d">${pays(x.c)}</span></span><span class="n">${nb(x.d)} km</span><span class="s d">${nb(Math.round(x.p/100)*100)} clients ce mois-ci</span><span class="s d">${x.d>16000?'Hors de portée':max&&x.d>max?'Trop loin pour ta flotte':''}</span></button>`).join('')||'';
 }
 function toucherVille(c){
   if(S.hubs.includes(c)){tab='compagnie';return jeu()}
@@ -357,7 +358,7 @@ const ACT={
   service:k=>{S.service=k;fini()}, revauto:()=>{S.revauto=!S.revauto;fini()},
   amel:k=>{const p=AMELIOS[k].prix;if(S.amel.includes(k)||S.caisse<p)return;S.caisse-=p;S.amel.push(k);noter(S,'Amélioration achetée : '+AMELIOS[k].nom+'.');fini()},
   emprunt:v=>{S.dette+=v*1e6;S.caisse+=v*1e6;fini()}, rembourse:()=>{const m=Math.max(0,Math.min(S.dette,S.caisse));S.dette-=m;S.caisse-=m;fini()},
-  hub2:()=>{ouvrir(tete('Un nouveau hub')+`<p class="s d">${eur0(REGLES.hub)}, puis 300 k€ de frais par mois.</p><input type="search" id="h-q" placeholder="Chercher une ville" aria-label="Chercher une ville"><div id="h-l"></div>`);listeHub2('')},
+  hub2:()=>{ouvrir(tete('Un nouveau hub')+`<p class="s d">${eur0(REGLES.hub)}, puis 300 k€ de frais par mois.</p><input type="search" enterkeyhint="search" id="h-q" placeholder="Chercher une ville" aria-label="Chercher une ville"><div id="h-l"></div>`);listeHub2('')},
   hub2ok:c=>{if(S.caisse<REGLES.hub||S.hubs.length>rang(S))return;S.caisse-=REGLES.hub;S.hubs.push(c);noter(S,'Nouveau hub : '+nomV(c)+'.');dlg.close();fini()},
   boutique:()=>{if(Caisse.visible())fBoutique()},achat:id=>{const x=ARTICLES.find(a=>a.id===id);x.choix?fChoixAvion(x):payer(id)},achatM:v=>{const[i,t]=v.split(':');payer(i,t)},
   toutprix:()=>{if(!Droits.a('directeur'))return;for(const l of S.lignes)l.prix=prixConseil(S,l);noter(S,'Meilleur prix réglé sur toutes les lignes.');fini()},
@@ -375,6 +376,8 @@ document.addEventListener('input',e=>{const t=e.target,i=t.id;
   else if(i?.startsWith('d-')){dOpt[i.slice(2)]=t.value;listeDest()}
   else if(i==='a-l'){av(t.dataset.id).l=t.value||null;fini()}});
 document.addEventListener('change',e=>{if(e.target.id==='voir')$('mdp').type=e.target.checked?'text':'password';if(e.target.id==='prix'||e.target.id==='vols')fini()});
+// Touche loupe ou Entrée du clavier : on range le clavier pour montrer les résultats
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.type==='search'){e.preventDefault();e.target.blur()}});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 let larg=0;const obsB=new ResizeObserver(()=>{if(S&&tab==='bilan'&&larg!==$('corps').clientWidth){larg=$('corps').clientWidth;barres()}});obsB.observe($('corps'));
 
