@@ -11,8 +11,7 @@ if(quoi==='partie'){
   ok('image d’accueil',await js('document.getElementById("heros").naturalWidth===1500'));
   ok('aucune marque sur l’accueil',!(await js('document.body.innerText')).includes('Turkish'));
   await clic('#neuve');await clic('#lancer');ok('partie créée',!(await js('document.getElementById("jeu").hidden')));
-  await clic('#dessus button');await js('(()=>{const q=document.getElementById("d-q");q.value="lisbonne";q.dispatchEvent(new Event("input",{bubbles:true}))})()');await dors(500);
-  await clic('#d-l .dest');await clic('[data-a=ouvrirL]');await clic('[data-a=louerici]');await clic('dialog .x');await clic('#jouer');await dors(2500);
+  await clic('#dessus button');await clic('[data-a=ouvrirL]');await clic('[data-a=louerici]');await clic('dialog .x');await clic('#jouer');await dors(2500);
   ok('un mois joué : '+(await js('document.querySelector("dialog").innerText')).slice(0,90).replace(/\n+/g,' / '),await js('document.querySelector("dialog").open'));
   ok('pas de boutique tant que les achats sont fermés',await js('document.getElementById("btq").disabled'));
   ok('pas de débordement',await js('document.documentElement.scrollWidth<=innerWidth'));

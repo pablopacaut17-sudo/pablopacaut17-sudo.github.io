@@ -93,12 +93,12 @@ const EVENTS=[ // clé, nom, image, du, au (mois et jour), villes, année (vide 
   ['carnaval','Les grands carnavals','🎭',213,307,'GIG VCE NCE MSY SSA CGN'],
   ['fleurs','Le printemps en fleurs','🌸',320,415,'HND KIX AMS SVQ LIS CMN'],
   ['iles','Les îles au soleil','🏝️',501,528,'HER PMI IBZ CTA MLA FNC TFS'],
-  ['foot27','Coupe du monde féminine de football au Brésil','⚽',620,725,'GRU GIG BSB CNF POA REC SSA FOR',2027],
-  ['euro28','Euro 2028 de football','⚽',609,709,'LHR MAN BHX NCL GLA CWL DUB',2028],
-  ['jo28','Jeux olympiques de Los Angeles','🏅',710,730,'LAX SFO SAN LAS',2028],
+  ['foot27','Été du football féminin au Brésil','⚽',620,725,'GRU GIG BSB CNF POA REC SSA FOR',2027],
+  ['euro28','Été du football au Royaume-Uni et en Irlande','⚽',609,709,'LHR MAN BHX NCL GLA CWL DUB',2028],
+  ['jo28','Été du sport à Los Angeles','🏅',710,730,'LAX SFO SAN LAS',2028],
   ['ete','Les grands départs','🧳',625,825,'PMI ATH HER IBZ NCE FAO AYT CUN'],
   ['afrique','Aventures en Afrique','🦁',905,928,'CPT NBO JNB ZNZ JRO WDH DKR RAK'],
-  ['rugby27','Coupe du monde de rugby en Australie','🏉',1001,1113,'SYD MEL PER BNE ADL',2027],
+  ['rugby27','Fête du rugby en Australie','🏉',1001,1113,'SYD MEL PER BNE ADL',2027],
   ['automne','Les couleurs d’automne','🍁',1010,1110,'YUL BOS KIX MUC EDI YYZ']
 ].map(([k,nom,ico,a,b,v,an])=>({k,nom,ico,a,b,an,v:v.split(' ').filter(c=>VILLES[c])}));
 function chercheEv(d=new Date()){

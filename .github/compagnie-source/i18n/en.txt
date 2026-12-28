@@ -18,9 +18,9 @@ Seville Fair
 King's Day in the Netherlands
 Cannes Film Festival and Monaco Grand Prix
 Paris Air Show
-Women's Football World Cup in Brazil
-Euro 2028 football
-Los Angeles Olympic Games
+Summer of women's football in Brazil
+Summer of football in the UK and Ireland
+Summer of sport in Los Angeles
 Wimbledon
 Calgary Stampede
 San Fermín, near Bilbao
@@ -30,9 +30,9 @@ Sziget Festival
 Irish summer festivals
 Munich Oktoberfest
 Singapore Grand Prix
-Rugby World Cup in Australia
-End of the Rugby World Cup
-Cricket World Cup
+Rugby season in Australia
+End of the rugby season in Australia
+Cricket season in South Africa
 Albuquerque Balloon Fiesta
 Day of the Dead
 Dubai Airshow
@@ -1013,7 +1013,7 @@ This route will be profitable again after the current events. Cut its flights in
 {0} could earn {1} more
 <b>Warning:</b> leased, it would lose you money on all your current routes. At best {0} a month.
 <b>Warning:</b> even with the best-suited aircraft, this route would lose you about <b>{0}</b> a month.
-<b>Good idea:</b> with a {0} and a fare of €{1}, this route would earn you about <b>{2}</b> a month.
+<b>Good idea:</b> flying the {0} with a fare of €{1}, this route would earn you about <b>{2}</b> a month.
 <b>Choose your first route. The most profitable for you:</b>{0}
 <b>Recommended for you</b>{0}
 <b>Danger:</b> at this rate, you go bankrupt in {0}.
