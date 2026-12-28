@@ -1046,7 +1046,7 @@ TKS|Tokushima|34.133|134.608|0.5|a|AS|JP|RJOS|8|2499|1|1|Tokushima Awaodori Airp
 LAO|Laoag City|18.175|120.531|0.35|h|AS|PH|RPLI|8|2779|1|1|Laoag International Airport|
 TUC|San Miguel de Tucumán|-26.837|-65.104|0.5|h|AM|AR|SANT|455|3500|1|1|Teniente Benjamín Matienzo International Airport|
 JUJ|San Salvador de Jujuy|-24.393|-65.098|0.5|h|AM|AR|SASJ|920|2955|1|1|Gobernador Horacio Guzman International Airport|
-IPC|Isla De Pascua|-27.165|-109.421|0.35|h|AM|CL|SCIP|69|3300|1|1|Mataveri International Airport|
+IPC|Île de Pâques|-27.165|-109.421|0.35|h|AM|CL|SCIP|69|3300|1|1|Mataveri International Airport|
 KOV|Kokshetau|53.329|69.595|0.35|a|AS|KZ|UACK|274|2848|1|1|Kokshetau International Airport|
 PPK|Petropavl|54.776|69.187|0.35|a|AS|KZ|UACP|138|2801|1|1|Petropavl International Airport|
 DZN|Zhezkazgan|47.709|67.738|0.35|a|AS|KZ|UAKD|381|2599|1|1|Zhezkazgan National Airport|
@@ -1096,7 +1096,7 @@ KOS|Preah Sihanouk|10.571|103.632|0.5|h|AS|KH|VDSV|10|2499|1|1|Sihanouk Internat
 BWA|Siddharthanagar|27.505|83.41|0.5|a|AS|NP|VNBW|109|3000|1|1|Gautam Buddha International Airport|
 BDO|Bandung|-6.901|107.576|0.5|h|AS|ID|WICC|742|2249|1|1|Husein Sastranegara International Airport|
 AVV|Geelong|-38.04|144.467|0.5|a|OC|AU|YMAV|11|3048|1|1|Melbourne Avalon International Airport|
-CCK|West Island|-12.192|96.834|0.35|h|AS|CC|YPCC|3|2438|1|1|Cocos (Keeling) Islands Airport|
+CCK|Îles Cocos|-12.192|96.834|0.35|h|AS|CC|YPCC|3|2438|1|1|Cocos (Keeling) Islands Airport|
 WSI|Western Sydney|-33.883|150.713|0.5|a|OC|AU|YSWS|80|3699|1|1|Western Sydney International (Nancy-Bird Walton) Airport|
 GJL|Tahir|36.794|5.874|0.35|a|AF|DZ|DAAV|11|2399|1|1|Jijel Ferhat Abbas Airport|
 BCU|Bauchi|10.483|9.744|0.35|h|AF|NG|DNBC|599|3399|1|1|Sir Abubakar Tafawa Balewa Bauchi State International Airport|
@@ -1889,7 +1889,7 @@ ABX|East Albury|-36.067|146.959|0.35|a|OC|AU|YMAY|164|1900|1|1|Albury Airport|
 ENH|Enshi|30.32|109.485|0.9|a|AS|CN|ZHES|489|2100|1|1|Enshi Xujiaping Airport|
 COQ|Choibalsan|48.135|114.647|0.35|a|AS|MN|ZMCD|749|2599|1|1|Choibalsan Airport|
 AVA|Anshun|26.261|105.873|0.5|a|AS|CN|ZUAS|1467|2799|1|0|Anshun Huangguoshu Airport|
-DCY|Garzê|29.316|100.06|0.35|a|AS|CN|ZUDC|4411|4200|1|1|Daocheng Yading Airport|
+DCY|Daocheng|29.316|100.06|0.35|a|AS|CN|ZUDC|4411|4200|1|1|Daocheng Yading Airport|
 PZI|Panzhihua|26.54|101.799|0.5|a|AS|CN|ZUZH|494|2799|1|1|Panzhihua Bao'anying Airport|
 YIN|Ili|43.956|81.33|2|a|AS|CN|ZWYN|0|2399|1|0|Ili Yining International Airport|
 JGD|Jiagedaqi|50.371|124.118|0.5|a|AS|CN|ZYJD|367|2300|1|1|Daxing'anling Elunchun Airport|
@@ -3152,7 +3152,7 @@ HVD|Khovd|47.954|91.628|0.35|a|AS|MN|ZMKD|1493|2850|1|1|Khovd Airport|
 ULO|Ulaangom|50.067|91.938|0.35|a|AS|MN|ZMUG|1730|2686|1|1|Ulaangom Airport|
 ULG|Ölgii|48.993|89.923|0.35|a|AS|MN|ZMUL|1747|2399|1|0|Ölgii Mongolei International Airport|
 LCX|Longyan|25.676|116.746|0.35|a|AS|CN|ZSLO|373|2399|1|0|Liancheng Guanzhishan Airport|
-KGT|Garzê Kangding|30.142|101.739|0.35|a|AS|CN|ZUKD|4280|3999|1|1|Kangding Airport|
+KGT|Kangding|30.142|101.739|0.35|a|AS|CN|ZUKD|4280|3999|1|1|Kangding Airport|
 LLB|Qiannan|25.453|107.962|0.5|a|AS|CN|ZULB|0|2300|1|1|Libo Airport|
 BPL|Bole|44.895|82.3|0.7|a|AS|CN|ZWBL|382|2599|1|0|Bole Alashankou Airport|
 FMI|Kalemie|-5.876|29.25|0.35|h|AF|CD|FZRF|783|1749|1|1|Kalemie Airport|
@@ -3209,7 +3209,7 @@ YHA|Port Hope Simpson|52.528|-56.286|0.25|a|AM|CA|CCP4|106|762|1|0|Port Hope Sim
 BZX|Bazhong|31.738|106.645|0.7|a|AS|CN|ZUBZ|550|2599|1|1|Bazhong Enyang Airport|
 HSC|Shaoguan|24.979|113.421|0.5|a|AS|CN|ZGSG|85|2799|1|0|Shaoguan Danxia Airport|
 JNH|Xiuzhou|30.698|120.663|0.7|a|AS|CN|ZSJX|5|3400|1|0|Jiaxing Nanhu Airport|
-DDR|Xigazê Shigatse Tingri|28.605|86.798|0.35|a|AS|CN|ZUDR|4300|4500|1|1|Shigatse Tingri Airport|
+DDR|Shigatse Tingri|28.605|86.798|0.35|a|AS|CN|ZUDR|4300|4500|1|1|Shigatse Tingri Airport|
 HQL|Tashikuergan|37.661|75.289|0.35|a|AS|CN|ZWTK|3200|3799|1|0|Tashikuergan Hongqilafu Airport|
 LSG|Leshan|29.439|103.749|0.25|a|AS|CN|CN-0249|362|0|0|0|Leshan Airport|
 ZFL|Zhaosu|43.088|81.223|0.5|a|AS|CN|ZWZS|0|2799|1|0|Zhaosu Tianma Airport|
@@ -3317,8 +3317,8 @@ SZK|Skukuza|-24.961|31.589|0.35|h|AF|ZA|FASZ|311|1549|1|1|Skukuza Airport|
 SWX|Shakawe|-18.374|21.833|0.25|h|AF|BW|FBSW|1030|1859|1|1|Shakawe Airport|
 NBN|San Antonio de Palé|-1.409|5.624|0.35|h|AF|GQ|FGAN|25|1882|1|1|Annobón Airport|
 GEM|Mengomeyén|1.676|11.025|0.35|h|AF|GQ|FGMY|660|3000|1|1|President Obiang Nguema International Airport|
-ASI|Cat Hill|-7.97|-14.393|0.35|h|AF|SH|FHAW|85|3053|1|1|RAF Ascension Island|
-HLE|Jamestown|-15.959|-5.646|0.35|h|AF|SH|FHSH|310|1950|1|1|Saint Helena International Airport|
+ASI|Île de l’Ascension|-7.97|-14.393|0.35|h|AF|SH|FHAW|85|3053|1|1|RAF Ascension Island|
+HLE|Sainte-Hélène|-15.959|-5.646|0.35|h|AF|SH|FHSH|310|1950|1|1|Saint Helena International Airport|
 AJN|Ouani|-12.131|44.43|0.35|h|AF|KM|FMCV|19|1349|1|1|Ouani Airport|
 WTA|Tambohorano|-17.476|43.973|0.25|h|AF|MG|FMMU|7|0|0|0|Tambohorano Airport|
 DWB|Soalala|-16.102|45.359|0.25|h|AF|MG|FMNO|43|0|0|0|Soalala Airport|
