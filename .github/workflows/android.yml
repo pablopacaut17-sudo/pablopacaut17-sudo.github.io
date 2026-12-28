@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      matrix: { android: [33, 34, 35, 36] }
+      matrix: { android: [35, 36], gpu: [swangle_indirect, swiftshader_indirect, guest] }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
@@ -54,9 +54,9 @@ jobs:
           profile: pixel_6
           ram-size: 4096M
           cores: 2
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -camera-back none -no-snapshot
           disable-animations: true
           script: bash .github/android/essai.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "essai-${{ matrix.android }}", path: /tmp/essai, retention-days: 14 }
+        with: { name: "essai-${{ matrix.android }}-${{ matrix.gpu }}", path: /tmp/essai, retention-days: 14 }
