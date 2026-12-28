@@ -93,8 +93,7 @@ function etat(){$('etat').textContent=ETATS[sync]()}
 // ================= accueil et création
 const montrer=id=>{for(const x of['accueil','creer','jeu'])$(x).hidden=x!==id;scrollTo(0,0)};
 function accueil(){
-  S=null;montrer('accueil');parties.sort((a,b)=>(b.t||0)-(a.t||0));const h=parties[0]||{teinte:0,teinte2:1,motif:1,nom:'Ta compagnie'};
-  $('heros').innerHTML=avionSVG('A350',h,h.nom);
+  S=null;montrer('accueil');parties.sort((a,b)=>(b.t||0)-(a.t||0));
   $('cies').innerHTML=parties.map((p,i)=>`<div class="cie">${avionSVG('A320',p,p.nom)}<div class="rg"><div><h3>${esc(p.nom)}</h3><p class="s">${nomV(p.hub)} · ${cap(nomMois(p.mois,1))}</p></div><b class="n">${eur(p.caisse)}</b></div><div class="fx" style="margin-top:10px"><button class="${i?'':'go'}" data-a="reprendre" data-v="${p.pid}" style="flex:1;${i?'background:#2b4159':''}">${p.fin?'Voir la fin':'Reprendre'}</button><button data-a="effacer" data-v="${p.pid}" style="background:#2b4159">Supprimer</button></div></div>`).join('');
   const inv=EN_LIGNE&&!joueur;$('neuve').textContent=parties.length?'Créer une autre compagnie':inv?'Jouer sans compte':'Créer ma compagnie';$('neuve').className='grand'+(parties.length||inv?'':' go');vCompte();etat();
 }
