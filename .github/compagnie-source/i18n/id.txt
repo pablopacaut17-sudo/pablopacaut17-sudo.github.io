@@ -1184,3 +1184,28 @@ Mulai dari {0} rute dengan pesawat. Anda punya {1}.
 Acara berhasil
 Acara, sampai {0}
 Satu pesawat lagi belum akan untung di sini saat ini.
+Sebelum membeli
+Maskapai ini menerima pembelian dari toko: tidak masuk peringkat pemain.
+Maskapai ini tidak akan dihitung lagi di peringkat dunia pemain, agar adil bagi yang tidak membeli apa pun.
+Maskapai dikeluarkan dari peringkat dunia pemain.
+Mahkota
+Berlian
+Hias pesawat saya
+Gradasi
+Api
+Bola dunia
+Saya mengerti, lanjutkan
+Maskapai dengan pembelian uang atau pesawat tidak masuk.
+Garis kecepatan
+Corak pesawat
+Malam berbintang
+Burung
+Tidak selama tantangan harian: semua bermain dengan modal yang sama.
+Penumpang diangkut dalam setahun, total terbaik tiap pemain.{0}
+Bulu
+Retro
+Selesai
+Maskapai Anda yang lain tidak berubah.
+Sekali saja, untuk semua maskapai Anda: main hingga 12 bulan sekaligus, dan hias pesawat dengan 6 warna, 6 gambar ekor, dan 6 corak eksklusif. Nyaman dan bergaya, tanpa keuntungan di peringkat.
+Ombak
+Perut berwarna

@@ -1184,3 +1184,28 @@ Vols modifiés :
 Événement réussi
 Événement, jusqu’au {0}
 Un avion de plus ne rapporterait rien ici pour l’instant.
+Avant d’acheter
+Cette compagnie a reçu un achat de la boutique : elle est hors du classement des joueurs.
+Cette compagnie ne comptera plus dans le classement mondial des joueurs, pour rester juste avec ceux qui n’achètent rien.
+Compagnie retirée du classement mondial des joueurs.
+Couronne
+Diamant
+Décorer mes avions
+Dégradé
+Flamme
+Globe
+J’ai compris, continuer
+Les compagnies avec un achat d’argent ou d’avions n’y entrent pas.
+Ligne de vitesse
+Livrée
+Nuit étoilée
+Oiseau
+Pas pendant le défi du jour : tout le monde y joue avec les mêmes moyens.
+Passagers transportés en un an, meilleur total de chaque joueur.{0}
+Plume
+Rétro
+Terminé
+Tes autres compagnies n’ont aucun changement.
+Une seule fois, pour toutes tes compagnies : jouer jusqu’à 12 mois d’un coup, et décorer tes avions avec 6 couleurs, 6 dessins de queue et 6 livrées exclusives. Du confort et du style, aucun avantage au classement.
+Vagues
+Ventre coloré

@@ -1,23 +1,27 @@
 // Avions (dessinés à l'échelle à partir de leurs vraies dimensions) et carte satellite
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const TEINTES=[['Vermillon','#cf3314'],['Pétrole','#0f6a75'],['Framboise','#b3265e'],['Bleu roi','#2350b8'],['Safran','#e39a12'],['Violet','#6a3d9a'],['Vert sapin','#1d6b45'],['Bleu nuit','#17233f'],['Turquoise','#19a5a0'],['Rose','#e87ba4'],['Gris acier','#75838a'],['Blanc','#f4f6f6'],['Or','#c9a227'],['Bordeaux','#6d1026'],['Menthe','#7fd1ae'],['Lavande','#a99be0'],['Cuivre','#b56a3a'],['Noir','#14161a']];
-const MOTIFS=['Uni','Soleil','Bandes','Étoile','Vague','Montagne','Cœur','Damier'];
+const MOTIFS=['Uni','Soleil','Bandes','Étoile','Vague','Montagne','Cœur','Damier','Plume','Couronne','Flamme','Oiseau','Globe','Diamant'];
+// Livrées du fuselage. Les 8 premiers dessins de queue et la livrée classique sont pour tout le monde, le reste est dans le pack Directeur.
+const MOTIFS_LIBRES=8,LIVREES=['Classique','Ligne de vitesse','Ventre coloré','Vagues','Dégradé','Rétro','Nuit étoilée'];
 const motif=(i,c)=>['',`<circle r="8" fill="${c}"/>`,`<path d="M-13 8L9-14M-8 13L14-9" stroke="${c}" stroke-width="5"/>`,`<path d="M0-10L2.6-3.4 9.6-3 4.200 1.400 6 8.200 0 4.400-6 8.200-4.200 1.400-9.600-3-2.600-3.400Z" fill="${c}"/>`,
- `<path d="M-12-3q6-7 12 0t12 0M-12 6q6-7 12 0t12 0" stroke="${c}" stroke-width="3.500" fill="none"/>`,`<path d="M-13 9L-3-8 2 1 5-4 13 9Z" fill="${c}"/>`,`<path d="M0 9C-14-1-8-11 0-4 8-11 14-1 0 9Z" fill="${c}"/>`,`<path d="M-9-9h6v6h-6ZM3-9h6v6H3ZM-3-3h6v6h-6ZM-9 3h6v6h-6ZM3 3h6v6H3Z" fill="${c}"/>`][i]||'';
+ `<path d="M-12-3q6-7 12 0t12 0M-12 6q6-7 12 0t12 0" stroke="${c}" stroke-width="3.500" fill="none"/>`,`<path d="M-13 9L-3-8 2 1 5-4 13 9Z" fill="${c}"/>`,`<path d="M0 9C-14-1-8-11 0-4 8-11 14-1 0 9Z" fill="${c}"/>`,`<path d="M-9-9h6v6h-6ZM3-9h6v6H3ZM-3-3h6v6h-6ZM-9 3h6v6h-6ZM3 3h6v6H3Z" fill="${c}"/>`,
+ `<path d="M9-11C-3-9-10-1-9 9L-11 12M-9 9C2 9 10 0 9-11M-9 9L4-5" stroke="${c}" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,`<path d="M-11 7L-12-6-5 0 0-10 5 0 12-6 11 7Z" fill="${c}"/>`,`<path d="M0-12C2-6 9-3 8 4 7 9 4 11 0 11-5 11-8 8-8 3-8 0-6-3-4-4-4-1-3 1-1 1 1-3-2-7 0-12Z" fill="${c}"/>`,
+ `<path d="M-13-4C-7-9-2-6 0 0 2-6 7-9 13-4 8-5 4-1 0 7-4-1-8-5-13-4Z" fill="${c}"/>`,`<circle r="9" fill="none" stroke="${c}" stroke-width="2.200"/><path d="M-9 0H9M0-9C-6-4-6 4 0 9M0-9C6-4 6 4 0 9" stroke="${c}" stroke-width="1.800" fill="none"/>`,`<path d="M-7-8H7L12-2 0 11-12-2ZM-12-2H12M-4-2L0 11 4-2 0-8Z" fill="none" stroke="${c}" stroke-width="2.200" stroke-linejoin="round"/>`][i]||'';
 // ---------- Avion vu de profil, en mètres : nez à gauche, y vers le haut, axe du fuselage à 0
 const HAUTE=/ATR|Dash|DHC|Twin Otter|146|Avro|An-(1[048]|2[4-8]|38|140|148|158)|F27|F-27|FH-227|Fokker 50|Dornier|Islander|Trislander|C-212|CN-235|L-410|Skyvan|Short 3|Arava|Caravan|SkyCourier|Tecnam|Porter|Otter|Beaver|Kodiak|Airvan|Skytruck|Herald|Ambassador|Y-7|Y-12|MA60|MA600|Nord 262|N 262/,
  ENT=/ATR|Dash|146|Avro|Q400|CRJ|ERJ|BAe|King Air|1900|DC-9|MD-8|MD-9|717|727|One-Eleven|Trident|Tu-1[35]4|Il-62|VC10|F28|Fokker (70|100)|Yak-42|C909|Dornier 328|EMB 120|An-148|An-158|Jetstream 41|Heron/,
  FIXE=/Caravan|SkyCourier|PC-6|Otter|Beaver|Islander|Trislander|Ju 52|Kodiak|Airvan|An-2$|An-28|Skytruck|An-38|Dragon|Skyvan|Short 330|Arava|Tecnam|Y-12/,RACINE=/Comet|Tu-104|Tu-124/;
 let numDessin=0;
 function avionSVG(t,v,nom,titre=1){
-  const A=AVIONS[t],{L,E,H,D}=A,K=A.k,he='hHmn'.includes(K),k=300/L,id='av'+(++numDessin),c=TEINTES[v.teinte]?.[1]||'#cf3314',c2=TEINTES[v.teinte2]?.[1]||c;
+  const A=AVIONS[t],{L,E,H,D}=A,K=A.k,he='hHmn'.includes(K),k=300/L,id='av'+(++numDessin),c=TEINTES[v.teinte]?.[1]||'#cf3314',c2=TEINTES[v.teinte2]?.[1]||c,lv=v.liv|0,nuit=lv===6;
   const X=x=>(6+x*k).toFixed(1),poly=P=>'M'+P.map(p=>X(p[0])+' '+Y(p[1])).join('L')+'Z';
   const haute=HAUTE.test(A.nom),enT=ENT.test(A.nom),racine=RACINE.test(A.nom),bi=/An-2$|Dragon/.test(A.nom),dc10=/DC-10|MD-11/.test(A.nom),tri=dc10||/L-1011/.test(A.nom),bosse=/^Boeing 747/.test(A.nom);
   const hf=Math.max(H-D*(haute?1.12:1.42),D*.62)*(K==='c'?.72:1),de=K==='j'?D*(A.y<1980&&D<4.5?.4:.6):K==='q'||K==='p'?D*.42:tri?D*.5:D*.46,rp=he?Math.min(D*.78,2.15):0;
   const haut=D*.47+hf+(enT?.5:.3)+(bosse?0:0),bas=Math.max(D*.5+(FIXE.test(A.nom)?D*.75:0),he?rp+(haute?0:D*.35):D*.38+(K==='r'||K==='Q'||K==='c'?D*.3:de*1.15))+.4;
   const Y=y=>(4+(haut-y)*k).toFixed(1),W=312,HT=Math.round((haut+bas)*k+8),R=(x,y,w,h,r,f,p='')=>`<rect x="${X(x)}" y="${Y(y)}" width="${(w*k).toFixed(1)}" height="${(h*k).toFixed(1)}" rx="${(r*k).toFixed(1)}" fill="${f}" ${p}/>`;
   const svg=x=>`<svg class="avion" viewBox="0 0 ${W} ${HT}" ${titre?`role="img" aria-label="${A.nom}"`:'aria-hidden="true"'}>${x}</svg>`;
-  const nomT=(x,y,h)=>nom?`<text x="${X(x)}" y="${Y(y)}" font-size="${Math.min(h*k,17).toFixed(1)}" font-weight="700" letter-spacing=".3" fill="${c==='#f4f6f6'?'#17233f':c}" font-family="Josefin Sans,sans-serif">${esc(nom)}</text>`:'';
+  const nomT=(x,y,h)=>nom?`<text x="${X(x)}" y="${Y(y)}" font-size="${Math.min(h*k,17).toFixed(1)}" font-weight="700" letter-spacing=".3" fill="${nuit&&K!=='c'?'#fff':c==='#f4f6f6'?'#17233f':c}" font-family="Josefin Sans,sans-serif">${esc(nom)}</text>`:'';
   if(K==='c'){
     const f=`M${X(0)} ${Y(-.3*D)}C${X(L*.1)} ${Y(.25*D)} ${X(L*.17)} ${Y(.5*D)} ${X(L*.26)} ${Y(.5*D)}H${X(L*.72)}C${X(L*.86)} ${Y(.45*D)} ${X(L*.95)} ${Y(.1*D)} ${X(L)} ${Y(-.05*D)}C${X(L*.93)} ${Y(-.4*D)} ${X(L*.85)} ${Y(-.5*D)} ${X(L*.75)} ${Y(-.5*D)}H${X(L*.2)}C${X(L*.1)} ${Y(-.5*D)} ${X(L*.04)} ${Y(-.42*D)} ${X(0)} ${Y(-.3*D)}Z`;
     return svg(`<clipPath id="${id}"><path d="${f}"/></clipPath><path d="${poly([[L*.68,.4*D],[L*.83,.4*D+hf],[L*.875,.4*D+hf],[L*.93,.1*D]])}" fill="${c}"/><path d="${f}" fill="#fbfcfd"/><g clip-path="url(#${id})"><path d="${poly([[L*.7,-.6*D],[L*.78,.6*D],[L,.6*D],[L,-.6*D]])}" fill="${c}"/><rect x="0" y="${Y(.5*D)}" width="312" height="${D*k}" fill="url(#omb)"/></g>
@@ -54,11 +58,16 @@ function avionSVG(t,v,nom,titre=1){
   if(K==='h')mo=nac(.3);if(K==='H')mo=nac(.3)+nac(.55);
   if(K==='n')mo=nac(.3)+(/Trisl/.test(A.nom)?helice(ba-.2,yf+hf*.6):helice(-.1,-.1*D));if(K==='m')mo=helice(-.15,-.1*D);
   // hublots, portes, poste de pilotage
-  const deb=Ln+D*.12+(L>25?1.4:.3),fin=arr&&!racine?xr-.4:L-Lt*.82,pas=L<16?.8:.53,hub=(y,x0,x1)=>{let s='';for(let x=x0;x<x1;x+=pas)s+=`M${X(x)} ${Y(y+.17)}h${(.23*k).toFixed(1)}v${(.33*k).toFixed(1)}h-${(.23*k).toFixed(1)}Z`;return`<path d="${s}" fill="#1c2b3a"/>`};
+  const deb=Ln+D*.12+(L>25?1.4:.3),fin=arr&&!racine?xr-.4:L-Lt*.82,pas=L<16?.8:.53,hub=(y,x0,x1)=>{let s='';for(let x=x0;x<x1;x+=pas)s+=`M${X(x)} ${Y(y+.17)}h${(.23*k).toFixed(1)}v${(.33*k).toFixed(1)}h-${(.23*k).toFixed(1)}Z`;return`<path d="${s}" fill="${nuit?'#ffe9a8':'#1c2b3a'}"/>`};
   const porte=(x,y)=>L>14?`<rect x="${X(x)}" y="${Y(y+.95)}" width="${(.8*k).toFixed(1)}" height="${(1.8*k).toFixed(1)}" rx="${(.12*k).toFixed(1)}" fill="none" stroke="#7b8894" stroke-width=".6"/>`:'';
   const a380=/A380/.test(A.nom),yh=a380?-.02*D:.07*D,dp=/Deux-Ponts/.test(A.nom),cy=bosse?.36*D:a380?0:0;
   const train=FIXE.test(A.nom)?[Ln*.7,wx+cw*.6].map(x=>`<path d="M${X(x+.15)} ${Y(-.45*D)}L${X(x)} ${Y(-.98*D)}" stroke="#77838e" stroke-width="${(.14*k).toFixed(1)}"/><circle cx="${X(x)}" cy="${Y(-1.02*D)}" r="${(.2*D*k).toFixed(1)}" fill="#1b232b"/>`).join(''):'';
-  return svg(`<clipPath id="${id}"><path d="${f}"/></clipPath>${train}${enT?derive+plan:derive}${av1}<path d="${f}" fill="#fbfcfd"/><g clip-path="url(#${id})">
+  // livrée du fuselage, sous la dérive colorée
+  const bande=(y0,y1,q)=>`<rect x="0" y="${Y(y0*D)}" width="312" height="${((y0-y1)*D*k).toFixed(1)}" fill="${q}"/>`,vague=(y,q)=>{let s=`M0 ${Y(-.7*D)}V${Y(y*D)}`;for(let i=0;i<8;i++)s+=`q10 ${(-.13*D*k).toFixed(1)} 20 0t20 0`;return`<path d="${s}V${Y(-.7*D)}Z" fill="${q}"/>`};
+  const livree=[()=>'',()=>bande(-.06,-.17,c)+bande(-.2,-.235,c2),()=>bande(-.13,-.7,c)+bande(-.1,-.14,c2),()=>vague(-.1,c2)+vague(-.2,c),
+    ()=>`<linearGradient id="${id}d"><stop offset=".25" stop-color="${c}" stop-opacity="0"/><stop offset=".85" stop-color="${c}"/></linearGradient><rect x="0" y="0" width="312" height="${HT}" fill="url(#${id}d)"/>`,
+    ()=>bande(.21,.17,c2)+bande(.15,-.04,c)+bande(-.06,-.1,c2),()=>`<rect x="0" y="0" width="312" height="${HT}" fill="#13203b"/>`+Array.from({length:46},(_,i)=>`<circle cx="${(i*67.3)%300+6}" cy="${(+Y(.5*D)+(i*41.7%100)/100*D*k).toFixed(1)}" r="${[.5,.8,1.1][i%3]}" fill="#fff" opacity="${[.6,.8,1][i%3]}"/>`).join('')+bande(-.3,-.34,c2)][lv]?.()||'';
+  return svg(`<clipPath id="${id}"><path d="${f}"/></clipPath>${train}${enT?derive+plan:derive}${av1}<path d="${f}" fill="#fbfcfd"/><g clip-path="url(#${id})">${livree}
     <path d="${poly([[L-Lt*1.5,-.6*D],[L-Lt*.95,.6*D],[L-Lt*.8,.6*D],[L-Lt*1.32,-.6*D]])}" fill="${c2}"/><path d="${poly([[L-Lt*1.32,-.6*D],[L-Lt*.8,.6*D],[L+1,.6*D],[L+1,-.6*D]])}" fill="${c}"/><rect x="0" y="${Y((bosse?.72:.5)*D)}" width="312" height="${((bosse?1.22:1)*D*k).toFixed(1)}" fill="url(#omb)"/></g>
     ${hub(yh,deb,fin)}${a380?hub(.27*D,deb+1,L-Lt*.95):''}${dp?hub(.32*D,deb,fin):''}${bosse?hub(.46*D,Ln+1.2,L*(xb-.04)):''}
     ${porte(Ln+D*.1,yh)}${porte(fin+.35,yh)}${L>42?porte(L*.32,yh):''}

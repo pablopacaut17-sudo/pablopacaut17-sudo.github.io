@@ -110,7 +110,7 @@ const cote=x=>AVIONS[x.t].l*REGLES.neuf*.9*(1-Math.min(.85,x.age/300));
 const valeur=S=>S.caisse-S.dette+S.avions.filter(x=>x.achat).reduce((s,x)=>s+cote(x),0)+Object.keys(S.x?.fil||{}).reduce((s,k)=>s+venteF(S,k),0);
 const plafond=S=>{const h=S.hist.slice(-3);return Math.round(((S.x?.cr?Math.max(5e6,(S.der?.rec||0)*1.2):0)+5e6+Math.max(0,h.reduce((x,y)=>x+y.net,0)/Math.max(1,h.length))*10)/1e6)*1e6};
 function nouvellePartie(o){
-  return {v:2,nom:o.nom,hub:o.hub,hubs:[o.hub],teinte:o.teinte|0,teinte2:o.teinte2|0,motif:o.motif|0,mode:o.mode||'normal',mois:0,caisse:MODES[o.mode||'normal'].caisse,dette:0,rep:50,fuel:1,
+  return {v:2,nom:o.nom,hub:o.hub,hubs:[o.hub],teinte:o.teinte|0,teinte2:o.teinte2|0,motif:o.motif|0,liv:o.liv|0,mode:o.mode||'normal',mois:0,caisse:MODES[o.mode||'normal'].caisse,dette:0,rep:50,fuel:1,
     fx:[],conc:{},info:null,choix:null,contrat:null,lignes:[],avions:[],hist:[],der:null,obj:[],amel:[],service:'std',revauto:true,journal:[],n:1,fin:false,x:X0()};
 }
 const nouvelAvion=(S,t,mode)=>({id:S.n++,t,l:null,cab:'S',age:mode==='occ'?96:0,u:0,achat:mode!=='loc',neuf:true,paye:AVIONS[t].l*({loc:B.depot(S),occ:REGLES.occasion,neuf:REGLES.neuf})[mode]});

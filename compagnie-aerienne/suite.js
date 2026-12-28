@@ -1,6 +1,6 @@
 // La vie d'une grande compagnie : missions, objectif annuel, crises, filiales, alliances, talents, album et défis.
 // Tout est rangé dans S.x. Les anciennes parties reçoivent un S.x neuf la première fois.
-const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0,dir:[],sou:[],ev:null});
+const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0,dir:[],sou:[],ev:null,ach:0});
 const ext=S=>{if(!S.x)S.x=X0();return S.x};
 const nomP=(()=>{const D=new Intl.DisplayNames([LOC],{type:'region'}),M={};return c=>M[c]??=(()=>{try{return D.of(c)}catch{return c}})()})();
 

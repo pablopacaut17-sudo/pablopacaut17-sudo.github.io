@@ -1184,3 +1184,28 @@ A partir de {0} rotas com avião. Você tem {1}.
 Evento concluído
 Evento, até {0}
 Mais um avião não renderia nada aqui por enquanto.
+Antes de comprar
+Esta companhia recebeu uma compra da loja: está fora do ranking de jogadores.
+Esta companhia não contará mais no ranking mundial de jogadores, para ser justo com quem não compra nada.
+Companhia retirada do ranking mundial de jogadores.
+Coroa
+Diamante
+Decorar meus aviões
+Degradê
+Chama
+Globo
+Entendi, continuar
+Companhias com compra de dinheiro ou aviões não entram.
+Linha de velocidade
+Pintura
+Noite estrelada
+Pássaro
+Não durante o desafio do dia: todos jogam com os mesmos meios.
+Passageiros transportados em um ano, melhor total de cada jogador.{0}
+Pena
+Retrô
+Pronto
+Suas outras companhias não mudam.
+Uma única vez, para todas as suas companhias: jogar até 12 meses de uma vez e decorar seus aviões com 6 cores, 6 desenhos de cauda e 6 pinturas exclusivas. Conforto e estilo, nenhuma vantagem no ranking.
+Ondas
+Barriga colorida

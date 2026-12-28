@@ -64,4 +64,4 @@ fs.rmSync(D,{recursive:true,force:true});fs.cpSync(J,D,{recursive:true});for(con
 fs.mkdirSync(D+'langues');for(const l of['en','zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','mr','vi']){if(!fs.existsSync(I+l+'.txt')){console.log('pas de',l);continue}
  const L=fs.readFileSync(I+l+'.txt','utf8').replace(/\n$/,'').split('\n');if(L.length!==cles.length)console.log('!!',l,L.length,'au lieu de',cles.length);
  L.forEach((t,i)=>{const f=s=>(s.match(/\{\d\}/g)||[]).sort().join(),b=s=>(s.match(/<[^>]+>/g)||[]).sort().join();if(cles[i]!==undefined&&(f(t)!==f(cles[i])||b(t)!==b(cles[i])||!t.trim()))console.log('?',l,i,cles[i],'=>',t)});
- fs.writeFileSync(D+'langues/'+l+'.js','TXT='+JSON.stringify(L.map(t=>t.replace(/ (?=[€%](?![\w]))/g,'\u00a0')))+';')}
+ fs.writeFileSync(D+'langues/'+l+'.js','TXT='+JSON.stringify(L.map(t=>t.replace(/ (?=[€%:?!](?![\w]))/g,'\u00a0')))+';')}

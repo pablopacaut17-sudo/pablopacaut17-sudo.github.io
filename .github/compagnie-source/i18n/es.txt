@@ -1184,3 +1184,28 @@ A partir de {0} rutas con avión. Tienes {1}.
 Evento logrado
 Evento, hasta el {0}
 Un avión más no rendiría nada aquí por ahora.
+Antes de comprar
+Esta compañía ha recibido una compra de la tienda: está fuera de la clasificación de jugadores.
+Esta compañía ya no contará en la clasificación mundial de jugadores, para ser justos con quienes no compran nada.
+Compañía retirada de la clasificación mundial de jugadores.
+Corona
+Diamante
+Decorar mis aviones
+Degradado
+Llama
+Globo terráqueo
+Entendido, continuar
+Las compañías con una compra de dinero o aviones no entran.
+Línea de velocidad
+Librea
+Noche estrellada
+Pájaro
+No durante el desafío del día: todos juegan con los mismos medios.
+Pasajeros transportados en un año, mejor total de cada jugador.{0}
+Pluma
+Retro
+Listo
+Tus otras compañías no cambian.
+Una sola vez, para todas tus compañías: jugar hasta 12 meses de golpe y decorar tus aviones con 6 colores, 6 dibujos de cola y 6 libreas exclusivas. Comodidad y estilo, ninguna ventaja en la clasificación.
+Olas
+Panza de color

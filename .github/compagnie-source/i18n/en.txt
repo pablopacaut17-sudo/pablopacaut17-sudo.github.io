@@ -1184,3 +1184,28 @@ From {0} routes with an aircraft. You have {1}.
 Event completed
 Event, until {0}
 One more aircraft would earn nothing here for now.
+Before you buy
+This airline has received a shop purchase: it is out of the player rankings.
+This airline will no longer count in the players' world ranking, to stay fair to those who buy nothing.
+Airline removed from the players' world ranking.
+Crown
+Diamond
+Decorate my aircraft
+Gradient
+Flame
+Globe
+I understand, continue
+Airlines with a purchase of money or aircraft are not included.
+Speed line
+Livery
+Starry night
+Bird
+Not during the daily challenge: everyone plays it with the same means.
+Passengers carried in a year, each player's best total.{0}
+Feather
+Retro
+Done
+Your other airlines are not affected.
+One time only, for all your airlines: play up to 12 months at once, and decorate your aircraft with 6 colours, 6 tail designs and 6 exclusive liveries. Comfort and style, no advantage in the rankings.
+Waves
+Coloured belly

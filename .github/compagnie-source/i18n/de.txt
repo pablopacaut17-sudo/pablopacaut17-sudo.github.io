@@ -1184,3 +1184,28 @@ Ab {0} Strecken mit Flugzeug. Du hast {1}.
 Event geschafft
 Event, bis {0}
 Ein weiteres Flugzeug brächte hier derzeit nichts ein.
+Vor dem Kauf
+Diese Airline hat einen Kauf aus dem Shop erhalten: Sie ist nicht in der Spielerrangliste.
+Diese Airline zählt dann nicht mehr in der Weltrangliste der Spieler, damit es fair bleibt für alle, die nichts kaufen.
+Airline aus der Weltrangliste der Spieler genommen.
+Krone
+Diamant
+Meine Flugzeuge verzieren
+Farbverlauf
+Flamme
+Globus
+Verstanden, weiter
+Airlines mit einem Kauf von Geld oder Flugzeugen zählen nicht mit.
+Tempolinie
+Lackierung
+Sternennacht
+Vogel
+Nicht während der Tagesaufgabe: Alle spielen sie mit denselben Mitteln.
+Beförderte Passagiere in einem Jahr, bestes Ergebnis jedes Spielers.{0}
+Feder
+Retro
+Fertig
+Deine anderen Airlines ändern sich nicht.
+Einmalig, für alle deine Airlines: bis zu 12 Monate auf einmal spielen und deine Flugzeuge mit 6 Farben, 6 Heckmotiven und 6 exklusiven Lackierungen verzieren. Komfort und Stil, kein Vorteil in der Rangliste.
+Wellen
+Farbiger Bauch

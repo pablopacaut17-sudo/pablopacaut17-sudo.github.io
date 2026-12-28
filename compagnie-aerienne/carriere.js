@@ -75,7 +75,7 @@ const DIRS={
   pub:{nom:TR(1152),txt:TR(1171)},
   flotte:{nom:TR(1150),txt:TR(1169)}
 };
-const MINDIR=8,dirA=(S,k)=>!!S.x?.dir?.includes(k),salaire=S=>Math.max(4e4,Math.round((S.der?.rec||0)*.008/1e4)*1e4),salaires=S=>(S.x?.dir?.length||0)*salaire(S);
+const MINDIR=8,dirA=(S,k)=>!!S.x?.dir?.includes(k),salaire=S=>Math.max(8e4,Math.round((S.der?.rec||0)*.016/1e4)*1e4),salaires=S=>(S.x?.dir?.length||0)*salaire(S);
 function direction(S){ // renvoie [prix ajustés, vols modifiés, lignes relancées, avions placés]
   const N=[0,0,0,0],L=actives(S).filter(l=>!l.moi);
   if(dirA(S,'flotte'))for(const x of S.avions.filter(y=>!y.l).slice(0,4)){const P=S.lignes.filter(l=>!l.moi&&peut(x.t,l.o,l.c));if(!P.length)continue;const G=apports(S,x,P),i=G.indexOf(Math.max(...G));if(G[i]>(x.achat?0:-AVIONS[x.t].l)){x.l=P[i].k;N[3]++}}

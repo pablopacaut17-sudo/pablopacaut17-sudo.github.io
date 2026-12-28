@@ -1184,3 +1184,28 @@ Từ {0} đường bay có máy bay. Bạn có {1}.
 Hoàn thành sự kiện
 Sự kiện, đến {0}
 Lúc này thêm một máy bay ở đây sẽ không có lãi.
+Trước khi mua
+Hãng này đã nhận một món mua từ cửa hàng: hãng nằm ngoài bảng xếp hạng người chơi.
+Hãng này sẽ không còn tính trong bảng xếp hạng thế giới của người chơi, để công bằng với những ai không mua gì.
+Hãng được rút khỏi bảng xếp hạng thế giới của người chơi.
+Vương miện
+Kim cương
+Trang trí máy bay
+Chuyển màu
+Ngọn lửa
+Quả địa cầu
+Tôi đã hiểu, tiếp tục
+Các hãng có mua tiền hoặc máy bay không được tính.
+Vệt tốc độ
+Màu sơn
+Đêm đầy sao
+Chim
+Không được trong thử thách hằng ngày: mọi người chơi với điều kiện như nhau.
+Số khách chở trong một năm, tổng cao nhất của mỗi người chơi.{0}
+Lông vũ
+Cổ điển
+Xong
+Các hãng khác của bạn không thay đổi.
+Chỉ một lần, cho mọi hãng của bạn: chơi tới 12 tháng một lúc, và trang trí máy bay với 6 màu, 6 hình đuôi và 6 kiểu sơn độc quyền. Tiện lợi và phong cách, không có lợi thế xếp hạng.
+Sóng
+Bụng màu
