@@ -21,15 +21,16 @@ function valider(p){
     if(typeof p.nom!=='string'||p.nom.length>18||!a(VILLES,p.hub)||(p.v!==1&&p.v!==2))return null;
     p=migrer(p);const {nom,info,journal,der,...r}=p;
     if(!sain(r)||!num(p,'mois','caisse','dette','rep','fuel','n','teinte','teinte2','motif')||!a(MODES,p.mode)||!a(SERVICES,p.service))return null;
-    if(!p.hubs.every(h=>a(VILLES,h))||!p.amel.every(x=>a(AMELIOS,x))||p.riv.length!==5||!Array.isArray(p.obj)||!p.fx.every(e=>num(e,'m','n')))return null;
+    if(!p.hubs.every(h=>a(VILLES,h))||!p.amel.every(x=>a(AMELIOS,x))||!Array.isArray(p.obj)||!p.fx.every(e=>num(e,'m','n')))return null;
     if(!p.lignes.every(l=>a(VILLES,l.o)&&a(VILLES,l.c)&&l.k===cle(l.o,l.c)&&num(l,'prix','age','f','pub','tot')))return null;
     if(!p.avions.every(x=>a(AVIONS,x.t)&&a(CABINES,x.cab)&&num(x,'id','age','u','paye')&&(x.l===null||p.lignes.some(l=>l.k===x.l))))return null;
     if(!p.hist.every(h=>num(h,'m','net','rec','pax','caisse')))return null;
-    if(!Object.values(p.conc).every(c=>RIVALES[c.r]&&num(c,'p','n')))return null;
+    // anciennes parties : on retire les concurrentes inventées des premières versions
+    delete p.riv;for(const k in p.conc)if(!COMPAGNIES[p.conc[k].r]||!num(p.conc[k],'p','n'))delete p.conc[k];
     if(p.choix&&(p.choix.id==='contrat'?!a(VILLES,p.choix.c):!a(DECISIONS,p.choix.id)))return null;
     if(p.contrat&&!a(VILLES,p.contrat.c))return null;
     p.info=info&&typeof info.t==='string'?{t:info.t,d:String(info.d),bon:info.bon?1:0}:null;
-    if(!Array.isArray(p.journal))p.journal=[];p.journal=p.journal.filter(j=>typeof j.m==='number'&&typeof j.t==='string');
+    if(!Array.isArray(p.journal))p.journal=[];const faux=/Volmira|Zéphalia|Kestrane|Orbelys|Tramontel/;p.journal=p.journal.filter(j=>typeof j.m==='number'&&typeof j.t==='string'&&!faux.test(j.t));if(p.info&&faux.test(p.info.t))p.info=null;
     if(der){const {msg,...d}=der;p.der=sain(d)&&Array.isArray(d.lignes)?{...d,msg:[]}:null}
     if(!p.pid)p.pid=nouvelId();return p;
   }catch{return null}

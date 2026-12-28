@@ -298,9 +298,9 @@ Xian MA600|58|1600|430|2010|h|||24.7|29.2|8.9|2.9|1200
 Hindustan HAL-748|48|1700|450|1966|h|||20.4|30|7.6|2.7|1000`.split('\n').forEach(x=>{
   const [nom,s0,r0,v0,y0,k,n,id,lo,en,ha,di,pi]=x.split('|'),s=+s0,r=+r0,y=+y0,he='hHmn'.includes(k),vieux=Math.max(0,2012-y),mult='tqQpH'.includes(k);
   const t=id||nom.normalize('NFD').replace(/[^A-Za-z0-9]/g,'').slice(-22);
-  const f=(s*(he?.0125:.0112)+.1)*(r>9000?1.17:1)*(1+Math.min(.75,vieux*.017))*(mult?1.1:1)*(k==='c'?6:1);
-  const h=(90+s*(he?7.4:12))*(s>300?.95:1)*(1+Math.min(.5,vieux*.009))*(mult?1.08:1)*(k==='c'?2.4:1);
-  const l=(s*(1850+r*.075)+6e3)*Math.max(.28,1-Math.max(0,2016-y)*.02)*(k==='c'?6:1);
+  const f=(s*(he?.0118:.0112)+(he?.22:.12))*(r>9000?1.17:1)*(1+Math.min(.75,vieux*.017))*(mult?1.1:1)*(k==='c'?6:1);
+  const h=(he?430+s*4.8:320+s*11)*(s>300?.95:1)*(1+Math.min(.8,vieux*.012))*(mult?1.08:1)*(k==='c'?2.4:1);
+  const l=(s*(1850+r*.075)+3e4)*Math.max(.28,1-Math.max(0,2016-y)*.02)*(k==='c'?6:1);
   if(AVIONS[t])throw Error('doublon '+t);
   AVIONS[t]={nom,fam:y<1980?'Historique':he?'À hélices':s<=135&&r<5500?'Régional':r<9000?'Moyen-courrier':s>345?'Très gros porteur':'Long-courrier',mar:marque(nom),s,r,v:+v0*(he?.93:.985),vr:+v0,y,k,neuf:n==='N',
     L:+lo,E:+en,H:+ha,D:+di,p:+pi,

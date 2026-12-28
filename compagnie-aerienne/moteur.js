@@ -29,9 +29,8 @@ const AMELIOS={
   corr:{nom:'Billets en correspondance',prix:16e6,txt:'L’effet de réseau de tes hubs est doublé.'},
   bio:{nom:'Carburant durable',prix:20e6,txt:'La réputation visée monte de 6 points, 3 % de clients en plus.'}
 };
-const RANGS=[['Compagnie locale',0],['Compagnie régionale',2e4],['Compagnie nationale',8e4],['Compagnie internationale',2e5],['Compagnie continentale',5e5],['Géant mondial',1e6]];
-const RIVALES=[['Volmira',9e5],['Zéphalia',52e4],['Aéro Kestrane',28e4],['Orbelys',12e4],['Tramontel',4e4]]; // inventées
-const REGLES={decouvert:-3e6,ouverture:150e3,occasion:36,neuf:60,revente:.75,depot:3,heures:390,revision:1.5,taux:.007,hub:12e6};
+const RANGS=[['Compagnie locale',0],['Compagnie régionale',2e4],['Compagnie nationale',8e4],['Compagnie internationale',2e5],['Compagnie continentale',5e5],['Compagnie mondiale',1e6],['Géant mondial',5e6]];
+const REGLES={decouvert:-3e6,ouverture:150e3,occasion:85,neuf:130,revente:.75,depot:3,heures:390,revision:1.5,taux:.007,hub:12e6};
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const SAISON={base:[.82,.84,.95,1,1.02,1.1,1.25,1.25,1.02,.98,.85,1.02],h:[1.25,1.2,1.1,1,.88,.82,.92,.92,.86,1,1.15,1.28]};
 
@@ -59,11 +58,12 @@ const rang=S=>{const p=Math.max(0,...S.hist.map(h=>h.pax));let r=0;RANGS.forEach
 const reseau=(S,o)=>Math.min(.3,Math.max(0,S.lignes.filter(l=>l.o===o&&avionsDe(S,l.k).length).length-1)*.015)*(a(S,'corr')?2:1);
 function potentiel(S,o,c){               // clients intéressés au prix du marché ce mois-ci
   const d=dist(o,c), f=d<350?.5:d<2500?1:Math.max(.3,1-(d-2500)/10000);
-  return 290*MODES[S.mode].dem*hubInfo(o).dem*VILLES[c][3]*f*saison(c,S.mois)*effet(S,'dem',c)*effet(S,'reg',VILLES[c][5])*effet(S,'tous')
+  return 290*MODES[S.mode].dem*hubInfo(o).dem*VILLES[c][3]*f*saison(c,S.mois)*effet(S,'dem',c)*(evenements(S.mois)[c]?.x||1)*effet(S,'reg',VILLES[c][5])*effet(S,'tous')
     *(1+reseau(S,o))*(a(S,'appli')?1.04:1)*(a(S,'fidel')?1.06:1)*(a(S,'bio')?1.03:1);
 }
 const appetit=r=>2/(1+Math.exp(2.3*(r-1)));
-const partConc=(S,l,r)=>{const c=S.conc[l.k];return c?1-.45/(1+Math.exp(6*(c.p-r))):1};
+// Part de marché laissée par les vraies compagnies de la ligne, puis par celle qui renforce ses vols
+const partConc=(S,l,r)=>{const c=S.conc[l.k],n=Math.min(4,presentes(l.o,l.c).length);return(1-n*.075/(1+Math.exp(6*(1-r)))*1.6)*(c?1-.4/(1+Math.exp(6*(c.p-r))):1)};
 function calculLigne(S,l,alea=1){
   const d=dist(l.o,l.c),av=avionsDe(S,l.k),H=hubInfo(l.o),sv=SERVICES[S.service];
   let places=0,carb=0,vol=0,aero=0,loyer=0,rot=0,gene=0,qual=0,sup=0,fret=0;
@@ -87,7 +87,7 @@ function prixConseil(S,l){
   for(let r=.5;r<=2;r+=.02){l.prix=Math.round(ref*r);const n=calculLigne(S,l).net;if(n>m){m=n;b=l.prix}}
   l.prix=v;return b;
 }
-const siege=S=>{const n=S.avions.length;return Math.round((150e3+60e3*n+11e3*n*n)*hubInfo(S.hub).siege+(S.hubs.length-1)*300e3)};
+const siege=S=>{const n=S.avions.length;return Math.round((150e3+60e3*n+11e3*n*Math.min(n,55))*hubInfo(S.hub).siege+(S.hubs.length-1)*300e3)};
 const LIGNES_COUTS=['carb','vol','aero','serv','loyer'];
 function calculMois(S,alea=()=>1){
   const L=S.lignes.map(l=>calculLigne(S,l,alea())),som=k=>L.reduce((x,l)=>x+l[k],0);
@@ -97,12 +97,12 @@ function calculMois(S,alea=()=>1){
   r.revis=S.revauto?S.avions.filter(x=>x.u>=30).reduce((x,y)=>x+AVIONS[y.t].l*REGLES.revision,0):0;
   r.net=Math.round(r.rec+r.fret-r.carb-r.vol-r.aero-r.serv-r.loyer-r.siege-r.inter-r.revis);return r;
 }
-const cote=x=>AVIONS[x.t].l*REGLES.occasion*REGLES.revente*(1.35-Math.min(.85,x.age/280));
+const cote=x=>AVIONS[x.t].l*REGLES.neuf*.9*(1-Math.min(.85,x.age/300));
 const valeur=S=>S.caisse-S.dette+S.avions.filter(x=>x.achat).reduce((s,x)=>s+cote(x),0);
 const plafond=S=>{const h=S.hist.slice(-3);return Math.round((5e6+Math.max(0,h.reduce((x,y)=>x+y.net,0)/Math.max(1,h.length))*10)/1e6)*1e6};
 function nouvellePartie(o){
   return {v:2,nom:o.nom,hub:o.hub,hubs:[o.hub],teinte:o.teinte|0,teinte2:o.teinte2|0,motif:o.motif|0,mode:o.mode||'normal',mois:0,caisse:MODES[o.mode||'normal'].caisse,dette:0,rep:50,fuel:1,
-    fx:[],conc:{},info:null,choix:null,contrat:null,lignes:[],avions:[],hist:[],der:null,obj:[],amel:[],service:'std',revauto:true,riv:RIVALES.map(r=>r[1]),journal:[],n:1,fin:false};
+    fx:[],conc:{},info:null,choix:null,contrat:null,lignes:[],avions:[],hist:[],der:null,obj:[],amel:[],service:'std',revauto:true,journal:[],n:1,fin:false};
 }
 const nouvelAvion=(S,t,mode)=>({id:S.n++,t,l:null,cab:'S',age:mode==='occ'?96:0,u:0,achat:mode!=='loc',neuf:true,paye:AVIONS[t].l*({loc:REGLES.depot,occ:REGLES.occasion,neuf:REGLES.neuf})[mode]});
 const nouvelleLigne=(o,c)=>({k:cle(o,c),o,c,prix:prixRef(dist(o,c)),age:0,f:1,pub:0,tot:0});
@@ -127,14 +127,16 @@ const OBJECTIFS=[
   ['l15','Exploiter 15 lignes',S=>actives(S).length>=15,2e6],
   ['p200','200 000 passagers en un mois',S=>S.hist.some(h=>h.pax>=2e5),2e6],
   ['c100','Avoir 100 M€ en caisse',S=>S.caisse>=100e6,3e6],
-  ['top3','Entrer dans le top 3 des compagnies',S=>place(S)<=3,3e6],
+  ['cl100','Entrer dans les 100 premières compagnies du monde',S=>place(S)<=100,5e6],
   ['reg5','Desservir les 5 régions du monde',S=>new Set(actives(S).map(l=>VILLES[l.c][5])).size>=5,3e6],
   ['tour','Une ligne de plus de 12 000 km',S=>net(S).some(x=>x.places&&x.d>12000),2e6],
   ['am12','Acheter toutes les améliorations',S=>S.amel.length>=12,5e6],
-  ['top1','Devenir la première compagnie',S=>place(S)===1,8e6],
+  ['cl50','Entrer dans les 50 premières du monde',S=>place(S)<=50,20e6],
+  ['cl10','Entrer dans les 10 premières du monde',S=>place(S)<=10,80e6],
+  ['cl1','Devenir la première compagnie du monde',S=>place(S)===1,200e6],
   ['p1m','Un million de passagers en un mois',S=>S.hist.some(h=>h.pax>=1e6),15e6]
 ];
-const paxDer=S=>S.hist.at(-1)?.pax||0, place=S=>S.riv.filter(p=>p>=paxDer(S)).length+1;
+const paxDer=S=>S.hist.at(-1)?.pax||0, parAn=S=>S.hist.slice(-12).reduce((x,h)=>x+h.pax,0), place=S=>CLASSEMENT.filter(c=>c.m*1e6>=parAn(S)).length+1;
 
 // Actualités : [condition, effet qui renvoie [titre, texte, bonne nouvelle ?]]
 const hiver=S=>[11,0,1].includes(S.mois%12), ete=S=>[5,6,7].includes(S.mois%12);
@@ -146,10 +148,6 @@ const ACTUS=[
   [()=>1,S=>{S.fx.push({k:'rot',m:.9,n:1});return['Brouillard tenace sur ton hub','10 % des vols sont annulés ce mois-ci.',0]}],
   [()=>1,S=>{S.rep=Math.min(100,S.rep+8);return['Beau reportage sur ta compagnie','Ta réputation gagne 8 points.',1]}],
   [()=>1,S=>{S.rep=Math.max(0,S.rep-6);return['Panne informatique','Des heures d’attente à l’enregistrement : 6 points de réputation en moins.',0]}],
-  [()=>1,(S,t)=>{const c=t(proches(S));S.fx.push({k:'dem',c,m:1.5,n:2});return['Grand festival : '+nomV(c),'50 % de clients en plus pendant 2 mois sur cette destination.',1]}],
-  [()=>1,(S,t)=>{const c=t(proches(S));S.fx.push({k:'dem',c,m:1.6,n:1});return['Tournoi international : '+nomV(c),'60 % de clients en plus ce mois-ci sur cette destination.',1]}],
-  [()=>1,(S,t)=>{const c=t(proches(S));S.fx.push({k:'dem',c,m:1.25,n:4});return[nomV(c)+' à la mode','Tout le monde veut y aller : 25 % de clients en plus pendant 4 mois.',1]}],
-  [S=>actives(S).length>2,(S,t)=>{const c=t(actives(S)).c;S.fx.push({k:'dem',c,m:.7,n:2});return['Travaux de piste : '+nomV(c),'30 % de clients en moins pendant 2 mois.',0]}],
   [()=>1,(S,t)=>{const r=t(Object.keys(REGIONS));S.fx.push({k:'reg',c:r,m:1.2,n:3});return['Envie d’ailleurs : '+REGIONS[r],'20 % de clients en plus vers cette région pendant 3 mois.',1]}],
   [()=>1,(S,t)=>{const r=t(Object.keys(REGIONS));S.fx.push({k:'reg',c:r,m:.82,n:2});return['Tourisme en baisse : '+REGIONS[r],'18 % de clients en moins vers cette région pendant 2 mois.',0]}],
   [()=>1,S=>{S.fx.push({k:'taxe',m:1.2,n:4});return['Les taxes d’aéroport augmentent','+20 % pendant 4 mois. Les lignes courtes souffrent le plus.',0]}],
@@ -158,7 +156,6 @@ const ACTUS=[
   [()=>1,S=>{S.fx.push({k:'tous',m:.9,n:2});return['Budget vacances en berne','10 % de clients en moins partout pendant 2 mois.',0]}],
   [()=>1,S=>{S.fx.push({k:'tous',m:1.1,n:1});return['Un mois plein de ponts','10 % de clients en plus partout ce mois-ci.',1]}]
 ];
-const proches=S=>{const L=Object.keys(VILLES).filter(c=>!S.hubs.includes(c)&&VILLES[c][3]>4&&dist(S.hub,c)<7000);const x=S.lignes.map(l=>l.c).filter(c=>L.includes(c));return x.length&&S.mois%2?x:L};
 // Décisions : titre, texte, options [bouton, conséquence affichée, effet]. m = montant proportionnel à la taille.
 const rep=(S,n)=>S.rep=Math.max(0,Math.min(100,S.rep+n));
 const DECISIONS={
@@ -185,12 +182,14 @@ function tirerMois(S,rnd){
   const tir=L=>L[Math.floor(rnd()*L.length)];S.info=null;
   if(S.mois<2)return;
   if(rnd()<.5){const [t,d,bon]=tir(ACTUS.filter(x=>x[0](S)))[1](S,tir);S.info={t,d,bon};noter(S,t+'. '+d)}
-  // concurrents
-  for(const k in S.conc){const c=S.conc[k];if(--c.n<1||!ligne(S,k)){if(ligne(S,k))noter(S,RIVALES[c.r][0]+' quitte '+nomL(ligne(S,k))+'.');delete S.conc[k]}}
+  const fete=Object.entries(evenements(S.mois)).filter(([c])=>S.lignes.some(l=>l.c===c)||(!S.info&&dist(S.hub,c)<7000)).sort((x,y)=>S.lignes.some(l=>l.c===y[0])-S.lignes.some(l=>l.c===x[0])||y[1].x-x[1].x)[0];
+  if(fete&&(!S.info||S.lignes.some(l=>l.c===fete[0])&&rnd()<.6)){const [c,e]=fete;S.info={t:e.nom,d:Math.round((e.x-1)*100)+' % de clients en plus vers '+nomV(c)+' ce mois-ci.',bon:1}}
+  // de vraies compagnies présentes sur la ligne, ou aux deux bouts, renforcent leurs vols
+  for(const k in S.conc){const c=S.conc[k];if(--c.n<1||!ligne(S,k))delete S.conc[k]}
   if(S.mois>4&&rnd()<.35){
-    const L=net(S).filter(x=>x.net>4e5&&!S.conc[x.k]&&ligne(S,x.k)?.age>3);
-    if(L.length&&Object.keys(S.conc).length<S.lignes.length/3+1){const x=tir(L),r=Math.floor(rnd()*5);S.conc[x.k]={r,p:.85+rnd()*.3,n:6+Math.floor(rnd()*9)};
-      const t=RIVALES[r][0]+' attaque '+nomL(ligne(S,x.k));noter(S,t+'.');if(!S.info)S.info={t,d:'Un prix plus bas que le sien limite la casse.',bon:0}}
+    const L=net(S).filter(x=>x.net>4e5&&!S.conc[x.k]&&ligne(S,x.k)?.age>3).map(x=>ligne(S,x.k)).filter(l=>presentes(l.o,l.c).length);
+    if(L.length&&Object.keys(S.conc).length<S.lignes.length/3+1){const l=tir(L),r=tir(presentes(l.o,l.c));S.conc[l.k]={r,p:.85+rnd()*.3,n:6+Math.floor(rnd()*9)};
+      const t=COMPAGNIES[r][0]+' renforce ses vols '+nomL(l);noter(S,t+'.');if(!S.info)S.info={t,d:'Un prix plus bas que le sien limite la casse.',bon:0}}
   }
   // décision ou contrat
   if(rnd()<.32){
@@ -213,7 +212,6 @@ function jouerMois(S,rnd=Math.random){
   if(S.contrat){const c=S.contrat;c.fait+=S.lignes.reduce((x,l,i)=>x+(l.c===c.c?r.lignes[i].pax:0),0);c.n--;
     if(c.fait>=c.but){S.caisse+=c.prime;S.ctok=true;r.msg.push(['Contrat réussi','Vers '+nomV(c.c)+'.',c.prime]);S.contrat=null}
     else if(c.n<1){rep(S,-6);r.msg.push(['Contrat manqué','6 points de réputation en moins.',0]);S.contrat=null}}
-  S.riv=S.riv.map(p=>Math.round(p*(.993+rnd()*.025)));
   for(const o of OBJECTIFS)if(!S.obj.includes(o[0])&&o[2](S)){S.obj.push(o[0]);S.caisse+=o[3];r.msg.push(['Objectif atteint',o[1]+'.',o[3]])}
   const ap=rang(S);if(ap>avant){r.msg.push(['Promotion',RANGS[ap][0]+' ! Tu peux avoir '+(ap+1)+' hubs.',0])}
   r.msg.forEach(x=>noter(S,x[0]+' : '+x[1]));
@@ -234,10 +232,10 @@ function conseils(S){
   return C;
 }
 const memA={},aisance=o=>memA[o]??=hubInfo(o).dem*Object.keys(VILLES).reduce((x,c)=>{const d=dist(o,c);return x+(c!==o&&d<7000?VILLES[c][3]*(d<350?.4:d<4500?1:.6):0)},0)/hubInfo(o).taxe;
-// Les avions qui rapporteraient le plus sur une ligne, parmi ceux que la caisse permet de louer
+// Les avions (hors modèles historiques) qui rapporteraient le plus sur une ligne, parmi ceux que la caisse permet de louer
 function meilleurs(S,l,n=5){
   const d=dist(l.o,l.c),ref=prixRef(d),T=Object.create(S),L=[],deja=avionsDe(S,l.k).length?calculLigne(S,l).net:0;
-  for(const t in AVIONS){const A=AVIONS[t];if(A.l*REGLES.depot>S.caisse||!peut(t,l.o,l.c))continue;
+  for(const t in AVIONS){const A=AVIONS[t];if(A.y<1980||A.l*REGLES.depot>S.caisse||!peut(t,l.o,l.c))continue;
     T.avions=[...avionsDe(S,l.k),{t,l:l.k,cab:'S',age:0,u:0}];let b=-1e12;
     for(const r of deja?[l.prix/ref]:[.9,1.05,1.2,1.4,1.7])b=Math.max(b,calculLigne(T,{...l,age:3,prix:Math.round(ref*r)}).net);
     L.push({t,net:b-deja})}
