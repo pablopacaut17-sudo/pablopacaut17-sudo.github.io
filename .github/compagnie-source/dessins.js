@@ -80,7 +80,7 @@ function arc(a,b){
 const GLYPHE=new Path2D('M0-9C1-9 1.300-7 1.300-5V-2.200L9 2.600V4.400L1.300 2.200V6L3.600 7.800V9L0 8-3.600 9V7.800L-1.300 6V2.200L-9 4.400V2.600L-1.300-2.200V-5C-1.300-7-1-9 0-9Z');
 function Carte(boite,donnees,toucher){
   boite.innerHTML=`<svg role="group" aria-label="Carte du monde"><image href="terre.jpg" x="-180" y="-112.5" width="360" height="225" preserveAspectRatio="none"/><g></g><path d="${FRONTIERES}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8" vector-effect="non-scaling-stroke"/><g></g></svg><canvas aria-hidden="true"></canvas><div class="zoom"><button type="button" data-z=".6" aria-label="Zoomer">+</button><button type="button" data-z="1.667" aria-label="Dézoomer">−</button></div>`;
-  const el=boite.firstChild,tu=el.children[1],g=el.lastChild,cv=boite.querySelector('canvas'),ctx=cv.getContext('2d');let cx=8,cy=-55,w=40,att=0,mem={},vols=[],vit=1,mt=0;
+  const el=boite.firstChild,tu=el.children[1],g=el.lastChild,cv=boite.querySelector('canvas'),ctx=cv.getContext('2d');let cx=8,cy=-55,w=40,att=0,mem={},vols=[],vit=1,mt=0,der0={teinte:0};
   const taille=()=>[el.clientWidth||360,el.clientHeight||300], ech=()=>w/taille()[0], seuil=()=>w>150?6:w>90?5:w>55?4:w>32?3:w>18?2:w>9?1:w>5?.5:0;
   const vis=(c,D)=>VILLES[c][3]>=seuil()||D.hubs.includes(c)||D.lignes.some(l=>l.c===c);
   function tuiles(){
@@ -95,7 +95,7 @@ function Carte(boite,donnees,toucher){
   }
   function trace(){
     att=0;const [W,H]=taille(),h=w*H/W,e=w/W;cx=Math.max(-178,Math.min(180,cx));cy=Math.max(-100,Math.min(75,cy));
-    const bx=cx-w/2,by=cy-h/2,D=donnees(),pris=[],su=seuil();el.setAttribute('viewBox',`${bx} ${by} ${w} ${h}`);clearTimeout(mt);mt=setTimeout(tuiles,160);
+    const bx=cx-w/2,by=cy-h/2,D=der0=donnees(),pris=[],su=seuil();el.setAttribute('viewBox',`${bx} ${by} ${w} ${h}`);clearTimeout(mt);mt=setTimeout(tuiles,160);
     const vu=c=>{const[x,y]=xy(c);return x>bx-e*20&&x<bx+w+e*20&&y>by-e*20&&y<by+h+e*20};
     const etiq=(c,fort)=>{if(!vu(c))return'';const[x,y]=xy(c),t=nomV(c),f=fort?14.5:13,L=(t.length*f*.56+4)*e,ht=f*1.15*e;
       for(const[dx,dy]of[[9,4],[-9,4],[0,-11],[0,20]]){const X=x+dx*e-(dx<0?L:dx?0:L/2),Y=y+dy*e,r=[X,Y-ht*.8,X+L,Y+ht*.2];
@@ -108,16 +108,18 @@ function Carte(boite,donnees,toucher){
       +autres.map(c=>pt(c,VILLES[c][3]>7?3.8:2.8,'#ffd27a','#0b1622',1)).join('')+[...dess].filter(vu).map(c=>pt(c,4.8,'#fff','#0b1622',1.5)).join('')+D.hubs.map(c=>pt(c,7.5,'#cf3314','#fff',2.4)).join('')
       +cles.map((c,i)=>etiq(c,i<D.hubs.length)).join('')+(w<80?autres.sort((a,b)=>VILLES[b][3]-VILLES[a][3]).slice(0,60).map(c=>etiq(c)).join(''):'');
     // avions en vol
-    const act=D.lignes.filter(l=>l.actif).slice(0,45),anc=new Map(vols.map(v=>[v.k,v.p]));
-    vols=act.map((l,i)=>({k:l.k,p:anc.get(l.k)??((i*.37)%2),d:dist(l.o,l.c),P:points(l.o,l.c)}));
+    const act=D.lignes.filter(l=>l.actif),anc=new Map(vols.map(v=>[v.q,v])),nv=[];
+    for(let r=0;r<5&&nv.length<110;r++)act.forEach((l,i)=>{const n=l.vol||1;if(r>=n||nv.length>=110)return;const q=l.k+'#'+r+'/'+n,v=anc.get(q);nv.push({q,k:l.k,p:v?.p??((i*.37+r*2/n)%2),w:v?.w||0,g:l.gab||.95,e:l.esc||.9,d:dist(l.o,l.c),P:points(l.o,l.c)})});
+    vols=nv;
     const dp=Math.min(2,devicePixelRatio||1);if(cv.width!==W*dp|0||cv.height!==H*dp|0){cv.width=W*dp;cv.height=H*dp}peindre(0);
   }
   const memP={},points=(a,b)=>memP[a+b]??=arc(a,b).match(/-?[\d.]+ -?[\d.]+/g).map(s=>s.split(' ').map(Number));
   function peindre(dt){
-    const[W,H]=taille(),dp=cv.width/W,s=W/w,D=donnees();ctx.setTransform(dp,0,0,dp,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle=TEINTES[D.teinte||0][1];ctx.strokeStyle='#fff';ctx.lineWidth=1.6;
-    for(const v of vols){v.p=(v.p+dt*vit*60/Math.max(900,v.d))%2;const u=(v.p<1?v.p:2-v.p)*(v.P.length-1),i=Math.min(v.P.length-2,Math.floor(u)),a=v.P[i],b=v.P[i+1];if(Math.abs(a[0]-b[0])>180)continue;
+    const[W,H]=taille(),dp=cv.width/W,s=W/w,D=der0,ser=vols.length>60?.68:vols.length>25?.78:vols.length>12?.9:1;ctx.setTransform(dp,0,0,dp,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle=TEINTES[D.teinte||0][1];ctx.strokeStyle='#fff';ctx.lineWidth=1.6;
+    for(const v of vols){if(v.w>0)v.w-=dt*vit;else{const a=v.p,b=a+dt*vit*60/Math.max(900,v.d);if(a<1&&b>=1||b>=2){v.w=v.e;v.p=b>=2?0:1}else v.p=b} // escale au bout de chaque vol
+      const u=(v.p<1?v.p:2-v.p)*(v.P.length-1),i=Math.min(v.P.length-2,Math.floor(u)),a=v.P[i],b=v.P[i+1];if(Math.abs(a[0]-b[0])>180)continue;
       const x=(a[0]+(b[0]-a[0])*(u-i)-cx)*s+W/2,y=(a[1]+(b[1]-a[1])*(u-i)-cy)*s+H/2;if(x<-12||y<-12||x>W+12||y>H+12)continue;
-      ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(b[1]-a[1],b[0]-a[0])+(v.p<1?Math.PI/2:-Math.PI/2));ctx.scale(.95,.95);ctx.stroke(GLYPHE);ctx.fill(GLYPHE);ctx.restore()}
+      ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(b[1]-a[1],b[0]-a[0])+(v.p<1?Math.PI/2:-Math.PI/2));ctx.scale(v.g*ser,v.g*ser);v.x=x;v.y=y;ctx.stroke(GLYPHE);ctx.fill(GLYPHE);ctx.restore()}
   }
   let der=0;const calme=matchMedia('(prefers-reduced-motion:reduce)');
   const boucle=t=>{requestAnimationFrame(boucle);if(t-der<(vit>1?15:45)||!cv.offsetParent||calme.matches||!vols.length)return;const dt=Math.min(.1,(t-der)/1000);der=t;peindre(dt)};requestAnimationFrame(boucle);
@@ -130,7 +132,7 @@ function Carte(boite,donnees,toucher){
     if(P.size===1){const dx=b[0]-a[0],dy=b[1]-a[1];bouge+=Math.abs(dx)+Math.abs(dy);if(bouge>7){cx-=dx*ech();cy-=dy*ech();plus()}P.set(e.pointerId,b)}
     else{bouge=99;P.set(e.pointerId,b);const[p,q]=[...P.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(ec)zoom(ec/d,(p[0]+q[0])/2,(p[1]+q[1])/2);ec=d}};
   el.onpointerup=e=>{const p=P.get(e.pointerId);P.delete(e.pointerId);ec=0;if(!p||bouge>7||P.size)return;
-    const[W,H]=taille(),s=ech(),D=donnees();let m=24,c0=null;for(const c in VILLES){const[x,y]=xy(c),d=Math.hypot((x-cx)/s+W/2-p[0],(y-cy)/s+H/2-p[1]);if(d<m&&vis(c,D)){m=d;c0=c}}if(c0)toucher(c0)};
+    const[W,H]=taille(),s=ech(),D=donnees();let m=24,c0=null;for(const v of vols){const d=Math.hypot((v.x??-99)-p[0],(v.y??-99)-p[1]);if(d<m&&d<17){m=d;c0='@'+v.k}}for(const c in VILLES){const[x,y]=xy(c),d=Math.hypot((x-cx)/s+W/2-p[0],(y-cy)/s+H/2-p[1]);if(d<m&&vis(c,D)){m=d;c0=c}}if(c0)toucher(c0)};
   el.onpointercancel=e=>{P.delete(e.pointerId);ec=0};
   el.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=lieu(e);zoom(e.deltaY>0?1.18:.85,x,y)},{passive:false});
   boite.querySelector('.zoom').onclick=e=>{const b=e.target.closest('button');if(b){const[W,H]=taille();zoom(+b.dataset.z,W/2,H/2)}};

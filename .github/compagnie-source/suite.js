@@ -1,6 +1,6 @@
 // La vie d'une grande compagnie : missions, objectif annuel, crises, filiales, alliances, talents, album et défis.
 // Tout est rangé dans S.x. Les anciennes parties reçoivent un S.x neuf la première fois.
-const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0});
+const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0,dir:[],sou:[],ev:null});
 const ext=S=>{if(!S.x)S.x=X0();return S.x};
 const nomP=(()=>{const D=new Intl.DisplayNames([LOC],{type:'region'}),M={};return c=>M[c]??=(()=>{try{return D.of(c)}catch{return c}})()})();
 
@@ -68,7 +68,7 @@ const partAl=(S,r)=>S.x?Math.round((r.rec+r.fret)*.012*S.x.al.length):0;
 
 // ---------- effets sur les règles de base
 const B={
-  dem:(S,l,d)=>{if(!S.x)return 1;const t=VILLES[l.c][4];return(1+.01*(S.x.ren||0))*(tal(S,'marque')?1.05:1)*(fini(S,'musee')?1.04:1)*(fini(S,'aeroport')&&l.o===S.hub?1.15:1)*(d<1500?1+.02*nivF(S,'eco'):1)*(t==='a'?1:1+.02*nivF(S,'hotel'))*(l.o===S.hub?1+.02*nivB(S,'gare'):1)*(1+.06*Math.min(3,S.x.al.filter(x=>villesDe(x.c).has(l.c)).length))},
+  dem:(S,l,d)=>{if(!S.x)return 1;const t=VILLES[l.c][4];return(evV.has(l.c)&&evActif(S)?1.15:1)*(1+.01*(S.x.ren||0))*(tal(S,'marque')?1.05:1)*(fini(S,'musee')?1.04:1)*(fini(S,'aeroport')&&l.o===S.hub?1.15:1)*(d<1500?1+.02*nivF(S,'eco'):1)*(t==='a'?1:1+.02*nivF(S,'hotel'))*(l.o===S.hub?1+.02*nivB(S,'gare'):1)*(1+.06*Math.min(3,S.x.al.filter(x=>villesDe(x.c).has(l.c)).length))},
   vol:S=>(1-.02*nivF(S,'atelier'))*(1+Math.min(.15,S.mois/12*.015)),
   rot:S=>(tal(S,'ponct')?1.04:1)*(1+.01*nivF(S,'ecole'))*(1+.01*nivB(S,'piste')),
   loyer:S=>tal(S,'nego')?.94:1,

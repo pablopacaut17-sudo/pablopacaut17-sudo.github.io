@@ -29,8 +29,9 @@ function valider(p){
     delete p.riv;for(const k in p.conc)if(!COMPAGNIES[p.conc[k].r]||!num(p.conc[k],'p','n'))delete p.conc[k];
     if(p.choix&&(p.choix.id==='contrat'?!a(VILLES,p.choix.c):p.choix.id==='annee'?!Array.isArray(p.choix.b):p.choix.id==='crise'?!a(CRISES,p.choix.c):!a(DECISIONS,p.choix.id)))return null;
     if(!p.x&&p.hist.length>2){ext(p).nouv=1;for(const l of p.lignes)l.age=Math.min(l.age,12)}   // partie d'avant les missions : on repart avec des lignes fraîches
-    {const x=ext(p);if(x.car===undefined&&p.hist.length)x.nouv=1;for(const k in X0())if(x[k]===undefined)x[k]=X0()[k];for(const k of['mis','tal','al','pays','mod','lieux','pal'])if(!Array.isArray(x[k]))return null;
+    {const x=ext(p);if(x.car===undefined&&p.hist.length)x.nouv=1;for(const k in X0())if(x[k]===undefined)x[k]=X0()[k];for(const k of['mis','tal','al','pays','mod','lieux','pal','dir','sou'])if(!Array.isArray(x[k]))return null;
       for(const k in x.aer)if(!a(BATS,k)||!Number.isInteger(x.aer[k])||x.aer[k]<0||x.aer[k]>MAXB)delete x.aer[k];
+      x.dir=x.dir.filter(k=>a(DIRS,k));x.sou=x.sou.filter(k=>typeof k==='string');if(x.ev&&!(Array.isArray(x.ev.b)&&Array.isArray(x.ev.f)&&x.ev.b.length===3&&x.ev.f.length===3&&num(x.ev,'r')))x.ev=null;
       if(!num(x,'et','ben','nm','dc','car','cg','dp','crok')||x.car<0||typeof x.fil!=='object'||!x.fil)return null;
       x.mis=x.mis.filter(m=>m&&a(MISSIONS,m.t)&&num(m,'but','fait','n','e','m')&&(!['duel','lieu'].includes(m.t)||m.p.split('-').every(c=>a(VILLES,c))));x.al=x.al.filter(y=>a(COMPAGNIES,y.c)&&num(y,'n'));x.mod=x.mod.filter(t=>a(AVIONS,t));x.lieux=x.lieux.filter(c=>a(VILLES,c));
       for(const k in x.fil)if(!a(FILIALES,k)||!num(x.fil[k],'n','f'))delete x.fil[k];if(x.cr&&!a(CRISES,x.cr.id))x.cr=null;if(x.defi&&!a(DEFIS,x.defi.id))x.defi=null}

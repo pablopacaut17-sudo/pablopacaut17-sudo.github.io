@@ -67,8 +67,62 @@ function reclamer(S){if(!chapFini(S))return null;const x=ext(S),C=chapitre(S),e=
 // ---------- la prochaine vraie compagnie à dépasser
 const rivale=S=>{const p=S.x?.dp?Math.min(S.x.dp,place(S)):place(S),c=CLASSEMENT[Math.min(CLASSEMENT.length,p-1)-1];return c&&{nom:c.nom,p:Math.min(CLASSEMENT.length,p-1),but:Math.round(c.m*1e6),fait:parAn(S)}};
 
+// ---------- l'équipe de direction : elle règle la compagnie chaque mois, contre un salaire
+const coutPub=(S,l)=>Math.round(Math.max(12e4,potentiel(S,l.o,l.c)*prixRef(dist(l.o,l.c))*.12)/1e4)*1e4;
+const DIRS={
+  tarif:{nom:'Directrice des tarifs',txt:'Ajuste chaque mois le prix de toutes tes lignes.'},
+  vols:{nom:'Directeur des vols',txt:'Réduit les vols trop vides, et en remet quand les clients reviennent.'},
+  pub:{nom:'Directrice de la publicité',txt:'Relance les lignes qui s’essoufflent, si la caisse le permet.'},
+  flotte:{nom:'Directeur de la flotte',txt:'Place les avions au sol là où ils rapportent le plus.'}
+};
+const MINDIR=8,dirA=(S,k)=>!!S.x?.dir?.includes(k),salaire=S=>Math.max(4e4,Math.round((S.der?.rec||0)*.008/1e4)*1e4),salaires=S=>(S.x?.dir?.length||0)*salaire(S);
+function direction(S){ // renvoie [prix ajustés, vols modifiés, lignes relancées, avions placés]
+  const N=[0,0,0,0],L=actives(S).filter(l=>!l.moi);
+  if(dirA(S,'flotte'))for(const x of S.avions.filter(y=>!y.l).slice(0,4)){const P=S.lignes.filter(l=>!l.moi&&peut(x.t,l.o,l.c));if(!P.length)continue;const G=apports(S,x,P),i=G.indexOf(Math.max(...G));if(G[i]>(x.achat?0:-AVIONS[x.t].l)){x.l=P[i].k;N[3]++}}
+  if(dirA(S,'tarif')){const base=60+SERVICES[S.service].rep+B.rep(S)+(a(S,'salon')?8:0)+(a(S,'bio')?6:0),Q=Object.create(S);
+    for(const l of L){const ref=prixRef(dist(l.o,l.c)),p0=l.prix;let b=-1e15,p=p0;for(let r=.7;r<1.75;r+=.05){Q.rep=Math.max(8,Math.min(97,base-80*(r-1)));l.prix=Math.round(ref*r);const n=calculLigne(Q,l).net;if(n>b){b=n;p=l.prix}}l.prix=p;if(Math.abs(p-p0)>p0*.02)N[0]++}}
+  if(dirA(S,'vols'))for(const l of L){const f0=l.f;let b=calculLigne(S,l).net+Math.abs(calculLigne(S,l).net)*.01,f=f0;for(const q of[.3,.45,.6,.75,.9,1]){l.f=q;const n=calculLigne(S,l).net;if(n>b){b=n;f=q}}l.f=f;if(f!==f0)N[1]++}
+  if(dirA(S,'pub')){const res=Math.max(2e6,(S.der?.rec||0)*.2);for(const l of [...L].sort((p,q)=>q.age-p.age)){const c=coutPub(S,l);if(l.age>30&&!l.pub&&S.caisse-c>res){S.caisse-=c;l.pub=3;l.age=6;N[2]++}}}
+  return N;
+}
+
+// ---------- événements de saison, d'après la vraie date du téléphone
+const EVENTS=[ // clé, nom, image, du, au (mois et jour), villes, année (vide : tous les ans)
+  ['noel','Les vols de Noël','🎄',1210,103,'RVN KTT SXB NUE CGN VIE PRG JFK'],
+  ['lune','Nouvel An lunaire','🏮',122,212,'PEK PVG CAN HKG SIN KUL TPE HAN'],
+  ['carnaval','Les grands carnavals','🎭',213,307,'GIG VCE NCE MSY SSA CGN'],
+  ['fleurs','Le printemps en fleurs','🌸',320,415,'HND KIX AMS SVQ LIS CMN'],
+  ['iles','Les îles au soleil','🏝️',501,528,'HER PMI IBZ CTA MLA FNC TFS'],
+  ['foot27','Coupe du monde féminine de football au Brésil','⚽',620,725,'GRU GIG BSB CNF POA REC SSA FOR',2027],
+  ['euro28','Euro 2028 de football','⚽',609,709,'LHR MAN BHX NCL GLA CWL DUB',2028],
+  ['jo28','Jeux olympiques de Los Angeles','🏅',710,730,'LAX SFO SAN LAS',2028],
+  ['ete','Les grands départs','🧳',625,825,'PMI ATH HER IBZ NCE FAO AYT CUN'],
+  ['afrique','Aventures en Afrique','🦁',905,928,'CPT NBO JNB ZNZ JRO WDH DKR RAK'],
+  ['rugby27','Coupe du monde de rugby en Australie','🏉',1001,1113,'SYD MEL PER BNE ADL',2027],
+  ['automne','Les couleurs d’automne','🍁',1010,1110,'YUL BOS KIX MUC EDI YYZ']
+].map(([k,nom,ico,a,b,v,an])=>({k,nom,ico,a,b,an,v:v.split(' ').filter(c=>VILLES[c])}));
+function chercheEv(d=new Date()){
+  const j=(d.getMonth()+1)*100+d.getDate(),y=d.getFullYear();
+  for(const e of EVENTS){const an=e.a>e.b&&j<=e.b?y-1:y;if((e.an&&e.an!==an)||!(e.a<=e.b?j>=e.a&&j<=e.b:j>=e.a||j<=e.b))continue;return{...e,id:e.k+(e.an?'':an),fin:new Date(an+(e.a>e.b?1:0),Math.floor(e.b/100)-1,e.b%100)}}
+  return null;
+}
+let evJ=chercheEv(),evV=new Set(evJ?.v||[]);
+const majEv=()=>{evJ=chercheEv();evV=new Set(evJ?.v||[])};
+const evActif=S=>evJ&&!(S.x?.defi?.id==='jour'&&!S.x.defi.f);
+const BUTSE=['Passagers vers les villes de l’événement : {0}','Villes de l’événement desservies en même temps : {0}','Mois terminés en bénéfice : {0}'];
+function evenementS(S){ // l'état de l'événement pour cette compagnie, créé à la première visite
+  if(!evActif(S))return null;const x=ext(S);
+  if(x.ev?.id!==evJ.id)x.ev={id:evJ.id,b:[Math.max(3e3,Math.round(paxDer(S)*.3/1e3)*1e3),2,4],f:[0,0,0],r:0};
+  return x.ev;
+}
+
 // ---------- chaque mois
 function carriereMois(S,r){
+  {const e=evenementS(S);if(e&&e.r<7){
+    const V=lignesOk(S,r).filter(y=>evV.has(ligne(S,y.k).c));e.f[0]+=V.reduce((q,y)=>q+y.pax,0);e.f[1]=Math.max(e.f[1],new Set(V.map(y=>ligne(S,y.k).c)).size);if(r.net>0)e.f[2]++;
+    const m=Math.round(Math.max(5e5,r.rec*.03)/1e5)*1e5,g=(n,t,d,q)=>{S.x.et+=n;S.x.nm+=n;S.caisse+=q;r.msg.push([t,d+` ${plur(n,'étoile')}.`,q,1])};
+    e.b.forEach((b,i)=>{if(e.f[i]>=b&&!(e.r>>i&1)){e.r|=1<<i;g(2,evJ.nom,'But atteint.',m)}});
+    if(e.r===7){if(!S.x.sou.includes(e.id))S.x.sou.push(e.id);g(5,'Événement réussi',evJ.nom+' : un souvenir de plus dans ton album.',m*2)}}}
   const x=ext(S),don=(e,t,d,m=0)=>{x.et+=e;x.nm+=e;S.caisse+=m;r.msg.push([t,d+(e?` ${plur(e,'étoile')}.`:''),m,1])};
   const p=place(S);if(!x.dp)x.dp=Math.min(p,CLASSEMENT.length+1);
   else if(p<x.dp){const L=CLASSEMENT.slice(p-1,x.dp-1).map(c=>c.nom);x.dp=p;don(Math.min(3,L.length),'Classement mondial','Tu dépasses '+L.slice(0,3).join(', ')+(L.length>3?'…':'')+' : te voilà à la place '+p+'.')}

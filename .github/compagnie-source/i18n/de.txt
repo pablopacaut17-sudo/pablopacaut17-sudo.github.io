@@ -1143,3 +1143,44 @@ Echter Flughafen, erfundener Ausbau. Je mehr Strecken ab deinem Hauptsitz, desto
 {0} von 3
 {0} von 3. Belohnung: {1}.
 {0}. {1} % mehr Passagiere als im Vorjahr.
+15 % mehr Kunden in diese Städte. Jedes Ziel bringt 2 Sterne, alle drei zusammen ein Andenken.
+Passt jeden Monat die Preise aller Strecken an.
+Abenteuer in Afrika
+Flugzeuge eingesetzt:
+Ziel erreicht.
+Flottenchef
+Flugplanchef
+Werbechefin
+Tarifchefin
+Es führt deine Airline jeden Monat für dich. Du kannst es jederzeit stoppen.
+Im Amt</b>
+Einstellen · {0}/Monat
+Diese Strecke selbst steuern
+Bis {0}: besondere Missionen in jeder deiner Airlines.
+Dem Team überlassen
+Der Frühling blüht
+Die Farben des Herbstes
+Die großen Karnevale
+Die große Reisewelle
+Weihnachtsflüge
+Inseln in der Sonne
+Strecken neu beworben:
+Monate mit Gewinn: {0}
+Passagiere in die Städte des Events: {0}
+Setzt Flugzeuge am Boden dort ein, wo sie am meisten bringen.
+Preise angepasst:
+Bewirbt nachlassende Strecken neu, wenn die Kasse es erlaubt.
+Entlassen
+Streicht zu leere Flüge und nimmt sie wieder auf, wenn die Kunden zurückkommen.
+Schaffe alle drei Ziele eines Saison-Events, um das erste zu gewinnen.
+Event-Andenken
+Dein Führungsteam
+Dein Team steuert diese Strecke jeden Monat.
+Du steuerst diese Strecke selbst.
+Gleichzeitig angeflogene Städte des Events: {0}
+Flüge geändert:
+{0}: ein weiteres Andenken in deinem Album.
+Ab {0} Strecken mit Flugzeug. Du hast {1}.
+Event geschafft
+Event, bis {0}
+Ein weiteres Flugzeug brächte hier derzeit nichts ein.

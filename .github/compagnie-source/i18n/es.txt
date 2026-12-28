@@ -1143,3 +1143,44 @@ Aerolíneas reales superadas: {0}
 {0} de 3
 {0} de 3. Recompensa: {1}.
 {0}. Un {1} % más de pasajeros que el año pasado.
+Un 15 % más de clientes hacia estas ciudades. Cada objetivo da 2 estrellas, y los tres juntos un recuerdo.
+Ajusta cada mes el precio de todas tus rutas.
+Aventuras en África
+Aviones asignados:
+Objetivo logrado.
+Director de flota
+Director de vuelos
+Directora de publicidad
+Directora de tarifas
+Gestiona tu compañía por ti cada mes. Puedes pararlo cuando quieras.
+En su puesto</b>
+Contratar · {0}/mes
+Mantener el control de esta ruta
+Hasta el {0}: misiones especiales en cada una de tus compañías.
+Confiarla al equipo
+La primavera en flor
+Los colores del otoño
+Los grandes carnavales
+La gran salida de verano
+Los vuelos de Navidad
+Las islas al sol
+Rutas relanzadas:
+Meses terminados con beneficio: {0}
+Pasajeros a las ciudades del evento: {0}
+Coloca los aviones en tierra donde más rinden.
+Precios ajustados:
+Relanza las rutas que se apagan, si la caja lo permite.
+Despedir
+Reduce los vuelos demasiado vacíos y los repone cuando vuelven los clientes.
+Logra los tres objetivos de un evento de temporada para ganar el primero.
+Recuerdos de eventos
+Tu equipo directivo
+Tu equipo ajusta esta ruta cada mes.
+Tú ajustas esta ruta.
+Ciudades del evento atendidas a la vez: {0}
+Vuelos modificados:
+{0}: un recuerdo más en tu álbum.
+A partir de {0} rutas con avión. Tienes {1}.
+Evento logrado
+Evento, hasta el {0}
+Un avión más no rendiría nada aquí por ahora.

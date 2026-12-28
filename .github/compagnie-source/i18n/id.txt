@@ -1143,3 +1143,44 @@ Maskapai nyata yang dilampaui: {0}
 {0} dari 3
 {0} dari 3. Hadiah: {1}.
 {0}. Penumpang {1}% lebih banyak dari tahun lalu.
+15% lebih banyak pelanggan ke kota-kota ini. Tiap target memberi 2 bintang, dan ketiganya memberi satu kenang-kenangan.
+Menyesuaikan harga semua rute Anda tiap bulan.
+Petualangan di Afrika
+Pesawat ditugaskan:
+Target tercapai.
+Direktur armada
+Direktur penerbangan
+Direktur periklanan
+Direktur tarif
+Tim ini mengatur maskapai Anda tiap bulan. Anda bisa menghentikannya kapan saja.
+Bertugas</b>
+Rekrut · {0}/bulan
+Atur sendiri rute ini
+Sampai {0}: misi khusus di setiap maskapai Anda.
+Serahkan ke tim
+Musim semi berbunga
+Warna musim gugur
+Karnaval besar
+Musim liburan besar
+Penerbangan Natal
+Pulau-pulau cerah
+Rute digiatkan lagi:
+Bulan yang berakhir untung: {0}
+Penumpang ke kota-kota acara: {0}
+Menempatkan pesawat menganggur di rute yang paling untung.
+Harga disesuaikan:
+Menggiatkan rute yang melemah, jika kas memungkinkan.
+Berhentikan
+Mengurangi penerbangan yang terlalu kosong, dan menambahnya saat pelanggan kembali.
+Capai ketiga target acara musiman untuk mendapat yang pertama.
+Kenang-kenangan acara
+Tim direksi Anda
+Tim Anda mengatur rute ini tiap bulan.
+Anda mengatur rute ini sendiri.
+Kota acara yang dilayani bersamaan: {0}
+Penerbangan diubah:
+{0}: satu kenang-kenangan lagi di album Anda.
+Mulai dari {0} rute dengan pesawat. Anda punya {1}.
+Acara berhasil
+Acara, sampai {0}
+Satu pesawat lagi belum akan untung di sini saat ini.

@@ -94,7 +94,7 @@ function prixConseil(S,l){
   for(let r=.5;r<=2;r+=.02){l.prix=Math.round(ref*r);const n=calculLigne(S,l).net;if(n>m){m=n;b=l.prix}}
   l.prix=v;return b;
 }
-const siege=S=>{const n=S.avions.length;return Math.round((150e3+60e3*n+11e3*n*Math.min(n,34))*hubInfo(S.hub).siege+(S.hubs.length-1)*300e3)};
+const siege=S=>{const n=S.avions.length;return Math.round((150e3+60e3*n+11e3*n*Math.min(n,34))*hubInfo(S.hub).siege+(S.hubs.length-1)*300e3)+salaires(S)};
 const LIGNES_COUTS=['carb','vol','aero','serv','loyer'];
 function calculMois(S,alea=()=>1){
   const L=S.lignes.map(l=>calculLigne(S,l,alea())),som=k=>L.reduce((x,l)=>x+l[k],0);
@@ -234,7 +234,7 @@ function jouerMois(S,rnd=Math.random){
   r.msg.forEach(x=>noter(S,x[0]+' : '+x[1]));
   S.fx=S.fx.map(e=>({...e,n:e.n-1})).filter(e=>e.n>0);
   S.fuel=Math.max(.8,Math.min(1.3,S.fuel+(rnd()-.5)*.1));
-  S.mois++;S.fin=S.caisse<REGLES.decouvert;if(!S.fin){tirerMois(S,rnd);suiteTirage(S,rnd)}
+  S.mois++;S.fin=S.caisse<REGLES.decouvert;if(!S.fin){tirerMois(S,rnd);suiteTirage(S,rnd);if(S.x?.dir?.length){const n=direction(S),T=['Prix ajustés : ','Vols modifiés : ','Lignes relancées : ','Avions placés : '].map((t,i)=>n[i]?t+n[i]+'.':'').filter(Boolean);if(T.length)r.msg.push(['Ton équipe de direction',T.join(' '),0])}}
   return r;
 }
 function conseils(S){

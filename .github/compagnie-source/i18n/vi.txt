@@ -1143,3 +1143,44 @@ Hãng có thật đã vượt: {0}
 {0} trên 3
 {0} trên 3. Thưởng: {1}.
 {0}. Nhiều hơn năm ngoái {1}% khách.
+Thêm 15% khách đến các thành phố này. Mỗi mục tiêu cho 2 sao, đủ cả ba được một kỷ niệm.
+Chỉnh giá mọi đường bay của bạn mỗi tháng.
+Phiêu lưu ở châu Phi
+Máy bay đã phân:
+Đạt mục tiêu.
+Giám đốc đội bay
+Giám đốc chuyến bay
+Giám đốc quảng cáo
+Giám đốc giá vé
+Đội này điều hành hãng thay bạn mỗi tháng. Bạn có thể dừng bất cứ lúc nào.
+Đang làm việc</b>
+Thuê · {0}/tháng
+Tự giữ đường bay này
+Đến {0}: nhiệm vụ đặc biệt trong mỗi hãng của bạn.
+Giao cho đội
+Mùa xuân nở hoa
+Sắc màu mùa thu
+Các lễ hội lớn
+Mùa du lịch lớn
+Chuyến bay Giáng sinh
+Những hòn đảo đầy nắng
+Đường bay được vực dậy:
+Số tháng có lãi: {0}
+Khách đến các thành phố sự kiện: {0}
+Đưa máy bay nằm đất đến nơi lời nhất.
+Giá đã chỉnh:
+Vực dậy đường bay đang đuối, nếu quỹ cho phép.
+Cho nghỉ
+Giảm chuyến quá vắng, và tăng lại khi khách quay về.
+Đạt cả ba mục tiêu của một sự kiện theo mùa để nhận kỷ niệm đầu tiên.
+Kỷ niệm sự kiện
+Ban điều hành của bạn
+Đội của bạn chỉnh đường bay này mỗi tháng.
+Bạn tự chỉnh đường bay này.
+Thành phố sự kiện bay cùng lúc: {0}
+Chuyến bay đã đổi:
+{0}: thêm một kỷ niệm trong bộ sưu tập.
+Từ {0} đường bay có máy bay. Bạn có {1}.
+Hoàn thành sự kiện
+Sự kiện, đến {0}
+Lúc này thêm một máy bay ở đây sẽ không có lãi.

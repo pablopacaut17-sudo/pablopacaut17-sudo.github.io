@@ -1143,3 +1143,44 @@ Vraies compagnies dépassées : {0}
 {0} sur 3
 {0} sur 3. Récompense : {1}.
 {0}. {1} % de passagers en plus que l’an dernier.
+15 % de clients en plus vers ces villes. Chaque but donne 2 étoiles, et les trois ensemble un souvenir.
+Ajuste chaque mois le prix de toutes tes lignes.
+Aventures en Afrique
+Avions placés :
+But atteint.
+Directeur de la flotte
+Directeur des vols
+Directrice de la publicité
+Directrice des tarifs
+Elle règle ta compagnie à ta place chaque mois. Tu peux l’arrêter quand tu veux.
+En poste</b>
+Engager · {0}/mois
+Garder la main sur cette ligne
+Jusqu’au {0} : des missions spéciales dans chacune de tes compagnies.
+La confier à l’équipe
+Le printemps en fleurs
+Les couleurs d’automne
+Les grands carnavals
+Les grands départs
+Les vols de Noël
+Les îles au soleil
+Lignes relancées :
+Mois terminés en bénéfice : {0}
+Passagers vers les villes de l’événement : {0}
+Place les avions au sol là où ils rapportent le plus.
+Prix ajustés :
+Relance les lignes qui s’essoufflent, si la caisse le permet.
+Arrêter
+Réduit les vols trop vides, et en remet quand les clients reviennent.
+Réussis les trois buts d’un événement de saison pour gagner le premier.
+Souvenirs d’événements
+Ton équipe de direction
+Ton équipe règle cette ligne chaque mois.
+Tu règles cette ligne toi-même.
+Villes de l’événement desservies en même temps : {0}
+Vols modifiés :
+{0} : un souvenir de plus dans ton album.
+À partir de {0} lignes avec un avion. Tu en as {1}.
+Événement réussi
+Événement, jusqu’au {0}
+Un avion de plus ne rapporterait rien ici pour l’instant.

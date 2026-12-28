@@ -1143,3 +1143,44 @@ Companhias reais ultrapassadas: {0}
 {0} de 3
 {0} de 3. Recompensa: {1}.
 {0}. {1}% a mais de passageiros que no ano passado.
+15% a mais de clientes para estas cidades. Cada meta dá 2 estrelas, e as três juntas uma lembrança.
+Ajusta todo mês o preço de todas as suas rotas.
+Aventuras na África
+Aviões escalados:
+Meta atingida.
+Diretor de frota
+Diretor de voos
+Diretora de publicidade
+Diretora de tarifas
+Ela cuida da sua companhia por você todo mês. Pode parar quando quiser.
+No cargo</b>
+Contratar · {0}/mês
+Manter o controle desta rota
+Até {0}: missões especiais em cada uma das suas companhias.
+Entregar à equipe
+A primavera em flor
+As cores do outono
+Os grandes carnavais
+As grandes partidas
+Os voos de Natal
+Ilhas ao sol
+Rotas relançadas:
+Meses terminados com lucro: {0}
+Passageiros para as cidades do evento: {0}
+Coloca os aviões parados onde rendem mais.
+Preços ajustados:
+Relança as rotas que perdem força, se o caixa permitir.
+Dispensar
+Reduz os voos vazios demais e os repõe quando os clientes voltam.
+Cumpra as três metas de um evento de temporada para ganhar a primeira.
+Lembranças de eventos
+Sua equipe de direção
+Sua equipe ajusta esta rota todo mês.
+Você ajusta esta rota.
+Cidades do evento atendidas ao mesmo tempo: {0}
+Voos alterados:
+{0}: mais uma lembrança no seu álbum.
+A partir de {0} rotas com avião. Você tem {1}.
+Evento concluído
+Evento, até {0}
+Mais um avião não renderia nada aqui por enquanto.

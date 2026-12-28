@@ -1143,3 +1143,44 @@ Real airlines overtaken: {0}
 {0} of 3
 {0} of 3. Reward: {1}.
 {0}. {1}% more passengers than last year.
+15% more customers to these cities. Each goal gives 2 stars, and all three together a souvenir.
+Adjusts the fares of all your routes every month.
+African adventures
+Aircraft assigned:
+Goal reached.
+Fleet director
+Flight director
+Advertising director
+Fares director
+They run your airline for you every month. You can stop them whenever you like.
+In post</b>
+Hire · {0}/month
+Keep control of this route
+Until {0}: special missions in each of your airlines.
+Hand it to the team
+Spring in bloom
+Autumn colours
+The great carnivals
+The big getaway
+Christmas flights
+Islands in the sun
+Routes relaunched:
+Months ending in profit: {0}
+Passengers to the event cities: {0}
+Puts grounded aircraft where they earn the most.
+Fares adjusted:
+Relaunches fading routes, if the cash allows.
+Dismiss
+Cuts flights that are too empty, and adds them back when customers return.
+Complete all three goals of a seasonal event to win the first one.
+Event souvenirs
+Your management team
+Your team sets this route every month.
+You set this route yourself.
+Event cities served at the same time: {0}
+Flights changed:
+{0}: one more souvenir in your album.
+From {0} routes with an aircraft. You have {1}.
+Event completed
+Event, until {0}
+One more aircraft would earn nothing here for now.
