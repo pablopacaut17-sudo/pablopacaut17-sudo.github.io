@@ -66,6 +66,7 @@ function vCompte(){
   <label for="mail">E-mail</label><input class="ch" id="mail" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
   <label for="mdp">Mot de passe${n?' (8 caractères ou plus)':''}</label><input class="ch" id="mdp" name="password" type="password" autocomplete="${n?'new-password':'current-password'}" ${n?'minlength="8"':''} required>
   <label class="s" style="display:flex;gap:8px;align-items:center;min-height:32px"><input type="checkbox" id="voir" style="width:20px;height:20px">Afficher le mot de passe</label>
+  ${n?'<label class="s" style="display:flex;gap:8px;align-items:flex-start;min-height:44px"><input type="checkbox" id="age" required style="width:22px;height:22px;flex:none"><span>J’ai 15 ans ou plus, ou l’accord d’un parent, et j’ai lu la page <a href="confidentialite.html">Confidentialité</a>.</span></label>':''}
   <p class="s" id="cmsg" role="status" style="font-weight:600"></p><button class="go grand" id="cgo">${n?'Créer mon compte':'Retrouver ma compagnie'}</button>${n?'<p class="s">Choisis un mot de passe que tu n’utilises nulle part ailleurs.</p>':'<button type="button" data-a="oubli" style="background:none;text-decoration:underline">Mot de passe oublié ?</button>'}</form>`;
 }
 document.addEventListener('submit',async e=>{
@@ -93,13 +94,12 @@ function etat(){$('etat').textContent=ETATS[sync]()}
 // ================= accueil et création
 const montrer=id=>{for(const x of['accueil','creer','jeu'])$(x).hidden=x!==id;scrollTo(0,0)};
 function accueil(){
-  if(EDITION.boutique&&$('heros'))$('heros').outerHTML='<div id="heros">'+avionSVG('A350',{teinte:0,teinte2:1,motif:1},'Ta compagnie')+'</div>';
   S=null;montrer('accueil');parties.sort((a,b)=>(b.t||0)-(a.t||0));
   $('cies').innerHTML=parties.map((p,i)=>`<div class="cie">${avionSVG('A320',p,p.nom)}<div class="rg"><div><h3>${esc(p.nom)}</h3><p class="s">${nomV(p.hub)} · ${cap(nomMois(p.mois,1))}</p></div><b class="n">${eur(p.caisse)}</b></div><div class="fx" style="margin-top:10px"><button class="${i?'':'go'}" data-a="reprendre" data-v="${p.pid}" style="flex:1;${i?'background:#2b4159':''}">${p.fin?'Voir la fin':'Reprendre'}</button><button data-a="effacer" data-v="${p.pid}" style="background:#2b4159">Supprimer</button></div></div>`).join('');
   const inv=EN_LIGNE&&!joueur;$('neuve').textContent=parties.length?'Créer une autre compagnie':inv?'Jouer sans compte':'Créer ma compagnie';$('neuve').className='grand'+(parties.length||inv?'':' go');vCompte();etat();
 }
 const DEB=['Air','Aéro','Ailes','Vols','Ciel'],SUI=['Mirabelle','Cigogne','Mistral bleu','Corail','Papaye','Zinnia','Tournesol','Marmotte','Sirocco','Lagune','Myrtille','Grand Large','Comète','Caramel','Baobab','Jasmin'];
-const hasard=()=>{const r=L=>L[Math.floor(Math.random()*L.length)];let n;do n=r(DEB)+' '+r(SUI);while(n.length>18);return n};
+const hasard=()=>{const r=L=>L[Math.floor(Math.random()*L.length)];let n;do n=r(DEB)+' '+r(SUI);while(n.length>18||nomPris(n));return n};
 let mapHub=null,regHub='EU';
 const niveau=c=>{const a=aisance(c)*(VILLES[c][7].piste<1800?.45:1);return a>12500?['Facile',0]:a>8500?['Moyen',1]:a>4500?['Difficile',2]:['Très difficile',3]};
 function creer(){
@@ -234,11 +234,11 @@ function fVille(o,c){
   <p class="s d">${ok.length?pl(ok.length,'modèle')+' sur '+Object.keys(AVIONS).length+' peuvent faire cette ligne, selon leur autonomie et la longueur des pistes. Une fois la ligne ouverte, le jeu te propose les plus rentables.':'Aucun avion ne peut faire cette ligne : trop loin, ou piste trop courte.'}</p>${S.hubs.length>1?`<div class="fx">${S.hubs.filter(h=>h!==o&&!existe(h,c)).map(h=>`<button data-a="ville" data-v="${h}:${c}">Depuis ${nomV(h)}</button>`).join('')}</div>`:''}
   <button class="go" data-a="ouvrirL" data-v="${o}:${c}" ${!ok.length||S.caisse<REGLES.ouverture?'disabled':''}>Ouvrir la ligne (${eur(REGLES.ouverture)})</button>`);photo(VILLES[c][7].wiki);
 }
-const surLigne=(o,c)=>{const L=presentes(o,c);return`<p class="s">${L.length?'<b>Déjà sur cette ligne :</b> '+L.map(x=>esc(COMPAGNIES[x][0])).join(', ')+'. Elles prennent une part des clients.':desservie(o,c)?'<b>Ligne déjà exploitée</b> en vrai par une petite compagnie.':'<b>Personne ne fait cette ligne</b> en direct : pas de concurrent, mais moins de voyageurs habituels.'} <span class="d">Relevé mondial de septembre 2026.</span></p>`};
+const surLigne=(o,c)=>{const L=presentes(o,c);return`<p class="s">${L.length?'<b>Déjà sur cette ligne :</b> '+L.map(x=>esc(COMPAGNIES[x][0])).join(', ')+'. Dans le jeu, elles prennent une part des clients.':desservie(o,c)?'<b>Ligne déjà exploitée</b> en vrai par une petite compagnie.':'<b>Personne ne fait cette ligne</b> en direct : pas de concurrent, mais moins de voyageurs habituels.'} <span class="d">${RELEVE[0]}</span></p>`};
 const lignesReelles=c=>{const cies=new Set();let n=0;for(const k in RESEAU)if(k.slice(0,3)===c||k.slice(3)===c){n++;RESEAU[k].forEach(x=>cies.add(x))}return[n,[...cies]]};
 // ---------- fiches réelles : aéroports, avions, photos de Wikimedia Commons
 const ligneF=(a,b)=>`<div class="rg s" style="padding-block:5px;border-top:1px solid var(--trait)"><span class="d">${a}</span><b class="n" style="white-space:normal;text-align:right">${b}</b></div>`;
-function ficheAero(c){const i=VILLES[c][7];return`<div class="photo" id="photo" hidden></div><div><p><b>${esc(i.nom)}</b></p><p class="s d">${nomV(c)}, ${pays(c)}</p><div style="margin-top:8px">${ligneF('Codes',c+' · '+esc(i.icao))}${ligneF('Altitude',nb(i.alt)+' m')}${ligneF('Piste la plus longue',i.piste?nb(i.piste)+' m'+(i.rev?'':', non revêtue'):'inconnue')}${i.np?ligneF('Pistes',i.np):''}${(([n,L])=>n?ligneF('Vraies lignes directes',nb(n))+(L.length?ligneF('Compagnies présentes',L.length>4?nb(L.length):L.map(x=>esc(COMPAGNIES[x][0])).join(', ')):''):'')(lignesReelles(c))}</div></div>`}
+function ficheAero(c){const i=VILLES[c][7];return`<div class="photo" id="photo" hidden></div><div><p><b>${esc(i.nom)}</b></p><p class="s d">${nomV(c)}, ${pays(c)}</p><div style="margin-top:8px">${ligneF('Codes',c+' · '+esc(i.icao))}${ligneF('Altitude',nb(i.alt)+' m')}${ligneF('Piste la plus longue',i.piste?nb(i.piste)+' m'+(i.rev?'':', non revêtue'):'inconnue')}${i.np?ligneF('Pistes',i.np):''}${(([n,L])=>n?ligneF('Lignes directes en '+RELEVE[1],nb(n))+(L.length?ligneF('Compagnies présentes',L.length>4?nb(L.length):L.map(x=>esc(COMPAGNIES[x][0])).join(', ')):''):'')(lignesReelles(c))}</div></div>`}
 const memPhoto={};
 async function photo(titre){
   if(!titre||!navigator.onLine)return;const api=async p=>(await fetch('https://en.wikipedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&redirects=1&'+new URLSearchParams(p))).json();
@@ -263,7 +263,7 @@ function fModele(t){
 const coutPub=l=>Math.round(Math.max(12e4,potentiel(S,l.o,l.c)*prixRef(dist(l.o,l.c))*.12)/1e4)*1e4;
 function fLigne(k,haut=true){
   vueF=k;const l=ligne(S,k);if(!l)return dlg.open&&dlg.close();const d=dist(l.o,l.c),ref=prixRef(d),av=avionsDe(S,k),li=libres().filter(x=>peut(x.t,l.o,l.c)),loin=libres().length-li.length,c=S.conc[k];
-  ouvrir(tete(nomL(l))+(c?`<p class="pech"><b>${COMPAGNIES[c.r][0]}</b> renforce ses vols ici, autour de ${nb(Math.round(ref*c.p))} €. Passe sous son prix pour garder tes clients.</p>`:'')
+  ouvrir(tete(nomL(l))+(c?`<p class="pech"><b>${COMPAGNIES[c.r][0]}</b> renforce ses vols ici dans ta partie (concurrence simulée), autour de ${nb(Math.round(ref*c.p))} €. Passe sous son prix pour garder tes clients.</p>`:'')
   +`<div id="est"></div>${surLigne(l.o,l.c)}<div><label for="prix" class="rg"><b>Prix du billet</b><span class="n" id="pv" style="font-size:24px;font-weight:700"></span></label><input type="range" id="prix" min="${Math.round(ref*.5)}" max="${ref*2}" value="${l.prix}"><div class="rg"><p class="s d">Prix du marché : ${ref} €</p>${a(S,'tarif')&&av.length?'<button data-a="conseil">Meilleur prix</button>':''}</div></div>
   <div><label for="vols" class="rg"><b>Nombre de vols</b><span class="n" id="vv"></span></label><input type="range" id="vols" min="20" max="100" step="5" value="${Math.round(l.f*100)}"></div>
   <div><b>Avions sur la ligne</b>${av.map(x=>`<div class="rg" style="padding-top:8px"><span>${nomA(x)}<br><span class="s d">${sieges(x)} sièges · ${heures(duree(d,x.t))} de vol</span></span><button data-a="retirer" data-v="${x.id}">Retirer</button></div>`).join('')||'<p class="s d">Aucun pour l’instant.</p>'}</div>
@@ -316,7 +316,7 @@ const ACT={
   hasard:()=>{neuf.nom=$('nom').value=hasard();majCreer()},
   peindre:v=>{const[k,i]=v.split(':');neuf[k]=+i;majCreer()}, mode:v=>{neuf.mode=v;majCreer()},
   regHub:v=>{regHub=v;$('qhub').value='';listeHub()}, choisirHub:c=>{neuf.hub=c;mapHub.cadrer([c]);const y=$('lhub').scrollTop;majCreer();$('lhub').scrollTop=y},
-  fonder:()=>{neuf.nom=neuf.nom.trim()||hasard();S=nouvellePartie(neuf);S.pid=nouvelId();garder();entrer()},
+  fonder:()=>{neuf.nom=neuf.nom.trim()||hasard();if(nomPris(neuf.nom)){$('nomsg').textContent='Ce nom est celui d’une vraie entreprise. Inventes-en un autre.';$('nom').focus();$('nom').scrollIntoView({block:'center'});return}S=nouvellePartie(neuf);S.pid=nouvelId();garder();entrer()},
   code0:()=>{ouvrir(tete('Reprendre avec un code')+`<label for="code">Colle ton code de sauvegarde</label><textarea id="code" rows="5" spellcheck="false" autocomplete="off"></textarea><p class="s" id="codem" role="status"></p><button class="go" data-a="restaurer">Retrouver ma compagnie</button>`)},
   code:async()=>{const c=await versCode(S);ouvrir(tete('Ton code de sauvegarde')+`<p>Copie-le dans tes notes. Sur un autre appareil, ouvre le jeu et choisis « J’ai un code de sauvegarde ».</p><textarea id="code" rows="6" readonly aria-label="Code"></textarea><p class="s" id="codem" role="status"></p><button class="go" data-a="copier">Copier</button>`);$('code').value=c},
   copier:async()=>{const t=$('code');try{await navigator.clipboard.writeText(t.value);$('codem').textContent='Code copié.'}catch{t.select();$('codem').textContent='Copie refusée : le code est sélectionné, copie-le à la main.'}},
@@ -349,7 +349,7 @@ const ACT={
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||enVol)return;const id=b.id;ACT[b.dataset.a](b.dataset.v);if(id&&$(id)&&document.activeElement===document.body)$(id).focus({preventScroll:true})});
 document.addEventListener('input',e=>{const t=e.target,i=t.id;
-  if(i==='nom'){neuf.nom=t.value;$('apercu').innerHTML=avionSVG('A21N',neuf,neuf.nom);$('lancer').textContent=`Fonder ${t.value.trim()||'ma compagnie'} à ${nomV(neuf.hub)}`}
+  if(i==='nom'){neuf.nom=t.value;$('nomsg').textContent='';$('apercu').innerHTML=avionSVG('A21N',neuf,neuf.nom);$('lancer').textContent=`Fonder ${t.value.trim()||'ma compagnie'} à ${nomV(neuf.hub)}`}
   else if(i==='qhub')listeHub();
   else if(i==='h-q')listeHub2(plat(t.value.trim()));
   else if(i==='m-q'){marc.q=t.value;marc.n=12;listeMarche()} else if(i==='m-m'||i==='m-t'){marc[i.slice(2)]=t.value;marc.n=12;listeMarche()}
@@ -360,6 +360,8 @@ document.addEventListener('change',e=>{if(e.target.id==='voir')$('mdp').type=e.t
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 let larg=0;const obsB=new ResizeObserver(()=>{if(S&&tab==='bilan'&&larg!==$('corps').clientWidth){larg=$('corps').clientWidth;barres()}});obsB.observe($('corps'));
 
+// Touche « retour » d'Android : fermer la feuille, puis revenir à la carte, puis à l'accueil. Renvoie false pour quitter.
+window.retourAppli=()=>{if(enVol)return true;if(dlg.open){dlg.close();return true}if(!$('jeu').hidden){if(tab!=='carte'){$('o-carte').click();return true}ACT.quitter?ACT.quitter():accueil();return true}if(!$('creer').hidden){accueil();return true}return false};
 // ================= démarrage
 (async()=>{
   const c=await charger(null);parties=c.parties;morts=c.morts;
@@ -368,6 +370,6 @@ let larg=0;const obsB=new ResizeObserver(()=>{if(S&&tab==='bilan'&&larg!==$('cor
   // On attend de savoir si le joueur est déjà connecté avant d'afficher le formulaire
   let vu=false;const sans=()=>{if(!vu){vu=true;sync='local';accueil()}};setTimeout(sans,3000);
   Comptes.surChange(u=>{if(!u&&!joueur)return sans();vu=true;changerJoueur(u)});
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator&&!EDITION.boutique)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 }

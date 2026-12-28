@@ -110,6 +110,7 @@ Luxair|LU|2.6|2025
 Croatia Airlines|HR|2|2025`.split('\n').map(l=>{const [nom,pays,m,an]=l.split('|');return{nom,pays,m:+m,an}}).sort((a,b)=>b.m-a.m);
 // Lignes réellement exploitées, relevé mondial de septembre 2026 (github.com/Jonty/airline-route-data).
 // Aéroport, puis destination suivie des codes de deux lettres. Une ligne sans code : exploitée, compagnie hors de la liste.
+const RELEVE=['Relevé mondial de septembre 2026.',2026];
 const RESEAU={};
 `AAA FACVT MKPVT PPTVT
 AAE ALGAHSF CDGAH ELUSF ISTAH JEDAH LYSAH MEDAH MRSTOAH ORNAHSF ORYAH TMRAH
@@ -2792,3 +2793,6 @@ ZNZ ZRHWK
 ZPB ZRJ
 ZRH ZTHWK`.split('\n').forEach(l=>{const [a,...d]=l.split(' ');for(const x of d)RESEAU[a+x.slice(0,3)]=x.slice(3).match(/../g)||[]});
 const presentes=(a,b)=>RESEAU[a<b?a+b:b+a]||[], desservie=(a,b)=>!!RESEAU[a<b?a+b:b+a];
+// Un joueur ne peut pas prendre le nom d'une vraie compagnie (droit des marques, confusion).
+const simple=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/airlines?|airways|aerien(ne)?s?$/g,'');
+const nomPris=(()=>{const N=new Set(['airindia','aeroflot','tuiairways','tui','rossiya','hawaiian','akasaair','airbus','boeing','embraer','lufthansa','qantas','emirates','flyemirates','google','nasa'].map(simple));for(const [n] of Object.values(COMPAGNIES))N.add(simple(n));N.delete('');return t=>N.has(simple(t))})();

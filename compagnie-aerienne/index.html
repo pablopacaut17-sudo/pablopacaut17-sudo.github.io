@@ -24,6 +24,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--vif);margin:0}
 .puces{display:flex;gap:6px;overflow-x:auto;padding-block:4px}.puces button{flex:none;padding-inline:14px}[aria-pressed=true].p,.puces [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:345px){[id^="o-"]{font-size:.7rem!important;padding-inline:0!important}}
+.liens a{display:inline-flex;align-items:center;min-height:44px;padding-right:14px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="omb" x2="0" y2="1"><stop stop-color="#0b1622" stop-opacity=".1"/><stop offset=".2" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#0b1622" stop-opacity=".16"/><stop offset="1" stop-color="#0b1622" stop-opacity=".5"/></linearGradient><linearGradient id="aile" x2="0" y2="1"><stop stop-color="#dde4ea"/><stop offset="1" stop-color="#9aa7b3"/></linearGradient></defs></svg>
 <style>
@@ -58,9 +59,10 @@ input[type=range]{width:100%;height:40px;accent-color:var(--vif);margin:0}
     <h2>Comment ça marche</h2>
     <p><b>Installe-toi.</b> Choisis ta base parmi les 4 211 aéroports du monde qui ont des vols réguliers et peins tes avions.</p>
     <p style="margin-top:8px"><b>Fais voler.</b> Loue ou achète 294 vrais avions de ligne, du DC-3 à l’A380, ouvre des lignes, règle prix, cabines et nombre de vols.</p>
-    <p style="margin-top:8px"><b>Grandis.</b> Réponds aux imprévus, affronte les vraies compagnies, améliore ta compagnie et vise la première place mondiale.</p>
-    <p class="s" style="margin-top:20px">Aéroports et pistes : OurAirports, classés d’après leur nombre de lignes. Images satellite : NASA Blue Marble et NASA GIBS. Frontières : Natural Earth. Image d’accueil : Airbus A350-900 TC-LGR par <a href="https://commons.wikimedia.org/wiki/File:Turkish_Airlines_Airbus_A350-900_TC-LGR_on_final_approach_to_Boston_June_2026_1.jpg">4300streetcar</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) et vue des Alpes suisses par <a href="https://commons.wikimedia.org/wiki/File:Interlaken20250510_3.jpg">Xonqnopp</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) ; montage et retouches, sous licence CC BY-SA 4.0. Photos des avions : Wikimedia Commons. Jeu indépendant, sans lien avec les constructeurs ni les compagnies cités. Lignes des compagnies : <a href="https://github.com/Jonty/airline-route-data">airline-route-data</a>, relevé de septembre 2026. Avions : fiches techniques et consommations publiées sur Wikipédia. Prix du kérosène et tarifs calés sur les <a href="https://www.iata.org/en/publications/economics/reports/global-outlook-for-air-transport-december-2026/">prévisions de l’IATA pour 2027</a>. Passagers : derniers totaux publiés par les compagnies.</p>
-    <p class="s" style="margin-top:12px"><b>Tes données.</b> Si tu crées un compte, ton e-mail et tes parties sont enregistrés chez Firebase, un service de Google. Ils servent uniquement à te faire retrouver tes compagnies. Tu peux tout effacer avec « Supprimer mon compte ».</p>
+    <p style="margin-top:8px"><b>Grandis.</b> Réponds aux imprévus, affronte les compagnies du monde entier, améliore ta compagnie et vise la première place mondiale.</p>
+    <p class="s" style="margin-top:20px">Jeu indépendant, sans lien avec les compagnies, les constructeurs ni les aéroports cités. La concurrence, les prix et les résultats sont simulés.</p>
+    <p class="s" style="margin-top:12px"><b>Tes données.</b> Si tu crées un compte, ton e-mail et tes parties sont enregistrés chez Firebase, un service de Google, uniquement pour te faire retrouver tes compagnies.</p>
+    <p class="fx liens" style="margin-top:10px"><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales et crédits</a><a href="supprimer-compte.html">Supprimer mon compte</a></p>
   </div>
 </main>
 <main id="creer" class="peche" hidden>
@@ -69,7 +71,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--vif);margin:0}
     <h1>Ta compagnie</h1>
     <div id="apercu"></div>
     <h2><label for="nom">Son nom</label></h2>
-    <div class="fx" style="flex-wrap:nowrap"><input id="nom" maxlength="18" autocomplete="off"><button data-a="hasard">Au hasard</button></div>
+    <div class="fx" style="flex-wrap:nowrap"><input id="nom" maxlength="18" autocomplete="off"><button data-a="hasard">Au hasard</button></div><p class="s" id="nomsg" role="alert" style="font-weight:700;color:#ffb4a2"></p>
     <h2>Couleur principale</h2><div class="teintes" id="te1"></div>
     <h2>Deuxième couleur</h2><div class="teintes" id="te2"></div>
     <h2>Dessin sur la queue</h2><div class="motifs" id="mot"></div>

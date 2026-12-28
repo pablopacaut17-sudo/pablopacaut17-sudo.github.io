@@ -1,0 +1,19 @@
+plugins { id "com.android.application" }
+android {
+    namespace "io.github.pablopacaut17sudo.compagnie"
+    compileSdk 36
+    defaultConfig {
+        applicationId "io.github.pablopacaut17sudo.compagnie"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError true; warning "all"; disable "OldTargetApi", "GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "UnusedIds", "SyntheticAccessor", "SetJavaScriptEnabled" }
+}
+dependencies {
+    implementation "androidx.activity:activity:1.10.1"
+    implementation "androidx.core:core:1.16.0"
+    implementation "androidx.webkit:webkit:1.14.0"
+}
