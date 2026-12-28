@@ -232,10 +232,11 @@ function jouerMois(S,rnd=Math.random){
   return r;
 }
 function conseils(S){
-  const C=[],sol=S.avions.filter(x=>!x.l);
+  const C=[],sol=S.avions.filter(x=>!x.l);let nb3=0;
   if(sol.length&&S.lignes.length)C.push([sol.length>1?TR(231,sol.length):TR(232),'flotte']);
   for(const l of actives(S)){const r=calculLigne(S,l),ref=prixRef(r.d);
-    if(r.net<0&&l.age>1)C.push([TR(233,nomL(l)),l.k]);
+    if(r.net<0&&l.age>1&&typeof causeL==='function'&&nb3++<3)C.push([nomL(l)+' : '+causeL(S,l),l.k]);
+    else if(r.net<0&&l.age>1)C.push([TR(233,nomL(l)),l.k]);
     else if(r.taux<.62)C.push([TR(234,nomL(l),Math.round(r.taux*100)),l.k]);
     else if(l.age>32&&!l.pub)C.push([TR(235,nomL(l)),l.k]);
     else if(r.dem>r.places*1.3)C.push([TR(236,nomL(l)),l.k])}

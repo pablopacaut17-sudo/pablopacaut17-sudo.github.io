@@ -969,3 +969,45 @@ Difficulté
 Prévision
 3 mois
 . Ouvrir la boutique
+C’est normal : une ligne neuve met deux mois à se faire connaître. Attends un peu.
+Le billet est trop cher : {0} €, contre {1} € au prix du marché. Essaie environ {2} €.
+Le billet est trop bon marché : {0} €. Essaie environ {1} €.
+Trop de vols pour le nombre de clients : essaie environ {0} allers-retours par mois.
+L’avion ne va pas à cette ligne. Avec un {0}, elle rapporterait environ {1} par mois.
+Aucun avion à ta portée ne la rend rentable en ce moment. Supprime-la et rends l’avion.
+Aucun avion ne vole
+Les frais courent, mais rien ne rentre. Affecte un avion à une ligne.
+Voir mes lignes
+{0} perd {1} par mois
+Des avions dorment au sol
+Tu paies leur loyer pour rien : {0} par mois. Affecte-les à une ligne ou rends-les.
+Voir mes avions
+Cette crise te coûte environ {0} ce mois-ci. C’est passager : réduis tes vols en attendant.
+Événements du moment
+Grève, météo, taxes ou baisse du tourisme te coûtent environ {0} ce mois-ci. Ça va passer.
+Carburant cher
+Le kérosène est {0} % plus cher que la normale : environ {1} de plus ce mois-ci.
+Basse saison
+Les clients voyagent moins en ce moment. Avec les mêmes réglages, ta moyenne sur un an serait d’environ {0} par mois.
+Frais généraux trop lourds
+Tes lignes rapportent {0}, mais le siège, les ventes et la banque coûtent {1}. Il te faut plus de lignes rentables.
+Dette
+Les intérêts te coûtent {0} par mois. Rembourse dès que ta caisse le permet.
+Voir la banque
+Argent encaissé
+Faire voler les avions
+Carburant, équipages, aéroports, service
+Frais généraux
+Siège, ventes, banque
+<b>Pour 100 € encaissés, tu dépenses {0} €.</b>
+Ce qui te coûte le plus, et quoi faire
+Pourquoi tu perds de l’argent
+Où va ton argent
+Prévision pour {0}
+Le compte du mois
+Tu vas perdre <b>{0}</b> ce mois-ci.
+Voir pourquoi</b>
+Tout comprendre sur mes pertes
+<b>Le compte de la ligne</b>{0}
+Cette ligne redeviendra rentable après les événements du moment. Réduis ses vols en attendant.
+{0} pourrait rapporter {1} de plus

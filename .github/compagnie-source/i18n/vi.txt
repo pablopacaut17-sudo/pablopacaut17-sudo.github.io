@@ -969,3 +969,45 @@ Chạm một thành phố. Kéo bản đồ bằng ngón tay, phóng to bằng n
 Dự báo
 3 tháng
 . Mở cửa hàng
+Điều này bình thường: đường bay mới cần hai tháng để được biết đến. Hãy đợi một chút.
+Vé quá đắt: {0} €, trong khi giá thị trường là {1} €. Thử khoảng {2} €.
+Vé quá rẻ: {0} €. Thử khoảng {1} €.
+Quá nhiều chuyến so với số khách: thử khoảng {0} khứ hồi mỗi tháng.
+Máy bay không hợp với đường bay này. Với {0}, đường bay sẽ lãi khoảng {1} mỗi tháng.
+Hiện không có máy bay nào trong tầm tay làm nó có lãi. Hãy xóa đường bay và trả máy bay.
+Không máy bay nào đang bay
+Chi phí vẫn chạy mà không có thu. Hãy phân máy bay vào một đường bay.
+Xem đường bay của tôi
+{0} lỗ {1} mỗi tháng
+Có máy bay nằm đất
+Bạn trả tiền thuê vô ích: {0} mỗi tháng. Phân chúng vào đường bay hoặc trả lại.
+Xem máy bay của tôi
+Khủng hoảng này làm bạn mất khoảng {0} tháng này. Rồi sẽ qua: tạm giảm chuyến bay.
+Sự kiện hiện tại
+Đình công, thời tiết, phí hoặc du lịch giảm làm bạn mất khoảng {0} tháng này. Rồi sẽ qua.
+Nhiên liệu đắt
+Nhiên liệu đắt hơn bình thường {0}%: tháng này tốn thêm khoảng {1}.
+Mùa thấp điểm
+Lúc này khách ít đi lại. Với cùng cài đặt, trung bình cả năm của bạn sẽ khoảng {0} mỗi tháng.
+Chi phí chung quá nặng
+Các đường bay mang về {0}, nhưng trụ sở, bán vé và ngân hàng tốn {1}. Bạn cần thêm đường bay có lãi.
+Nợ
+Tiền lãi tốn của bạn {0} mỗi tháng. Hãy trả ngay khi quỹ cho phép.
+Xem ngân hàng
+Tiền thu vào
+Cho máy bay bay
+Nhiên liệu, phi hành đoàn, sân bay, dịch vụ
+Chi phí chung
+Trụ sở, bán vé, ngân hàng
+<b>Cứ thu 100 €, bạn chi {0} €.</b>
+Điều tốn kém nhất và cách xử lý
+Vì sao bạn lỗ
+Tiền của bạn đi đâu
+Dự báo cho {0}
+Sổ sách trong tháng
+Bạn sắp lỗ <b>{0}</b> tháng này.
+Xem lý do</b>
+Hiểu rõ khoản lỗ của tôi
+<b>Sổ sách của đường bay</b>{0}
+Đường bay này sẽ có lãi trở lại sau các sự kiện hiện tại. Tạm giảm chuyến của nó.
+{0} có thể lãi thêm {1}

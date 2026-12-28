@@ -969,3 +969,45 @@ Dificuldade
 Previsão
 3 meses
 . Abrir a loja
+É normal: uma rota nova leva dois meses para ficar conhecida. Espere um pouco.
+A passagem está cara demais: {0} €, contra {1} € no mercado. Tente cerca de {2} €.
+A passagem está barata demais: {0} €. Tente cerca de {1} €.
+Voos demais para o número de clientes: tente cerca de {0} idas e voltas por mês.
+O avião não combina com esta rota. Com um {0}, ela renderia cerca de {1} por mês.
+Nenhum avião ao seu alcance a torna lucrativa agora. Exclua a rota e devolva o avião.
+Nenhum avião está voando
+Os custos correm, mas não entra nada. Escale um avião em uma rota.
+Ver minhas rotas
+{0} perde {1} por mês
+Há aviões parados no chão
+Você paga o aluguel deles à toa: {0} por mês. Coloque-os em uma rota ou devolva.
+Ver meus aviões
+Esta crise custa cerca de {0} este mês. É passageira: reduza os voos enquanto isso.
+Acontecimentos do momento
+Greve, mau tempo, taxas ou queda do turismo custam cerca de {0} este mês. Vai passar.
+Combustível caro
+O querosene está {0}% mais caro que o normal: cerca de {1} a mais este mês.
+Baixa temporada
+Os clientes viajam menos agora. Com os mesmos ajustes, sua média em um ano seria de cerca de {0} por mês.
+Despesas gerais altas demais
+Suas rotas rendem {0}, mas a sede, as vendas e o banco custam {1}. Você precisa de mais rotas lucrativas.
+Dívida
+Os juros custam {0} por mês. Pague assim que o caixa permitir.
+Ver o banco
+Dinheiro que entra
+Fazer os aviões voarem
+Combustível, tripulações, aeroportos, serviço
+Despesas gerais
+Sede, vendas, banco
+<b>Para cada 100 € que entram, você gasta {0} €.</b>
+O que mais custa e o que fazer
+Por que você perde dinheiro
+Para onde vai seu dinheiro
+Previsão para {0}
+As contas do mês
+Você vai perder <b>{0}</b> este mês.
+Ver por quê</b>
+Entender minhas perdas
+<b>As contas da rota</b>{0}
+Esta rota voltará a dar lucro depois dos acontecimentos do momento. Reduza os voos enquanto isso.
+{0} poderia render {1} a mais

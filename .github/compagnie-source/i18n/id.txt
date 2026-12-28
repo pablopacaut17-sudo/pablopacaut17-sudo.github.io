@@ -969,3 +969,45 @@ Tingkat kesulitan
 Perkiraan
 3 bulan
 . Buka toko
+Ini wajar: rute baru butuh dua bulan untuk dikenal. Tunggu sebentar.
+Tiketnya terlalu mahal: {0} €, sedangkan harga pasar {1} €. Coba sekitar {2} €.
+Tiketnya terlalu murah: {0} €. Coba sekitar {1} €.
+Terlalu banyak penerbangan untuk jumlah pelanggan: coba sekitar {0} pulang-pergi per bulan.
+Pesawatnya tidak cocok untuk rute ini. Dengan {0}, rute ini menghasilkan sekitar {1} per bulan.
+Tidak ada pesawat terjangkau yang membuatnya untung saat ini. Hapus rute dan kembalikan pesawatnya.
+Tidak ada pesawat yang terbang
+Biaya terus berjalan, tetapi tidak ada pemasukan. Tugaskan pesawat ke sebuah rute.
+Lihat rute saya
+{0} rugi {1} per bulan
+Ada pesawat menganggur di darat
+Kamu membayar sewanya sia-sia: {0} per bulan. Tugaskan ke sebuah rute atau kembalikan.
+Lihat pesawat saya
+Krisis ini merugikanmu sekitar {0} bulan ini. Ini sementara: kurangi penerbangan dulu.
+Peristiwa saat ini
+Mogok, cuaca, biaya bandara, atau turunnya pariwisata merugikanmu sekitar {0} bulan ini. Ini akan berlalu.
+Bahan bakar mahal
+Avtur {0}% lebih mahal dari biasanya: sekitar {1} lebih banyak bulan ini.
+Musim sepi
+Pelanggan sedang jarang bepergian. Dengan pengaturan yang sama, rata-rata setahunmu sekitar {0} per bulan.
+Biaya umum terlalu berat
+Rute-rutemu menghasilkan {0}, tetapi kantor pusat, penjualan, dan bank memakan {1}. Kamu butuh lebih banyak rute yang untung.
+Utang
+Bunga memakan {0} per bulan. Lunasi begitu kas memungkinkan.
+Lihat bank
+Uang masuk
+Menerbangkan pesawat
+Bahan bakar, awak, bandara, layanan
+Biaya umum
+Kantor pusat, penjualan, bank
+<b>Untuk setiap 100 € yang masuk, kamu mengeluarkan {0} €.</b>
+Yang paling membebanimu, dan solusinya
+Mengapa kamu merugi
+Ke mana uangmu pergi
+Prakiraan untuk {0}
+Hitungan bulan ini
+Kamu akan rugi <b>{0}</b> bulan ini.
+Lihat alasannya</b>
+Pahami kerugianku
+<b>Hitungan rute</b>{0}
+Rute ini akan untung lagi setelah peristiwa saat ini. Kurangi penerbangannya dulu.
+{0} bisa menghasilkan {1} lebih banyak

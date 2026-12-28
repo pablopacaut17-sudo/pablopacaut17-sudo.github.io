@@ -222,3 +222,45 @@ function choisirSuite(S,i){
   const R=REPONSES[i],C=CRISES[c.c];S.caisse-=Math.round(c.m*R[2]);x.cr={id:c.c,i:0,o:i,q:R[3]};x.dc=S.mois;
   S.fx.push({k:C.k,m:doux(C.ph[0],garde(S,C.k,R[3])),n:1});return R[1];
 }
+
+// ================= pourquoi on perd de l'argent : chaque cause est chiffrée en rejouant le mois sans elle
+const mtP=x=>{const a=Math.abs(x);return(DROITE?'\u2066':'')+(x<0?'−':'')+(a>=999500?TR(435,(a/1e6).toLocaleString(LOC,{maximumFractionDigits:1})):TR(436,Math.round(a/1e3).toLocaleString(LOC)))+(DROITE?'\u2069':'')};
+function reglage(S,l){ // meilleur couple prix et nombre de vols, avec les avions en place
+  const ref=prixRef(dist(l.o,l.c)),x={...l},b={net:calculLigne(S,x).net,prix:l.prix,f:l.f},Q=Object.create(S),part=80/Math.max(1,actives(S).length); // un prix plus haut use la réputation
+  for(let f=.2;f<1.01;f+=.1)for(let r=.6;r<=1.9;r+=.05){x.f=Math.round(f*20)/20;x.prix=Math.round(ref*r);Q.rep=Math.max(8,Math.min(97,S.rep-part*Math.max(0,x.prix-l.prix)/ref));const n=calculLigne(Q,x).net;if(n>b.net){b.net=n;b.prix=x.prix;b.f=x.f}}
+  return b;
+}
+function mieux(l,b,ref,rot){const C=[],cinq=x=>Math.round(x/5)*5;
+  if(b.prix<l.prix*.95)C.push(TR(972,l.prix,ref,cinq(b.prix)));
+  else if(b.prix>l.prix*1.05)C.push(TR(973,l.prix,cinq(b.prix)));
+  if(b.f<l.f-.08)C.push(TR(974,Math.max(1,Math.round(rot*b.f/l.f))));
+  return C.join(' ');
+}
+function causeL(S,l){ // pourquoi cette ligne perd, et quoi faire
+  const r=calculLigne(S,l),mur={...l,age:Math.max(3,l.age)},n3=calculLigne(S,mur).net;
+  if(l.age<2&&n3>=0)return TR(971);
+  const b=reglage(S,mur),ref=prixRef(r.d),T=Object.create(S);T.avions=S.avions.filter(x=>x.l!==l.k);
+  const m=meilleurs(T,mur,1)[0],autre=m&&m.net>Math.max(0,b.net*1.5)&&!avionsDe(S,l.k).every(x=>x.t===m.t);
+  if(b.net>0&&!(autre&&b.f<.45)){const t=mieux(l,b,ref,r.rot);if(t)return t}
+  if(autre)return TR(975,AVIONS[m.t].nom,mtP(m.net));
+  if(S.fx.length&&reglage(Object.assign(Object.create(S),{fx:[]}),mur).net>0)return TR(1011);
+  return TR(976);
+}
+function diagnostic(S,p=calculMois(S)){
+  const C=[],petits=[],seuil=Math.max(2e4,Math.abs(p.net)*.06),aj=(v,t,d,a,k,b)=>{if(v>0)(v>seuil?C:petits).push({v,t,d,a,k,b})},sans=o=>calculMois(Object.assign(Object.create(S),o)).net-p.net;
+  if(!p.pax){C.push({v:-p.net,t:TR(977),d:TR(978),a:'onglet',k:'lignes',b:TR(979)});return C}
+  p.lignes.filter(r=>r.places&&r.net<0).sort((x,y)=>x.net-y.net).slice(0,4).forEach(r=>{const l=ligne(S,r.k);aj(-r.net,TR(980,nomL(l),mtP(-r.net)),causeL(S,l),'ligne',r.k,TR(512))});
+  p.lignes.filter(r=>r.places&&r.net>=0).sort((x,y)=>y.places-x.places).slice(0,8).forEach(r=>{const l=ligne(S,r.k),b=reglage(S,l),t=b.net-r.net>seuil?mieux(l,b,prixRef(r.d),r.rot):'';if(t)aj(b.net-r.net,TR(1012,nomL(l),mtP(b.net-r.net)),t,'ligne',r.k,TR(512))});
+  const sol=S.avions.filter(x=>!x.l&&!x.achat).reduce((x,y)=>x+AVIONS[y.t].l,0)*B.loyer(S);
+  aj(sol,TR(981),TR(982,mtP(sol)),'onglet','flotte',TR(983));
+  const fx=S.fx.length?sans({fx:[]}):0;
+  if(S.x?.cr)aj(fx,CRISES[S.x.cr.id].nom,TR(984,mtP(fx)));
+  else aj(fx,TR(985),TR(986,mtP(fx)));
+  const ke=S.fuel>1.04?sans({fuel:1}):0;aj(ke,TR(987),TR(988,Math.round((S.fuel-1)*100),mtP(ke)));
+  let an=0;for(let i=0;i<12;i++)an+=calculMois(Object.assign(Object.create(S),{fx:[],mois:S.mois+i})).net/12;
+  aj(an-p.net-fx,TR(989),TR(990,mtP(an)));
+  const li=p.lignes.reduce((x,r)=>x+r.net,0),fg=p.siege+p.adm+p.part+p.inter;
+  if(li>0)aj(fg-li,TR(991),TR(992,mtP(li),mtP(fg)),'dest','',TR(517));
+  aj(p.inter,TR(993),TR(994,mtP(p.inter)),'onglet','banque',TR(995));
+  return(C.length?C:petits).sort((x,y)=>y.v-x.v).slice(0,C.length?4:1);
+}

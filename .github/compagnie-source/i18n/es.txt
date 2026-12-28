@@ -969,3 +969,45 @@ Dificultad
 Previsión
 3 meses
 . Abrir la tienda
+Es normal: una ruta nueva tarda dos meses en darse a conocer. Espera un poco.
+El billete es demasiado caro: {0} €, frente a {1} € de precio de mercado. Prueba con unos {2} €.
+El billete es demasiado barato: {0} €. Prueba con unos {1} €.
+Demasiados vuelos para el número de clientes: prueba con unas {0} idas y vueltas al mes.
+El avión no es adecuado para esta ruta. Con un {0}, ganaría unos {1} al mes.
+Ningún avión a tu alcance la hace rentable ahora. Elimínala y devuelve el avión.
+Ningún avión vuela
+Los gastos corren, pero no entra nada. Asigna un avión a una ruta.
+Ver mis rutas
+{0} pierde {1} al mes
+Hay aviones parados en tierra
+Pagas su alquiler para nada: {0} al mes. Asígnalos a una ruta o devuélvelos.
+Ver mis aviones
+Esta crisis te cuesta unos {0} este mes. Es pasajera: reduce tus vuelos mientras tanto.
+Acontecimientos del momento
+Huelgas, mal tiempo, tasas o menos turismo te cuestan unos {0} este mes. Ya pasará.
+Combustible caro
+El queroseno está un {0} % más caro de lo normal: unos {1} más este mes.
+Temporada baja
+Los clientes viajan menos ahora. Con los mismos ajustes, tu media en un año sería de unos {0} al mes.
+Gastos generales demasiado altos
+Tus rutas ganan {0}, pero la sede, las ventas y el banco cuestan {1}. Necesitas más rutas rentables.
+Deuda
+Los intereses te cuestan {0} al mes. Devuelve el dinero en cuanto tu caja lo permita.
+Ver el banco
+Dinero que entra
+Hacer volar los aviones
+Combustible, tripulaciones, aeropuertos, servicio
+Gastos generales
+Sede, ventas, banco
+<b>Por cada 100 € que ingresas, gastas {0} €.</b>
+Lo que más te cuesta y qué hacer
+Por qué pierdes dinero
+Adónde va tu dinero
+Previsión para {0}
+Las cuentas del mes
+Vas a perder <b>{0}</b> este mes.
+Ver por qué</b>
+Entender mis pérdidas
+<b>Las cuentas de la ruta</b>{0}
+Esta ruta volverá a ser rentable tras los acontecimientos del momento. Reduce sus vuelos mientras tanto.
+{0} podría ganar {1} más

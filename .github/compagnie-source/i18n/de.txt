@@ -969,3 +969,45 @@ Schwierigkeit
 Prognose
 3 Monate
 . Shop öffnen
+Das ist normal: Eine neue Strecke braucht zwei Monate, um bekannt zu werden. Warte noch etwas.
+Das Ticket ist zu teuer: {0} € bei einem Marktpreis von {1} €. Versuche etwa {2} €.
+Das Ticket ist zu billig: {0} €. Versuche etwa {1} €.
+Zu viele Flüge für die Zahl der Kunden: Versuche etwa {0} Hin- und Rückflüge im Monat.
+Das Flugzeug passt nicht zu dieser Strecke. Mit dem Modell {0} brächte sie etwa {1} im Monat ein.
+Kein Flugzeug in deiner Reichweite macht sie derzeit rentabel. Lösche sie und gib das Flugzeug zurück.
+Kein Flugzeug fliegt
+Die Kosten laufen, aber es kommt nichts herein. Setze ein Flugzeug auf einer Strecke ein.
+Meine Strecken ansehen
+{0} verliert {1} im Monat
+Flugzeuge stehen am Boden
+Du zahlst ihre Miete umsonst: {0} im Monat. Setze sie auf einer Strecke ein oder gib sie zurück.
+Meine Flugzeuge ansehen
+Diese Krise kostet dich diesen Monat etwa {0}. Sie geht vorbei: Fliege solange weniger.
+Aktuelle Ereignisse
+Streik, Wetter, Gebühren oder weniger Tourismus kosten dich diesen Monat etwa {0}. Das geht vorbei.
+Teurer Treibstoff
+Kerosin ist {0} % teurer als normal: etwa {1} mehr in diesem Monat.
+Nebensaison
+Die Kunden reisen gerade weniger. Mit denselben Einstellungen läge dein Jahresschnitt bei etwa {0} im Monat.
+Zu hohe Gemeinkosten
+Deine Strecken bringen {0} ein, aber Zentrale, Vertrieb und Bank kosten {1}. Du brauchst mehr rentable Strecken.
+Schulden
+Die Zinsen kosten dich {0} im Monat. Zahle zurück, sobald deine Kasse es erlaubt.
+Zur Bank
+Einnahmen
+Die Flugzeuge fliegen lassen
+Treibstoff, Crews, Flughäfen, Service
+Gemeinkosten
+Zentrale, Vertrieb, Bank
+<b>Von je 100 € Einnahmen gibst du {0} € aus.</b>
+Was dich am meisten kostet und was du tun kannst
+Warum du Geld verlierst
+Wohin dein Geld geht
+Prognose für {0}
+Die Monatsrechnung
+Du wirst diesen Monat <b>{0}</b> verlieren.
+Warum?</b>
+Meine Verluste verstehen
+<b>Die Rechnung der Strecke</b>{0}
+Diese Strecke wird nach den aktuellen Ereignissen wieder rentabel. Fliege sie solange seltener.
+{0} könnte {1} mehr einbringen

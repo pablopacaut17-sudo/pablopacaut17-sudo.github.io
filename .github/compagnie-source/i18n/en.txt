@@ -969,3 +969,45 @@ Difficulty
 Forecast
 3 months
 . Open the shop
+That's normal: a new route takes two months to become known. Wait a little.
+The fare is too high: €{0}, against a market price of €{1}. Try about €{2}.
+The fare is too low: €{0}. Try about €{1}.
+Too many flights for the number of customers: try about {0} round trips a month.
+The aircraft doesn't suit this route. With a {0}, it would earn about {1} a month.
+No aircraft within your reach makes it profitable right now. Delete it and return the aircraft.
+No aircraft is flying
+Costs keep running, but nothing comes in. Assign an aircraft to a route.
+See my routes
+{0} loses {1} a month
+Aircraft are sitting on the ground
+You pay their lease for nothing: {0} a month. Assign them to a route or return them.
+See my aircraft
+This crisis costs you about {0} this month. It will pass: cut your flights in the meantime.
+Current events
+Strikes, weather, taxes or a tourism slump cost you about {0} this month. It will pass.
+Expensive fuel
+Jet fuel is {0}% more expensive than normal: about {1} extra this month.
+Low season
+Customers travel less at the moment. With the same settings, your average over a year would be about {0} a month.
+Overheads too heavy
+Your routes earn {0}, but head office, sales and the bank cost {1}. You need more profitable routes.
+Debt
+Interest costs you {0} a month. Repay as soon as your cash allows.
+See the bank
+Money coming in
+Flying the aircraft
+Fuel, crews, airports, service
+Overheads
+Head office, sales, bank
+<b>For every €100 you take in, you spend €{0}.</b>
+What costs you the most, and what to do
+Why you are losing money
+Where your money goes
+Forecast for {0}
+The month's accounts
+You are going to lose <b>{0}</b> this month.
+See why</b>
+Understand my losses
+<b>The route's accounts</b>{0}
+This route will be profitable again after the current events. Cut its flights in the meantime.
+{0} could earn {1} more

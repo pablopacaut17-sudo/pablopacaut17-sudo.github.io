@@ -232,10 +232,11 @@ function jouerMois(S,rnd=Math.random){
   return r;
 }
 function conseils(S){
-  const C=[],sol=S.avions.filter(x=>!x.l);
+  const C=[],sol=S.avions.filter(x=>!x.l);let nb3=0;
   if(sol.length&&S.lignes.length)C.push([sol.length>1?sol.length+' avions dorment au sol. Affecte-les ou rends-les.':'Un avion dort au sol. Affecte-le ou rends-le.','flotte']);
   for(const l of actives(S)){const r=calculLigne(S,l),ref=prixRef(r.d);
-    if(r.net<0&&l.age>1)C.push([nomL(l)+' perd de l’argent : essaie un avion plus petit, moins de vols ou un autre prix.',l.k]);
+    if(r.net<0&&l.age>1&&typeof causeL==='function'&&nb3++<3)C.push([nomL(l)+' : '+causeL(S,l),l.k]);
+    else if(r.net<0&&l.age>1)C.push([nomL(l)+' perd de l’argent : essaie un avion plus petit, moins de vols ou un autre prix.',l.k]);
     else if(r.taux<.62)C.push([nomL(l)+' n’est remplie qu’à '+Math.round(r.taux*100)+' % : baisse le prix ou le nombre de vols.',l.k]);
     else if(l.age>32&&!l.pub)C.push([nomL(l)+' s’essouffle : une publicité la relancerait.',l.k]);
     else if(r.dem>r.places*1.3)C.push([nomL(l)+' refuse du monde : monte le prix ou ajoute un avion.',l.k])}

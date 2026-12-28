@@ -222,3 +222,45 @@ function choisirSuite(S,i){
   const R=REPONSES[i],C=CRISES[c.c];S.caisse-=Math.round(c.m*R[2]);x.cr={id:c.c,i:0,o:i,q:R[3]};x.dc=S.mois;
   S.fx.push({k:C.k,m:doux(C.ph[0],garde(S,C.k,R[3])),n:1});return R[1];
 }
+
+// ================= pourquoi on perd de l'argent : chaque cause est chiffrée en rejouant le mois sans elle
+const mtP=x=>{const a=Math.abs(x);return(DROITE?'\u2066':'')+(x<0?'−':'')+(a>=999500?(a/1e6).toLocaleString(LOC,{maximumFractionDigits:1})+'\u00a0M€':Math.round(a/1e3).toLocaleString(LOC)+'\u00a0k€')+(DROITE?'\u2069':'')};
+function reglage(S,l){ // meilleur couple prix et nombre de vols, avec les avions en place
+  const ref=prixRef(dist(l.o,l.c)),x={...l},b={net:calculLigne(S,x).net,prix:l.prix,f:l.f},Q=Object.create(S),part=80/Math.max(1,actives(S).length); // un prix plus haut use la réputation
+  for(let f=.2;f<1.01;f+=.1)for(let r=.6;r<=1.9;r+=.05){x.f=Math.round(f*20)/20;x.prix=Math.round(ref*r);Q.rep=Math.max(8,Math.min(97,S.rep-part*Math.max(0,x.prix-l.prix)/ref));const n=calculLigne(Q,x).net;if(n>b.net){b.net=n;b.prix=x.prix;b.f=x.f}}
+  return b;
+}
+function mieux(l,b,ref,rot){const C=[],cinq=x=>Math.round(x/5)*5;
+  if(b.prix<l.prix*.95)C.push('Le billet est trop cher : '+l.prix+' €, contre '+ref+' € au prix du marché. Essaie environ '+cinq(b.prix)+' €.');
+  else if(b.prix>l.prix*1.05)C.push('Le billet est trop bon marché : '+l.prix+' €. Essaie environ '+cinq(b.prix)+' €.');
+  if(b.f<l.f-.08)C.push('Trop de vols pour le nombre de clients : essaie environ '+Math.max(1,Math.round(rot*b.f/l.f))+' allers-retours par mois.');
+  return C.join(' ');
+}
+function causeL(S,l){ // pourquoi cette ligne perd, et quoi faire
+  const r=calculLigne(S,l),mur={...l,age:Math.max(3,l.age)},n3=calculLigne(S,mur).net;
+  if(l.age<2&&n3>=0)return'C’est normal : une ligne neuve met deux mois à se faire connaître. Attends un peu.';
+  const b=reglage(S,mur),ref=prixRef(r.d),T=Object.create(S);T.avions=S.avions.filter(x=>x.l!==l.k);
+  const m=meilleurs(T,mur,1)[0],autre=m&&m.net>Math.max(0,b.net*1.5)&&!avionsDe(S,l.k).every(x=>x.t===m.t);
+  if(b.net>0&&!(autre&&b.f<.45)){const t=mieux(l,b,ref,r.rot);if(t)return t}
+  if(autre)return'L’avion ne va pas à cette ligne. Avec un '+AVIONS[m.t].nom+', elle rapporterait environ '+mtP(m.net)+' par mois.';
+  if(S.fx.length&&reglage(Object.assign(Object.create(S),{fx:[]}),mur).net>0)return'Cette ligne redeviendra rentable après les événements du moment. Réduis ses vols en attendant.';
+  return'Aucun avion à ta portée ne la rend rentable en ce moment. Supprime-la et rends l’avion.';
+}
+function diagnostic(S,p=calculMois(S)){
+  const C=[],petits=[],seuil=Math.max(2e4,Math.abs(p.net)*.06),aj=(v,t,d,a,k,b)=>{if(v>0)(v>seuil?C:petits).push({v,t,d,a,k,b})},sans=o=>calculMois(Object.assign(Object.create(S),o)).net-p.net;
+  if(!p.pax){C.push({v:-p.net,t:'Aucun avion ne vole',d:'Les frais courent, mais rien ne rentre. Affecte un avion à une ligne.',a:'onglet',k:'lignes',b:'Voir mes lignes'});return C}
+  p.lignes.filter(r=>r.places&&r.net<0).sort((x,y)=>x.net-y.net).slice(0,4).forEach(r=>{const l=ligne(S,r.k);aj(-r.net,nomL(l)+' perd '+mtP(-r.net)+' par mois',causeL(S,l),'ligne',r.k,'Régler la ligne')});
+  p.lignes.filter(r=>r.places&&r.net>=0).sort((x,y)=>y.places-x.places).slice(0,8).forEach(r=>{const l=ligne(S,r.k),b=reglage(S,l),t=b.net-r.net>seuil?mieux(l,b,prixRef(r.d),r.rot):'';if(t)aj(b.net-r.net,nomL(l)+' pourrait rapporter '+mtP(b.net-r.net)+' de plus',t,'ligne',r.k,'Régler la ligne')});
+  const sol=S.avions.filter(x=>!x.l&&!x.achat).reduce((x,y)=>x+AVIONS[y.t].l,0)*B.loyer(S);
+  aj(sol,'Des avions dorment au sol','Tu paies leur loyer pour rien : '+mtP(sol)+' par mois. Affecte-les à une ligne ou rends-les.','onglet','flotte','Voir mes avions');
+  const fx=S.fx.length?sans({fx:[]}):0;
+  if(S.x?.cr)aj(fx,CRISES[S.x.cr.id].nom,'Cette crise te coûte environ '+mtP(fx)+' ce mois-ci. C’est passager : réduis tes vols en attendant.');
+  else aj(fx,'Événements du moment','Grève, météo, taxes ou baisse du tourisme te coûtent environ '+mtP(fx)+' ce mois-ci. Ça va passer.');
+  const ke=S.fuel>1.04?sans({fuel:1}):0;aj(ke,'Carburant cher','Le kérosène est '+Math.round((S.fuel-1)*100)+' % plus cher que la normale : environ '+mtP(ke)+' de plus ce mois-ci.');
+  let an=0;for(let i=0;i<12;i++)an+=calculMois(Object.assign(Object.create(S),{fx:[],mois:S.mois+i})).net/12;
+  aj(an-p.net-fx,'Basse saison','Les clients voyagent moins en ce moment. Avec les mêmes réglages, ta moyenne sur un an serait d’environ '+mtP(an)+' par mois.');
+  const li=p.lignes.reduce((x,r)=>x+r.net,0),fg=p.siege+p.adm+p.part+p.inter;
+  if(li>0)aj(fg-li,'Frais généraux trop lourds','Tes lignes rapportent '+mtP(li)+', mais le siège, les ventes et la banque coûtent '+mtP(fg)+'. Il te faut plus de lignes rentables.','dest','','Ouvrir une ligne');
+  aj(p.inter,'Dette','Les intérêts te coûtent '+mtP(p.inter)+' par mois. Rembourse dès que ta caisse le permet.','onglet','banque','Voir la banque');
+  return(C.length?C:petits).sort((x,y)=>y.v-x.v).slice(0,C.length?4:1);
+}
