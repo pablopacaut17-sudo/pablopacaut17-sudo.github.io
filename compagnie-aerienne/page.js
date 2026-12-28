@@ -1,0 +1,352 @@
+// Écrans et actions
+{
+const nb=(x,d=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const eur=x=>{const a=Math.abs(x),s=x<0&&Math.round(a/1e3)?'−':'';return s+(a>=999500?nb(a/1e6,a<1e8?2:1)+'\u00a0M€':nb(Math.round(a/1e3))+'\u00a0k€')};
+const eur0=x=>x%1e6?eur(x):nb(x/1e6)+'\u00a0M€';
+const sg=x=>(x>0?'+':'')+eur(x), cl=x=>x<0?'moins':'plus', cap=s=>s[0].toUpperCase()+s.slice(1), pct=x=>nb(x*100)+'\u00a0%', pl=(n,m)=>nb(n)+' '+m+(n>1?'s':'');
+const PAYS={};let noms=null;try{noms=new Intl.DisplayNames(['fr'],{type:'region'})}catch{}
+const pays=c=>{const p=VILLES[c][6];return PAYS[p]??=(()=>{try{return noms.of(p)}catch{return p}})()};
+const REC={},rech=c=>REC[c]??=plat(nomV(c)+' '+pays(c)+' '+c),trouve=(c,q)=>{const r=rech(c);return r.startsWith(q)||r.includes(' '+q)||r.includes('-'+q)||c.toLowerCase()===q};
+const parTaille=(x,y)=>VILLES[y][3]-VILLES[x][3]||nomV(x).localeCompare(nomV(y),'fr');
+const heures=h=>{const m=Math.round(h*60);return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let S=null,tab='carte',enVol=false,parties=[],tri='net',fam='Tous',courbe='net',cacheInfo=-1,neuf=null;
+const dlg=$('dlg');
+
+// ================= sauvegarde : ce navigateur, et la base de la page quand le compte le permet
+const EN_LIGNE=typeof Comptes!=='undefined';
+let base=null,file=Promise.resolve(),minut,sale=new Set(),sync='attente',joueur=null,morts={};
+const cleDe=u=>CLE+(u?'-'+u.uid:'');
+const ecrireTout=()=>Stockage.ecrire(JSON.stringify({parties,morts}),cleDe(joueur));
+async function charger(u){
+  let l=null;try{l=JSON.parse(await Stockage.lire(cleDe(u)))}catch{}
+  return{l,parties:(l?.parties||[]).map(valider).filter(Boolean),morts:l?.morts||{}};
+}
+function garder(){
+  if(!S)return;S.t=Date.now();const i=parties.findIndex(p=>p.pid===S.pid);if(i<0)parties.unshift(S);else parties[i]=S;ecrireTout();sale.add(S.pid);pousser();
+}
+function pousser(){if(base){clearTimeout(minut);minut=setTimeout(envoyer,700)}}
+// Envoie ce qui a changé. En cas d'échec, c'est gardé et renvoyé plus tard.
+function envoyer(){
+  clearTimeout(minut);const b=base;if(!b)return file;
+  for(const id of [...sale]){sale.delete(id);const p=parties.find(x=>x.pid===id),txt=JSON.stringify(p||{vide:1,t:morts[id]||Date.now()});
+    file=file.then(()=>b.doc(id).set({partie:txt})).then(()=>{if(b===base)sync='ok'}).catch(()=>{if(b===base){sale.add(id);sync=EN_LIGNE?'coupe':'local'}}).then(etat)}
+  return file;
+}
+async function relierClaude(){
+  const db=await claude.use('db'),u=await claude.use('user'),id=u&&await u.id();
+  if(!db||!id||(await u.can('data.write'))===false){sync='local';return etat()}
+  await fusionner(db.collection('data/users/'+id));
+}
+async function fusionner(col){
+  const qui=joueur,r=await col.get();if(qui!==joueur)return;if(r.metadata?.fromCache){sync='local';return etat()}
+  base=col;sync='ok';const vus=new Set();
+  for(const d of r.docs){let p=null;try{p=JSON.parse(d.data().partie)}catch{}if(!p)continue;vus.add(d.id);
+    const i=parties.findIndex(x=>x.pid===d.id),l=parties[i],t=p.t||0;
+    if(!l&&morts[d.id]>=t){if(!p.vide)sale.add(d.id);continue}
+    if(l&&(l.t||0)>=t){if((l.t||0)>t)sale.add(d.id);continue}
+    if(p.vide){if(l&&S!==l)parties.splice(i,1);continue}
+    p=valider(p);if(!p)continue;p.pid=d.id;
+    if(l&&S===l){plusRecente(p);continue}
+    if(l)parties[i]=p;else parties.push(p)}
+  parties.forEach(p=>{if(!vus.has(p.pid))sale.add(p.pid)});
+  ecrireTout();if(sale.size)pousser();if(!$('accueil').hidden)accueil();etat();
+}
+async function relier(){try{await(EN_LIGNE?fusionner(Comptes.base(joueur)):relierClaude())}catch{sync=EN_LIGNE?'coupe':'local';etat()}}
+addEventListener('online',()=>{if(EN_LIGNE&&joueur)base?envoyer():relier()});
+addEventListener('visibilitychange',()=>{if(document.hidden)envoyer()});
+
+// ================= comptes des joueurs (seulement sur le site public)
+let mode='entrer';
+function vCompte(){
+  const el=$('compte');if(!EN_LIGNE){el.innerHTML='';return}
+  if(joueur){el.innerHTML=`<div class="cie" style="margin-top:18px"><p class="s">Connecté avec</p><b style="overflow-wrap:anywhere">${esc(joueur.email)}</b><div class="fx" style="margin-top:10px"><button data-a="sortir" style="background:#fff">Me déconnecter</button><button data-a="supCompte" style="background:none;text-decoration:underline">Supprimer mon compte</button></div></div>`;return}
+  const n=mode==='creer';
+  el.innerHTML=`<form id="fcompte" class="cie" style="margin-top:18px;display:grid;gap:10px"><div class="puces" style="padding:0"><button type="button" data-a="modeC" data-v="entrer" aria-pressed="${!n}">Se connecter</button><button type="button" data-a="modeC" data-v="creer" aria-pressed="${n}">Créer un compte</button></div>
+  <label for="mail">E-mail</label><input class="ch" id="mail" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+  <label for="mdp">Mot de passe${n?' (8 caractères ou plus)':''}</label><input class="ch" id="mdp" name="password" type="password" autocomplete="${n?'new-password':'current-password'}" ${n?'minlength="8"':''} required>
+  <label class="s" style="display:flex;gap:8px;align-items:center;min-height:32px"><input type="checkbox" id="voir" style="width:20px;height:20px">Afficher le mot de passe</label>
+  <p class="s" id="cmsg" role="status" style="font-weight:600"></p><button class="go grand" id="cgo">${n?'Créer mon compte':'Retrouver ma compagnie'}</button>${n?'<p class="s">Choisis un mot de passe que tu n’utilises nulle part ailleurs.</p>':'<button type="button" data-a="oubli" style="background:none;text-decoration:underline">Mot de passe oublié ?</button>'}</form>`;
+}
+document.addEventListener('submit',async e=>{
+  if(e.target.id!=='fcompte')return;e.preventDefault();const m=$('mail').value.trim(),p=$('mdp').value,b=$('cgo');b.disabled=true;$('cmsg').textContent='Un instant…';
+  try{await Comptes[mode](m,p)}catch(x){if($('cmsg')){$('cmsg').textContent=Comptes.mot(x);b.disabled=false}}
+});
+async function changerJoueur(u){
+  if(S&&u&&joueur&&u.uid===joueur.uid)return;
+  clearTimeout(minut);const anonymes=!joueur?parties:[];joueur=u;base=null;sale=new Set();sync=u?'attente':'local';mode='entrer';if(dlg.open)dlg.close();
+  const c=await charger(u);if(joueur!==u)return;parties=c.parties;morts=c.morts;accueil();
+  if(u){await relier();if(joueur===u&&anonymes.length)proposer(anonymes)}
+}
+function proposer(L){
+  ouvrir(tete('Garder ces compagnies ?')+`<p>${L.map(p=>'<b>'+esc(p.nom)+'</b>').join(', ')} : créée${L.length>1?'s':''} sur cet appareil sans compte. L’ajouter à ton compte ?</p><button class="go" data-a="adopter">Ajouter à mon compte</button><button data-a="fermer">Pas maintenant</button>`);
+  ACT.adopter=async()=>{for(const p of L)if(!parties.some(x=>x.pid===p.pid)){parties.push(p);sale.add(p.pid)}ecrireTout();await Stockage.ecrire(JSON.stringify({parties:[]}),cleDe(null));envoyer();dlg.close();accueil()};
+}
+function plusRecente(p){ouvrir(tete('Une version plus récente existe')+`<p>Tu as joué ailleurs jusqu’en ${nomMois(p.mois,1)}. La reprendre ?</p><button class="go" data-a="recente">Reprendre la plus récente</button><button data-a="fermer">Garder celle-ci</button>`);ACT.recente=()=>{parties[parties.findIndex(x=>x.pid===p.pid)]=p;S=p;garder();dlg.close();jeu()}}
+const ETATS={
+  ok:()=>EN_LIGNE?'Tout est enregistré sur ton compte : connecte-toi sur n’importe quel appareil pour retrouver tes compagnies.':'Tes compagnies sont reliées à ton compte Claude : tu les retrouves en rouvrant ce lien, sur n’importe quel appareil.',
+  attente:()=>'Recherche de tes compagnies…',
+  coupe:()=>'Pas de liaison avec le serveur. Tu peux jouer : tout est gardé ici et sera envoyé au retour de la connexion.',
+  local:()=>EN_LIGNE?'Sans compte, tes compagnies restent dans ce navigateur seulement.':'Tes compagnies restent dans ce navigateur : rouvre ce lien au même endroit pour les retrouver. Pour changer d’appareil, garde ton code de sauvegarde (onglet Bilan).'};
+function etat(){$('etat').textContent=ETATS[sync]()}
+
+// ================= accueil et création
+const montrer=id=>{for(const x of['accueil','creer','jeu'])$(x).hidden=x!==id;scrollTo(0,0)};
+function accueil(){
+  S=null;montrer('accueil');parties.sort((a,b)=>(b.t||0)-(a.t||0));const h=parties[0]||{teinte:0,teinte2:1,motif:1,nom:'Ta compagnie'};
+  $('heros').innerHTML=dessin('A320',h,h.nom);
+  $('cies').innerHTML=parties.map((p,i)=>`<div class="cie">${avionSVG('A320',p,p.nom)}<div class="rg"><div><h3>${esc(p.nom)}</h3><p class="s">${nomV(p.hub)} · ${cap(nomMois(p.mois,1))}</p></div><b class="n">${eur(p.caisse)}</b></div><div class="fx" style="margin-top:10px"><button class="${i?'':'go'}" data-a="reprendre" data-v="${p.pid}" style="flex:1;${i?'background:#fff':''}">${p.fin?'Voir la fin':'Reprendre'}</button><button data-a="effacer" data-v="${p.pid}" style="background:#fff">Supprimer</button></div></div>`).join('');
+  const inv=EN_LIGNE&&!joueur;$('neuve').textContent=parties.length?'Créer une autre compagnie':inv?'Jouer sans compte':'Créer ma compagnie';$('neuve').className='grand'+(parties.length||inv?'':' go');vCompte();etat();
+}
+const DEB=['Air','Aéro','Ailes','Vols','Ciel'],SUI=['Mirabelle','Cigogne','Mistral bleu','Corail','Papaye','Zinnia','Tournesol','Marmotte','Sirocco','Lagune','Myrtille','Grand Large','Comète','Caramel','Baobab','Jasmin'];
+const hasard=()=>{const r=L=>L[Math.floor(Math.random()*L.length)];let n;do n=r(DEB)+' '+r(SUI);while(n.length>18);return n};
+let mapHub=null,regHub='EU';
+const niveau=c=>{const a=aisance(c);return a>9500?['Facile',0]:a>7000?['Moyen',1]:a>3500?['Difficile',2]:['Très difficile',3]};
+function creer(){
+  neuf={nom:'Air Mirabelle',teinte:0,teinte2:4,motif:1,hub:'LYS',mode:'normal'};$('nom').value=neuf.nom;$('qhub').value='';montrer('creer');
+  mapHub??=Carte($('chub'),()=>({hubs:[neuf.hub],lignes:[]}),c=>{if(!verrou('hub',c)){neuf.hub=c;majCreer()}});
+  mapHub.cadrer(['LYS']);majCreer();
+}
+function majCreer(){
+  const v=neuf;$('apercu').innerHTML=avionSVG('A21N',v,v.nom);
+  for(const [id,k] of[['te1','teinte'],['te2','teinte2']])$(id).innerHTML=TEINTES.map((t,i)=>`<button id="${id}${i}" data-a="peindre" data-v="${k}:${i}" aria-label="${t[0]}" aria-pressed="${v[k]===i}" style="background:${t[1]}"></button>`).join('');
+  $('mot').innerHTML=MOTIFS.map((m,i)=>`<button id="mo${i}" data-a="peindre" data-v="motif:${i}" aria-label="${m}" aria-pressed="${v.motif===i}"><svg viewBox="-20 -18 40 36" width="46" height="42"><path d="M-18 17L-2-17H16L10 17Z" fill="${TEINTES[v.teinte][1]}"/>${motif(i,v.teinte===v.teinte2?'#fff':TEINTES[v.teinte2][1])}</svg></button>`).join('');
+  const H=hubInfo(v.hub),V=VILLES[v.hub],j=(n,x)=>`<span class="s">${n}</span><i style="width:${Math.round(x*100)}%"></i>`;
+  const pr=Object.keys(VILLES).filter(c=>c!==v.hub&&dist(v.hub,c)<4000).length;
+  $('fiche').innerHTML=`<div class="rg"><h3>${V[0]}</h3><b>${niveau(v.hub)[0]}</b></div><p class="s">${pays(v.hub)} · ${pl(pr,'destination')} à moins de 4 000 km${v.hub==='LYS'?' · conseillé pour débuter':''}</p><div class="jl">${j('Clients',H.dem/9.4)}${j('Taxes',H.taxe/1.27)}${j('Frais de siège',H.siege/1.25)}</div>`;
+  $('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button id="md${k}" data-a="mode" data-v="${k}" aria-pressed="${v.mode===k}"><b>${m.nom}</b><br><span class="s">${m.txt}</span></button>`).join('');
+  $('lancer').textContent=`Fonder ${v.nom.trim()||'ma compagnie'} à ${V[0]}`;listeHub();mapHub.trace();
+}
+function listeHub(){
+  const q=plat($('qhub').value.trim());
+  $('rhub').innerHTML=Object.entries(REGIONS).map(([k,n])=>`<button id="rg${k}" data-a="regHub" data-v="${k}" aria-pressed="${!q&&regHub===k}">${n}</button>`).join('');
+  $('lhub').innerHTML=Object.keys(VILLES).filter(c=>q?trouve(c,q):VILLES[c][5]===regHub).sort(parTaille).slice(0,60).map(c=>`<button class="dest" data-a="choisirHub" data-v="${c}" ${verrou('hub',c)?'disabled':''}><span><b>${nomV(c)}${c===neuf.hub?' (choisi)':''}</b> <span class="s">${pays(c)}</span></span><span class="s">${verrou('hub',c)?'Version complète':niveau(c)[0]}</span></button>`).join('')||'<p style="padding:12px 0">Aucune ville trouvée. Essaie un autre nom.</p>';
+}
+
+// ================= jeu
+const ICO={carte:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15',lignes:'M5 19a2 2 0 1 0 0-.1M19 5a2 2 0 1 0 0-.1M7 18C10 8 14 16 17 6',flotte:'M3 13l7-3V4.500a1.500 1.500 0 0 1 3 0V10l8 4v2l-8-2v4l2 2H8l2-2v-4l-7 1Z',compagnie:'M4 21V7l8-4 8 4v14ZM9 21v-5h6v5M8 10h2M14 10h2',bilan:'M4 20h16M6 20v-7M11 20V6M16 20v-10'};
+const NOMT={carte:'Carte',lignes:'Lignes',flotte:'Avions',compagnie:'Compagnie',bilan:'Bilan'};
+let mapJeu=null,dernTab='';
+const nomA=x=>AVIONS[x.t].nom+' n° '+x.id, libres=()=>S.avions.filter(x=>!x.l);
+function entrer(){montrer('jeu');tab='carte';dernTab='';cacheInfo=-1;
+  mapJeu??=Carte($('cjeu'),()=>S?{hubs:S.hubs,lignes:S.lignes.map(l=>({...l,actif:avionsDe(S,l.k).length,perd:S.der?.lignes.find(x=>x.k===l.k)?.net<0}))}:{hubs:[],lignes:[]},c=>{if(!enVol&&S)toucherVille(c)});
+  if(!$('dessus'))$('cjeu').insertAdjacentHTML('beforeend','<div id="dessus"></div>');
+  jeu();mapJeu.cadrer([...S.hubs,...S.lignes.map(l=>l.c)]);if(S.fin)fRapport([S.der].filter(Boolean));
+}
+function jeu(){
+  $('cie').textContent=S.nom;$('date').textContent=cap(nomMois(S.mois,1))+' · '+RANGS[rang(S)][0];$('caisse').textContent=eur(S.caisse);$('rep').textContent='réputation '+S.rep+'/100';
+  $('onglets').innerHTML=Object.keys(NOMT).map(t=>`<button role="tab" id="o-${t}" data-a="onglet" data-v="${t}" aria-selected="${t===tab}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[t]}"/></svg>${NOMT[t]}</button>`).join('');
+  const p=calculMois(S);$('prev').textContent=sg(p.net);$('prev').className='n '+cl(p.net);$('jouer').textContent=S.choix?'Répondre':'Jouer '+nomMois(S.mois);$('trois').hidden=!S.hist.length||!!S.choix;
+  $('cjeu').hidden=tab!=='carte';$('defile').hidden=tab==='carte';
+  if(tab==='carte'){dessus();mapJeu.trace()}
+  else{$('corps').innerHTML={lignes:vLignes,flotte:vFlotte,compagnie:vCompagnie,bilan:vBilan}[tab](p);if(tab==='bilan')barres()}
+  if(dernTab!==tab){$('defile').scrollTop=0;dernTab=tab}
+}
+function dessus(){
+  const et=[[S.lignes.length,'Ouvre ta première ligne : touche une ville ou parcours la liste','dest','','Choisir une ville'],[S.avions.length,'Loue un avion pour cette ligne','ligne',S.lignes[0]?.k,'Voir les avions conseillés'],[1,'','','',''],[actives(S).length,'Affecte ton avion à la ligne','ligne',S.lignes[0]?.k,'Régler la ligne'],[S.hist.length,'Tout est prêt : joue ton premier mois','jouer','1','Jouer le mois']];
+  const i=et.findIndex(e=>!e[0]);let h='';
+  if(i>=0)h+=`<div><p class="s">Premiers pas, ${[1,2,0,3,4][i]} sur 4</p><b>${et[i][1]}</b><br><button data-a="${et[i][2]}" data-v="${et[i][3]||''}">${et[i][4]}</button></div>`;
+  if(S.info&&cacheInfo!==S.mois)h+=`<div class="rg"><div><b>${esc(S.info.t)}</b><p class="s">${esc(S.info.d)}</p></div><button class="x" data-a="cacher" aria-label="Fermer l’actualité">×</button></div>`;
+  $('dessus').innerHTML=h;
+}
+const barreL=r=>`<div class="jauge"><i class="${r.taux<.7?'bas':''}" style="width:${r.taux*100}%"></i></div>`;
+function vLignes(p){
+  const C=conseils(S),R=S.lignes.map((l,i)=>({l,r:p.lignes[i],n:avionsDe(S,l.k).length}));
+  R.sort({net:(a,b)=>b.r.net-a.r.net,taux:(a,b)=>a.r.taux-b.r.taux,dist:(a,b)=>a.r.d-b.r.d}[tri]);
+  return `<div class="rg"><h2>${S.lignes.length?pl(S.lignes.length,'ligne'):'Tes lignes'}</h2><button class="go" data-a="dest">Ouvrir une ligne</button></div>`
+  +(C.length?`<div class="bloc"><b>Conseils</b>${C.slice(0,4).map(c=>`<button class="lg s" data-a="${VERS(c[1])}" data-v="${c[1]}">${c[0]}</button>`).join('')}</div>`:'')
+  +(S.contrat?`<div class="bloc"><b>Contrat vers ${nomV(S.contrat.c)}</b>${suivi(S.contrat)}</div>`:'')
+  +(R.length?`${R.length>2?`<div class="puces">${[['net','Bénéfice'],['taux','Les moins remplies'],['dist','Distance']].map(([k,n])=>`<button data-a="tri" data-v="${k}" aria-pressed="${tri===k}">${n}</button>`).join('')}</div>`:''}<div style="margin-top:8px">${R.map(({l,r,n})=>`<div class="li"><button class="lg" data-a="ligne" data-v="${l.k}"><span class="rg"><h3>${S.hubs.length>1?nomL(l):nomV(l.c)}</h3><b class="n ${n?cl(r.net):'d'}">${n?sg(r.net):'Sans avion'}</b></span><span class="rg s d"><span>${nb(r.d)} km · ${pl(n,'avion')}${S.conc[l.k]?' · concurrence':''}${l.pub?' · publicité':''}</span><span class="n">${nb(l.prix)} €</span></span>${n?barreL(r)+`<span class="s d">Rempli à ${pct(r.taux)}</span>`:''}</button></div>`).join('')}</div>`
+  :`<div class="bloc"><p>Aucune ligne pour l’instant. ${pl(Object.keys(VILLES).length-1,'destination')} t’attendent.</p></div>`);
+}
+const VERS=k=>NOMT[k]?'onglet':'ligne';
+const suivi=c=>`<p class="s">${nb(c.fait)} passagers sur ${nb(c.but)}, encore ${c.n} mois. Prime : ${eur(c.prime)}.</p><div class="jauge" style="background:var(--bg)"><i style="width:${Math.min(100,c.fait/c.but*100)}%"></i></div>`;
+function vFlotte(){
+  const F=['Tous',...new Set(Object.values(AVIONS).map(x=>x.fam))],P={};S.avions.forEach(x=>(P[x.t]??=[]).push(x));
+  return (S.avions.length?`<h2>${pl(S.avions.length,'avion')}</h2>`+Object.entries(P).map(([t,L])=>`<div class="li"><div class="rg"><h3>${AVIONS[t].nom}</h3><span class="s d">${L.length>1?L.length+' appareils':''}</span></div>${L.map(x=>`<button class="dest" data-a="avion" data-v="${x.id}"><span>n° ${x.id} · ${x.l?nomL(ligne(S,x.l)):'<b class="moins">au sol</b>'}</span><span class="s d">${CABINES[x.cab].nom}${x.u>30?' · à réviser':''}</span></button>`).join('')}</div>`).join(''):'')
+  +`<div class="${S.avions.length?'sec':''}"><h2>Marché des avions</h2><p class="s d">Louer demande ${REGLES.depot} loyers de dépôt, non remboursés. Acheter supprime le loyer. Un avion d’occasion a 8 ans : moins cher, mais plus d’entretien.</p><input type="search" id="m-q" value="${esc(marc.q)}" placeholder="Chercher un avion" aria-label="Chercher un avion" style="margin-top:10px"><div class="puces" style="margin-top:6px">${F.map(f=>`<button data-a="fam" data-v="${f}" aria-pressed="${fam===f}">${f}</button>`).join('')}</div><div class="rg" style="margin-top:4px"><select id="m-m" aria-label="Constructeur"><option value="">Tous les constructeurs</option>${[...new Set(Object.values(AVIONS).map(x=>x.mar))].sort().map(m=>`<option ${marc.m===m?'selected':''}>${m}</option>`).join('')}</select><select id="m-t" aria-label="Trier">${[['sel','Sélection'],['l','Les moins chers'],['s','Plus de sièges'],['r','Vont le plus loin'],['y','Les plus récents'],['yy','Les plus anciens']].map(([k,n])=>`<option value="${k}" ${marc.t===k?'selected':''}>${n}</option>`).join('')}</select></div><div id="marche">${marche()}</div>`
+  +`<p class="s d" style="margin-top:14px">200 vrais modèles. Sièges et autonomie typiques, coûts simplifiés pour le jeu.</p></div>`;
+}
+let marc={q:'',m:'',t:'sel',n:12};
+const listeMarche=()=>{$('marche').innerHTML=marche()};
+function marche(){
+  const q=plat(marc.q.trim()),L=Object.entries(AVIONS).filter(([t,x])=>(q||fam==='Tous'||x.fam===fam)&&(!marc.m||x.mar===marc.m)&&(!q||plat(x.nom).replace(/[- ]/g,'').includes(q.replace(/[- ]/g,''))));
+  const f={l:(a,b)=>a.l-b.l,s:(a,b)=>b.s-a.s,r:(a,b)=>b.r-a.r,y:(a,b)=>b.y-a.y,yy:(a,b)=>a.y-b.y}[marc.t];if(f)L.sort((a,b)=>f(a[1],b[1]));
+  return `<p class="s d" style="margin-top:8px">${pl(L.length,'modèle')}</p><div class="gr">`+L.slice(0,marc.n).map(([t,A])=>{const b=(m,n,k)=>`<button data-a="acquerir" data-v="${t}:${m}" ${S.caisse<A.l*k||verrou('avion',t)?'disabled':''}>${n}<br><span class="s n">${eur(A.l*k)}</span></button>`;
+   return `<div>${avionSVG(t,S,S.nom)}<h3>${A.nom}</h3><p class="s">${verrou('avion',t)?'<b>Version complète.</b> ':''}${A.fam}, ${A.y>2026?'attendu en':'en service depuis'} ${A.y}. ${A.f/A.s<.0125?'Sobre.':A.f/A.s>.017?'Très gourmand en carburant.':''}</p><p class="s"><b>${A.s}</b> sièges · <b>${nb(A.r)}</b> km · loyer <b class="n">${eur(A.l)}</b>/mois</p><div class="tri">${b('loc','Louer',REGLES.depot)}${b('occ','Occasion',REGLES.occasion)}${A.neuf?b('neuf','Neuf',REGLES.neuf):'<span class="s d" style="align-self:center;text-align:center">Plus produit</span>'}</div></div>`}).join('')+`</div>${L.length>marc.n?'<button data-a="plusA" style="width:100%;margin-top:12px">Voir plus d’avions</button>':''}`;
+}
+function vCompagnie(){
+  const r=rang(S),mx=Math.max(0,...S.hist.map(h=>h.pax)),sv=RANGS[r+1],pf=plafond(S);
+  const cls=[...RIVALES.map((x,i)=>[x[0],S.riv[i]]),[S.nom,paxDer(S),1]].sort((a,b)=>b[1]-a[1]);
+  return `${avionSVG('A350',S,S.nom)}<h2>${RANGS[r][0]}</h2>${sv?`<p class="s d">Prochain rang, ${sv[0].toLowerCase()} : ${nb(sv[1])} passagers en un mois (record : ${nb(mx)}).</p><div class="jauge"><i style="width:${Math.min(100,mx/sv[1]*100)}%"></i></div>`:'<p class="s d">Tu es tout en haut.</p>'}<p>Valeur de la compagnie : <b>${eur(valeur(S))}</b></p>
+  <div class="sec"><h2>Service à bord</h2><div class="opt" style="margin-top:10px">${Object.entries(SERVICES).map(([k,x])=>`<button data-a="service" data-v="${k}" aria-pressed="${S.service===k}"><b>${x.nom}</b><br><span class="s d">${x.txt}</span></button>`).join('')}</div></div>
+  <div class="sec"><h2>Tes hubs</h2><p class="s d">Plusieurs lignes au départ d’un même hub attirent des clients en correspondance. Ton rang permet ${pl(r+1,'hub')}.</p>${S.hubs.map((h,i)=>`<div class="li rg"><b>${nomV(h)}</b><span class="s d">${i?'':'siège · '}${pl(S.lignes.filter(l=>l.o===h).length,'ligne')} · +${pct(reseau(S,h))}</span></div>`).join('')}<button data-a="hub2" ${S.hubs.length>r||S.caisse<REGLES.hub?'disabled':''}>Ouvrir un hub (${eur0(REGLES.hub)})</button>${S.hubs.length>r?'<p class="s d" style="margin-top:6px">Monte en rang pour en ouvrir un de plus.</p>':''}</div>
+  <div class="sec"><h2>Améliorations</h2><div class="gr">${Object.entries(AMELIOS).map(([k,x])=>{const o=S.amel.includes(k);return`<div><div class="rg"><h3>${x.nom}</h3>${o?'<b class="plus s">Acquise</b>':''}</div><p class="s">${x.txt}</p>${o?'':`<button data-a="amel" data-v="${k}" ${S.caisse<x.prix?'disabled':''}>Acheter · ${eur0(x.prix)}</button>`}</div>`}).join('')}</div></div>
+  <div class="sec"><h2>Banque</h2><p>Dette : <b>${eur(S.dette)}</b>. Tu peux devoir jusqu’à ${eur0(pf)}, à 0,7 % d’intérêts par mois.</p><div class="fx" style="margin-top:10px"><button data-a="emprunt" data-v="2.5" ${S.dette+2.5e6>pf?'disabled':''}>Emprunter 2,5 M€</button><button data-a="emprunt" data-v="10" ${S.dette+1e7>pf?'disabled':''}>Emprunter 10 M€</button><button data-a="rembourse" ${!S.dette||S.caisse<=0?'disabled':''}>Rembourser ${S.dette?eur(Math.max(0,Math.min(S.dette,S.caisse))):''}</button></div></div>
+  <div class="sec"><h2>Entretien</h2><p class="s d">Au-delà de 24 mois de vol sans révision, un avion annule de plus en plus de vols.</p><button data-a="revauto" style="margin-top:8px">Révisions automatiques : ${S.revauto?'oui':'non'}</button></div>
+  <div class="sec"><h2>Classement mondial</h2><p class="s d">Passagers par mois. Tes rivales sont inventées.</p><table><tbody>${cls.map((x,i)=>`<tr class="${x[2]?'moi':''}"><td>${i+1}. ${esc(x[0])}</td><td class="n">${nb(x[1])}</td></tr>`).join('')}</tbody></table></div>
+  <div class="sec"><h2>Journal</h2>${S.journal.slice(0,12).map(j=>`<div class="li s"><span class="d">${cap(nomMois(j.m,1))}</span><br>${esc(j.t)}</div>`).join('')||'<p class="d">Les événements marquants s’écriront ici.</p>'}</div>`;
+}
+const COUTS=[['carb','Carburant'],['vol','Équipages et entretien'],['revis','Révisions'],['aero','Aéroports'],['serv','Service à bord'],['loyer','Loyers des avions'],['siege','Siège et hubs'],['inter','Intérêts']];
+function vBilan(){
+  const H=S.hist,D=S.der,top=D?[...D.lignes].filter(l=>l.places&&ligne(S,l.k)).sort((a,b)=>b.net-a.net):[];
+  return (H.length?`<h2>Mois par mois</h2><div class="puces">${[['net','Bénéfices'],['pax','Passagers'],['caisse','Caisse']].map(([k,n])=>`<button data-a="courbe" data-v="${k}" aria-pressed="${courbe===k}">${n}</button>`).join('')}</div><p class="s d">${courbe==='pax'?'En milliers':'En millions d’euros'}, 12 derniers mois.</p><svg id="barres" role="img" aria-label="Graphique des 12 derniers mois"></svg>
+   ${D?`<h3>${cap(nomMois(D.m,1))} en détail</h3>${[['rec','Billets vendus'],['fret','Fret'],...COUTS].filter(([k])=>D[k]).map(([k,n])=>`<div class="rg s" style="padding-block:5px"><span>${n}</span><b class="n">${k==='rec'||k==='fret'?'':'−'}${eur(D[k])}</b></div>`).join('')}<div class="rg" style="padding-block:6px"><b>Résultat</b><b class="n ${cl(D.net)}">${sg(D.net)}</b></div>`:''}
+   ${top.length>1?`<div class="sec"><h2>Palmarès des lignes</h2>${top.slice(0,5).map(l=>{const x=ligne(S,l.k);return`<button class="dest" data-a="ligne" data-v="${l.k}"><b>${nomL(x)}</b><b class="n ${cl(l.net)}">${sg(l.net)}</b><span class="s d">${pct(l.taux)} de remplissage</span><span class="s d n">total ${sg(x.tot)}</span></button>`}).join('')}</div>`:''}`
+  :`<div class="bloc"><h2>Rien à montrer encore</h2><p style="margin-top:8px">Joue ton premier mois : tes bénéfices s’afficheront ici.</p></div>`)
+  +`<div class="sec"><h2>Objectifs</h2><p class="s d">${S.obj.length} atteints sur ${OBJECTIFS.length}.</p><ul class="obj">${[...OBJECTIFS].sort((a,b)=>S.obj.includes(a[0])-S.obj.includes(b[0])).map(o=>{const k=S.obj.includes(o[0]);return`<li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke="${k?'var(--plus)':'var(--trait)'}" role="img" aria-label="${k?'Atteint':'À faire'}">${k?'<path d="M4 12l5 5L20 6"/>':'<circle cx="12" cy="12" r="9"/>'}</svg><span class="${k?'d':''}" style="flex:1">${o[1]}</span><span class="s n d">${eur(o[3])}</span></li>`}).join('')}</ul></div>`
+  +(H.length?`<div class="sec"><h2>Historique</h2><table><thead><tr><th>Mois</th><th>Passagers</th><th>Bénéfice</th><th>Caisse</th></tr></thead><tbody>${[...H].reverse().slice(0,36).map(h=>`<tr><td>${cap(MOIS[h.m%12].slice(0,4))} ${27+Math.floor(h.m/12)}</td><td class="n">${nb(h.pax)}</td><td class="n ${cl(h.net)}">${sg(h.net)}</td><td class="n">${eur(h.caisse)}</td></tr>`).join('')}</tbody></table></div>`:'')
+  +`<div class="sec"><h2>Ta partie</h2><p class="s d">${sync==='ok'?'Enregistrée toute seule sur ton compte'+(EN_LIGNE?'.':' Claude.'):sync==='coupe'?'Gardée ici, elle sera envoyée sur ton compte au retour de la connexion.':'Enregistrée toute seule dans ce navigateur.'} Le code permet de la reprendre ailleurs.</p><div class="fx" style="margin-top:12px"><button data-a="code">Mon code de sauvegarde</button><button data-a="accueil">Mes compagnies</button></div></div>`;
+}
+function barres(){
+  const el=$('barres');if(!el)return;const D=S.hist.slice(-12),V=D.map(h=>h[courbe]/(courbe==='pax'?1e3:1e6)),W=el.clientWidth,H=190,mx=Math.max(.1,...V),mn=Math.min(0,...V),bas=H-(mn<0?42:24),k=(bas-20)/(mx-mn),z=20+mx*k,pas=W/12;
+  el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  el.innerHTML=D.map((h,i)=>{const x=i*pas,v=V[i],b=Math.max(2,Math.abs(v)*k),n=v<0;return`<rect x="${x+2}" y="${n?z:z-b}" width="${pas-4}" height="${b}" rx="3" fill="${n?'var(--vif)':'var(--plus)'}"/><text x="${x+pas/2}" y="${n?z+b+14:z-b-5}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${nb(v,Math.abs(v)<9.95?1:0).replace('-','−')}</text><text x="${x+pas/2}" y="${H-4}" text-anchor="middle" font-size="13" fill="var(--doux)">${MOIS[h.m%12][0].toUpperCase()}</text>`}).join('')+`<path d="M0 ${z}H${W}" stroke="var(--ink)"/>`;
+}
+
+// ================= feuilles
+let vueF=null;
+const ouvrir=(h,haut=true)=>{$('feuille').innerHTML=h;if(!dlg.open)dlg.showModal();if(haut)dlg.scrollTop=0};
+const tete=t=>`<div class="rg"><h2>${t}</h2><button class="x" data-a="fermer" aria-label="Fermer">×</button></div>`;
+const existe=(o,c)=>S.lignes.find(l=>(l.o===o&&l.c===c)||(l.o===c&&l.c===o));
+const listeHub2=q=>{$('h-l').innerHTML=Object.keys(VILLES).filter(c=>!S.hubs.includes(c)&&!verrou('hub',c)&&(!q||trouve(c,q))).sort(parTaille).slice(0,40).map(c=>`<button class="dest" data-a="hub2ok" data-v="${c}"><span><b>${nomV(c)}</b> <span class="s d">${pays(c)}</span></span><span class="s d">${niveau(c)[0]}</span></button>`).join('')||'<p>Aucune ville trouvée.</p>'};
+let dOpt={o:null,q:'',r:'',tri:'dist'};
+function fDest(){
+  if(!S.hubs.includes(dOpt.o))dOpt.o=S.hub;dOpt.q='';
+  ouvrir(tete('Où voler ?')+`${S.hubs.length>1?`<label>Au départ de<select id="d-o">${S.hubs.map(h=>`<option value="${h}" ${h===dOpt.o?'selected':''}>${nomV(h)}</option>`).join('')}</select></label>`:''}
+   <input type="search" id="d-q" placeholder="Chercher une ville" aria-label="Chercher une ville"><div class="rg"><select id="d-r" aria-label="Région"><option value="">Toutes les régions</option>${Object.entries(REGIONS).map(([k,n])=>`<option value="${k}" ${k===dOpt.r?'selected':''}>${n}</option>`).join('')}</select><select id="d-tri" aria-label="Trier">${[['dist','Les plus proches'],['pot','Le plus de clients'],['nom','Par nom']].map(([k,n])=>`<option value="${k}" ${k===dOpt.tri?'selected':''}>${n}</option>`).join('')}</select></div>
+   <p class="s d">Ouvrir une ligne coûte ${eur(REGLES.ouverture)}.</p><div id="d-l"></div>`);listeDest();
+}
+function listeDest(){
+  const o=dOpt.o,q=plat(dOpt.q.trim()),max=Math.max(0,...S.avions.map(x=>AVIONS[x.t].r));
+  const L=Object.keys(VILLES).filter(c=>c!==o&&!existe(o,c)&&(!q||trouve(c,q))&&(q||!dOpt.r||VILLES[c][5]===dOpt.r)).map(c=>({c,d:dist(o,c),p:potentiel(S,o,c)}));
+  L.sort({dist:(a,b)=>a.d-b.d,pot:(a,b)=>b.p-a.p,nom:(a,b)=>nomV(a.c).localeCompare(nomV(b.c),'fr')}[dOpt.tri]);
+  $('d-l').innerHTML=`<p class="s d">${pl(L.length,'aéroport')}${L.length>60?', les 60 premiers affichés':''}</p>`+L.slice(0,60).map(x=>`<button class="dest" data-a="ville" data-v="${o}:${x.c}"><span><b>${nomV(x.c)}</b> <span class="s d">${pays(x.c)}</span></span><span class="n">${nb(x.d)} km</span><span class="s d">${nb(Math.round(x.p/100)*100)} clients ce mois-ci</span><span class="s d">${x.d>16000?'Hors de portée':max&&x.d>max?'Trop loin pour ta flotte':''}</span></button>`).join('')||'';
+}
+function toucherVille(c){
+  if(S.hubs.includes(c)){tab='compagnie';return jeu()}
+  const L=S.lignes.filter(l=>l.c===c);if(L.length)return fLigne(L[0].k);
+  const o=[...S.hubs].sort((a,b)=>dist(a,c)-dist(b,c))[0];fVille(o,c);
+}
+function fVille(o,c){
+  vueF=null;const d=dist(o,c),ok=Object.values(AVIONS).filter(x=>x.r>=d),T={a:'Clientèle d’affaires, stable toute l’année.',s:'Très demandée l’été, calme l’hiver.',h:'Demandée surtout en hiver.'};
+  ouvrir(tete(nomV(o)+' – '+nomV(c))+`<p>${nomV(c)}, ${pays(c)}, à ${nb(d)} km. ${T[VILLES[c][4]]} Prix du marché : <b>${prixRef(d)} €</b> l’aller.</p><p>Environ <b>${nb(Math.round(potentiel(S,o,c)/100)*100)}</b> clients possibles en ${nomMois(S.mois)}. Une ligne neuve en attire 70 % le premier mois, 85 % le deuxième.</p>
+  <p class="s d">${ok.length?pl(ok.length,'modèle')+' sur 200 peuvent y aller. Une fois la ligne ouverte, le jeu te propose les plus rentables.':'Aucun avion ne va aussi loin.'}</p>${S.hubs.length>1?`<div class="fx">${S.hubs.filter(h=>h!==o&&!existe(h,c)).map(h=>`<button data-a="ville" data-v="${h}:${c}">Depuis ${nomV(h)}</button>`).join('')}</div>`:''}
+  <button class="go" data-a="ouvrirL" data-v="${o}:${c}" ${!ok.length||S.caisse<REGLES.ouverture?'disabled':''}>Ouvrir la ligne (${eur(REGLES.ouverture)})</button>`);
+}
+const coutPub=l=>Math.round(Math.max(12e4,potentiel(S,l.o,l.c)*prixRef(dist(l.o,l.c))*.12)/1e4)*1e4;
+function fLigne(k,haut=true){
+  vueF=k;const l=ligne(S,k);if(!l)return dlg.open&&dlg.close();const d=dist(l.o,l.c),ref=prixRef(d),av=avionsDe(S,k),li=libres().filter(x=>AVIONS[x.t].r>=d),loin=libres().length-li.length,c=S.conc[k];
+  ouvrir(tete(nomL(l))+(c?`<p class="pech"><b>${RIVALES[c.r][0]}</b> vole aussi ici, autour de ${nb(Math.round(ref*c.p))} €. Passe sous son prix pour garder tes clients.</p>`:'')
+  +`<div id="est"></div><div><label for="prix" class="rg"><b>Prix du billet</b><span class="n" id="pv" style="font-size:24px;font-weight:700"></span></label><input type="range" id="prix" min="${Math.round(ref*.5)}" max="${ref*2}" value="${l.prix}"><div class="rg"><p class="s d">Prix du marché : ${ref} €</p>${a(S,'tarif')&&av.length?'<button data-a="conseil">Meilleur prix</button>':''}</div></div>
+  <div><label for="vols" class="rg"><b>Nombre de vols</b><span class="n" id="vv"></span></label><input type="range" id="vols" min="20" max="100" step="5" value="${Math.round(l.f*100)}"></div>
+  <div><b>Avions sur la ligne</b>${av.map(x=>`<div class="rg" style="padding-top:8px"><span>${nomA(x)}<br><span class="s d">${sieges(x)} sièges · ${heures(duree(d,x.t))} de vol</span></span><button data-a="retirer" data-v="${x.id}">Retirer</button></div>`).join('')||'<p class="s d">Aucun pour l’instant.</p>'}</div>
+  ${li.length?`<div><b>Disponibles au sol</b>${li.map(x=>`<div class="rg" style="padding-top:8px"><span>${nomA(x)}<br><span class="s d">${sieges(x)} sièges</span></span><button class="go" data-a="mettre" data-v="${x.id}">Ajouter</button></div>`).join('')}</div>`:`<div><p class="s d">${loin?'Tes avions au sol n’ont pas l’autonomie pour aller si loin.':'Aucun avion libre.'}</p><button data-a="onglet" data-v="flotte" style="margin-top:6px">Voir le marché</button></div>`}
+  <div><b>Les plus rentables à louer ici</b>${meilleurs(S,l,4).map(m=>`<div class="rg" style="padding-top:8px"><span>${AVIONS[m.t].nom}<br><span class="s d">${AVIONS[m.t].s} sièges · <span class="${cl(m.net)}">${sg(m.net)}/mois</span> à plein régime</span></span><button data-a="louerici" data-v="${m.t}" ${verrou('avion',m.t)?'disabled':''}>Louer<br><span class="s n">${eur(AVIONS[m.t].l*REGLES.depot)}</span></button></div>`).join('')||'<p class="s d">Ta caisse ne permet aucun dépôt pour cette distance.</p>'}</div>
+  <div class="fx"><button data-a="pub" ${l.pub||S.caisse<coutPub(l)?'disabled':''}>${l.pub?'Publicité : encore '+l.pub+' mois':'Publicité, +22 % de clients pendant 3 mois ('+eur(coutPub(l))+')'}</button><button data-a="fermerL">Supprimer la ligne</button></div>`,haut);estime();
+}
+function estime(){
+  const l=ligne(S,vueF);if(!l||!$('est'))return;const r=calculLigne(S,l);$('pv').textContent=nb(l.prix)+' €';$('vv').textContent=r.places?nb(r.rot)+' allers-retours/mois':Math.round(l.f*100)+' %';
+  $('est').innerHTML=r.places?`<div class="rg"><span>Résultat prévu</span><b class="n ${cl(r.net)}" style="font-size:28px">${sg(r.net)}</b></div>${barreL(r)}<div class="rg s d"><span>${nb(r.pax)} passagers pour ${nb(r.places)} places</span><b class="n">${pct(r.taux)}</b></div>${r.dem>r.places*1.05?`<p class="s">${nb(Math.round((r.dem-r.places*.97)/100)*100)} clients restent à quai.</p>`:''}`:'<p>Ajoute un avion pour voir la prévision.</p>';
+}
+function fAvion(id,haut=true){
+  const x=S.avions.find(y=>y.id==id);if(!x)return;vueF=null;const A=AVIONS[x.t],L=S.lignes.filter(l=>dist(l.o,l.c)<=A.r);
+  ouvrir(tete(nomA(x))+avionSVG(x.t,S,S.nom)+`<p>${x.achat?'Acheté, revente '+eur(cote(x)):'Loué '+eur(A.l)+' par mois'} · ${x.age<12?'moins d’un an':pl(Math.floor(x.age/12),'an')} · ${x.u} mois depuis la révision.</p>
+  <label><b>Ligne</b><select id="a-l" data-id="${x.id}" style="margin-top:6px"><option value="">Au sol</option>${L.map(l=>`<option value="${l.k}" ${l.k===x.l?'selected':''}>${nomL(l)}</option>`).join('')}</select></label>
+  <div><b>Cabine</b><p class="s d">${x.neuf?'Gratuit avant le premier vol.':'Changer coûte '+eur(A.l)+'.'}</p><div class="opt" style="margin-top:8px">${Object.entries(CABINES).map(([k,c])=>`<button data-a="cabine" data-v="${x.id}:${k}" aria-pressed="${x.cab===k}" ${!x.neuf&&S.caisse<A.l&&x.cab!==k?'disabled':''}><b>${c.nom}, ${Math.round(A.s*c.s)} sièges</b><br><span class="s d">${c.txt}</span></button>`).join('')}</div></div>
+  <div class="fx"><button data-a="dest">Ouvrir une ligne pour lui</button>${x.neuf?'':`<button data-a="reviser" data-v="${x.id}" ${x.u<6||S.caisse<A.l*1.5?'disabled':''}>Réviser (${eur(A.l*REGLES.revision)})</button>`}<button data-a="rendre" data-v="${x.id}">${x.neuf?'Annuler la commande':x.achat?'Vendre':'Rendre'}</button></div>`,haut);
+}
+function fChoix(){
+  const x=S.choix;if(!x)return;vueF=null;
+  if(x.id==='contrat')return ouvrir(tete('Un contrat à saisir')+`<p>Un voyagiste cherche une compagnie pour <b>${nomV(x.c)}</b> : ${nb(x.but)} passagers en ${x.n} mois, toutes tes lignes vers cette ville comptent.</p><p>Prime : <b>${eur(x.m)}</b>. En cas d’échec, 6 points de réputation en moins.</p><button class="go" data-a="decider" data-v="0">Signer</button><button data-a="decider" data-v="1">Refuser</button>`);
+  const D=DECISIONS[x.id];ouvrir(tete(D[0])+`<p>${D[1]}</p><p class="s d">Montant en jeu : ${eur(x.m)}.</p>${D[2].map((o,i)=>`<button class="${i?'':'go'}" data-a="decider" data-v="${i}">${o[0]}</button>`).join('')}`);
+}
+function fRapport(R){
+  vueF=null;const r=R.at(-1);if(!r)return ouvrir(tete('Faillite')+'<button class="go" data-a="accueil">Mes compagnies</button>');
+  const tot=R.reduce((x,y)=>x+y.net,0),px=R.reduce((x,y)=>x+y.pax,0),A=r.lignes.filter(l=>l.places&&ligne(S,l.k)).sort((x,y)=>y.net-x.net),mx=Math.max(1,...A.map(l=>Math.abs(l.net))),msg=R.flatMap(x=>x.msg||[]);
+  ouvrir(tete(cap(R.length>1?nomMois(R[0].m)+' à '+nomMois(r.m,1):nomMois(r.m,1)))+`<div><p class="gros n ${cl(tot)}">${sg(tot)}</p><p class="d">${nb(px)} passagers transportés. En caisse : ${eur(S.caisse)}.</p></div>`
+  +msg.map(m=>`<p class="pech"><b>${m[0]} :</b> ${m[1]}${m[2]?' Prime de '+eur(m[2])+'.':''}</p>`).join('')
+  +(A.length?`<div>${A.slice(0,8).map(l=>`<div style="padding-block:5px"><div class="rg"><span>${S.hubs.length>1?nomL(ligne(S,l.k)):nomV(ligne(S,l.k).c)} <span class="s d">· ${pct(l.taux)}</span></span><b class="n ${cl(l.net)}">${sg(l.net)}</b></div><div class="jauge"><i class="${l.net<0?'bas':''}" style="width:${Math.abs(l.net)/mx*100}%"></i></div></div>`).join('')}${A.length>8?`<p class="s d">Et ${pl(A.length-8,'autre')}, dans l’onglet Lignes.</p>`:''}</div>`:'<p>Aucun avion n’a volé, mais les frais courent.</p>')
+  +(S.fin?`<div class="bloc" style="margin:0"><h2>Faillite</h2><p style="margin-top:8px">Le découvert dépasse ${eur(-REGLES.decouvert)} : la banque arrête tout après ${S.mois} mois.</p></div><button class="go" data-a="accueil">Mes compagnies</button>`
+   :(S.info?`<p class="s"><b>En ${nomMois(S.mois)} :</b> ${esc(S.info.t)}. ${esc(S.info.d)}</p>`:'')+(S.caisse<0?`<p class="moins"><b>Attention :</b> au-delà de ${eur(-REGLES.decouvert)} de découvert, c’est la faillite.</p>`:'')+`<button class="go" data-a="${S.choix?'choix':'fermer'}">${S.choix?'Une décision t’attend':'Continuer en '+nomMois(S.mois)}</button>`));
+}
+function envol(fini){
+  const e=mapJeu.ech(),A=tab==='carte'?[...mapJeu.el.querySelectorAll('.arc')].filter(p=>avionsDe(S,p.dataset.k).length).slice(0,40):[];
+  if(!A.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return fini();
+  const g=mapJeu.el.lastChild,v=A.map(p=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');for(const[k,x]of[['r',5*e],['fill','#cf3314'],['stroke','#fff'],['stroke-width',1.5*e]])c.setAttribute(k,x);g.append(c);return[p,p.getTotalLength(),c]});
+  let t0;const pas=t=>{t0??=t;const k=Math.min(1,(t-t0)/1300),u=k<.5?k*2:2-k*2;for(const[p,L,c]of v){const q=p.getPointAtLength(L*u);c.setAttribute('cx',q.x);c.setAttribute('cy',q.y)}k<1?requestAnimationFrame(pas):fini()};requestAnimationFrame(pas);
+}
+
+// ================= actions
+const av=id=>S.avions.find(x=>x.id==id);
+const fini=()=>{garder();jeu()};
+const ACT={
+  fermer:()=>dlg.close(),
+  creer0:creer,retour0:accueil,accueil:()=>{if(dlg.open)dlg.close();accueil()},
+  reprendre:id=>{S=parties.find(p=>p.pid===id);if(S)entrer()},
+  effacer:id=>{const p=parties.find(x=>x.pid===id);ouvrir(tete('Supprimer '+esc(p.nom)+' ?')+`<p>La compagnie et tout son historique seront perdus.</p><button class="go" data-a="effacerok" data-v="${id}">Supprimer</button>`)},
+  effacerok:id=>{parties=parties.filter(p=>p.pid!==id);morts[id]=Date.now();ecrireTout();sale.add(id);pousser();dlg.close();accueil()},
+  modeC:v=>{const m=$('mail').value;mode=v;vCompte();$('mail').value=m},
+  oubli:async()=>{const m=$('mail').value.trim(),c=$('cmsg');if(!m){c.textContent='Écris d’abord ton e-mail ci-dessus.';$('mail').focus();return}c.textContent='Un instant…';
+    try{await Comptes.oubli(m);c.textContent='Si un compte existe à cette adresse, un e-mail vient de partir. Regarde aussi dans les indésirables.'}catch(x){c.textContent=Comptes.mot(x)}},
+  sortir:async()=>{await Promise.race([envoyer(),new Promise(r=>setTimeout(r,4000))]);await Comptes.sortir()},
+  supCompte:()=>ouvrir(tete('Supprimer ton compte ?')+`<p>Ton compte et toutes tes compagnies seront effacés pour toujours.</p><label for="mdps">Ton mot de passe, pour confirmer</label><input class="ch" id="mdps" type="password" autocomplete="current-password"><p class="s" id="codem" role="status"></p><button class="go" data-a="supCompteOk">Tout supprimer</button>`),
+  supCompteOk:async()=>{const m=$('codem'),k=cleDe(joueur);m.textContent='Un instant…';base=null;try{await Comptes.supprimer($('mdps').value);await Stockage.ecrire('{"parties":[]}',k)}catch(x){m.textContent=Comptes.mot(x);relier()}},
+  hasard:()=>{neuf.nom=$('nom').value=hasard();majCreer()},
+  peindre:v=>{const[k,i]=v.split(':');neuf[k]=+i;majCreer()}, mode:v=>{neuf.mode=v;majCreer()},
+  regHub:v=>{regHub=v;$('qhub').value='';listeHub()}, choisirHub:c=>{neuf.hub=c;mapHub.cadrer([c]);const y=$('lhub').scrollTop;majCreer();$('lhub').scrollTop=y},
+  fonder:()=>{neuf.nom=neuf.nom.trim()||hasard();S=nouvellePartie(neuf);S.pid=nouvelId();garder();entrer()},
+  code0:()=>{ouvrir(tete('Reprendre avec un code')+`<label for="code">Colle ton code de sauvegarde</label><textarea id="code" rows="5" spellcheck="false" autocomplete="off"></textarea><p class="s" id="codem" role="status"></p><button class="go" data-a="restaurer">Retrouver ma compagnie</button>`)},
+  code:async()=>{const c=await versCode(S);ouvrir(tete('Ton code de sauvegarde')+`<p>Copie-le dans tes notes. Sur un autre appareil, ouvre le jeu et choisis « J’ai un code de sauvegarde ».</p><textarea id="code" rows="6" readonly aria-label="Code"></textarea><p class="s" id="codem" role="status"></p><button class="go" data-a="copier">Copier</button>`);$('code').value=c},
+  copier:async()=>{const t=$('code');try{await navigator.clipboard.writeText(t.value);$('codem').textContent='Code copié.'}catch{t.select();$('codem').textContent='Copie refusée : le code est sélectionné, copie-le à la main.'}},
+  restaurer:async()=>{const p=await depuisCode($('code').value);if(!p){$('codem').textContent='Ce code n’est pas valide. Vérifie qu’il est complet.';return}
+    if(parties.some(x=>x.pid===p.pid))p.pid=nouvelId();S=p;garder();dlg.close();entrer()},
+  onglet:v=>{if(dlg.open)dlg.close();tab=v;jeu()}, cacher:()=>{cacheInfo=S.mois;dessus()}, tri:v=>{tri=v;jeu()}, fam:v=>{fam=v;marc.q='';marc.n=12;const y=$('defile').scrollTop;jeu();$('defile').scrollTop=y},plusA:()=>{marc.n+=12;listeMarche()}, courbe:v=>{courbe=v;jeu()},
+  dest:fDest, ville:v=>fVille(...v.split(':')), ligne:k=>fLigne(k), avion:id=>fAvion(id), choix:fChoix,
+  ouvrirL:v=>{const[o,c]=v.split(':');if(existe(o,c)||S.caisse<REGLES.ouverture)return;S.caisse-=REGLES.ouverture;S.lignes.push(nouvelleLigne(o,c));fini();if(tab==='carte')mapJeu.cadrer([...S.hubs,...S.lignes.map(l=>l.c)]);fLigne(cle(o,c))},
+  mettre:id=>{av(id).l=vueF;fini();fLigne(vueF,false)}, louerici:t=>{const x=nouvelAvion(S,t,'loc');if(S.caisse<x.paye)return;S.caisse-=x.paye;x.l=vueF;S.avions.push(x);fini();fLigne(vueF)}, retirer:id=>{av(id).l=null;fini();fLigne(vueF,false)},
+  conseil:()=>{const l=ligne(S,vueF);l.prix=prixConseil(S,l);fini();fLigne(vueF,false)},
+  pub:()=>{const l=ligne(S,vueF),c=coutPub(l);if(l.pub||S.caisse<c)return;S.caisse-=c;l.pub=3;fini();fLigne(vueF,false)},
+  fermerL:()=>ouvrir(tete('Supprimer cette ligne ?')+`<p>${nomL(ligne(S,vueF))}. Ses avions reviennent au sol. La rouvrir coûtera ${eur(REGLES.ouverture)}.</p><button class="go" data-a="fermerLok">Supprimer la ligne</button>`),
+  fermerLok:()=>{avionsDe(S,vueF).forEach(x=>x.l=null);S.lignes=S.lignes.filter(l=>l.k!==vueF);delete S.conc[vueF];dlg.close();fini()},
+  acquerir:v=>{const[t,m]=v.split(':'),x=nouvelAvion(S,t,m);if(S.caisse<x.paye)return;S.caisse-=x.paye;S.avions.push(x);fini();
+    const L=S.lignes.filter(l=>dist(l.o,l.c)<=AVIONS[t].r);
+    ouvrir(tete(AVIONS[t].nom+(m==='loc'?' loué':' acheté'))+avionSVG(t,S,S.nom)+(L.length?`<p>Où l’envoyer ?</p><div>${L.map(l=>`<button class="dest" data-a="envoyer" data-v="${x.id}:${l.k}"><b>${nomL(l)}</b><span class="s d">${pl(avionsDe(S,l.k).length,'avion')}</span></button>`).join('')}</div>`:'<p>Il ne lui manque qu’une destination.</p>')+`<button class="go" data-a="dest">Ouvrir une nouvelle ligne</button><button data-a="avion" data-v="${x.id}">Choisir sa cabine</button>`)},
+  envoyer:v=>{const i=v.indexOf(':'),k=v.slice(i+1);av(v.slice(0,i)).l=k;fini();fLigne(k)},
+  cabine:v=>{const[id,k]=v.split(':'),x=av(id);if(x.cab===k)return;if(!x.neuf)S.caisse-=AVIONS[x.t].l;x.cab=k;fini();fAvion(id,false)},
+  reviser:id=>{const x=av(id);S.caisse-=AVIONS[x.t].l*REGLES.revision;x.u=0;fini();fAvion(id,false)},
+  rendre:id=>{const x=av(id);if(x.neuf)return ACT.rendreok(id);ouvrir(tete(x.achat?'Vendre cet avion ?':'Rendre cet avion ?')+`<p>${nomA(x)}${x.l?', sur '+nomL(ligne(S,x.l)):''}. ${x.achat?'Tu récupères '+eur(cote(x))+'.':'Tu ne paies plus son loyer, le dépôt est perdu.'}</p><button class="go" data-a="rendreok" data-v="${id}">${x.achat?'Vendre':'Rendre'}</button>`)},
+  rendreok:id=>{const x=av(id);S.caisse+=x.neuf?x.paye:x.achat?cote(x):0;S.avions=S.avions.filter(y=>y!==x);dlg.close();fini()},
+  service:k=>{S.service=k;fini()}, revauto:()=>{S.revauto=!S.revauto;fini()},
+  amel:k=>{const p=AMELIOS[k].prix;if(S.amel.includes(k)||S.caisse<p)return;S.caisse-=p;S.amel.push(k);noter(S,'Amélioration achetée : '+AMELIOS[k].nom+'.');fini()},
+  emprunt:v=>{S.dette+=v*1e6;S.caisse+=v*1e6;fini()}, rembourse:()=>{const m=Math.max(0,Math.min(S.dette,S.caisse));S.dette-=m;S.caisse-=m;fini()},
+  hub2:()=>{ouvrir(tete('Un nouveau hub')+`<p class="s d">${eur0(REGLES.hub)}, puis 300 k€ de frais par mois.</p><input type="search" id="h-q" placeholder="Chercher une ville" aria-label="Chercher une ville"><div id="h-l"></div>`);listeHub2('')},
+  hub2ok:c=>{if(S.caisse<REGLES.hub||S.hubs.length>rang(S))return;S.caisse-=REGLES.hub;S.hubs.push(c);noter(S,'Nouveau hub : '+nomV(c)+'.');dlg.close();fini()},
+  decider:i=>{const m=choisir(S,+i);noter(S,m);fini();ouvrir(tete('C’est décidé')+`<p>${m}</p><p>En caisse : ${eur(S.caisse)}.</p><button class="go" data-a="fermer">Continuer</button>`)},
+  jouer:v=>{if(S.fin)return fRapport([S.der]);if(S.choix)return fChoix();enVol=true;$('jouer').disabled=$('trois').disabled=true;
+    envol(()=>{const R=[];for(let i=0;i<+v;i++){R.push(jouerMois(S));if(S.fin||S.choix||S.caisse<0)break}enVol=false;$('jouer').disabled=$('trois').disabled=false;fini();fRapport(R)})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||enVol)return;const id=b.id;ACT[b.dataset.a](b.dataset.v);if(id&&$(id)&&document.activeElement===document.body)$(id).focus({preventScroll:true})});
+document.addEventListener('input',e=>{const t=e.target,i=t.id;
+  if(i==='nom'){neuf.nom=t.value;$('apercu').innerHTML=avionSVG('A21N',neuf,neuf.nom);$('lancer').textContent=`Fonder ${t.value.trim()||'ma compagnie'} à ${nomV(neuf.hub)}`}
+  else if(i==='qhub')listeHub();
+  else if(i==='h-q')listeHub2(plat(t.value.trim()));
+  else if(i==='m-q'){marc.q=t.value;marc.n=12;listeMarche()} else if(i==='m-m'||i==='m-t'){marc[i.slice(2)]=t.value;marc.n=12;listeMarche()}
+  else if(i==='prix'){ligne(S,vueF).prix=+t.value;estime()} else if(i==='vols'){ligne(S,vueF).f=t.value/100;estime()}
+  else if(i?.startsWith('d-')){dOpt[i.slice(2)]=t.value;listeDest()}
+  else if(i==='a-l'){av(t.dataset.id).l=t.value||null;fini()}});
+document.addEventListener('change',e=>{if(e.target.id==='voir')$('mdp').type=e.target.checked?'text':'password';if(e.target.id==='prix'||e.target.id==='vols')fini()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+let larg=0;const obsB=new ResizeObserver(()=>{if(S&&tab==='bilan'&&larg!==$('corps').clientWidth){larg=$('corps').clientWidth;barres()}});obsB.observe($('corps'));
+
+// ================= démarrage
+(async()=>{
+  const c=await charger(null);parties=c.parties;morts=c.morts;
+  if(!c.l){let v=null;try{v=valider(JSON.parse(await Stockage.lire('compagnie-v1')))}catch{}if(v)parties.push(v)}
+  if(!EN_LIGNE){accueil();if(window.claude?.use)await relier();else{sync='local';etat()}return}
+  // On attend de savoir si le joueur est déjà connecté avant d'afficher le formulaire
+  let vu=false;const sans=()=>{if(!vu){vu=true;sync='local';accueil()}};setTimeout(sans,3000);
+  Comptes.surChange(u=>{if(!u&&!joueur)return sans();vu=true;changerJoueur(u)});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+}
