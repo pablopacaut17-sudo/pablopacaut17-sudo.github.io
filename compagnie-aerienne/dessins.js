@@ -63,7 +63,7 @@ function avionSVG(t,v,nom,titre=1){
     ${hub(yh,deb,fin)}${a380?hub(.27*D,deb+1,L-Lt*.95):''}${dp?hub(.32*D,deb,fin):''}${bosse?hub(.46*D,Ln+1.2,L*(xb-.04)):''}
     ${porte(Ln+D*.1,yh)}${porte(fin+.35,yh)}${L>42?porte(L*.32,yh):''}
     <path d="${poly([[.4*D,cy+.12*D],[.56*D,cy+.29*D],[.86*D,cy+.33*D],[.88*D,cy+.15*D]])}" fill="#16222e"/><path d="${poly([[.63*D,cy+.125*D],[.66*D,cy+.31*D],[.69*D,cy+.315*D],[.665*D,cy+.13*D]])}" fill="#dfe5ea"/>
-    ${nomT(haute?Math.min(wx+cw*(K==='q'?2.3:2.1),L-Lt*1.6):deb+(L>25?.3:.1),bosse?.22*D:yh+D*(a380?.42:.2),a380||bosse?1.15:D*.27)}${enT?'':plan}${bi?`<path d="${poly([[wx,.95*D],[wx+cw*.4,1.02*D],[wx+cw,.93*D],[wx+cw*.3,.9*D]])}" fill="#aeb9c4"/><path d="M${X(wx+cw*.3)} ${Y(.92*D)}V${Y(ly)}M${X(wx+cw*.75)} ${Y(.92*D)}V${Y(ly)}" stroke="#77838e"/>`:''}
+    ${nomT(deb+(L>25?.3:.1),haute?-.27*D:bosse?.22*D:yh+D*(a380?.42:.2),a380||bosse?1.15:D*.27)}${enT?'':plan}${bi?`<path d="${poly([[wx,.95*D],[wx+cw*.4,1.02*D],[wx+cw,.93*D],[wx+cw*.3,.9*D]])}" fill="#aeb9c4"/><path d="M${X(wx+cw*.3)} ${Y(.92*D)}V${Y(ly)}M${X(wx+cw*.75)} ${Y(.92*D)}V${Y(ly)}" stroke="#77838e"/>`:''}
     ${arr?mo+aile:he&&!haute?aile+mo:haute?mo+aile:aile+mo}`);
 }
 

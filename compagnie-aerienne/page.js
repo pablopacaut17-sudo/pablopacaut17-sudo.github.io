@@ -243,7 +243,7 @@ async function photo(titre){
     const f=memPhoto[titre]??=(async()=>{for(const t of[titre,titre.replace(/[- ][^- ]*$/,'')]){const p=(await api({prop:'pageimages',piprop:'name',titles:t})).query.pages[0];if(p.missing||!p.pageimage||/\.(svg|png|gif)$/i.test(p.pageimage))continue;
       const i=(await api({prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:640,titles:'File:'+p.pageimage})).query.pages[0].imageinfo[0],m=i.extmetadata||{},txt=x=>new DOMParser().parseFromString(x?.value||'','text/html').body.textContent.trim().slice(0,60);
       return{src:i.thumburl,page:i.descriptionurl,titre:p.title,par:txt(m.Artist),lic:txt(m.LicenseShortName)}}return null})();
-    const x=await f,b=$('photo');if(!x||!b||b.dataset.t&&b.dataset.t!==titre||!x.src.startsWith('https://upload.wikimedia.org/'))return;
+    const x=await f,b=$('photo');if(!x||!b||b.dataset.t&&b.dataset.t!==titre||!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(x.src))return;
     const im=new Image();im.alt='Photo : '+x.titre;im.onload=()=>{b.replaceChildren(im,leg);b.hidden=false};
     const leg=document.createElement('a');leg.href=x.page;leg.target='_blank';leg.rel='noopener';leg.className='s';leg.textContent=x.titre+(x.par?' · photo '+x.par:'')+(x.lic?' · '+x.lic:'')+' · Wikimedia Commons';im.src=x.src;
   }catch{memPhoto[titre]=undefined}
