@@ -28,23 +28,35 @@ jobs:
           cp app/build/reports/lint-results-release.txt /tmp/sortie/ || true
       - uses: actions/upload-artifact@v4
         with: { name: application, path: /tmp/sortie, retention-days: 14 }
+  # Même essai sur plusieurs versions d'Android : si une seule échoue, le téléphone simulé est en cause ; si toutes échouent, c'est l'application.
+  essayer:
+    needs: fabriquer
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: { android: [33, 34, 35, 36] }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: application, path: .github/android/app/build/outputs/apk/debug }
       - name: Autoriser l'émulateur
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Essayer sur un téléphone Android simulé
-        timeout-minutes: 12
+        timeout-minutes: 15
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.android }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
           ram-size: 4096M
-          cores: 3
+          cores: 2
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
           disable-animations: true
           script: bash .github/android/essai.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: essai, path: /tmp/essai, retention-days: 14 }
+        with: { name: "essai-${{ matrix.android }}", path: /tmp/essai, retention-days: 14 }
