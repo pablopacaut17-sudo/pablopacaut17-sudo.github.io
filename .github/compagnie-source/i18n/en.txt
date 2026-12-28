@@ -1027,3 +1027,119 @@ You already have this aircraft on the ground.
 See all cities
 {0} Average over a year, once the route is known.
 {0} Adjust your routes, return an aircraft or borrow from the bank.
+1% more flights on all your routes, per level.
+12% fewer flights, but nobody is stranded.
+2% more customers from your home base, per level.
+6% fewer flights this month, 10 more reputation points.
+6% fewer flights for 3 months.
+8% more customers for 3 months.
+<b>Real airlines to overtake,</b> a trophy every year and a gift every day.
+<b>Next to overtake: {0}</b>{1}
+<b>Your own airport to build,</b> one building at a time, in the HQ tab.
+<b>A story in 12 chapters,</b> from the first take-off to the top of the world. It awaits you in the Missions tab.
+Current alliances: {0}
+Upgrades bought: {0}
+Cancel some flights
+After the story
+At the top
+Raise salaries
+Aircraft in your fleet: {0}
+Airfield
+Airport
+Airport: {0}, level {1}.
+International airport
+National airport
+Regional airport
+Much more than an airline
+Shops and restaurants
+Builder
+Daily gift
+Heading long-haul
+World crossroads
+Chapter complete
+Chapter complete: {0}.
+Chapter {0} of {1}
+Each passenger at your home base spends more.
+Your home
+Build · {0}
+Continue the flight
+World crises survived: {0}
+Residents stranded by a cyclone
+They choose another airline.
+They will tell millions of fans about it.
+It promises them better salaries.
+Send the aircraft
+Subsidiaries created: {0}
+Subsidiaries, airport and aid
+Earn {0} in one month
+Train and metro station
+Major projects completed: {0}
+Strikes and weather cancel 10% fewer flights, per level.
+Hubs open: {0}
+Hotels and car parks
+He is saved, and everyone thanks you.
+He feels better, but the press is harsh.
+Day {0}
+The forecast is still uncertain.
+The crossroads of the world
+The captain can land right now.
+The big network
+The first take-off
+The next chapter: <b>{0}</b>
+The record can wait.
+Let them go
+Routes open at the same time: {0}
+Legend, level {0}
+Invite them
+Missions completed: {0}
+Levels built at your airport: {0}
+People start to know you
+You are asked for two aircraft to bring them home.
+Bet on good weather
+Passengers in one month: {0}
+Countries served since the start: {0}
+Runways and aircraft stands
+Take my reward: {0}
+Next stage, {0}: {1} levels out of {2}.
+Decline politely
+Stay cautious
+Airport income
+Reward to collect
+World regions served: {0}
+Reputation: {0}
+Departure lounges
+Land
+Talents acquired: {0}
+Airport fees 4% lower from your home base, per level.
+Weathering the storm
+Go for it
+Your pilots want to beat a distance record.
+Your airport becomes: {0}.
+Your airport is at its peak.
+Control tower
+Everyone stays, and morale is good.
+Trophy of the year
+You overtake {0}{1}: you are now number {2}.
+You receive {0}{1}
+An aircraft with at least {0} seats in service
+One gift for each day you play. If you skip a day, you lose nothing.
+A second hub
+A giant of the skies
+A passenger falls ill in flight
+Extra income for each passenger at your home base.
+A record flight to attempt
+Another airline goes.
+One chance in two: gain 12 reputation points, or lose 5.
+One chance in two: nothing, or 25% of flights cancelled.
+A profitable route longer than {0} km
+A rival is poaching your crews
+A star wants to fly with you
+A storm is approaching your hub
+Airline value: {0}
+See my chapter
+Real airport, imaginary development. The more routes you open from your home base, the more it earns.
+Real airlines overtaken: {0}
+{0} passengers a year out of {1}. Number {2} in the world ranking, and a star to win.
+{0} of 3
+{0} of 3. Reward: {1}.
+{0}. {1}% more passengers than last year.

@@ -1,6 +1,6 @@
 // La vie d'une grande compagnie : missions, objectif annuel, crises, filiales, alliances, talents, album et défis.
 // Tout est rangé dans S.x. Les anciennes parties reçoivent un S.x neuf la première fois.
-const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0});
+const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0});
 const ext=S=>{if(!S.x)S.x=X0();return S.x};
 const nomP=(()=>{const D=new Intl.DisplayNames([LOC],{type:'region'}),M={};return c=>M[c]??=(()=>{try{return D.of(c)}catch{return c}})()})();
 
@@ -68,9 +68,9 @@ const partAl=(S,r)=>S.x?Math.round((r.rec+r.fret)*.012*S.x.al.length):0;
 
 // ---------- effets sur les règles de base
 const B={
-  dem:(S,l,d)=>{if(!S.x)return 1;const t=VILLES[l.c][4];return(1+.01*(S.x.ren||0))*(tal(S,'marque')?1.05:1)*(fini(S,'musee')?1.04:1)*(fini(S,'aeroport')&&l.o===S.hub?1.15:1)*(d<1500?1+.02*nivF(S,'eco'):1)*(t==='a'?1:1+.02*nivF(S,'hotel'))*(1+.06*Math.min(3,S.x.al.filter(x=>villesDe(x.c).has(l.c)).length))},
-  vol:S=>(1-.02*nivF(S,'atelier'))*(1+Math.min(.3,S.mois/12*.015)),
-  rot:S=>(tal(S,'ponct')?1.04:1)*(1+.01*nivF(S,'ecole')),
+  dem:(S,l,d)=>{if(!S.x)return 1;const t=VILLES[l.c][4];return(1+.01*(S.x.ren||0))*(tal(S,'marque')?1.05:1)*(fini(S,'musee')?1.04:1)*(fini(S,'aeroport')&&l.o===S.hub?1.15:1)*(d<1500?1+.02*nivF(S,'eco'):1)*(t==='a'?1:1+.02*nivF(S,'hotel'))*(l.o===S.hub?1+.02*nivB(S,'gare'):1)*(1+.06*Math.min(3,S.x.al.filter(x=>villesDe(x.c).has(l.c)).length))},
+  vol:S=>(1-.02*nivF(S,'atelier'))*(1+Math.min(.15,S.mois/12*.015)),
+  rot:S=>(tal(S,'ponct')?1.04:1)*(1+.01*nivF(S,'ecole'))*(1+.01*nivB(S,'piste')),
   loyer:S=>tal(S,'nego')?.94:1,
   rep:S=>(tal(S,'accueil')?5:0)+(fini(S,'siege')?3:0)+(fini(S,'musee')?3:0)+nivF(S,'jets'),
   fuel:S=>fini(S,'solaire')?.9:1,
@@ -200,11 +200,12 @@ function suiteMois(S,r,rnd){
   const ce=enCours(S);if(ce&&--x.ch2[ce]===0)don(CHANTIERS[ce].e,'Chantier terminé',CHANTIERS[ce].nom+'. '+CHANTIERS[ce].txt);
   // objectif de l'année
   if(x.an){x.an.fait+=r.pax;if(--x.an.n<1){const[n,e,q]=ETAN[x.an.i];if(x.an.fait>=x.an.but)don(e,'Objectif de l’année atteint',nbF(x.an.fait)+' passagers.',Math.round(S.hist.slice(-12).reduce((a,h)=>a+h.rec,0)*q/12/1e5)*1e5);else{if(x.an.i)rep(S,-4*x.an.i);r.msg.push(['Objectif de l’année manqué',nbF(x.an.fait)+' passagers sur '+nbF(x.an.but)+'.'+(x.an.i?' '+4*x.an.i+' points de réputation en moins.':''),0])}x.an=null}}
+  carriereMois(S,r);
   // impôt sur les bénéfices, chaque mois de janvier
   x.ben+=r.net;
   if(S.mois%12===11){const t=Math.round(Math.max(0,x.ben)*tauxImpot(S)/1e4)*1e4;if(t){S.caisse-=t;r.msg.push(['Impôt sur les bénéfices',Math.round(tauxImpot(S)*100)+' % des bénéfices de l’année : '+eurF(t)+' payés.',0])}x.ben=Math.min(0,x.ben)}
   // fin de crise
-  if(x.cr){const C=CRISES[x.cr.id];if(++x.cr.i>=C.ph.length){if(x.cr.o===2)S.fx.push({k:'tous',m:1.25,n:9});don(4,'Fin de la crise',C.nom+' : ta compagnie a tenu.');x.cr=null}}
+  if(x.cr){const C=CRISES[x.cr.id];if(++x.cr.i>=C.ph.length){if(x.cr.o===2)S.fx.push({k:'tous',m:1.25,n:9});don(4,'Fin de la crise',C.nom+' : ta compagnie a tenu.');x.crok++;x.cr=null}}
   // défi
   const d=x.defi;if(d?.id==='jour'){if(!d.f&&S.mois+1>=DUREEJ){d.f=S.mois+1;d.s=Math.round(valeur(S));don(3,'Défi du jour terminé','Ta compagnie vaut '+eurF(d.s)+'.')}}
   else if(d&&!d.f){const D=DEFIS[d.id],v=D.val(S);if(v>=D.but){const j=S.mois+1,i=D.ds.findIndex(q=>j<=q);d.f=j;d.m=i;don([10,6,3][i]??1,'Défi réussi',D.nom+' en '+j+' mois'+(i>=0?', médaille : '+MEDAILLES[i]+'.':'.'))}}

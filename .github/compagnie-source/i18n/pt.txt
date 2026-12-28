@@ -1027,3 +1027,119 @@ Você já tem este avião no chão.
 Ver todas as cidades
 {0} Média de um ano, quando a rota já é conhecida.
 {0} Ajuste suas rotas, devolva um avião ou pegue um empréstimo no banco.
+1% a mais de voos em todas as suas rotas, por nível.
+12% a menos de voos, mas ninguém fica preso.
+2% a mais de clientes a partir da sua sede, por nível.
+6% a menos de voos este mês, 10 pontos a mais de reputação.
+6% a menos de voos por 3 meses.
+8% a mais de clientes por 3 meses.
+<b>Companhias reais para ultrapassar,</b> um troféu por ano e um presente por dia.
+<b>Próxima a ultrapassar: {0}</b>{1}
+<b>Seu próprio aeroporto para construir,</b> prédio por prédio, na aba Sede.
+<b>Uma história em 12 capítulos,</b> da primeira decolagem ao topo do mundo. Ela espera por você na aba Missões.
+Alianças em andamento: {0}
+Melhorias compradas: {0}
+Cancelar voos
+Depois da história
+No topo
+Aumentar os salários
+Aviões na sua frota: {0}
+Aeródromo
+Aeroporto
+Aeroporto: {0}, nível {1}.
+Aeroporto internacional
+Aeroporto nacional
+Aeroporto regional
+Muito mais que uma companhia
+Lojas e restaurantes
+Construtor
+Presente do dia
+Rumo ao longo curso
+Encruzilhada mundial
+Capítulo concluído
+Capítulo concluído: {0}.
+Capítulo {0} de {1}
+Cada passageiro da sua sede gasta mais.
+Sua casa
+Construir · {0}
+Continuar o voo
+Crises mundiais superadas: {0}
+Moradores presos por um ciclone
+Ela escolhe outra companhia.
+Ela vai contar a milhões de fãs.
+Ela promete salários melhores.
+Enviar os aviões
+Filiais criadas: {0}
+Filiais, aeroporto e ajudas
+Ganhar {0} em um mês
+Estação de trem e metrô
+Grandes obras concluídas: {0}
+Greves e mau tempo cancelam 10% a menos de voos, por nível.
+Hubs abertos: {0}
+Hotéis e estacionamentos
+Ele foi salvo, e todos agradecem.
+Ele melhorou, mas a imprensa é dura.
+Dia {0}
+A previsão ainda está incerta.
+A encruzilhada do mundo
+O comandante pode pousar agora mesmo.
+A grande rede
+A primeira decolagem
+O próximo capítulo: <b>{0}</b>
+O recorde pode esperar.
+Deixar que saiam
+Rotas abertas ao mesmo tempo: {0}
+Lenda, nível {0}
+Convidar
+Missões cumpridas: {0}
+Níveis construídos no seu aeroporto: {0}
+Começam a conhecer você
+Pedem dois aviões para trazê-los de volta.
+Apostar no tempo bom
+Passageiros em um mês: {0}
+Países atendidos desde o início: {0}
+Pistas e pátios de aviões
+Pegar minha recompensa: {0}
+Próxima etapa, {0}: {1} níveis de {2}.
+Recusar com educação
+Ser prudente
+Receita do aeroporto
+Recompensa a retirar
+Regiões do mundo atendidas: {0}
+Reputação: {0}
+Salas de embarque
+Pousar
+Talentos adquiridos: {0}
+Taxas 4% mais baratas a partir da sua sede, por nível.
+Aguentar a tempestade
+Tentar
+Seus pilotos querem bater um recorde de distância.
+Seu aeroporto se torna: {0}.
+Seu aeroporto está no auge.
+Torre de controle
+Todos ficam, e o clima é bom.
+Troféu do ano
+Você ultrapassa {0}{1}: agora está na posição {2}.
+Você recebe {0}{1}
+Um avião de pelo menos {0} assentos em operação
+Um presente por dia em que você joga. Se pular um dia, não perde nada.
+Um segundo hub
+Um gigante do céu
+Um passageiro passa mal em pleno voo
+Uma receita a mais por passageiro da sua sede.
+Um voo recorde para tentar
+Outra companhia vai.
+Uma chance em duas: ganhar 12 pontos de reputação ou perder 5.
+Uma chance em duas: nada, ou 25% dos voos cancelados.
+Uma rota lucrativa de mais de {0} km
+Uma rival atrai suas tripulações
+Uma estrela quer voar com você
+Uma tempestade se aproxima do seu hub
+Valor da companhia: {0}
+Ver meu capítulo
+Aeroporto real, desenvolvimento imaginário. Quanto mais rotas você abre a partir da sua sede, mais ele rende.
+Companhias reais ultrapassadas: {0}
+{0} passageiros por ano de {1}. Posição {2} no ranking mundial, e uma estrela a ganhar.
+{0} de 3
+{0} de 3. Recompensa: {1}.
+{0}. {1}% a mais de passageiros que no ano passado.

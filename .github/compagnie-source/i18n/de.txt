@@ -1027,3 +1027,119 @@ Dieses Flugzeug steht bereits bei dir am Boden.
 Alle Städte ansehen
 {0} Jahresdurchschnitt, sobald die Strecke bekannt ist.
 {0} Passe deine Strecken an, gib ein Flugzeug zurück oder leihe dir Geld bei der Bank.
+1 % mehr Flüge auf allen Strecken, pro Stufe.
+12 % weniger Flüge, aber niemand sitzt fest.
+2 % mehr Kunden ab deinem Hauptsitz, pro Stufe.
+6 % weniger Flüge in diesem Monat, 10 Rufpunkte mehr.
+6 % weniger Flüge für 3 Monate.
+8 % mehr Kunden für 3 Monate.
+<b>Echte Airlines zum Überholen,</b> jedes Jahr eine Trophäe und jeden Tag ein Geschenk.
+<b>Als Nächstes zu überholen: {0}</b>{1}
+<b>Dein eigener Flughafen zum Ausbauen,</b> Gebäude für Gebäude, im Tab Zentrale.
+<b>Eine Geschichte in 12 Kapiteln,</b> vom ersten Start bis an die Weltspitze. Sie wartet im Tab Missionen.
+Laufende Allianzen: {0}
+Gekaufte Verbesserungen: {0}
+Flüge streichen
+Nach der Geschichte
+An der Spitze
+Gehälter erhöhen
+Flugzeuge in deiner Flotte: {0}
+Flugplatz
+Flughafen
+Flughafen: {0}, Stufe {1}.
+Internationaler Flughafen
+Nationaler Flughafen
+Regionalflughafen
+Viel mehr als eine Airline
+Läden und Restaurants
+Baumeister
+Tagesgeschenk
+Kurs auf die Langstrecke
+Weltdrehkreuz
+Kapitel abgeschlossen
+Kapitel abgeschlossen: {0}.
+Kapitel {0} von {1}
+Jeder Passagier an deinem Hauptsitz gibt mehr aus.
+Dein Zuhause
+Bauen · {0}
+Weiterfliegen
+Überstandene Weltkrisen: {0}
+Bewohner nach einem Zyklon eingeschlossen
+Der Star wählt eine andere Airline.
+Millionen Fans werden davon hören.
+Sie verspricht ihnen bessere Gehälter.
+Flugzeuge schicken
+Gegründete Töchter: {0}
+Töchter, Flughafen und Hilfen
+{0} in einem Monat verdienen
+Bahnhof und U-Bahn
+Fertige Großprojekte: {0}
+Streik und Wetter streichen 10 % weniger Flüge, pro Stufe.
+Offene Hubs: {0}
+Hotels und Parkhäuser
+Er ist gerettet, und alle danken dir.
+Es geht ihm besser, aber die Presse ist streng.
+Tag {0}
+Die Vorhersage ist noch unsicher.
+Der Knotenpunkt der Welt
+Der Kapitän kann sofort landen.
+Das große Netz
+Der erste Start
+Das nächste Kapitel: <b>{0}</b>
+Der Rekord kann warten.
+Sie gehen lassen
+Gleichzeitig offene Strecken: {0}
+Legende, Stufe {0}
+Einladen
+Geschaffte Missionen: {0}
+Gebaute Stufen an deinem Flughafen: {0}
+Man kennt dich langsam
+Man bittet dich um zwei Flugzeuge, um sie heimzuholen.
+Auf gutes Wetter setzen
+Passagiere in einem Monat: {0}
+Angeflogene Länder seit Beginn: {0}
+Pisten und Abstellplätze
+Belohnung abholen: {0}
+Nächste Etappe, {0}: {1} von {2} Stufen.
+Höflich ablehnen
+Vorsichtig bleiben
+Einnahmen des Flughafens
+Belohnung wartet
+Angeflogene Weltregionen: {0}
+Ruf: {0}
+Abflughallen
+Landen
+Erworbene Talente: {0}
+Gebühren ab deinem Hauptsitz 4 % günstiger, pro Stufe.
+Dem Sturm trotzen
+Es wagen
+Deine Piloten wollen einen Streckenrekord brechen.
+Dein Flughafen wird: {0}.
+Dein Flughafen ist ganz oben.
+Kontrollturm
+Alle bleiben, und die Stimmung ist gut.
+Trophäe des Jahres
+Du überholst {0}{1}: Jetzt bist du auf Platz {2}.
+Du bekommst {0}{1}
+Ein Flugzeug mit mindestens {0} Sitzen im Einsatz
+Ein Geschenk für jeden Tag, an dem du spielst. Lässt du einen Tag aus, verlierst du nichts.
+Ein zweiter Hub
+Ein Riese am Himmel
+Ein Passagier wird im Flug krank
+Zusätzliche Einnahmen pro Passagier an deinem Hauptsitz.
+Ein Rekordflug zum Versuchen
+Eine andere Airline fliegt hin.
+Chance eins zu zwei: 12 Rufpunkte gewinnen oder 5 verlieren.
+Chance eins zu zwei: nichts, oder 25 % der Flüge gestrichen.
+Eine rentable Strecke über {0} km
+Eine Rivalin wirbt deine Crews ab
+Ein Star will mit dir fliegen
+Ein Sturm nähert sich deinem Hub
+Wert der Airline: {0}
+Mein Kapitel ansehen
+Echter Flughafen, erfundener Ausbau. Je mehr Strecken ab deinem Hauptsitz, desto mehr bringt er ein.
+Überholte echte Airlines: {0}
+{0} von {1} Passagieren pro Jahr. Platz {2} der Weltrangliste, und ein Stern zu gewinnen.
+{0} von 3
+{0} von 3. Belohnung: {1}.
+{0}. {1} % mehr Passagiere als im Vorjahr.

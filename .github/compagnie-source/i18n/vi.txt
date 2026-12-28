@@ -1027,3 +1027,119 @@ Bạn đã có máy bay này đang nằm đất.
 Xem mọi thành phố
 {0} Trung bình một năm, khi đường bay đã được biết đến.
 {0} Chỉnh đường bay, trả máy bay hoặc vay ngân hàng.
+Thêm 1% chuyến bay trên mọi đường bay, mỗi cấp.
+Giảm 12% chuyến bay, nhưng không ai bị kẹt.
+Thêm 2% khách đi từ trụ sở, mỗi cấp.
+Giảm 6% chuyến bay tháng này, thêm 10 điểm uy tín.
+Giảm 6% chuyến bay trong 3 tháng.
+Thêm 8% khách trong 3 tháng.
+<b>Vượt qua các hãng có thật,</b> mỗi năm một cúp và mỗi ngày một món quà.
+<b>Hãng tiếp theo cần vượt: {0}</b>{1}
+<b>Xây sân bay của riêng bạn,</b> từng tòa nhà một, trong thẻ Trụ sở.
+<b>Câu chuyện 12 chương,</b> từ lần cất cánh đầu tiên đến đỉnh thế giới. Đang chờ bạn trong thẻ Nhiệm vụ.
+Liên minh hiện có: {0}
+Nâng cấp đã mua: {0}
+Hủy bớt chuyến
+Sau câu chuyện
+Trên đỉnh cao
+Tăng lương
+Máy bay trong đội: {0}
+Phi trường nhỏ
+Sân bay
+Sân bay: {0}, cấp {1}.
+Sân bay quốc tế
+Sân bay quốc gia
+Sân bay khu vực
+Hơn cả một hãng bay
+Cửa hàng và nhà hàng
+Người xây dựng
+Quà hằng ngày
+Hướng tới đường dài
+Ngã tư thế giới
+Hoàn thành chương
+Hoàn thành chương: {0}.
+Chương {0} trên {1}
+Mỗi khách ở trụ sở chi tiêu nhiều hơn.
+Nhà của bạn
+Xây · {0}
+Bay tiếp
+Khủng hoảng thế giới đã vượt qua: {0}
+Người dân mắc kẹt vì bão
+Ngôi sao chọn hãng khác.
+Hàng triệu người hâm mộ sẽ nghe kể.
+Họ hứa trả lương cao hơn.
+Cử máy bay đi
+Công ty con đã lập: {0}
+Công ty con, sân bay và trợ cấp
+Kiếm {0} trong một tháng
+Ga tàu và metro
+Công trình lớn đã xong: {0}
+Đình công và thời tiết hủy ít hơn 10% chuyến, mỗi cấp.
+Hub đã mở: {0}
+Khách sạn và bãi đỗ xe
+Người đó được cứu, ai cũng cảm ơn bạn.
+Người đó đỡ hơn, nhưng báo chí chỉ trích.
+Ngày {0}
+Dự báo vẫn chưa chắc chắn.
+Giao lộ của thế giới
+Cơ trưởng có thể hạ cánh ngay.
+Mạng lưới lớn
+Lần cất cánh đầu tiên
+Chương tiếp theo: <b>{0}</b>
+Kỷ lục có thể chờ.
+Để họ đi
+Đường bay mở cùng lúc: {0}
+Huyền thoại, cấp {0}
+Mời họ
+Nhiệm vụ hoàn thành: {0}
+Số cấp đã xây ở sân bay: {0}
+Người ta bắt đầu biết đến bạn
+Bạn được nhờ hai máy bay để đưa họ về.
+Đặt cược trời đẹp
+Khách trong một tháng: {0}
+Quốc gia đã bay đến từ đầu: {0}
+Đường băng và bãi đỗ máy bay
+Nhận thưởng: {0}
+Bước tiếp theo, {0}: {1} cấp trên {2}.
+Từ chối lịch sự
+Cẩn trọng
+Thu nhập của sân bay
+Có thưởng chờ nhận
+Khu vực thế giới đang bay: {0}
+Uy tín: {0}
+Phòng chờ lên máy bay
+Hạ cánh
+Tài năng đã có: {0}
+Phí sân bay rẻ hơn 4% từ trụ sở, mỗi cấp.
+Vững vàng trong bão
+Thử xem
+Phi công của bạn muốn phá kỷ lục khoảng cách.
+Sân bay của bạn trở thành: {0}.
+Sân bay của bạn đã ở đỉnh cao.
+Đài kiểm soát
+Mọi người ở lại, không khí rất tốt.
+Cúp của năm
+Bạn vượt qua {0}{1}: giờ bạn đứng thứ {2}.
+Bạn nhận {0}{1}
+Một máy bay từ {0} ghế trở lên đang bay
+Mỗi ngày chơi một món quà. Bỏ lỡ một ngày cũng không mất gì.
+Hub thứ hai
+Người khổng lồ của bầu trời
+Hành khách bị ốm giữa chuyến bay
+Thêm thu nhập từ mỗi khách ở trụ sở.
+Một chuyến bay kỷ lục để thử
+Một hãng khác đến giúp.
+Một nửa cơ hội: được 12 điểm uy tín, hoặc mất 5.
+Một nửa cơ hội: không sao, hoặc hủy 25% chuyến.
+Một đường bay có lãi dài hơn {0} km
+Đối thủ lôi kéo phi hành đoàn của bạn
+Một ngôi sao muốn bay cùng bạn
+Bão đang đến gần hub của bạn
+Giá trị hãng bay: {0}
+Xem chương của tôi
+Sân bay có thật, phần xây dựng là tưởng tượng. Càng mở nhiều đường bay từ trụ sở, thu càng nhiều.
+Hãng có thật đã vượt: {0}
+{0} khách mỗi năm trên {1}. Hạng {2} thế giới, và một sao để giành.
+{0} trên 3
+{0} trên 3. Thưởng: {1}.
+{0}. Nhiều hơn năm ngoái {1}% khách.

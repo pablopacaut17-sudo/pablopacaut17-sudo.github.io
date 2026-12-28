@@ -1027,3 +1027,119 @@ Tu as déjà cet avion au sol.
 Voir toutes les villes
 {0} Moyenne sur un an, une fois la ligne connue.
 {0} Règle tes lignes, rends un avion ou emprunte à la banque.
+1 % de vols en plus sur toutes tes lignes, par niveau.
+12 % de vols en moins, mais personne n’est bloqué.
+2 % de clients en plus au départ de ton siège, par niveau.
+6 % de vols en moins ce mois-ci, 10 points de réputation en plus.
+6 % de vols en moins pendant 3 mois.
+8 % de clients en plus pendant 3 mois.
+<b>De vraies compagnies à dépasser,</b> un trophée chaque année et un cadeau chaque jour.
+<b>Prochaine à dépasser : {0}</b>{1}
+<b>Ton aéroport à construire,</b> bâtiment par bâtiment, dans l’onglet Siège.
+<b>Une histoire en 12 chapitres,</b> du premier décollage au sommet du monde. Elle t’attend dans l’onglet Missions.
+Alliances en cours : {0}
+Améliorations achetées : {0}
+Annuler des vols
+Après l’histoire
+Au sommet
+Augmenter les salaires
+Avions dans ta flotte : {0}
+Aérodrome
+Aéroport
+Aéroport : {0}, niveau {1}.
+Aéroport international
+Aéroport national
+Aéroport régional
+Bien plus qu’une compagnie
+Boutiques et restaurants
+Bâtisseur
+Cadeau du jour
+Cap sur le long-courrier
+Carrefour mondial
+Chapitre terminé
+Chapitre terminé : {0}.
+Chapitre {0} sur {1}
+Chaque passager de ton siège dépense plus.
+Chez toi
+Construire · {0}
+Continuer le vol
+Crises mondiales traversées : {0}
+Des habitants bloqués par un cyclone
+Elle choisit une autre compagnie.
+Elle en parlera à des millions de fans.
+Elle leur promet de meilleurs salaires.
+Envoyer les avions
+Filiales créées : {0}
+Filiales, aéroport et aides
+Gagner {0} en un mois
+Gare et métro
+Grands chantiers terminés : {0}
+Grèves et météo annulent 10 % de vols en moins, par niveau.
+Hubs ouverts : {0}
+Hôtels et parkings
+Il est sauvé, et tout le monde te remercie.
+Il va mieux, mais la presse est sévère.
+Jour {0}
+La météo hésite encore.
+Le carrefour du monde
+Le commandant peut se poser tout de suite.
+Le grand réseau
+Le premier décollage
+Le prochain chapitre : <b>{0}</b>
+Le record attendra.
+Les laisser partir
+Lignes ouvertes en même temps : {0}
+Légende, niveau {0}
+L’inviter
+Missions réussies : {0}
+Niveaux construits dans ton aéroport : {0}
+On commence à te connaître
+On te demande deux avions pour les ramener.
+Parier sur le beau temps
+Passagers en un mois : {0}
+Pays desservis depuis le début : {0}
+Pistes et parkings avions
+Prendre ma récompense : {0}
+Prochaine étape, {0} : {1} niveaux sur {2}.
+Refuser poliment
+Rester prudent
+Revenu de l’aéroport
+Récompense à prendre
+Régions du monde desservies : {0}
+Réputation : {0}
+Salles d’embarquement
+Se poser
+Talents acquis : {0}
+Taxes 4 % moins chères au départ de ton siège, par niveau.
+Tenir dans la tempête
+Tenter le coup
+Tes pilotes veulent battre un record de distance.
+Ton aéroport devient : {0}.
+Ton aéroport est au sommet.
+Tour de contrôle
+Tout le monde reste, et l’ambiance est bonne.
+Trophée de l’année
+Tu dépasses {0}{1} : te voilà à la place {2}.
+Tu reçois {0}{1}
+Un avion d’au moins {0} sièges en service
+Un cadeau par jour où tu joues. Si tu sautes un jour, tu ne perds rien.
+Un deuxième hub
+Un géant du ciel
+Un passager malade en plein vol
+Un revenu de plus pour chaque passager de ton siège.
+Un vol record à tenter
+Une autre compagnie y va.
+Une chance sur deux : 12 points de réputation gagnés, ou 5 perdus.
+Une chance sur deux : rien, ou 25 % des vols annulés.
+Une ligne bénéficiaire de plus de {0} km
+Une rivale débauche tes équipages
+Une star veut voler avec toi
+Une tempête approche de ton hub
+Valeur de la compagnie : {0}
+Voir mon chapitre
+Vrai aéroport, aménagement imaginaire. Plus tu ouvres de lignes au départ de ton siège, plus il rapporte.
+Vraies compagnies dépassées : {0}
+{0} passagers par an sur {1}. Place {2} du classement mondial, et une étoile à gagner.
+{0} sur 3
+{0} sur 3. Récompense : {1}.
+{0}. {1} % de passagers en plus que l’an dernier.
