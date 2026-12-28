@@ -3,8 +3,8 @@
 const nb=(x,d=0)=>x.toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d});
 const eurB=x=>{const a=Math.abs(x),s=x<0&&Math.round(a/1e3)?'−':'';return s+(a>=999500?TR(435,nb(a/1e6,a<1e8?2:1)):TR(436,nb(Math.round(a/1e3))))};
 const eur=x=>iso(eurB(x));
-const eur0=x=>x%1e6?eur(x):TR(435,nb(x/1e6));
-const iso=t=>LANGUE==='ar'?'\u2066'+t+'\u2069':t;
+const eur0=x=>iso(x%1e6?eur(x):TR(435,nb(x/1e6)));
+const iso=t=>DROITE?'\u2066'+t+'\u2069':t;
 const sg=x=>iso((x>0?'+':'')+eur(x)), cl=x=>x<0?'moins':'plus', cap=s=>s[0].toUpperCase()+s.slice(1), pct=x=>iso(nb(x*100)+'\u00a0%'), pl=plur, bas=s=>LANGUE==='de'?s:s.toLowerCase();
 const PAYS={};let noms=null;try{noms=new Intl.DisplayNames([LOC],{type:'region'})}catch{}
 const pays=c=>{const p=VILLES[c][6];return PAYS[p]??=(()=>{try{return noms.of(p)}catch{return p}})()};
@@ -411,7 +411,7 @@ async function fClassement(t){
   $('cl').innerHTML=err?`<p>${err}</p>`:L.length?`<table><tbody>${L.filter(x=>Array.isArray(x.p)&&PRE[x.p[0]]&&SUI[x.p[1]]&&VILLES[x.h]).map((x,i)=>`<tr class="${x.u===joueur?.uid?'moi':''}"><td>${i+1}. ${nomPseudo([x.p[0],x.p[1],x.p[2]|0])}<br><span class="s d">${nomV(x.h)}</span></td><td class="n">${t==='monde'?nb(+x.s||0):eur(+x.s||0)}</td></tr>`).join('')}</tbody></table>`:`<p>${TR(894)}</p>`;
 }
 // ================= choix de la langue
-const fLangue=()=>ouvrir(tete('Langue · Language')+Object.entries(LANGUES).map(([k,n])=>`<button data-a="langue" data-v="${k}" lang="${k}" class="p" aria-pressed="${k===LANGUE}">${n}</button>`).join(''));
+const fLangue=()=>ouvrir(tete('Langue · Language')+'<div class="langs">'+Object.entries(LANGUES).map(([k,n])=>`<button data-a="langue" data-v="${k}" lang="${k}" class="p" aria-pressed="${k===LANGUE}">${n}</button>`).join('')+'</div>');
 
 // ================= actions
 const av=id=>S.avions.find(x=>x.id==id);
