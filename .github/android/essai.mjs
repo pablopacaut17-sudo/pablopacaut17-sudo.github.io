@@ -18,5 +18,5 @@ if(quoi==='partie'){
   ok('pas de débordement',await js('document.documentElement.scrollWidth<=innerWidth'));
 }
 if(quoi==='retour'){let v=true;for(let i=0;i<20&&v;i++){v=await js('document.querySelector("dialog").open');if(v)await dors(500)}ok('la touche retour ferme la feuille',!v)}
-if(quoi==='horsligne'){ok('sans connexion : la compagnie est retrouvée',!!(await js('document.querySelector("[data-a=reprendre]")!==null')));ok('page de confidentialité incluse',await js('fetch("confidentialite.html").then(r=>r.ok)'))}
+if(quoi==='horsligne'){ok('internet vraiment coupé',await js('fetch("https://firestore.googleapis.com/",{mode:"no-cors"}).then(()=>false,()=>true)'));ok('sans connexion : la compagnie est retrouvée',!!(await js('document.querySelector("[data-a=reprendre]")!==null')));ok('page de confidentialité incluse',await js('fetch("confidentialite.html").then(r=>r.ok)'))}
 process.exit(0);

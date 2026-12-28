@@ -8,8 +8,10 @@ adb install -r .github/android/app/build/outputs/apk/debug/app-debug.apk || rate
 adb logcat -c; adb shell am start -W -n $A/.MainActivity; relie; sleep 4; photo 1-accueil
 node $E partie || rate partie; photo 2-partie
 adb shell input keyevent BACK; node $E retour || rate retour
-adb shell am force-stop $A; adb shell svc wifi disable; adb shell svc data disable; sleep 8; adb wait-for-device
-adb shell ping -c 1 -W 2 8.8.8.8 >/dev/null 2>&1 && echo "ESSAI encore connecté" || echo "ESSAI téléphone sans connexion"
+# Sans connexion : internet est coupé pour l'application seulement
+adb shell am force-stop $A; adb root; sleep 4; adb wait-for-device
+U=$(adb shell dumpsys package $A | grep -oE '(appId|userId)=[0-9]+' | head -1 | cut -d= -f2); echo "ESSAI identifiant $U"
+adb shell iptables -I OUTPUT -m owner --uid-owner $U -j REJECT && adb shell ip6tables -I OUTPUT -m owner --uid-owner $U -j REJECT && echo "ESSAI internet coupé pour l'application" || rate coupure
 adb shell am start -W -n $A/.MainActivity; relie; sleep 4; node $E horsligne || rate horsligne; photo 3-hors-ligne
 adb logcat -d > /tmp/essai/journal.txt
 grep -A12 "FATAL EXCEPTION" /tmp/essai/journal.txt | grep "$A" && rate plantage
