@@ -1209,3 +1209,22 @@ Deine anderen Airlines ändern sich nicht.
 Einmalig, für alle deine Airlines: bis zu 12 Monate auf einmal spielen und deine Flugzeuge mit 6 Farben, 6 Heckmotiven und 6 exklusiven Lackierungen verzieren. Komfort und Stil, kein Vorteil in der Rangliste.
 Wellen
 Farbiger Bauch
+Pleite: was nun?
+Die Bank leiht einer pleitegegangenen Airline kein Geld mehr.
+Die Bank bietet dir einen Rettungsplan an, nur einmal pro Airline:
+Dein Minus wird gelöscht und du startest neu mit 5 M€.
+Die Hälfte deiner Schulden wird erlassen.
+Deine Preise werden wieder passend eingestellt. Strecken, die weiter Verlust machen, werden geschlossen und ihre Leasingflugzeuge zurückgegeben.
+Du verlierst 15 Ansehenspunkte.
+Rettungsplan annehmen
+Während einer Herausforderung gibt es keinen Rettungsplan. Du kannst sie neu beginnen.
+Diese Airline hat ihren Rettungsplan schon genutzt. Du kannst mit deiner Erfahrung eine neue gründen.
+Rettungsplan angenommen
+Geschlossene Strecken: {0}. Zurückgegebene Flugzeuge: {1}. Restschulden: {2}.
+Airline gerettet
+Was dich in die Pleite geführt hat
+Damit es nicht wieder passiert
+Schau vor dem Eröffnen einer Strecke auf das erwartete Ergebnis. Ist es rot, ändere Preis, Flugzahl oder Flugzeug.
+Behalte genug Geld für zwei Monate Kosten, bevor du ein weiteres Flugzeug least.
+Ein Kredit verschafft Zeit, repariert aber keine Verluststrecke. Verbessere oder schließe sie.
+Ist die Monatsprognose rot, tippe darauf: Das Spiel erklärt dir, warum.

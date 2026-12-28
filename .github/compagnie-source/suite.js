@@ -296,3 +296,16 @@ function apports(S,x,L){ // idem pour plusieurs lignes : seuls la ligne, les ven
 function faillite(S){ // mois où le découvert autorisé serait dépassé si rien ne change
   let c=S.caisse;for(let i=0;i<12;i++){c+=calculMois(Object.assign(Object.create(S),{mois:S.mois+i,fx:S.fx.filter(e=>e.n>i)})).net;if(c<REGLES.decouvert)return S.mois+i}return-1;
 }
+// Après une faillite : la banque propose un plan de sauvetage, une seule fois par compagnie et jamais pendant un défi
+const enDefi=S=>!!S.x?.defi&&!S.x.defi.f,peutSauver=S=>!!S.fin&&!S.x?.sauv&&!enDefi(S);
+function sauver(S){
+  if(!peutSauver(S))return null;const x=ext(S),n0=S.lignes.length,a0=S.avions.length;
+  x.sauv=S.mois||1;x.cr=null;S.choix=null;
+  for(const l of S.lignes)l.prix=prixConseil(S,l);
+  const perd=new Set(S.lignes.filter(l=>calculLigne(S,l).net<=0).map(l=>l.k));
+  S.lignes=S.lignes.filter(l=>!perd.has(l.k));perd.forEach(k=>delete S.conc[k]);
+  S.avions=S.avions.filter(y=>y.achat||(y.l&&!perd.has(y.l)));S.avions.forEach(y=>{if(perd.has(y.l))y.l=null});
+  S.dette=Math.round(S.dette/2);S.caisse=Math.max(5e6,S.caisse);S.rep=Math.max(5,S.rep-15);S.fin=false;
+  if(x.dir?.length&&calculMois(S).net<0)x.dir=[];
+  return{lignes:n0-S.lignes.length,avions:a0-S.avions.length};
+}

@@ -1209,3 +1209,22 @@ Các hãng khác của bạn không thay đổi.
 Chỉ một lần, cho mọi hãng của bạn: chơi tới 12 tháng một lúc, và trang trí máy bay với 6 màu, 6 hình đuôi và 6 kiểu sơn độc quyền. Tiện lợi và phong cách, không có lợi thế xếp hạng.
 Sóng
 Bụng màu
+Phá sản: làm gì đây?
+Ngân hàng không cho hãng phá sản vay nữa.
+Ngân hàng đề nghị một kế hoạch giải cứu, chỉ một lần cho mỗi hãng:
+Khoản thấu chi được xóa và bạn bắt đầu lại với €5M.
+Một nửa khoản nợ được xóa.
+Giá vé được đưa về mức hợp lý. Các đường bay vẫn lỗ sẽ bị đóng và máy bay thuê của chúng được trả lại.
+Bạn mất 15 điểm uy tín.
+Chấp nhận kế hoạch giải cứu
+Không có kế hoạch giải cứu trong thử thách. Bạn có thể bắt đầu lại.
+Hãng này đã dùng kế hoạch giải cứu. Bạn có thể lập hãng mới với những gì đã học.
+Đã chấp nhận kế hoạch giải cứu
+Đường bay đã đóng: {0}. Máy bay đã trả: {1}. Nợ còn lại: {2}.
+Hãng đã được cứu
+Điều khiến bạn phá sản
+Để không lặp lại
+Trước khi mở đường bay, hãy xem kết quả dự kiến. Nếu màu đỏ, hãy đổi giá vé, số chuyến hoặc máy bay.
+Giữ đủ tiền trả hai tháng chi phí trước khi thuê thêm máy bay.
+Khoản vay cho bạn thời gian nhưng không sửa được đường bay thua lỗ. Hãy chỉnh lại hoặc đóng nó.
+Nếu dự báo tháng màu đỏ, hãy chạm vào: trò chơi sẽ giải thích lý do.

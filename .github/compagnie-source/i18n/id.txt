@@ -1209,3 +1209,22 @@ Maskapai Anda yang lain tidak berubah.
 Sekali saja, untuk semua maskapai Anda: main hingga 12 bulan sekaligus, dan hias pesawat dengan 6 warna, 6 gambar ekor, dan 6 corak eksklusif. Nyaman dan bergaya, tanpa keuntungan di peringkat.
 Ombak
 Perut berwarna
+Bangkrut: harus bagaimana?
+Bank tidak lagi memberi pinjaman kepada maskapai yang bangkrut.
+Bank menawarkan rencana penyelamatan, hanya sekali per maskapai:
+Cerukanmu dihapus dan kamu mulai lagi dengan €5M.
+Separuh utangmu dihapus.
+Hargamu dikembalikan ke tingkat yang tepat. Rute yang masih rugi ditutup dan pesawat sewaannya dikembalikan.
+Kamu kehilangan 15 poin reputasi.
+Terima rencana penyelamatan
+Tidak ada rencana penyelamatan selama tantangan. Kamu bisa mengulanginya.
+Maskapai ini sudah memakai rencana penyelamatannya. Kamu bisa mendirikan yang baru dengan pelajaran yang kamu dapat.
+Rencana penyelamatan diterima
+Rute ditutup: {0}. Pesawat dikembalikan: {1}. Sisa utang: {2}.
+Maskapai terselamatkan
+Penyebab kebangkrutanmu
+Agar tidak terulang
+Sebelum membuka rute, lihat hasil perkiraannya. Jika merah, ubah harga, jumlah penerbangan, atau pesawatnya.
+Simpan cukup uang untuk dua bulan biaya sebelum menyewa pesawat lagi.
+Pinjaman memberi waktu, tetapi tidak memperbaiki rute yang rugi. Perbaiki atau tutup rute itu.
+Jika perkiraan bulan ini merah, ketuk: permainan menjelaskan sebabnya.

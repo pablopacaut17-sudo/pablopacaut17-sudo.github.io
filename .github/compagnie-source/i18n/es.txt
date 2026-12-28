@@ -1209,3 +1209,22 @@ Tus otras compañías no cambian.
 Una sola vez, para todas tus compañías: jugar hasta 12 meses de golpe y decorar tus aviones con 6 colores, 6 dibujos de cola y 6 libreas exclusivas. Comodidad y estilo, ninguna ventaja en la clasificación.
 Olas
 Panza de color
+Quiebra: ¿qué hacer?
+El banco ya no presta a una compañía en quiebra.
+El banco te propone un plan de rescate, una sola vez por compañía:
+Se borra tu descubierto y vuelves a empezar con 5 M€.
+Se perdona la mitad de tu deuda.
+Tus precios vuelven al nivel adecuado. Las rutas que siguen en pérdidas se cierran y sus aviones alquilados se devuelven.
+Pierdes 15 puntos de reputación.
+Aceptar el plan de rescate
+No hay plan de rescate durante un desafío. Puedes volver a empezarlo.
+Esta compañía ya usó su plan de rescate. Puedes fundar otra con lo que has aprendido.
+Plan de rescate aceptado
+Rutas cerradas: {0}. Aviones devueltos: {1}. Deuda restante: {2}.
+Compañía salvada
+Lo que te llevó a la quiebra
+Para no volver a caer
+Antes de abrir una ruta, mira el resultado previsto. Si está en rojo, cambia el precio, el número de vuelos o el avión.
+Guarda lo suficiente para pagar dos meses de gastos antes de alquilar otro avión.
+Un préstamo da tiempo, pero no arregla una ruta que pierde dinero. Corrígela o ciérrala.
+Si la previsión del mes está en rojo, tócala: el juego te explica por qué.

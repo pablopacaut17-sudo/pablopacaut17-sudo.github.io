@@ -1209,3 +1209,22 @@ Suas outras companhias não mudam.
 Uma única vez, para todas as suas companhias: jogar até 12 meses de uma vez e decorar seus aviões com 6 cores, 6 desenhos de cauda e 6 pinturas exclusivas. Conforto e estilo, nenhuma vantagem no ranking.
 Ondas
 Barriga colorida
+Falência: o que fazer?
+O banco não empresta mais a uma companhia falida.
+O banco oferece um plano de resgate, uma única vez por companhia:
+Seu saldo negativo é zerado e você recomeça com 5 M€.
+Metade da sua dívida é perdoada.
+Seus preços voltam ao nível certo. As rotas que ainda dão prejuízo são fechadas e seus aviões alugados são devolvidos.
+Você perde 15 pontos de reputação.
+Aceitar o plano de resgate
+Não há plano de resgate durante um desafio. Você pode recomeçá-lo.
+Esta companhia já usou o plano de resgate. Você pode fundar outra com o que aprendeu.
+Plano de resgate aceito
+Rotas fechadas: {0}. Aviões devolvidos: {1}. Dívida restante: {2}.
+Companhia salva
+O que levou você à falência
+Para não voltar a isso
+Antes de abrir uma rota, veja o resultado previsto. Se estiver em vermelho, mude o preço, o número de voos ou o avião.
+Guarde o suficiente para pagar dois meses de despesas antes de alugar mais um avião.
+Um empréstimo dá tempo, mas não conserta uma rota que perde dinheiro. Corrija-a ou feche-a.
+Se a previsão do mês estiver em vermelho, toque nela: o jogo explica por quê.

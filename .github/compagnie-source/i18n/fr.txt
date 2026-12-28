@@ -1209,3 +1209,22 @@ Tes autres compagnies n’ont aucun changement.
 Une seule fois, pour toutes tes compagnies : jouer jusqu’à 12 mois d’un coup, et décorer tes avions avec 6 couleurs, 6 dessins de queue et 6 livrées exclusives. Du confort et du style, aucun avantage au classement.
 Vagues
 Ventre coloré
+Faillite : que faire ?
+La banque ne prête plus à une compagnie en faillite.
+La banque te propose un plan de sauvetage, une seule fois par compagnie :
+Ton découvert est effacé et tu repars avec 5 M€.
+La moitié de ta dette est effacée.
+Tes prix sont remis au bon niveau. Les lignes encore en perte sont fermées et leurs avions loués sont rendus.
+Tu perds 15 points de réputation.
+Accepter le plan de sauvetage
+Le plan de sauvetage n’existe pas pendant un défi. Tu peux le recommencer.
+Le plan de sauvetage a déjà servi pour cette compagnie. Tu peux en fonder une nouvelle avec ce que tu as appris.
+Plan de sauvetage accepté
+Lignes fermées : {0}. Avions rendus : {1}. Dette restante : {2}.
+Compagnie sauvée
+Ce qui t’a mené à la faillite
+Pour ne pas y revenir
+Avant d’ouvrir une ligne, regarde le résultat prévu. S’il est en rouge, change le prix, le nombre de vols ou l’avion.
+Garde de quoi payer deux mois de frais avant de louer un avion de plus.
+Un emprunt donne du temps, mais ne répare pas une ligne qui perd de l’argent. Corrige-la ou ferme-la.
+Si la prévision du mois est en rouge, touche-la : le jeu t’explique pourquoi.

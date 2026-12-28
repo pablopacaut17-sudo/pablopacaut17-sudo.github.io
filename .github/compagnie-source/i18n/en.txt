@@ -1209,3 +1209,22 @@ Your other airlines are not affected.
 One time only, for all your airlines: play up to 12 months at once, and decorate your aircraft with 6 colours, 6 tail designs and 6 exclusive liveries. Comfort and style, no advantage in the rankings.
 Waves
 Coloured belly
+Bankrupt: what now?
+The bank no longer lends to a bankrupt airline.
+The bank offers you a rescue plan, only once per airline:
+Your overdraft is wiped out and you restart with €5M.
+Half of your debt is written off.
+Your fares are reset to the right level. Routes still losing money are closed and their leased aircraft returned.
+You lose 15 reputation points.
+Accept the rescue plan
+There is no rescue plan during a challenge. You can start it again.
+This airline has already used its rescue plan. You can found a new one with what you have learned.
+Rescue plan accepted
+Routes closed: {0}. Aircraft returned: {1}. Remaining debt: {2}.
+Airline rescued
+What led you to bankruptcy
+How to stay out of trouble
+Before opening a route, check the expected result. If it is red, change the fare, the number of flights or the aircraft.
+Keep enough to pay two months of costs before leasing another aircraft.
+A loan buys time but does not fix a route that loses money. Fix it or close it.
+If the month's forecast is red, tap it: the game explains why.
