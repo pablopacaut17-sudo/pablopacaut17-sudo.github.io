@@ -54,6 +54,7 @@ dialog.haute{height:90dvh}
     <h1>Crée ta compagnie aérienne</h1>
     <p>Un hub, une flotte, le monde entier. À toi de faire décoller les bénéfices.</p>
     <div id="compte"></div>
+    <div class="cie" id="jour" style="margin-top:18px"></div>
     <div class="cies" id="cies"></div>
     <button class="go grand" id="neuve" data-a="creer0" style="margin-top:12px">Créer ma compagnie</button>
     <button class="grand" data-a="defis" style="margin-top:8px">Relever un défi</button>
@@ -95,7 +96,8 @@ dialog.haute{height:90dvh}
 #defile{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}#corps{padding-block:18px 28px}
 #bas{flex:none;border-top:1px solid var(--trait);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}#bas .jo{padding-block:8px}#jouer{min-height:50px}
 #onglets{display:grid;grid-template-columns:repeat(6,1fr);max-width:760px;margin:auto}#onglets button{position:relative;background:none;border-radius:0;padding:4px 0 7px;font-size:13px;display:grid;justify-items:center;gap:2px;color:var(--doux)}#onglets svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#onglets [aria-selected=true]{color:light-dark(#cf3314,#ff9c84)}
-.jauge+.s,.jauge+.rg{margin-top:5px}#onglets .pt{position:absolute;top:3px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#e0a100}.et{width:17px;height:17px;fill:#e0a100;vertical-align:-3px;margin-right:4px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.jauge.cl{background:var(--bg)}.jauge.ko i{background:var(--vif)}.mods{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mods button{padding:8px;font-weight:400}
+.jauge+.s,.jauge+.rg{margin-top:5px}.conf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}.conf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:conf 2.1s cubic-bezier(.3,.2,.7,1) both}@keyframes conf{to{transform:translate(var(--x),105vh) rotate(var(--r));opacity:.2}}
+#onglets .pt{position:absolute;top:3px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#e0a100}.et{width:17px;height:17px;fill:#e0a100;vertical-align:-3px;margin-right:4px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.jauge.cl{background:var(--bg)}.jauge.ko i{background:var(--vif)}.mods{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mods button{padding:8px;font-weight:400}
 .li{border-top:1px solid var(--trait);padding-block:12px}.li button.lg,button.lg{display:block;width:100%;text-align:left;background:none;padding:0;font-weight:400;border-radius:4px}
 .jauge{height:8px;border-radius:4px;background:var(--pan);margin-block:7px 3px;overflow:hidden}.jauge i{display:block;height:100%;background:var(--plus)}.jauge .bas{background:var(--vif)}
 .bloc{background:var(--pan);border-radius:14px;padding:16px;margin-block:12px}.sec{margin-top:30px}

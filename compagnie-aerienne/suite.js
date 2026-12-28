@@ -102,7 +102,7 @@ const MISSIONS={
   cher:{si:S=>S.rep>=50&&S.lignes.length>=4,cree:(S,rnd)=>({q:alea([108,112,116],rnd),but:1,n:7,e:2}),nom:()=>'La qualité se paie',
     txt:m=>`Un mois avec des billets à ${m.q} % du prix du marché en moyenne, et 75 % de remplissage.`,direct:1,
     fait:(S,r,m)=>{if(!r.pax)return 0;const c=lignesOk(S,r).reduce((x,y)=>x+ligne(S,y.k).prix/prixRef(y.d)*y.pax,0)/r.pax;return c*100>=m.q&&r.pax/r.places>=.75?1:0}},
-  record:{si:S=>S.hist.length>=6,cree:S=>({but:Math.ceil(Math.max(...S.hist.map(h=>h.pax))*1.12/1e3)*1e3,n:8,e:2}),nom:()=>'Battre ton record',txt:m=>`Transporte ${nbF(m.but)} passagers en un mois.`,direct:1,fait:(S,r)=>r.pax},
+  record:{si:S=>S.hist.length>=6&&Math.max(...S.hist.map(h=>h.pax))>=2e3,cree:S=>({but:Math.ceil(Math.max(...S.hist.map(h=>h.pax))*1.12/1e3)*1e3,n:8,e:2}),nom:()=>'Battre ton record',txt:m=>`Transporte ${nbF(m.but)} passagers en un mois.`,direct:1,fait:(S,r)=>r.pax},
   duel:{si:S=>Object.keys(S.conc).length>0,cree(S,rnd){const k=alea(Object.keys(S.conc),rnd);return{p:k,but:3,n:6,e:2}},nom:m=>'Duel sur '+nomV(m.p.slice(0,3))+' – '+nomV(m.p.slice(4)),
     txt:m=>`Reste rempli à 80 % ou plus pendant ${m.but} mois face à la concurrence.`,fait:(S,r,m)=>m.fait+(lignesOk(S,r).some(x=>x.k===m.p&&x.taux>=.8)?1:0)},
   region:{si:S=>S.lignes.length>=3,cree(S,rnd){const p=alea(Object.keys(REGIONS),rnd);return{p,but:Math.round((8+rang(S)*14)*(1+rnd()))*1e3,n:7,e:2}},nom:m=>'Destination : '+REGIONS[m.p],
@@ -191,6 +191,15 @@ const DEFIS={
   nord:{nom:'Grand Nord',hub:'TOS',caisse:14e6,txt:'Depuis Tromsø, dessers 5 petits aéroports en même temps. L’État verse 150 k€ par mois pour chacun.',val:S=>actives(S).filter(l=>VILLES[l.c][3]<1).length,but:5,ds:[20,32,52]},
   prestige:{nom:'Cinq étoiles',hub:'GVA',caisse:8e6,txt:'Atteins 92 de réputation avec au moins 15 lignes.',val:S=>actives(S).length>=15?S.rep:Math.min(S.rep,91),but:92,ds:[24,36,56]}
 };
+// Défi du jour : même départ pour tout le monde, calculé à partir de la date, donc sans serveur ni connexion
+const jourJ=(d=new Date())=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();
+const hasardFixe=g=>()=>{g=g+0x6D2B79F5|0;let t=Math.imul(g^g>>>15,1|g);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let hubsJ=null;
+const hubJour=j=>{hubsJ??=Object.keys(VILLES).filter(c=>VILLES[c][3]>=5&&VILLES[c][7].piste>=2400).sort();return hubsJ[Math.floor(hasardFixe(j*7)()*hubsJ.length)]};
+const DUREEJ=12,CAISSEJ=25e6;
+DEFIS.jour={nom:'Défi du jour',hub:'LYS',caisse:CAISSEJ,txt:'Un an pour bâtir la compagnie qui vaut le plus cher.',val:()=>0,but:1,ds:[]};
+function partieJour(j,o){const S=nouvellePartie({...o,hub:hubJour(j),mode:'normal'});S.caisse=CAISSEJ;S.x.defi={id:'jour',m:-1,f:0,j,s:0};return S}
+const tirage=S=>S.x?.defi?.id==='jour'&&!S.x.defi.f?hasardFixe(S.x.defi.j*13+S.mois*977):Math.random;
 const MEDAILLES=['Or','Argent','Bronze'];
 function partieDefi(id,o){
   const d=DEFIS[id],S=nouvellePartie({...o,hub:d.hub,mode:'normal'});S.caisse=d.caisse;S.dette=d.dette||0;ext(S).defi={id,m:-1,f:0};
@@ -224,7 +233,8 @@ function suiteMois(S,r,rnd){
   // fin de crise
   if(x.cr){const C=CRISES[x.cr.id];if(++x.cr.i>=C.ph.length){if(x.cr.o===2)S.fx.push({k:'tous',m:1.25,n:9});don(4,'Fin de la crise',C.nom+' : ta compagnie a tenu.');x.cr=null}}
   // défi
-  const d=x.defi;if(d&&!d.f){const D=DEFIS[d.id],v=D.val(S);if(v>=D.but){const j=S.mois+1,i=D.ds.findIndex(q=>j<=q);d.f=j;d.m=i;don([10,6,3][i]??1,'Défi réussi',D.nom+' en '+j+' mois'+(i>=0?', médaille : '+MEDAILLES[i]+'.':'.'))}}
+  const d=x.defi;if(d?.id==='jour'){if(!d.f&&S.mois+1>=DUREEJ){d.f=S.mois+1;d.s=Math.round(valeur(S));don(3,'Défi du jour terminé','Ta compagnie vaut '+eurF(d.s)+'.')}}
+  else if(d&&!d.f){const D=DEFIS[d.id],v=D.val(S);if(v>=D.but){const j=S.mois+1,i=D.ds.findIndex(q=>j<=q);d.f=j;d.m=i;don([10,6,3][i]??1,'Défi réussi',D.nom+' en '+j+' mois'+(i>=0?', médaille : '+MEDAILLES[i]+'.':'.'))}}
 }
 // Avant le mois suivant : nouvelles missions, crises, objectif annuel
 function suiteTirage(S,rnd){

@@ -96,6 +96,7 @@ const montrer=id=>{for(const x of['accueil','creer','jeu'])$(x).hidden=x!==id;sc
 function accueil(){
   S=null;montrer('accueil');parties.sort((a,b)=>(b.t||0)-(a.t||0));
   $('cies').innerHTML=parties.map((p,i)=>`<div class="cie">${avionSVG('A320',p,p.nom)}<div class="rg"><div><h3>${esc(p.nom)}</h3><p class="s">${nomV(p.hub)} · ${cap(nomMois(p.mois,1))}</p></div><b class="n">${eur(p.caisse)}</b></div><div class="fx" style="margin-top:10px"><button class="${i?'':'go'}" data-a="reprendre" data-v="${p.pid}" style="flex:1;${i?'background:#2b4159':''}">${p.fin?'Voir la fin':'Reprendre'}</button><button data-a="effacer" data-v="${p.pid}" style="background:#2b4159">Supprimer</button></div></div>`).join('');
+  $('jour').innerHTML=carteJour();
   const inv=EN_LIGNE&&!joueur;$('neuve').textContent=parties.length?'Créer une autre compagnie':inv?'Jouer sans compte':'Créer ma compagnie';$('neuve').className='grand'+(parties.length||inv?'':' go');vCompte();etat();
 }
 const DEB=['Air','Aéro','Ailes','Vols','Ciel'],SUI=['Mirabelle','Cigogne','Mistral bleu','Corail','Papaye','Zinnia','Tournesol','Marmotte','Sirocco','Lagune','Myrtille','Grand Large','Comète','Caramel','Baobab','Jasmin'];
@@ -189,6 +190,7 @@ function vCompagnie(){
   <div class="sec"><h2>Tes hubs</h2><p class="s d">Plusieurs lignes au départ d’un même hub attirent des clients en correspondance. Ton rang permet ${pl(r+1,'hub')}.</p>${S.hubs.map((h,i)=>`<div class="li rg"><b>${nomV(h)}</b><span class="s d">${i?'':'siège · '}${pl(S.lignes.filter(l=>l.o===h).length,'ligne')} · +${pct(reseau(S,h))}</span></div>`).join('')}<button data-a="hub2" ${S.hubs.length>r||S.caisse<REGLES.hub?'disabled':''}>Ouvrir un hub (${eur0(REGLES.hub)})</button>${S.hubs.length>r?'<p class="s d" style="margin-top:6px">Monte en rang pour en ouvrir un de plus.</p>':''}</div>
   <div class="sec"><h2>Banque</h2><p>Dette : <b>${eur(S.dette)}</b>. Tu peux devoir jusqu’à ${eur0(pf)}, à 0,7 % d’intérêts par mois.</p><div class="fx" style="margin-top:10px"><button data-a="emprunt" data-v="2.5" ${S.dette+2.5e6>pf?'disabled':''}>Emprunter 2,5 M€</button><button data-a="emprunt" data-v="10" ${S.dette+1e7>pf?'disabled':''}>Emprunter 10 M€</button><button data-a="rembourse" ${!S.dette||S.caisse<=0?'disabled':''}>Rembourser ${S.dette?eur(Math.max(0,Math.min(S.dette,S.caisse))):''}</button></div></div>
   <div class="sec"><h2>Entretien</h2><p class="s d">Au-delà de 24 mois de vol sans révision, un avion annule de plus en plus de vols.</p><button data-a="revauto" style="margin-top:8px">Révisions automatiques : ${S.revauto?'oui':'non'}</button></div>
+  <div class="sec"><h2>Sons</h2><button data-a="sons" style="margin-top:8px">Sons et vibrations : ${sonsOn?'oui':'non'}</button></div>
   <div class="sec"><h2>Journal</h2>${S.journal.slice(0,12).map(j=>`<div class="li s"><span class="d">${cap(nomMois(j.m,1))}</span><br>${esc(j.t)}</div>`).join('')||'<p class="d">Les événements marquants s’écriront ici.</p>'}</div>`;
 }
 const COUTS=[['carb','Carburant'],['vol','Équipages et entretien'],['revis','Révisions'],['aero','Aéroports'],['serv','Service à bord'],['adm','Ventes, navigation et assurances'],['part','Alliances'],['loyer','Loyers des avions'],['siege','Siège et hubs'],['inter','Intérêts']];
@@ -299,6 +301,7 @@ function fRapport(R){
   const tot=R.reduce((x,y)=>x+y.net,0),px=R.reduce((x,y)=>x+y.pax,0),A=r.lignes.filter(l=>l.places&&ligne(S,l.k)).sort((x,y)=>y.net-x.net),mx=Math.max(1,...A.map(l=>Math.abs(l.net))),msg=R.flatMap(x=>x.msg||[]);
   ouvrir(tete(cap(R.length>1?nomMois(R[0].m)+' à '+nomMois(r.m,1):nomMois(r.m,1)))+`<div><p class="gros n ${cl(tot)}">${sg(tot)}</p><p class="d">${nb(px)} passagers transportés. En caisse : ${eur(S.caisse)}.</p></div>`
   +msg.map(m=>`<p class="pech"><b>${m[0]} :</b> ${m[1]}${m[2]?' Prime de '+eur(m[2])+'.':''}</p>`).join('')
+  +(S.x.defi?.id==='jour'&&S.x.defi.f===S.mois&&!S.fin?`<div class="bloc" style="margin:0;text-align:center"><b>Défi du jour, ${dateJ(S.x.defi.j)}</b><p class="gros n" style="margin-block:8px">${eur(S.x.defi.s)}</p><button class="go" data-a="partager" style="width:100%">Partager mon score</button><p class="s" id="pmsg" role="status"></p></div>`:'')
   +(A.length?`<div>${A.slice(0,8).map(l=>`<div style="padding-block:5px"><div class="rg"><span>${S.hubs.length>1?nomL(ligne(S,l.k)):nomV(ligne(S,l.k).c)} <span class="s d">· ${pct(l.taux)}</span></span><b class="n ${cl(l.net)}">${sg(l.net)}</b></div><div class="jauge"><i class="${l.net<0?'bas':''}" style="width:${Math.abs(l.net)/mx*100}%"></i></div></div>`).join('')}${A.length>8?`<p class="s d">Et ${pl(A.length-8,'autre')}, dans l’onglet Lignes.</p>`:''}</div>`:'<p>Aucun avion n’a volé, mais les frais courent.</p>')
   +(S.fin?`<div class="bloc" style="margin:0"><h2>Faillite</h2><p style="margin-top:8px">Le découvert dépasse ${eur(-REGLES.decouvert)} : la banque arrête tout après ${S.mois} mois.</p></div><button class="go" data-a="accueil">Mes compagnies</button>`
    :(S.info?`<p class="s"><b>En ${nomMois(S.mois)} :</b> ${esc(S.info.t)}. ${esc(S.info.d)}</p>`:'')+(S.caisse<0?`<p class="moins"><b>Attention :</b> au-delà de ${eur(-REGLES.decouvert)} de découvert, c’est la faillite.</p>`:'')+`<button class="go" data-a="${S.choix?'choix':'fermer'}">${S.choix?'Une décision t’attend':'Continuer en '+nomMois(S.mois)}</button>`));
@@ -317,6 +320,20 @@ async function payer(id,modele){
   if(!r?.ok)return ouvrir(tete('Achat non effectué')+'<p>Rien n’a été débité.</p><button data-a="boutique">Retour à la boutique</button>');
   const t=livrer(m,id,modele);noter(m,'Boutique : '+t);S=m;fini();await r.fini?.();ouvrir(tete('Merci !')+`<p>${t}</p><button class="go" data-a="fermer">Continuer</button>`);
 }
+// Sons fabriqués par le téléphone, sans fichier : souffle du décollage et carillon d'aéroport
+let sonsOn=true,ac=null;try{sonsOn=localStorage.getItem('compagnie-sons')!=='0'}catch{}
+function son(k){
+  if(!sonsOn)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);
+    if(k==='vol'){const n=ac.sampleRate*1.3|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=b;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(180,t);f.frequency.exponentialRampToValueAtTime(1100,t+.8);f.frequency.exponentialRampToValueAtTime(350,t+1.3);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+1.3);s.connect(f).connect(g);s.start(t);navigator.vibrate?.(12);return}
+    g.gain.value=.11;({ding:[659,523],fete:[523,659,784,1047],bas:[330,262]})[k].forEach((h,i)=>{const o=ac.createOscillator(),e=ac.createGain(),a=t+i*(k==='fete'?.14:.28);o.type='sine';o.frequency.value=h;e.gain.setValueAtTime(.0001,a);e.gain.exponentialRampToValueAtTime(1,a+.02);e.gain.exponentialRampToValueAtTime(.0001,a+.9);o.connect(e).connect(g);o.start(a);o.stop(a+1)});if(k==='fete')navigator.vibrate?.([20,60,20])}catch{}
+}
+function fete(R){
+  const T=R.flatMap(r=>r.msg||[]).map(m=>m[0]),grand=T.some(t=>/^(Promotion|Défi|Mission réussie|Chantier|Objectif atteint|Objectif de l’année atteint|Fin de la crise|Contrat réussi)/.test(t));
+  son(grand?'fete':S.fin||R.reduce((x,r)=>x+r.net,0)<0?'bas':'ding');
+  if(!grand||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=document.createElement('div');c.className='conf';c.setAttribute('aria-hidden','true');const C=['#e0a100','#cf3314','#6fdcc4','#8fd0ff',TEINTES[S.teinte][1]];
+  c.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${C[i%5]};animation-delay:${(Math.random()*.5).toFixed(2)}s;--x:${(Math.random()*120-60).toFixed()}px;--r:${(Math.random()*900).toFixed()}deg"></i>`).join('');dlg.append(c);setTimeout(()=>c.remove(),2800);
+}
 const envol=fini=>tab==='carte'?mapJeu.accelerer(1200,fini):fini();
 
 // ================= missions, talents, album, développement
@@ -331,9 +348,10 @@ function vMissions(){
   return P+T+({mis:vMis,tal:vTal,alb:vAlb,obj:vObj})[sousM]();
 }
 function vMis(){
-  const x=S.x,d=x.defi,D=d&&DEFIS[d.id],cr=x.cr&&CRISES[x.cr.id],an=x.an;let h='';
+  const x=S.x,d=x.defi,D=d&&d.id!=='jour'&&DEFIS[d.id],cr=x.cr&&CRISES[x.cr.id],an=x.an;let h='';
   if(cr)h+=`<div class="pech" style="margin-bottom:12px"><b>${cr.nom}</b><p class="s">${cr.txt} Mois ${x.cr.i+1} sur ${cr.ph.length}. Tu as choisi : ${REPONSES[x.cr.o][0].toLowerCase()}.</p></div>`;
   if(D){const v=D.val(S),q=D.ds.findIndex(n=>S.mois<n);h+=`<div class="bloc" style="margin-top:0"><b>Défi : ${D.nom}</b><p class="s">${D.txt}</p>${jauge(d.f?1:v,d.f?1:D.but,'cl')}<p class="s d">${d.f?`Réussi en ${d.f} mois${d.m>=0?', médaille : '+MEDAILLES[d.m].toLowerCase():''}. Tu peux continuer à jouer.`:`${d.id==='retro'?eur(v)+' sur '+eur(D.but):nb(Math.max(0,v))+(d.id==='dette'?' M€ remboursés':'')+' sur '+nb(D.but)} · ${q<0?'plus de médaille possible, mais le défi reste ouvert':MEDAILLES[q].toLowerCase()+' possible encore '+(D.ds[q]-S.mois)+' mois'}`}</p></div>`}
+  if(d?.id==='jour')h+=`<div class="bloc" style="margin-top:0"><b>Défi du jour, ${dateJ(d.j)}</b><p class="s">${DEFIS.jour.txt}</p>${jauge(d.f||S.mois,DUREEJ,'cl')}<p class="s d">${d.f?'Terminé : '+eur(d.s)+'. Tu peux continuer à jouer.':'Valeur actuelle : '+eur(valeur(S))+', encore '+(DUREEJ-S.mois)+' mois.'}</p>${d.f?'<button data-a="partager" style="margin-top:8px">Partager mon score</button>':''}</div>`;
   if(an)h+=`<div class="bloc" style="margin-top:0"><b>Objectif de l’année : ${ETAN[an.i][0].toLowerCase()}</b>${jauge(an.fait,an.but,'cl')}<p class="s d">${nb(an.fait)} passagers sur ${nb(an.but)}, encore ${an.n} mois. ${et(ETAN[an.i][1])}</p></div>`;
   if(S.contrat)h+=`<div class="bloc" style="margin-top:0"><b>Contrat vers ${nomV(S.contrat.c)}</b>${suivi(S.contrat)}</div>`;
   const F=(m,v)=>m.t==='loin'?eurF(v):nb(v);
@@ -366,7 +384,10 @@ function fAlbum(k){
 const fAllies=()=>ouvrir(tete('Choisir un partenaire')+`<p class="s d">Vraies compagnies présentes à tes hubs, d’après leurs lignes réelles. Accord imaginaire, pour 24 mois.</p><div>${candidats(S).map(c=>`<button class="dest" data-a="signer" data-v="${c.c}"><b>${COMPAGNIES[c.c][0]}</b><b class="s">Signer</b><span class="s d">${c.mes?'dessert '+(c.mes>1?c.mes+' de tes villes':'une de tes villes'):'ne dessert encore aucune de tes villes'}</span></button>`).join('')||'<p>Aucune compagnie disponible à tes hubs.</p>'}</div>`);
 // Défis, depuis l'accueil
 const mieux=id=>Math.min(9,...parties.filter(p=>p.x?.defi?.id===id&&p.x.defi.f).map(p=>p.x.defi.m<0?8:p.x.defi.m));
-const fDefis=()=>ouvrir(tete('Défis')+`<p class="s d">Un départ imposé, un but, et une médaille selon ta vitesse. Chaque défi crée une nouvelle compagnie : les tiennes ne bougent pas.</p>`+Object.entries(DEFIS).map(([k,D])=>{const m=mieux(k);return`<div style="border-top:1px solid var(--trait);padding-top:12px"><div class="rg"><h3>${D.nom}</h3>${m<9?`<b class="plus s">${MEDAILLES[m]||'Réussi'}</b>`:''}</div><p class="s" style="margin-block:4px">${D.txt}</p><p class="s d">Départ : ${nomV(D.hub)}. Or en ${D.ds[0]} mois, argent en ${D.ds[1]}, bronze en ${D.ds[2]}.</p><button data-a="defi" data-v="${k}" style="margin-top:8px">Relever ce défi</button></div>`}).join(''));
+const dateJ=j=>new Date(Math.floor(j/1e4),Math.floor(j/100)%100-1,j%100).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+const scoreJ=j=>Math.max(-1e15,...parties.filter(p=>p.x?.defi?.id==='jour'&&p.x.defi.j===j&&p.x.defi.f).map(p=>p.x.defi.s));
+const carteJour=()=>{const j=jourJ(),h=hubJour(j),b=scoreJ(j);return`<p class="s">Défi du jour, ${dateJ(j)}</p><h3>Départ : ${nomV(h)}, ${pays(h)}</h3><p class="s" style="margin-top:4px">${eur0(CAISSEJ)} et un an pour bâtir la compagnie qui vaut le plus cher. Le même départ pour tous les joueurs.${b>-1e15?' Ton meilleur score : <b>'+eur(b)+'</b>.':''}</p><button class="${b>-1e15?'':'go'}" data-a="defi" data-v="jour" style="width:100%;margin-top:10px${b>-1e15?';background:#2b4159':''}">${b>-1e15?'Faire mieux':'Jouer le défi du jour'}</button>`};
+const fDefis=()=>ouvrir(tete('Défis')+`<p class="s d">Un départ imposé, un but, et une médaille selon ta vitesse. Chaque défi crée une nouvelle compagnie : les tiennes ne bougent pas.</p>`+Object.entries(DEFIS).filter(([k])=>k!=='jour').map(([k,D])=>{const m=mieux(k);return`<div style="border-top:1px solid var(--trait);padding-top:12px"><div class="rg"><h3>${D.nom}</h3>${m<9?`<b class="plus s">${MEDAILLES[m]||'Réussi'}</b>`:''}</div><p class="s" style="margin-block:4px">${D.txt}</p><p class="s d">Départ : ${nomV(D.hub)}. Or en ${D.ds[0]} mois, argent en ${D.ds[1]}, bronze en ${D.ds[2]}.</p><button data-a="defi" data-v="${k}" style="margin-top:8px">Relever ce défi</button></div>`}).join(''));
 const fDefi=id=>ouvrir(tete(DEFIS[id].nom)+`<p>${DEFIS[id].txt}</p><label for="dnom"><b>Nom de ta compagnie</b></label><input class="ch" id="dnom" maxlength="18" autocomplete="off" value="${esc(hasard())}"><p class="s moins" id="dmsg" role="alert"></p><button class="go" data-a="defiok" data-v="${id}">Commencer le défi</button>`);
 
 // ================= actions
@@ -412,6 +433,10 @@ const ACT={
   service:k=>{S.service=k;fini()}, revauto:()=>{S.revauto=!S.revauto;fini()},
   amel:k=>{const p=AMELIOS[k].prix;if(S.amel.includes(k)||S.caisse<p)return;S.caisse-=p;S.amel.push(k);noter(S,'Amélioration achetée : '+AMELIOS[k].nom+'.');fini()},
   emprunt:v=>{S.dette+=v*1e6;S.caisse+=v*1e6;fini()}, rembourse:()=>{const m=Math.max(0,Math.min(S.dette,S.caisse));S.dette-=m;S.caisse-=m;fini()},
+  sons:()=>{sonsOn=!sonsOn;try{localStorage.setItem('compagnie-sons',sonsOn?1:0)}catch{}son('ding');jeu()},
+  partager:async()=>{const d=S.x.defi,t=`Défi du jour ${dateJ(d.j)} ✈️ Départ : ${nomV(S.hub)}. Ma compagnie vaut ${eur(d.s)} après un an. Tu fais mieux ? https://pablopacaut17-sudo.github.io/compagnie-aerienne/`;const dit=m=>{const e=$('pmsg');if(e)e.textContent=m;else ouvrir(tete('Partager')+`<p>${m}</p>`)};
+    if(navigator.share)try{return await navigator.share({text:t})}catch(e){if(e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(t);dit('Score copié : colle-le dans un message.')}catch{ouvrir(tete('Partager')+`<textarea rows="5" readonly>${esc(t)}</textarea>`)}},
   volet:v=>{sousC=v;$('defile').scrollTop=0;jeu()}, voletM:v=>{sousM=v;$('defile').scrollTop=0;jeu()}, album:fAlbum, allies:fAllies, defis:fDefis, defi:fDefi,
   changer:i=>{const x=S.x;if(x.ch===S.mois||!x.mis[i])return;const[m]=x.mis.splice(+i,1);x.ch=S.mois;x.der1=m.t;if(!nouvelleMission(S,Math.random))x.mis.splice(+i,0,m);fini()},
   talent:k=>{const e=TALENTS[k].e;if(tal(S,k)||S.x.et<e)return;S.x.et-=e;S.x.tal.push(k);noter(S,'Nouveau talent : '+TALENTS[k].nom+'.');if(k==='bureau')remplirMissions(S);fini()},
@@ -422,14 +447,14 @@ const ACT={
   signer:c=>{if(S.x.al.length>=maxAl(S)||S.rep<repAl(S)||estAl(S,c))return;S.x.al.push({c,n:24});for(const k in S.conc)if(S.conc[k].r===c)delete S.conc[k];noter(S,'Alliance avec '+COMPAGNIES[c][0]+'.');dlg.close();fini()},
   camp:()=>{const p=prixCamp(S);if(S.caisse<p)return;S.caisse-=p;for(const l of actives(S)){l.pub=3;l.age=Math.min(l.age,6)}noter(S,'Campagne mondiale lancée.');fini()},
   chantier:k=>{const C=CHANTIERS[k];if(enCours(S)||S.x.ch2[k]!==undefined||S.caisse<C.prix||rang(S)<C.rang)return;S.caisse-=C.prix;S.x.ch2[k]=C.n;noter(S,'Chantier lancé : '+C.nom+'.');fini()},
-  defiok:id=>{const n=$('dnom').value.trim()||hasard();if(nomPris(n)){$('dmsg').textContent='Ce nom est celui d’une vraie entreprise. Inventes-en un autre.';return}const h=q=>Math.floor(Math.random()*q),t=h(COULEURS_LIBRES);S=partieDefi(id,{nom:n,teinte:t,teinte2:(t+1+h(COULEURS_LIBRES-1))%COULEURS_LIBRES,motif:h(MOTIFS.length)});S.pid=nouvelId();garder();dlg.close();entrer()},
+  defiok:id=>{const n=$('dnom').value.trim()||hasard();if(nomPris(n)){$('dmsg').textContent='Ce nom est celui d’une vraie entreprise. Inventes-en un autre.';return}const h=q=>Math.floor(Math.random()*q),t=h(COULEURS_LIBRES);const o={nom:n,teinte:t,teinte2:(t+1+h(COULEURS_LIBRES-1))%COULEURS_LIBRES,motif:h(MOTIFS.length)};S=id==='jour'?partieJour(jourJ(),o):partieDefi(id,o);S.pid=nouvelId();garder();dlg.close();entrer()},
   hub2:()=>{ouvrir(tete('Un nouveau hub')+`<p class="s d">${eur0(REGLES.hub)}, puis 300 k€ de frais par mois.</p><input type="search" enterkeyhint="search" id="h-q" placeholder="Chercher une ville" aria-label="Chercher une ville"><div id="h-l"></div>`);listeHub2('')},
   hub2ok:c=>{if(S.caisse<REGLES.hub||S.hubs.length>rang(S))return;S.caisse-=REGLES.hub;S.hubs.push(c);noter(S,'Nouveau hub : '+nomV(c)+'.');dlg.close();fini()},
   boutique:()=>{if(Caisse.visible())fBoutique()},achat:id=>{const x=ARTICLES.find(a=>a.id===id);x.choix?fChoixAvion(x):payer(id)},achatM:v=>{const[i,t]=v.split(':');payer(i,t)},
   toutprix:()=>{if(!Droits.a('directeur'))return;for(const l of S.lignes)l.prix=prixConseil(S,l);noter(S,'Meilleur prix réglé sur toutes les lignes.');fini()},
   decider:i=>{const m=choisir(S,+i);noter(S,m);fini();ouvrir(tete('C’est décidé')+`<p>${m}</p><p>En caisse : ${eur(S.caisse)}.</p><button class="go" data-a="fermer">Continuer</button>`)},
-  jouer:v=>{if(+v>3&&!Droits.a('directeur'))return;if(S.fin)return fRapport([S.der]);if(S.choix)return fChoix();enVol=true;$('jouer').disabled=$('trois').disabled=true;
-    envol(()=>{const R=[];for(let i=0;i<+v;i++){R.push(jouerMois(S));if(S.fin||S.choix||S.caisse<0)break}enVol=false;$('jouer').disabled=$('trois').disabled=false;fini();fRapport(R)})}
+  jouer:v=>{if(+v>3&&!Droits.a('directeur'))return;if(S.fin)return fRapport([S.der]);if(S.choix)return fChoix();son('vol');enVol=true;$('jouer').disabled=$('trois').disabled=true;
+    envol(()=>{const R=[];for(let i=0;i<+v;i++){const f0=S.x.defi?.f;R.push(jouerMois(S,tirage(S)));if(S.fin||S.choix||S.caisse<0||S.x.defi?.f!==f0)break}enVol=false;$('jouer').disabled=$('trois').disabled=false;fini();fRapport(R);fete(R)})}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||enVol)return;const id=b.id;ACT[b.dataset.a](b.dataset.v);if(id&&$(id)&&document.activeElement===document.body)$(id).focus({preventScroll:true})});
 document.addEventListener('input',e=>{const t=e.target,i=t.id;
