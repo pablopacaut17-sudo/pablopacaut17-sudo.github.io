@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Crée ta compagnie aérienne</title>
-<meta name="description" content="Dirige ta compagnie aérienne : 1 000 aéroports, 200 avions, tes lignes, tes prix et tes bénéfices mois par mois. Gratuit, sur téléphone.">
+<meta name="description" content="Dirige ta compagnie aérienne : 4 007 aéroports réels, 294 vrais avions, tes lignes, tes prix et tes bénéfices mois par mois. Gratuit, sur téléphone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="theme-color" content="#12616b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="theme-color" content="#0d2236">
 <style>
 @font-face{font-family:"Josefin Sans";font-weight:700;font-display:swap;src:url(polices/josefin-700.woff2) format("woff2")}
 @font-face{font-family:"Figtree";font-weight:400;font-display:swap;src:url(polices/figtree-400.woff2) format("woff2")}
 @font-face{font-family:"Figtree";font-weight:600;font-display:swap;src:url(polices/figtree-600.woff2) format("woff2")}
 @font-face{font-family:"Figtree";font-weight:700;font-display:swap;src:url(polices/figtree-700.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#08262c);--ink:light-dark(#0b3038,#eaf5f4);--doux:light-dark(#4b686e,#a5c2c4);--pan:light-dark(#e6f1f0,#103840);--trait:light-dark(#bcd3d2,#28555d);--mer:light-dark(#12616b,#0c4650);--terre:light-dark(#f9bfa9,#c98f7c);--vif:#cf3314;--plus:light-dark(#0b6b5c,#6fdcc4);--moins:light-dark(#b92a0e,#ff9c84)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1622);--ink:light-dark(#0e1c2a,#edf2f7);--doux:light-dark(#556474,#a3b4c4);--pan:light-dark(#eef2f6,#16273a);--trait:light-dark(#d3dce5,#2b4056);--mer:light-dark(#0d2236,#0a1a2a);--vif:#cf3314;--plus:light-dark(#0b6b5c,#6fdcc4);--moins:light-dark(#b92a0e,#ff9c84)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -24,35 +24,30 @@ input[type=range]{width:100%;height:40px;accent-color:var(--vif);margin:0}
 .puces{display:flex;gap:6px;overflow-x:auto;padding-block:4px}.puces button{flex:none;padding-inline:14px}[aria-pressed=true].p,.puces [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="omb" x2="0" y2="1"><stop stop-color="#0b1622" stop-opacity=".1"/><stop offset=".2" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#0b1622" stop-opacity=".16"/><stop offset="1" stop-color="#0b1622" stop-opacity=".5"/></linearGradient><linearGradient id="aile" x2="0" y2="1"><stop stop-color="#dde4ea"/><stop offset="1" stop-color="#9aa7b3"/></linearGradient></defs></svg>
 
 <style>
-.peche{background:#ffcdb8;color:#0b3038;min-height:100vh;--bg:#fff;--ink:#0b3038;--pan:#ffe4d9;--trait:#d99c84;--doux:#5b4a48;--plus:#0b6b5c;--moins:#a82408;color-scheme:light}
-.peche svg.aff{display:block;width:100%;height:clamp(210px,34vh,360px)}
+.peche{background:#0b1622;color:#f2f6fa;min-height:100vh;--bg:#0f1e2e;--ink:#f2f6fa;--pan:#17293c;--trait:#38506a;--doux:#a9bacb;--plus:#6fdcc4;--moins:#ff9c84;color-scheme:dark}
+.aff{position:relative;overflow:hidden;height:clamp(230px,38vh,400px);background:radial-gradient(120% 90% at 50% 120%,#2b6fb0 0,#123a63 32%,#081423 62%,#050b14)}
+.globe{position:absolute;left:50%;top:46%;width:max(1100px,150vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:url(terre.jpg) 53.7% 33%/420% auto;box-shadow:0 0 0 2px #9fd0ff55,0 -6px 46px 8px #62b0ff99,inset 0 60px 90px -20px #bfe2ff66,inset 0 -300px 300px #000}
+#heros{position:absolute;left:50%;top:17%;width:min(86%,560px);transform:translateX(-50%) rotate(-5deg)}#heros svg{max-width:none;width:100%}
 .peche h1{font-size:clamp(34px,9vw,52px);margin:20px 0 6px}.peche h2{margin:28px 0 10px}
-#accueil{padding-bottom:40px}.cies{display:grid;gap:10px;margin-top:18px}.cie{background:#ffe4d9;border-radius:14px;padding:14px}.cie .avion{max-width:210px;margin-bottom:-8px}
+#accueil{padding-bottom:40px}.cies{display:grid;gap:10px;margin-top:18px}.cie{background:#17293c;border-radius:14px;padding:14px}.cie .avion{max-width:210px;margin-bottom:-8px}
 .grand{width:100%;min-height:54px;font-size:18px}#creer{padding-bottom:110px}.ch{width:100%;height:50px;border:2px solid var(--trait);border-radius:10px;background:var(--bg);padding:0 14px}.puces button{white-space:nowrap}
-#nom{height:50px;flex:1;border:2px solid #0b3038;border-radius:10px;background:#fff;padding:0 14px;font-weight:600}
-.teintes{display:flex;gap:10px;flex-wrap:wrap}.teintes button{width:44px;height:44px;border-radius:50%;padding:0;border:4px solid #ffcdb8}.teintes [aria-pressed=true]{box-shadow:0 0 0 3px #0b3038}
-.motifs{display:flex;gap:8px;flex-wrap:wrap}.motifs button{width:62px;height:58px;padding:4px}.peche .motifs [aria-pressed=true]{background:#0b3038}
-.carte{position:relative;overflow:hidden;background:var(--mer)}.carte svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-.carte text{font-weight:600;fill:#fff;paint-order:stroke;stroke:#0b3c45;stroke-linejoin:round;pointer-events:none}
-.zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}.zoom button{width:46px;padding:0;font-size:22px;background:#fff;color:#0b3038}
-#chub{height:clamp(260px,42vh,420px);border-radius:14px;margin-bottom:12px;--mer:#12616b;--terre:#f9bfa9}
-#fiche{background:#0f5660;color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}.jl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;align-items:center;margin-top:10px}.jl i{display:block;height:8px;border-radius:4px;background:#ffcdb8}
-#lhub{max-height:290px;overflow-y:auto;background:#ffe4d9;border-radius:14px;padding:6px 14px;margin-top:8px}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}.modes button{text-align:left;font-weight:400;padding:12px 14px}.modes [aria-pressed=true]{background:#0f5660;color:#fff}
-.colle{position:fixed;inset:auto 0 0;background:#ffcdb8;border-top:1px solid #d99c84;padding-block:10px max(10px,env(safe-area-inset-bottom,0px));z-index:3}
+#nom{height:50px;flex:1;border:2px solid #38506a;border-radius:10px;background:#0f1e2e;padding:0 14px;font-weight:600}
+.teintes{display:flex;gap:10px;flex-wrap:wrap}.teintes button{width:44px;height:44px;border-radius:50%;padding:0;border:4px solid #0b1622}.teintes [aria-pressed=true]{box-shadow:0 0 0 3px #fff}
+.motifs{display:flex;gap:8px;flex-wrap:wrap}.motifs button{width:62px;height:58px;padding:4px}.peche .motifs [aria-pressed=true]{background:#f2f6fa}
+.carte{position:relative;overflow:hidden;background:var(--mer)}.carte svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.carte canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.carte text{font-weight:600;fill:#fff;paint-order:stroke;stroke:#0b1622;stroke-linejoin:round;pointer-events:none}
+.zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}.zoom button{width:46px;padding:0;font-size:22px;background:#fff;color:#0e1c2a}
+#chub{height:clamp(260px,42vh,420px);border-radius:14px;margin-bottom:12px}
+#fiche{background:#17293c;color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}.jl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;align-items:center;margin-top:10px}.jl i{display:block;height:8px;border-radius:4px;background:#e8562f}
+#lhub{max-height:290px;overflow-y:auto;background:#17293c;border-radius:14px;padding:6px 14px;margin-top:8px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}.modes button{text-align:left;font-weight:400;padding:12px 14px}.modes [aria-pressed=true]{background:#f2f6fa;color:#0e1c2a}
+.colle{position:fixed;inset:auto 0 0;background:#0b1622;border-top:1px solid #38506a;padding-block:10px max(10px,env(safe-area-inset-bottom,0px));z-index:3}
 </style>
 <main id="accueil" class="peche" hidden>
-  <svg class="aff" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un avion survole la mer au coucher du soleil">
-    <defs><linearGradient id="ciel" x2="0" y2="1"><stop stop-color="#f58f70"/><stop offset="1" stop-color="#ffd9b8"/></linearGradient><linearGradient id="eau" x2="0" y2="1"><stop stop-color="#23818a"/><stop offset="1" stop-color="#0f5660"/></linearGradient></defs>
-    <path d="M-400 0H800V300H-400Z" fill="url(#ciel)"/><circle cx="292" cy="150" r="74" fill="#fff0dc"/>
-    <path d="M-400 200C-250 170-180 190-90 176S40 140 90 168s70 10 120 14 120-34 190-14 200-10 400 20v40H-400Z" fill="#e2836c"/>
-    <path d="M-400 214C-200 190-60 214 20 196s90 4 150 8 130-12 230-4 200 0 400 12v20H-400Z" fill="#a9525a"/>
-    <path d="M-400 216H800V300H-400Z" fill="url(#eau)"/><path d="M246 226h92M232 238h112M258 250h70M222 264h138M268 278h60" stroke="#ffd9b8" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-    <path d="M-60 70h90a13 13 0 0 0 0-26 20 20 0 0 0-37-7 16 16 0 0 0-29 10c-24-3-40 23-24 23ZM330 62h74a10 10 0 0 0 0-20 17 17 0 0 0-31-5 12 12 0 0 0-23 6c-19-2-31 19-20 19Z" fill="#fff3e8"/>
-    <g id="heros" transform="translate(42 62) rotate(-7 150 50) scale(.98)"></g>
-  </svg>
+  <div class="aff" aria-hidden="true"><i class="globe"></i><div id="heros"></div></div>
   <div class="w">
     <h1>Crée ta compagnie aérienne</h1>
     <p>Un hub, une flotte, le monde entier. À toi de faire décoller les bénéfices.</p>
@@ -62,10 +57,10 @@ input[type=range]{width:100%;height:40px;accent-color:var(--vif);margin:0}
     <button class="grand" data-a="code0" style="margin-top:8px">J’ai un code de sauvegarde</button>
     <p class="s" id="etat" role="status" style="margin-top:14px"></p>
     <h2>Comment ça marche</h2>
-    <p><b>Installe-toi.</b> Choisis ta base parmi 1 000 aéroports et peins tes avions.</p>
-    <p style="margin-top:8px"><b>Fais voler.</b> Loue ou achète 200 modèles, du DC-3 à l’A380, ouvre des lignes, règle prix, cabines et nombre de vols.</p>
+    <p><b>Installe-toi.</b> Choisis ta base parmi les 4 007 aéroports du monde qui ont des vols réguliers et peins tes avions.</p>
+    <p style="margin-top:8px"><b>Fais voler.</b> Loue ou achète 294 vrais avions de ligne, du DC-3 à l’A380, ouvre des lignes, règle prix, cabines et nombre de vols.</p>
     <p style="margin-top:8px"><b>Grandis.</b> Réponds aux imprévus, contre les rivales, améliore ta compagnie et vise la première place mondiale.</p>
-    <p class="s" style="margin-top:20px">Aéroports : OurAirports, classés d’après OpenFlights (licence ODbL). Contours : Natural Earth.</p>
+    <p class="s" style="margin-top:20px">Aéroports et pistes : OurAirports, classés d’après OpenFlights (licence ODbL). Images satellite : NASA Blue Marble et NASA GIBS. Frontières : Natural Earth. Photos : Wikimedia Commons. Jeu indépendant, sans lien avec les constructeurs ni les compagnies ; les rivales sont inventées.</p>
     <p class="s" style="margin-top:12px"><b>Tes données.</b> Si tu crées un compte, ton e-mail et tes parties sont enregistrés chez Firebase, un service de Google. Ils servent uniquement à te faire retrouver tes compagnies. Tu peux tout effacer avec « Supprimer mon compte ».</p>
   </div>
 </main>
@@ -92,9 +87,9 @@ input[type=range]{width:100%;height:40px;accent-color:var(--vif);margin:0}
 
 <style>
 #jeu{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
-#tete{padding-top:env(safe-area-inset-top,0px);background:var(--mer);color:#fff;flex:none}#tete .rg{padding-block:10px 8px}#tete h1{font-size:21px;overflow-wrap:anywhere}#tete .cs{font-size:25px;font-weight:700;line-height:1.05}#tete .s{color:#d3eceb}
-#cjeu{flex:1;min-height:0}#dessus{position:absolute;inset:10px 10px auto;max-width:520px;margin:auto;display:grid;gap:8px;pointer-events:none}#dessus>div{background:#ffcdb8;color:#0b3038;border-radius:12px;padding:10px 12px;pointer-events:auto}#dessus .rg{align-items:start}
-#dessus button{background:#cf3314;color:#fff;margin-top:8px}#dessus .x{background:none;color:#0b3038;margin:-8px -8px 0 0}
+#tete{padding-top:env(safe-area-inset-top,0px);background:var(--mer);color:#fff;flex:none}#tete .rg{padding-block:10px 8px}#tete h1{font-size:21px;overflow-wrap:anywhere}#tete .cs{font-size:25px;font-weight:700;line-height:1.05}#tete .s{color:#b9c9d8}
+#cjeu{flex:1;min-height:0}#dessus{position:absolute;inset:10px 10px auto;max-width:520px;margin:auto;display:grid;gap:8px;pointer-events:none}#dessus>div{background:#fff;color:#0e1c2a;box-shadow:0 4px 18px #0006;border-radius:12px;padding:10px 12px;pointer-events:auto}#dessus .rg{align-items:start}
+#dessus button{background:#cf3314;color:#fff;margin-top:8px}#dessus .x{background:none;color:#0e1c2a;margin:-8px -8px 0 0}
 #defile{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}#corps{padding-block:18px 28px}
 #bas{flex:none;border-top:1px solid var(--trait);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}#bas .jo{padding-block:8px}#jouer{min-height:50px}
 #onglets{display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:auto}#onglets button{background:none;border-radius:0;padding:4px 0 7px;font-size:13px;display:grid;justify-items:center;gap:2px;color:var(--doux)}#onglets svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#onglets [aria-selected=true]{color:light-dark(#cf3314,#ff9c84)}
@@ -109,7 +104,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;
 .obj{list-style:none;padding:0;margin:12px 0}.obj li{display:flex;gap:10px;padding:7px 0}.obj svg{flex:none;width:22px;height:22px}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,580px);max-width:100%;max-height:90dvh;margin:auto auto 0;border-radius:20px 20px 0 0}dialog::backdrop{background:#04191dbb}@media(min-width:620px){dialog{margin:auto;border-radius:20px}}
 #feuille{padding:20px 16px 24px;display:grid;gap:14px}#feuille .rg>h2{overflow-wrap:anywhere}.x{width:44px;padding:0;flex:none;font-size:22px}
-.gros{font-size:40px;font-weight:700;line-height:1.05}.pech{background:#ffcdb8;color:#0b3038;border-radius:10px;padding:12px}
+.photo img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px}.photo a{display:block;color:var(--doux);margin-top:6px;overflow-wrap:anywhere}.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tri button{padding-inline:4px;line-height:1.2}.gros{font-size:40px;font-weight:700;line-height:1.05}.pech{background:light-dark(#fff0e2,#3a2a1e);color:light-dark(#3b1e0c,#ffe2cc);border-radius:10px;padding:12px}
 .dest{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;gap:2px 10px;font-weight:400;background:none;border-top:1px solid var(--trait);border-radius:0;padding:10px 0}.dest:first-child{border:0}
 </style>
 <main id="jeu" hidden>

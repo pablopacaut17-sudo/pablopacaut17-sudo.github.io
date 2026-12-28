@@ -41,7 +41,11 @@ function dist(a,b){
   const R=Math.PI/180,[,la,lo]=VILLES[a],[,lb,lp]=VILLES[b];
   return Math.round(12742*Math.asin(Math.sqrt(Math.sin((lb-la)*R/2)**2+Math.cos(la*R)*Math.cos(lb*R)*Math.sin((lp-lo)*R/2)**2)));
 }
-const hubInfo=c=>{const t=VILLES[c][3];return{dem:4.4+.5*t,taxe:.72+.055*t,siege:.55+.07*t}};
+const hubInfo=c=>{const t=VILLES[c][3];return{dem:t<1?1.6+3.3*t:4.4+.5*t,taxe:.72+.055*t,siege:.55+.07*t}};
+// Piste nécessaire : elle s'allonge avec l'altitude. Les réacteurs demandent une piste revêtue.
+const besoinPiste=(t,c)=>Math.round(AVIONS[t].p*(1+VILLES[c][7].alt*.00012)/10)*10;
+const posable=(t,c)=>{const i=VILLES[c][7],l=i.piste||1200;return besoinPiste(t,c)*.93<=l&&(i.rev||!i.piste||'hHmn'.includes(AVIONS[t].k))};
+const peut=(t,o,c)=>AVIONS[t].r>=dist(o,c)&&posable(t,o)&&posable(t,c);
 const prixRef=d=>Math.round(44+.058*Math.min(d,3000)+.043*Math.max(0,d-3000));
 const duree=(d,t)=>d/AVIONS[t].v+.5;
 const a=(S,k)=>!!S&&S.amel.includes(k);
@@ -233,7 +237,7 @@ const memA={},aisance=o=>memA[o]??=hubInfo(o).dem*Object.keys(VILLES).reduce((x,
 // Les avions qui rapporteraient le plus sur une ligne, parmi ceux que la caisse permet de louer
 function meilleurs(S,l,n=5){
   const d=dist(l.o,l.c),ref=prixRef(d),T=Object.create(S),L=[],deja=avionsDe(S,l.k).length?calculLigne(S,l).net:0;
-  for(const t in AVIONS){const A=AVIONS[t];if(A.r<d||A.l*REGLES.depot>S.caisse)continue;
+  for(const t in AVIONS){const A=AVIONS[t];if(A.l*REGLES.depot>S.caisse||!peut(t,l.o,l.c))continue;
     T.avions=[...avionsDe(S,l.k),{t,l:l.k,cab:'S',age:0,u:0}];let b=-1e12;
     for(const r of deja?[l.prix/ref]:[.9,1.05,1.2,1.4,1.7])b=Math.max(b,calculLigne(T,{...l,age:3,prix:Math.round(ref*r)}).net);
     L.push({t,net:b-deja})}

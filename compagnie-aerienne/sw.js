@@ -1,7 +1,7 @@
 // Jeu jouable hors ligne : le réseau d'abord, sinon la dernière copie gardée sur l'appareil.
-const COPIE='compagnie-v1',FICHIERS=['./','index.html','terres.js','aeroports.js','avions.js','moteur.js','edition.js','sauvegarde.js','dessins.js','firebase.js','comptes.js','page.js','manifest.webmanifest','icone-192.png','polices/josefin-700.woff2','polices/figtree-400.woff2','polices/figtree-600.woff2','polices/figtree-700.woff2'];
+const COPIE='compagnie-v3',FICHIERS=['./','index.html','terres.js','terre.jpg','aeroports.js','avions.js','moteur.js','edition.js','sauvegarde.js','dessins.js','firebase.js','comptes.js','page.js','manifest.webmanifest','icone-192.png','polices/josefin-700.woff2','polices/figtree-400.woff2','polices/figtree-600.woff2','polices/figtree-700.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(COPIE).then(c=>c.addAll(FICHIERS)))});
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('compagnie-')&&k!==COPIE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(self.registration.scope))return;
   e.respondWith((async()=>{const c=await caches.open(COPIE),stop=new AbortController(),m=setTimeout(()=>stop.abort(),6000);
