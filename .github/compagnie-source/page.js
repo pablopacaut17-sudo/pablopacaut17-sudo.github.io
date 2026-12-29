@@ -134,7 +134,7 @@ let mapJeu=null,dernTab='';
 const nomA=x=>AVIONS[x.t].nom+' n° '+x.id, libres=()=>S.avions.filter(x=>!x.l);
 // Avions en vol au même moment, d'après les vrais temps de vol et le nombre de vols réglé. gab : taille dessinée
 const trafic=l=>{const A=avionsDe(S,l.k),d=dist(l.o,l.c),h=A.reduce((x,a)=>x+rotations(d,a.t,S)*l.f*2*duree(d,a.t),0)/720,s=Math.max(0,...A.map(a=>AVIONS[a.t].s));return{actif:A.length,vol:A.length?Math.max(1,Math.min(A.length,5,Math.round(h))):0,esc:.7+5*(1-l.f),gab:s>350?1.25:s>220?1.1:s>90?.9:.7}};
-function entrer(){majEv();if(!S.fin)remplirMissions(S);montrer('jeu');tab='carte';dernTab='';cacheInfo=-1;
+function entrer(){majEv();leverFin(S);if(!S.fin)remplirMissions(S);montrer('jeu');tab='carte';dernTab='';cacheInfo=-1;
   mapJeu??=Carte($('cjeu'),()=>S?{hubs:S.hubs,lignes:S.lignes.map(l=>({...l,...trafic(l),perd:S.der?.lignes.find(x=>x.k===l.k)?.net<0})),teinte:S.teinte}:{hubs:[],lignes:[]},c=>{if(enVol||!S)return;c[0]==='@'?fLigne(c.slice(1)):toucherVille(c)});
   if(!$('dessus'))$('cjeu').insertAdjacentHTML('beforeend','<div id="dessus"></div>');
   jeu();mapJeu.cadrer([...S.hubs,...S.lignes.map(l=>l.c)]);if(S.fin)fRapport([S.der].filter(Boolean));
@@ -496,7 +496,7 @@ const fLangue=()=>ouvrir(tete('Langue · Language')+'<div class="langs">'+Object
 
 // ================= actions
 const av=id=>S.avions.find(x=>x.id==id);
-const fini=()=>{garder();jeu()};
+const fini=()=>{leverFin(S);garder();jeu()};
 const ACT={
   fermer:()=>dlg.close(),
   creer0:creer,retour0:accueil,accueil:()=>{if(dlg.open)dlg.close();accueil()},

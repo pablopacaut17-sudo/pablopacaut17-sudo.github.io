@@ -313,6 +313,8 @@ function apports(S,x,L){ // idem pour plusieurs lignes : seuls la ligne, les ven
 function faillite(S){ // mois où le découvert autorisé serait dépassé si rien ne change
   let c=S.caisse;for(let i=0;i<12;i++){c+=calculMois(Object.assign(Object.create(S),{mois:S.mois+i,fx:S.fx.filter(e=>e.n>i)})).net;if(c<REGLES.decouvert)return S.mois+i}return-1;
 }
+// La faillite tient au découvert : dès que la caisse repasse au-dessus de la limite (emprunt, avion vendu, prime), la partie reprend
+const leverFin=S=>{if(S.fin&&S.caisse>=REGLES.decouvert){S.fin=false;remplirMissions(S)}};
 // Après une faillite : la banque propose un plan de sauvetage, une seule fois par compagnie et jamais pendant un défi
 const enDefi=S=>!!S.x?.defi&&!S.x.defi.f,peutSauver=S=>!!S.fin&&S.mode!=='extreme'&&!S.x?.sauv&&!enDefi(S);
 function sauver(S){
