@@ -1354,3 +1354,9 @@ Mulai peringkat: {0}.
 Riset selama {0} bulan lagi.
 Riset · {0}, {1} bulan
 Riset dimulai: {0}.
+Pesawat yang perlu diservis: {0}
+Belum ada pesawat yang perlu diservis.
+Servis semuanya ({0})
+Servis seluruh armada ({0})
+Uang kasmu tidak cukup untuk semua: yang paling aus didahulukan.
+Pesawat diservis: {0}.

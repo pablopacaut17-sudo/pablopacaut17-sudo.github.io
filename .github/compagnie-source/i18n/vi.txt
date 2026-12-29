@@ -1354,3 +1354,9 @@ Từ hạng: {0}.
 Còn {0} tháng nghiên cứu.
 Nghiên cứu · {0}, {1} tháng
 Đã bắt đầu nghiên cứu: {0}.
+Máy bay cần bảo dưỡng: {0}
+Hiện không có máy bay nào cần bảo dưỡng.
+Bảo dưỡng tất cả ({0})
+Bảo dưỡng toàn bộ đội bay ({0})
+Quỹ không đủ cho tất cả: máy bay hao mòn nhất được làm trước.
+Máy bay đã bảo dưỡng: {0}.

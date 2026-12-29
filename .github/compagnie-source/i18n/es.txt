@@ -1354,3 +1354,9 @@ Desde el rango: {0}.
 {0} meses más de investigación.
 Investigar · {0}, {1} meses
 Investigación iniciada: {0}.
+Aviones por revisar: {0}
+Ningún avión por revisar por ahora.
+Revisarlos todos ({0})
+Revisar toda la flota ({0})
+Tu caja no alcanza para todos: los más gastados van primero.
+Aviones revisados: {0}.

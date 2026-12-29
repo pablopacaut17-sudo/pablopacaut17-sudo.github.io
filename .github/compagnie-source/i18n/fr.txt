@@ -1354,3 +1354,9 @@ Laboratoires occupés : {0} sur {1}.
 Encore {0} mois de recherche.
 Chercher · {0}, {1} mois
 Recherche lancée : {0}.
+Avions à réviser : {0}
+Aucun avion à réviser pour l’instant.
+Tout réviser ({0})
+Réviser toute la flotte ({0})
+Ta caisse ne suffit pas pour tous : les plus usés passent d’abord.
+Avions révisés : {0}.

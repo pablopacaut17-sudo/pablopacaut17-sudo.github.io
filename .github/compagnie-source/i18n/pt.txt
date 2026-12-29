@@ -1354,3 +1354,9 @@ A partir do nível: {0}.
 Mais {0} meses de pesquisa.
 Pesquisar · {0}, {1} meses
 Pesquisa iniciada: {0}.
+Aviões para revisar: {0}
+Nenhum avião para revisar no momento.
+Revisar todos ({0})
+Revisar toda a frota ({0})
+Seu caixa não dá para todos: os mais desgastados vão primeiro.
+Aviões revisados: {0}.

@@ -1354,3 +1354,9 @@ Ab Rang: {0}.
 Noch {0} Monate Forschung.
 Forschen · {0}, {1} Monate
 Forschung gestartet: {0}.
+Flugzeuge mit fälliger Wartung: {0}
+Zurzeit ist keine Wartung fällig.
+Alle warten ({0})
+Die ganze Flotte warten ({0})
+Dein Geld reicht nicht für alle: Die am stärksten abgenutzten kommen zuerst.
+Gewartete Flugzeuge: {0}.

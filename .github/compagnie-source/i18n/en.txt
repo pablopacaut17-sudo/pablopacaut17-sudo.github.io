@@ -1354,3 +1354,9 @@ From rank: {0}.
 {0} more months of research.
 Research · {0}, {1} months
 Research started: {0}.
+Aircraft due for a service: {0}
+No aircraft due for a service right now.
+Service them all ({0})
+Service the whole fleet ({0})
+You do not have enough cash for all of them: the most worn go first.
+Aircraft serviced: {0}.
