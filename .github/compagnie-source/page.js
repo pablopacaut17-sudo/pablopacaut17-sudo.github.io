@@ -249,8 +249,14 @@ function fDest(){
    <input type="search" enterkeyhint="search" id="d-q" placeholder="Chercher une ville" aria-label="Chercher une ville"><div class="rg"><select id="d-r" aria-label="Région"><option value="">Toutes les régions</option>${Object.entries(REGIONS).map(([k,n])=>`<option value="${k}" ${k===dOpt.r?'selected':''}>${n}</option>`).join('')}</select><select id="d-tri" aria-label="Trier">${[['dist','Les plus proches'],['pot','Le plus de clients'],['nom','Par nom']].map(([k,n])=>`<option value="${k}" ${k===dOpt.tri?'selected':''}>${n}</option>`).join('')}</select></div>
    <p class="s d">Ouvrir une ligne coûte ${eur(REGLES.ouverture)}.</p><div id="d-i"></div><div id="d-l"></div>`);listeDest();
 }
+let numI=0;
 function listeDest(){
-  const I=!dOpt.q.trim()&&!dOpt.r&&S.caisse>=REGLES.ouverture?idees(S,dOpt.o):[];$('d-i').innerHTML=I.length?`<div class="bon"><b>Conseillées pour toi</b>${I.map(x=>idee(dOpt.o,x)).join('')}</div>`:'';
+  // la liste d'abord, les conseils juste après : l'écran s'ouvre sans attendre
+  const nI=++numI,avecI=!dOpt.q.trim()&&!dOpt.r&&S.caisse>=REGLES.ouverture;if(!avecI)$('d-i').innerHTML='';
+  else setTimeout(()=>{if(nI!==numI||!S||!$('d-i'))return;const I=idees(S,dOpt.o);$('d-i').innerHTML=I.length?`<div class="bon"><b>Conseillées pour toi</b>${I.map(x=>idee(dOpt.o,x)).join('')}</div>`:''},60);
+  bloc(listeVilles)();
+}
+function listeVilles(){
   const o=dOpt.o,q=plat(dOpt.q.trim()),max=Math.max(0,...S.avions.map(x=>AVIONS[x.t].r));
   const L=Object.keys(VILLES).filter(c=>c!==o&&!existe(o,c)&&(!q||trouve(c,q))&&(q||!dOpt.r||VILLES[c][5]===dOpt.r)).map(c=>({c,d:dist(o,c),p:potentiel(S,o,c)}));
   L.sort({dist:(a,b)=>a.d-b.d,pot:(a,b)=>b.p-a.p,nom:(a,b)=>nomV(a.c).localeCompare(nomV(b.c),LOC)}[dOpt.tri]);
@@ -607,7 +613,7 @@ function installer(){if(!calme1())return;if(S)garder();try{sessionStorage.setIte
 async function verifierVersion(){
   try{const n=Math.max(0,...(await caches.keys()).map(k=>+(/^compagnie-v(\d+)$/.exec(k)?.[1]||0)));if(n<=VERSION||versionPrete)return;versionPrete=true;
     let d=0;try{d=+sessionStorage.getItem('majv')===n;sessionStorage.setItem('majv',n)}catch{}if(d)return; // déjà essayé : ne jamais recharger en boucle
-    if(document.hidden)return installer();
+    if(document.hidden||!$('accueil').hidden&&!dlg.open&&calme1())return installer(); // rien en cours : tout de suite
     document.body.insertAdjacentHTML('beforeend','<div id="maj" role="status"><span>Nouvelle version prête</span><button class="go" data-a="installer">Mettre à jour</button></div>')}catch{}
 }
 async function suivreVersions(){
@@ -624,7 +630,7 @@ document.title='Crée ta compagnie aérienne';for(const i of['qhub']){$(i).place
   if(!c.l){let v=null;try{v=valider(JSON.parse(await Stockage.lire('compagnie-v1')))}catch{}if(v)parties.push(v)}
   if(!EN_LIGNE){accueil();if(window.claude?.use)await relier();else{sync='local';etat()}return}
   // On attend de savoir si le joueur est déjà connecté avant d'afficher le formulaire
-  let vu=false;const sans=()=>{if(!vu){vu=true;sync='local';accueil()}};setTimeout(sans,3000);
+  let vu=false;const sans=()=>{if(!vu){vu=true;sync='local';accueil()}};setTimeout(sans,1200);
   Comptes.surChange(u=>{if(!u&&!joueur)return sans();vu=true;changerJoueur(u)});
   if('serviceWorker' in navigator&&!EDITION.boutique)suivreVersions();
 })();

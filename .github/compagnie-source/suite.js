@@ -328,3 +328,5 @@ function sauver(S){
   if(x.dir?.length&&calculMois(S).net<0)x.dir=[];
   return{lignes:n0-S.lignes.length,avions:a0-S.avions.length};
 }
+// calculs longs : une seule lecture de la flotte pour tout le calcul
+reglage=bloc(reglage);causeL=bloc(causeL);diagnostic=bloc(diagnostic);moyenne=bloc(moyenne);projet=bloc(projet);idees=bloc(idees);apports=bloc(apports);faillite=bloc(faillite);

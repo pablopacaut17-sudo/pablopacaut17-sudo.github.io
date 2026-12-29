@@ -40,7 +40,9 @@ const SAISON={base:[.82,.84,.95,1,1.02,1.1,1.25,1.25,1.02,.98,.85,1.02],h:[1.25,
 
 const nomV=c=>LANGUE==='fr'?VILLES[c][0]:VILLES_EN[c]||VILLES[c][0], nomL=l=>nomV(l.o)+' – '+nomV(l.c), cle=(o,c)=>o+'-'+c;
 const nomMois=(m,an)=>LANGUE==='fr'?MOIS[m%12]+(an?' '+(2027+Math.floor(m/12)):''):new Date(2027+Math.floor(m/12),m%12,1).toLocaleDateString(LOC,an?{month:'long',year:'numeric'}:{month:'long'});
-function dist(a,b){
+const memD=new Map(),memAt=new Map();
+function dist(a,b){const k=a+b;let d=memD.get(k);if(d===undefined){d=dist0(a,b);if(memD.size>6e4)memD.clear();memD.set(k,d)}return d}
+function dist0(a,b){
   const R=Math.PI/180,[,la,lo]=VILLES[a],[,lb,lp]=VILLES[b];
   return Math.round(12742*Math.asin(Math.sqrt(Math.sin((lb-la)*R/2)**2+Math.cos(la*R)*Math.cos(lb*R)*Math.sin((lp-lo)*R/2)**2)));
 }
@@ -53,15 +55,20 @@ const prixRef=d=>Math.round(48+.062*Math.min(d,3000)+.055*Math.max(0,d-3000));
 const duree=(d,t)=>d/AVIONS[t].v+.5;
 const a=(S,k)=>!!S&&S.amel.includes(k);
 const rotations=(d,t,S)=>Math.min(260,Math.floor(REGLES.heures/(2*duree(d,t)+2*AVIONS[t].e*(a(S,'sol')?.75:1))));
-const avionsDe=(S,k)=>S.avions.filter(x=>x.l===k), ligne=(S,k)=>S.lignes.find(l=>l.k===k);
+// Pendant un calcul (bloc), rien ne change dans la compagnie : les avions sont rangés par ligne une seule fois. Hors d'un calcul, on relit tout.
+let profC=0,rangC=null;const RIEN=[];
+const bloc=f=>function(...A){if(!profC)rangC=new WeakMap();profC++;try{return f(...A)}finally{if(!--profC)rangC=null}};
+const parLigne=T=>{let m=rangC.get(T);if(!m){m=new Map();for(const x of T)if(x.l){const q=m.get(x.l);q?q.push(x):m.set(x.l,[x])}rangC.set(T,m)}return m};
+const avionsDe=(S,k)=>rangC?parLigne(S.avions).get(k)||RIEN:S.avions.filter(x=>x.l===k), ligne=(S,k)=>S.lignes.find(l=>l.k===k);
 const saison=(c,m)=>{const t=VILLES[c][4];return t==='h'?SAISON.h[m%12]:1+(SAISON.base[m%12]-1)*(t==='s'?1.6:.6)};
 const effet=(S,k,c)=>S.fx.reduce((x,e)=>e.k===k&&(!e.c||e.c===c)?x*e.m:x,1);
 const fiab=x=>1-Math.min(.25,Math.max(0,x.u-24)*.006);
 const sieges=x=>Math.round(AVIONS[x.t].s*CABINES[x.cab].s);
 const rang=S=>{const p=Math.max(0,...S.hist.map(h=>h.pax));let r=0;RANGS.forEach((x,i)=>{if(p>=x[1])r=i});return r};
-const reseau=(S,o)=>Math.min(.3,Math.max(0,S.lignes.filter(l=>l.o===o&&avionsDe(S,l.k).length).length-1)*.015)*(a(S,'corr')?2:1);
+const nbLignes=(S,o)=>{if(!rangC)return S.lignes.filter(l=>l.o===o&&avionsDe(S,l.k).length).length;const m=parLigne(S.avions);let c=m.act;if(c?.L!==S.lignes){c=m.act={L:S.lignes,n:{}};for(const l of S.lignes)if(m.has(l.k))c.n[l.o]=(c.n[l.o]||0)+1}return c.n[o]||0};
+const reseau=(S,o)=>Math.min(.3,Math.max(0,nbLignes(S,o)-1)*.015)*(a(S,'corr')?2:1);
 // Marché réel : une ligne que des compagnies exploitent vraiment attire plus de monde qu'une ligne que personne n'ouvre
-const attrait=(o,c)=>desservie(o,c)?1+.07*Math.min(5,presentes(o,c).length):.85;
+const attrait=(o,c)=>{const k=o+c;let v=memAt.get(k);if(v===undefined){v=desservie(o,c)?1+.07*Math.min(5,presentes(o,c).length):.85;memAt.set(k,v)}return v};
 function potentiel(S,o,c){               // clients intéressés au prix du marché ce mois-ci
   const d=dist(o,c), f=d<350?.5:d<2500?1:Math.max(.3,1-(d-2500)/10000);
   return 310*attrait(o,c)*MODES[S.mode].dem*hubInfo(o).dem*VILLES[c][3]*f*saison(c,S.mois)*effet(S,'dem',c)*(evenements(S.mois)[c]?.x||1)*effet(S,'reg',VILLES[c][5])*effet(S,'tous')
@@ -265,4 +272,5 @@ function meilleurs(S,l,n=5){
     L.push({t,net:b-deja})}
   return L.sort((a,b)=>b.net-a.net).slice(0,n);
 }
+conseils=bloc(conseils);calculMois=bloc(calculMois);meilleurs=bloc(meilleurs);prixConseil=bloc(prixConseil);
 if(typeof module!=='undefined')module.exports={CABINES,AMELIOS,MODES,REGLES,OBJECTIFS,DECISIONS,ACTUS,dist,prixRef,rang,place,calculLigne,calculMois,nouvellePartie,nouvelAvion,nouvelleLigne,jouerMois,choisir,conseils,prixConseil,avionsDe,valeur,hubInfo,aisance,meilleurs};
