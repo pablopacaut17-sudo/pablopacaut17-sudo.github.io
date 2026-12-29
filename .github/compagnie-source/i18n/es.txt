@@ -1360,3 +1360,5 @@ Revisarlos todos ({0})
 Revisar toda la flota ({0})
 Tu caja no alcanza para todos: los más gastados van primero.
 Aviones revisados: {0}.
+Nueva versión lista
+Actualizar

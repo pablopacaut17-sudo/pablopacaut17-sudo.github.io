@@ -61,6 +61,7 @@ if(mode==='liste'){fs.writeFileSync(I+'brut2.txt',[...vues].map(([k,f])=>f+'\t'+
 const perdu=cles.filter(k=>!vues.has(k));if(perdu.length)console.log('plus utilisées',perdu.length,perdu.slice(0,10));
 const louche=[...manque].filter(([k])=>/[A-ZÀ-Þ].*[a-zé]{2}|[a-zé]{3,} [a-zé]{2,}|[éèàê’]/.test(k)&&!/^[A-Z][\w.-]* ?[\w-]*$|^http|^M\d/.test(k));console.log('non traduits ?',louche.length);fs.writeFileSync(I+'louche.txt',louche.map(x=>x[1]+'\t'+x[0]).join('\n'));
 fs.rmSync(D,{recursive:true,force:true});fs.cpSync(J,D,{recursive:true});for(const f in sorties)fs.writeFileSync(D+f,sorties[f]);
+{const v=/compagnie-v(\d+)/.exec(fs.readFileSync(J+'sw.js','utf8'))[1],q=fs.readFileSync(D+'page.js','utf8');if(q.split('VERSION=0').length!==2)throw Error('VERSION');fs.writeFileSync(D+'page.js',q.replace('VERSION=0','VERSION='+v))}
 fs.mkdirSync(D+'langues');for(const l of['en','zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','mr','vi']){if(!fs.existsSync(I+l+'.txt')){console.log('pas de',l);continue}
  const L=fs.readFileSync(I+l+'.txt','utf8').replace(/\n$/,'').split('\n');if(L.length!==cles.length)console.log('!!',l,L.length,'au lieu de',cles.length);
  L.forEach((t,i)=>{const f=s=>(s.match(/\{\d\}/g)||[]).sort().join(),b=s=>(s.match(/<[^>]+>/g)||[]).sort().join();if(cles[i]!==undefined&&(f(t)!==f(cles[i])||b(t)!==b(cles[i])||!t.trim()))console.log('?',l,i,cles[i],'=>',t)});

@@ -1360,3 +1360,5 @@ Bảo dưỡng tất cả ({0})
 Bảo dưỡng toàn bộ đội bay ({0})
 Quỹ không đủ cho tất cả: máy bay hao mòn nhất được làm trước.
 Máy bay đã bảo dưỡng: {0}.
+Phiên bản mới đã sẵn sàng
+Cập nhật

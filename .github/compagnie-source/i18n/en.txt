@@ -1360,3 +1360,5 @@ Service them all ({0})
 Service the whole fleet ({0})
 You do not have enough cash for all of them: the most worn go first.
 Aircraft serviced: {0}.
+New version ready
+Update

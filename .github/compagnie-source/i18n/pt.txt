@@ -1360,3 +1360,5 @@ Revisar todos ({0})
 Revisar toda a frota ({0})
 Seu caixa não dá para todos: os mais desgastados vão primeiro.
 Aviões revisados: {0}.
+Nova versão pronta
+Atualizar

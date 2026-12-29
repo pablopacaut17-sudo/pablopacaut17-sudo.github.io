@@ -100,6 +100,7 @@ function accueil(){
   $('cies').innerHTML=parties.map((p,i)=>`<div class="cie">${avionSVG('A320',p,p.nom)}<div class="rg"><div><h3>${esc(p.nom)}</h3><p class="s">${nomV(p.hub)} · ${cap(nomMois(p.mois,1))}</p></div><b class="n">${eur(p.caisse)}</b></div><div class="fx" style="margin-top:10px"><button class="${i?'':'go'}" data-a="reprendre" data-v="${p.pid}" style="flex:1;${i?'background:#2b4159':''}">${p.fin?TR(469):TR(470)}</button><button data-a="effacer" data-v="${p.pid}" style="background:#2b4159">${TR(468)}</button></div></div>`).join('');
   majEv();$('jour').innerHTML=(evJ?`<div class="cie" style="margin-bottom:12px"><h3>${evJ.ico} ${evJ.nom}</h3><p class="s">${TR(1158,dateF(evJ.fin))}</p></div>`:'')+carteJour()+(EN_LIGNE?`<button data-a="classement" style="width:100%;margin-top:8px;background:#2b4159">${TR(471)}</button>`:'');$('blangue').innerHTML='<span aria-hidden="true">🌐</span> '+LANGUES[LANGUE];
   const inv=EN_LIGNE&&!joueur;$('neuve').textContent=parties.length?TR(472):inv?TR(473):TR(474);$('neuve').className='grand'+(parties.length||inv?'':' go');vCompte();etat();
+  try{const[id,t]=(sessionStorage.getItem('suite')||'').split(' ');if(id&&parties.some(p=>p.pid===id)){sessionStorage.removeItem('suite');if(Date.now()-t<864e5)ACT.reprendre(id)}}catch{}
 }
 const DEB=['Air','Aéro','Ailes','Vols','Ciel'],SUI=['Mirabelle','Cigogne','Mistral bleu','Corail','Papaye','Zinnia','Tournesol','Marmotte','Sirocco','Lagune','Myrtille','Grand Large','Comète','Caramel','Baobab','Jasmin'];
 const hasard=()=>{const r=L=>L[Math.floor(Math.random()*L.length)];let n;do n=r(DEB)+' '+r(SUI);while(n.length>18||nomPris(n));return n};
@@ -493,6 +494,7 @@ const fini=()=>{leverFin(S);garder();jeu()};
 const ACT={
   fermer:()=>dlg.close(),
   creer0:creer,retour0:accueil,accueil:()=>{if(dlg.open)dlg.close();accueil()},
+  installer:()=>installer(),
   reprendre:id=>{S=parties.find(p=>p.pid===id);if(S)entrer()},
   effacer:id=>{const p=parties.find(x=>x.pid===id);ouvrir(`${tete(TR(896,esc(p.nom)))}<p>${TR(895)}</p><button class="go" data-a="effacerok" data-v="${id}">${TR(468)}</button>`)},
   effacerok:id=>{parties=parties.filter(p=>p.pid!==id);morts[id]=Date.now();ecrireTout();sale.add(id);pousser();dlg.close();accueil()},
@@ -581,6 +583,24 @@ let larg=0;const obsB=new ResizeObserver(()=>{if(S&&tab==='bilan'&&larg!==$('cor
 
 // Touche « retour » d'Android : fermer la feuille, puis revenir à la carte, puis à l'accueil. Renvoie false pour quitter.
 window.retourAppli=()=>{if(enVol)return true;if(dlg.open){dlg.close();return true}if(!$('jeu').hidden){if(tab!=='carte'){$('o-carte').click();return true}ACT.quitter?ACT.quitter():accueil();return true}if(!$('creer').hidden){accueil();return true}return false};
+// ================= mise à jour toute seule (site et site installé ; dans l'application, le Play Store s'en charge)
+// La nouvelle version se télécharge en arrière-plan. Elle s'installe quand on quitte l'écran, ou tout de suite avec le bouton,
+// puis la compagnie ouverte est reprise. VERSION est remplie par build.js avec le numéro de sw.js.
+const VERSION=28;let versionPrete=false;window.versionJeu=()=>VERSION;
+const calme1=()=>!enVol&&$('creer').hidden&&!($('accueil').hidden?false:[...document.querySelectorAll('#accueil input')].some(i=>i.value&&i.type!=='checkbox'));
+function installer(){if(!calme1())return;if(S)garder();try{sessionStorage.setItem('suite',S?S.pid+' '+Date.now():'')}catch{}location.reload()}
+async function verifierVersion(){
+  try{const n=Math.max(0,...(await caches.keys()).map(k=>+(/^compagnie-v(\d+)$/.exec(k)?.[1]||0)));if(n<=VERSION||versionPrete)return;versionPrete=true;
+    let d=0;try{d=+sessionStorage.getItem('majv')===n;sessionStorage.setItem('majv',n)}catch{}if(d)return; // déjà essayé : ne jamais recharger en boucle
+    if(document.hidden)return installer();
+    document.body.insertAdjacentHTML('beforeend',`<div id="maj" role="status"><span>${TR(1362)}</span><button class="go" data-a="installer">${TR(1363)}</button></div>`)}catch{}
+}
+async function suivreVersions(){
+  try{const r=await navigator.serviceWorker.register('sw.js'),voir=()=>{if(navigator.onLine)r.update().catch(()=>{});verifierVersion()};
+    navigator.serviceWorker.addEventListener('controllerchange',verifierVersion);
+    addEventListener('visibilitychange',()=>{if(!document.hidden)voir();else if(versionPrete&&$('maj'))installer()});
+    addEventListener('online',voir);setInterval(voir,9e5)}catch{}
+}
 // ================= démarrage
 if(LANGUE!=='fr'){document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=TXT[e.dataset.t])}
 document.title=TR(946);for(const i of['qhub']){$(i).placeholder=TR(627);$(i).setAttribute('aria-label',TR(627))}$('heros').alt=TR(947);
@@ -591,6 +611,6 @@ document.title=TR(946);for(const i of['qhub']){$(i).placeholder=TR(627);$(i).set
   // On attend de savoir si le joueur est déjà connecté avant d'afficher le formulaire
   let vu=false;const sans=()=>{if(!vu){vu=true;sync='local';accueil()}};setTimeout(sans,3000);
   Comptes.surChange(u=>{if(!u&&!joueur)return sans();vu=true;changerJoueur(u)});
-  if('serviceWorker' in navigator&&!EDITION.boutique)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator&&!EDITION.boutique)suivreVersions();
 })();
 }

@@ -1360,3 +1360,5 @@ Servis semuanya ({0})
 Servis seluruh armada ({0})
 Uang kasmu tidak cukup untuk semua: yang paling aus didahulukan.
 Pesawat diservis: {0}.
+Versi baru siap
+Perbarui

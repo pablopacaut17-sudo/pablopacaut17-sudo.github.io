@@ -1360,3 +1360,5 @@ Tout réviser ({0})
 Réviser toute la flotte ({0})
 Ta caisse ne suffit pas pour tous : les plus usés passent d’abord.
 Avions révisés : {0}.
+Nouvelle version prête
+Mettre à jour

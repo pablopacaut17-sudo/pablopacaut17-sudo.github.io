@@ -1360,3 +1360,5 @@ Alle warten ({0})
 Die ganze Flotte warten ({0})
 Dein Geld reicht nicht für alle: Die am stärksten abgenutzten kommen zuerst.
 Gewartete Flugzeuge: {0}.
+Neue Version bereit
+Aktualisieren
