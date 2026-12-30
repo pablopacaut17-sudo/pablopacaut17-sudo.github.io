@@ -570,7 +570,8 @@ const ACT={
   deco:()=>{if(Droits.a('directeur'))fDeco()}, decor:v=>{const[k,i]=v.split(':');if(!Droits.a('directeur')||!['teinte','teinte2','motif','liv'].includes(k))return;S[k]=+i;fini();fDeco(false)},
   decider:i=>{const m=choisir(S,+i);noter(S,m);fini();ouvrir(`${tete(TR(945))}<p>${m}</p><p>${TR(944,eur(S.caisse))}</p><button class="go" data-a="fermer">${TR(786)}</button>`)},
   jouer:v=>{if(+v>3&&!Droits.a('directeur'))return;if(S.fin)return fRapport([S.der]);if(S.choix)return fChoix();son('vol');enVol=true;$('jouer').disabled=$('trois').disabled=true;
-    envol(()=>{const R=[];for(let i=0;i<+v;i++){const f0=S.x.defi?.f;R.push(jouerMois(S,tirage(S)));if(S.fin||S.choix||S.caisse<0||S.x.defi?.f!==f0)break}enVol=false;$('jouer').disabled=$('trois').disabled=false;fini();fRapport(R);fete(R)})}
+    envol(async()=>{const R=[];for(let i=0;i<+v;i++){if(i)await new Promise(r=>setTimeout(r)); // l'écran respire entre deux mois
+      const f0=S.x.defi?.f;R.push(jouerMois(S,tirage(S)));if(S.fin||S.choix||S.caisse<0||S.x.defi?.f!==f0)break}enVol=false;$('jouer').disabled=$('trois').disabled=false;fini();fRapport(R);fete(R)})}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||enVol)return;const id=b.id;ACT[b.dataset.a](b.dataset.v);if(id&&$(id)&&document.activeElement===document.body)$(id).focus({preventScroll:true})});
 document.addEventListener('input',e=>{const t=e.target,i=t.id;
@@ -592,7 +593,7 @@ window.retourAppli=()=>{if(enVol)return true;if(dlg.open){dlg.close();return tru
 // ================= mise à jour toute seule (site et site installé ; dans l'application, le Play Store s'en charge)
 // La nouvelle version se télécharge en arrière-plan. Elle s'installe quand on quitte l'écran, ou tout de suite avec le bouton,
 // puis la compagnie ouverte est reprise. VERSION est remplie par build.js avec le numéro de sw.js.
-const VERSION=29;let versionPrete=false;window.versionJeu=()=>VERSION;
+const VERSION=30;let versionPrete=false;window.versionJeu=()=>VERSION;
 const calme1=()=>!enVol&&$('creer').hidden&&!($('accueil').hidden?false:[...document.querySelectorAll('#accueil input')].some(i=>i.value&&i.type!=='checkbox'));
 function installer(){if(!calme1())return;if(S)garder();try{sessionStorage.setItem('suite',S?S.pid+' '+Date.now():'')}catch{}location.reload()}
 async function verifierVersion(){

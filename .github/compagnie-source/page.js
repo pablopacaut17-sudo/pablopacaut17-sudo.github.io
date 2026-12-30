@@ -585,7 +585,8 @@ const ACT={
   deco:()=>{if(Droits.a('directeur'))fDeco()}, decor:v=>{const[k,i]=v.split(':');if(!Droits.a('directeur')||!['teinte','teinte2','motif','liv'].includes(k))return;S[k]=+i;fini();fDeco(false)},
   decider:i=>{const m=choisir(S,+i);noter(S,m);fini();ouvrir(tete('C’est décidé')+`<p>${m}</p><p>En caisse : ${eur(S.caisse)}.</p><button class="go" data-a="fermer">Continuer</button>`)},
   jouer:v=>{if(+v>3&&!Droits.a('directeur'))return;if(S.fin)return fRapport([S.der]);if(S.choix)return fChoix();son('vol');enVol=true;$('jouer').disabled=$('trois').disabled=true;
-    envol(()=>{const R=[];for(let i=0;i<+v;i++){const f0=S.x.defi?.f;R.push(jouerMois(S,tirage(S)));if(S.fin||S.choix||S.caisse<0||S.x.defi?.f!==f0)break}enVol=false;$('jouer').disabled=$('trois').disabled=false;fini();fRapport(R);fete(R)})}
+    envol(async()=>{const R=[];for(let i=0;i<+v;i++){if(i)await new Promise(r=>setTimeout(r)); // l'écran respire entre deux mois
+      const f0=S.x.defi?.f;R.push(jouerMois(S,tirage(S)));if(S.fin||S.choix||S.caisse<0||S.x.defi?.f!==f0)break}enVol=false;$('jouer').disabled=$('trois').disabled=false;fini();fRapport(R);fete(R)})}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||enVol)return;const id=b.id;ACT[b.dataset.a](b.dataset.v);if(id&&$(id)&&document.activeElement===document.body)$(id).focus({preventScroll:true})});
 document.addEventListener('input',e=>{const t=e.target,i=t.id;
