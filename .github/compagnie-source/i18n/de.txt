@@ -1362,3 +1362,138 @@ Dein Geld reicht nicht für alle: Die am stärksten abgenutzten kommen zuerst.
 Gewartete Flugzeuge: {0}.
 Neue Version bereit
 Aktualisieren
+Geschaffte Sonderflüge: {0}
+Frachtgewinn in einem Monat: {0}
+Beherrschte Regionen: {0}
+Gebaute Stufen an deinen anderen Hubs: {0}
+Der König der Fracht
+Drei Kontinente
+Das richtige Flugzeug am richtigen Ort
+Meister der Märkte
+Ein Netz von Flughäfen
+Die ganze Erde
+Expresspakete
+Schnittblumen
+Frischer Lachs
+Medikamente
+Kirschen und Obst
+Ölausrüstung
+Kleidung
+Elektronik
+Die Frachtpreise schießen hoch
+{0}: Preis bei {1} % des Normalen.
+Eine Sportmannschaft auf Reisen
+Eine offizielle Delegation
+mit Business-Kabine
+Eine Kreuzfahrt beginnt
+Hilfe nach einem Sturm
+Dreh eines historischen Films
+eines Modells von vor 1980
+Eine wissenschaftliche Expedition
+Ein Weltkongress
+Die Welttournee einer Band
+Sonderflug geschafft
+Sonderflug gescheitert
+{0}: eine Panne im falschen Moment. 3 Ansehenspunkte weniger.
+Der Welteinfluss ist eröffnet
+Fünf Regionen zu erobern, im Tab Zentrale, dann Welt.
+Deine Rivalen greifen an
+{0}: {1} Einflusspunkte weniger.
+Getränk und Snack gratis
+Warme Mahlzeit
+Gratis-WLAN
+Bildschirm an jedem Sitz
+Aufgabegepäck gratis
+Decke und Kissen
+Sitzwahl gegen Gebühr
+Bordverkauf
+Werbung an Bord
+Unter 1 500 km
+Von 1 500 bis 4 500 km
+Über 4 500 km
+Besser nicht
+Wenig nützlich
+Beliebt
+Sehr beliebt
+Kerosinvertrag beendet
+Du zahlst wieder den aktuellen Preis.
+Der Geschmack der Reisenden ändert sich
+Sieh unter Bordkomfort nach, was sie dieses Jahr mögen.
+auf Sonderflug
+Fracht
+Welt
+Bordkomfort
+Essen, WLAN, Gepäck … Jede Aufmerksamkeit kostet etwas, und Reisende erwarten auf kurzen und langen Flügen nicht dasselbe.
+Komfort einstellen
+Kerosin
+Aktueller Preis:
+{0} %</b> des Normalen.
+Dein Preis ist noch {1} Monate bei <b>{0} %</b> festgelegt.
+Leg den Preis fest, wenn er niedrig ist. Fällt er danach weiter, zahlst du trotzdem den Vertragspreis.
+{0} Monate zu {1} %
+Allianzen und Einfluss
+Töchter, Flughäfen, Fracht und Hilfen
+Auf Sonderflug nach {0}. Zurück in {1} Monaten.
+Sonderflüge
+Deine anderen Hubs
+Eröffne unter Verwaltung einen zweiten Hub: Auch dort kannst du bauen.
+Gleiche Wirkung wie am Hauptsitz, für Strecken ab diesem Hub.
+Lease Frachtflugzeuge und befördere Blumen, Lachs oder Elektronik.
+Acht Märkte, acht Preise, die sich jeden Monat bewegen. Setz deine Frachter ein, wenn ein Preis steigt, und zieh sie ab, bevor er einbricht.
+Je mehr Flugzeuge du auf einen Markt schickst, desto tiefer drückst du den Preis.
+Meine Frachtsparte gründen
+Echte Frachtflugzeuge und echte Frachtstrecken. Simulierte Preise.
+Flugzeuge verwalten
+Flugzeuge einsetzen
+{0} – {1}. Preis: <b>{2} %</b> des Normalen. Aktuelles Ergebnis:
+Jedes Flugzeug kostet 3 Leasingraten Kaution, die bei Rückgabe verfällt.
+{0} Tonnen · Leasing {1}/Monat
+Eines mehr brächte
+{0}/Monat</b> zum heutigen Preis.
+{0} zurückgeben
+Welteinfluss
+Fünf Regionen zu erobern, und Rivalen, die angreifen.
+Über 50 gewinnst du Kunden in der Region. Darunter verlierst du welche. Ab 80 beherrschst du sie.
+Monatliches Budget
+Jede Budgetstufe kostet {0} deiner Verkäufe. Der Einfluss steigt auch mit den angeflogenen Ländern und deinem Ansehen.
+{0}{1} % Kunden · bewegt sich auf {2} zu
+{0} von {1} Ländern angeflogen
+Nichts
+Leicht
+Stark
+Voll
+Offensive diesen Monat gestartet
+Offensive, +12 · {0}
+Flüge auf Bestellung mit gut gewähltem Flugzeug. Ab 4 Flugzeugen.
+Wähle für jede Anfrage das richtige Flugzeug. Es verlässt während des Flugs seine Strecke und kehrt dann allein zurück. Geschafft: {0}. Unterwegs: {1} von {2}.
+{0} · {1} · zurück in {2} Monaten · {3} % Chance
+{0}, {1} · {2} km · {3} Monate
+Gebraucht wird ein Flugzeug mit mindestens {0} Sitzen{1}, das dorthin fliegen und dort landen kann.
+Noch {0} Monate zum Antworten
+Letzter Monat zum Antworten
+Flugzeug wählen ({0})
+Kein passendes Flugzeug
+{0}, {1} km ab {2}. Dauer: {3} Monate. Belohnung: <b>{4}</b> und {5}.
+Ein junges, gewartetes Flugzeug hat bessere Chancen.
+am Boden
+Keines deiner Flugzeuge passt. {0}Diese Modelle gingen:
+Flugzeugmarkt ansehen
+Es braucht auch eine Business-Kabine: Ändere sie im Tab Flugzeuge.
+{0}, {1} pro Monat
+{0} in diesem Bereich. Der Geschmack ändert sich jeden Januar.
+Wirkung deiner Auswahl hier
+{0} {1} € pro Passagier · {2}
+Kostet
+Bringt
+Nervt sehr
+Nervt etwas
+Gut angenommen
+<b>Sonderflüge:</b> Schick das richtige Flugzeug an den richtigen Ort, im Tab Missionen.
+<b>Fracht:</b> acht Märkte, deren Preise sich jeden Monat bewegen, im Tab Zentrale.
+<b>Welteinfluss:</b> fünf Regionen erobern und gegen Rivalen verteidigen.
+<b>Und außerdem:</b> Bordkomfort, der Kerosinpreis, ein Flughafen zum Ausbauen an jedem Hub, 10 weitere Forschungsstufen und 6 neue Kapitel.
+Sonderflüge ansehen
+Mit den Jahren wird alles teurer. Forschung hält dich vorn: 8 Bereiche, je {0} Stufen. Nach Stufe 10 ist die Wirkung dreimal kleiner. {1}
+{0}: {1}, Stufe {2}.
+Offensive: {0}.
+Kerosinpreis für {0} Monate festgelegt.

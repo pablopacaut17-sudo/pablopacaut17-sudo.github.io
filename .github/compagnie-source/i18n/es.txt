@@ -1362,3 +1362,138 @@ Tu caja no alcanza para todos: los más gastados van primero.
 Aviones revisados: {0}.
 Nueva versión lista
 Actualizar
+Vuelos especiales logrados: {0}
+Beneficio de la carga en un mes: {0}
+Regiones dominadas: {0}
+Niveles construidos en tus otros hubs: {0}
+El rey de la carga
+Tres continentes
+El avión justo en el lugar justo
+Maestro de los mercados
+Una red de aeropuertos
+La Tierra entera
+Paquetería exprés
+Flores cortadas
+Salmón fresco
+Medicamentos
+Cerezas y frutas
+Material petrolero
+Ropa
+Electrónica
+La carga se dispara
+{0}: precio al {1} % de lo normal.
+Un equipo deportivo de viaje
+Una delegación oficial
+con cabina Business
+Una salida de crucero
+Ayuda después de una tormenta
+El rodaje de una película de época
+de un modelo anterior a 1980
+Una expedición científica
+Un congreso mundial
+La gira mundial de un grupo
+Vuelo especial logrado
+Vuelo especial fallido
+{0}: una avería en mal momento. 3 puntos de reputación menos.
+Se abre la influencia mundial
+Cinco regiones por conquistar, en la pestaña Sede, luego Mundo.
+Tus rivales atacan
+{0}: {1} puntos de influencia menos.
+Bebida y tentempié gratis
+Comida caliente
+Wi-Fi gratis
+Pantalla en cada asiento
+Maleta facturada gratis
+Manta y almohada
+Elección de asiento de pago
+Ventas a bordo
+Publicidad a bordo
+Menos de 1500 km
+De 1500 a 4500 km
+Más de 4500 km
+Mejor evitar
+Poco útil
+Gusta
+Gusta mucho
+Contrato de queroseno terminado
+Vuelves a pagar el precio del momento.
+Cambian los gustos de los viajeros
+Mira lo que les gusta este año, en Confort a bordo.
+en vuelo especial
+Carga
+Mundo
+Confort a bordo
+Comidas, Wi-Fi, maletas… Cada detalle tiene un coste, y los viajeros no esperan lo mismo en un vuelo corto o largo.
+Ajustar el confort
+Queroseno
+Precio actual:
+{0} %</b> de lo normal.
+Tu precio está bloqueado al <b>{0} %</b> durante {1} meses más.
+Bloquea el precio cuando esté bajo. Si luego baja más, pagas igualmente el precio del contrato.
+{0} meses al {1} %
+Alianzas e influencia
+Filiales, aeropuertos, carga y ayudas
+En vuelo especial hacia {0}. Vuelve en {1} meses.
+Vuelos especiales
+Tus otros hubs
+Abre un segundo hub en Gestión: también podrás construir allí.
+Los mismos efectos que en tu sede, para las rutas que salen de este hub.
+Alquila aviones de carga y transporta flores, salmón o electrónica.
+Ocho mercados, ocho precios que se mueven cada mes. Coloca tus cargueros cuando un precio sube y retíralos antes de que se hunda.
+Cuantos más aviones pones en un mercado, más bajas su precio.
+Crear mi rama de carga
+Aviones de carga y rutas reales. Precios simulados.
+Gestionar los aviones
+Colocar aviones
+{0} – {1}. Precio: <b>{2} %</b> de lo normal. Resultado actual:
+Cada avión pide un depósito de 3 alquileres, que pierdes al devolverlo.
+{0} toneladas · alquiler {1}/mes
+Uno más daría
+{0}/mes</b> al precio de hoy.
+Devolver {0}
+Influencia mundial
+Cinco regiones por conquistar, y rivales que atacan.
+Por encima de 50, ganas clientes en la región. Por debajo, los pierdes. A 80, la dominas.
+Presupuesto mensual
+Cada nivel de presupuesto cuesta {0} de tus ventas. La influencia también sube con los países servidos y tu reputación.
+{0}{1} % de clientes · va hacia {2}
+{0} países servidos de {1}
+Nada
+Ligero
+Fuerte
+Total
+Ofensiva lanzada este mes
+Ofensiva, +12 · {0}
+Vuelos a petición, con un avión bien elegido. A partir de 4 aviones.
+Elige el avión adecuado para cada petición. Deja su ruta durante el vuelo y luego vuelve solo. Logrados: {0}. En curso: {1} de {2}.
+{0} · {1} · vuelve en {2} meses · {3} % de probabilidad
+{0}, {1} · {2} km · {3} meses
+Hace falta un avión de al menos {0} asientos{1}, capaz de llegar y aterrizar allí.
+{0} meses más para responder
+Último mes para responder
+Elegir un avión ({0})
+Ningún avión adecuado
+{0}, a {1} km de {2}. Duración: {3} meses. Recompensa: <b>{4}</b> y {5}.
+Un avión reciente y revisado tiene más posibilidades de éxito.
+en tierra
+Ninguno de tus aviones sirve. {0}Estos modelos servirían:
+Ver el mercado de aviones
+También necesita cabina Business: cámbiala en la pestaña Aviones.
+{0}, {1} al mes
+{0} en este tramo. Los gustos cambian cada enero.
+Efecto de tus elecciones aquí
+{0} {1} € por pasajero · {2}
+Cuesta
+Aporta
+Molesta mucho
+Molesta un poco
+Bien aceptado
+<b>Los vuelos especiales:</b> envía el avión justo al lugar justo, en la pestaña Misiones.
+<b>La carga:</b> ocho mercados con precios que cambian cada mes, en la pestaña Sede.
+<b>La influencia mundial:</b> cinco regiones por conquistar y defender de tus rivales.
+<b>Y además:</b> el confort a bordo, el precio del queroseno, un aeropuerto por construir en cada hub, 10 niveles más de investigación y 6 capítulos nuevos.
+Ver los vuelos especiales
+Con los años, todo cuesta más. La investigación te mantiene por delante: 8 campos, {0} niveles cada uno. Después del nivel 10, el efecto es tres veces menor. {1}
+{0}: {1}, nivel {2}.
+Ofensiva: {0}.
+Precio del queroseno bloqueado durante {0} meses.

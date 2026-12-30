@@ -1362,3 +1362,138 @@ You do not have enough cash for all of them: the most worn go first.
 Aircraft serviced: {0}.
 New version ready
 Update
+Special flights completed: {0}
+Cargo profit in one month: {0}
+Regions dominated: {0}
+Levels built at your other hubs: {0}
+King of cargo
+Three continents
+The right aircraft in the right place
+Master of the markets
+A network of airports
+The whole Earth
+Express parcels
+Cut flowers
+Fresh salmon
+Medicines
+Cherries and fruit
+Oil equipment
+Clothing
+Electronics
+Cargo prices are soaring
+{0}: price at {1}% of normal.
+A sports team on the road
+An official delegation
+with a Business cabin
+A cruise departure
+Relief after a storm
+Shooting a period film
+of a model from before 1980
+A scientific expedition
+A world congress
+A band's world tour
+Special flight completed
+Special flight failed
+{0}: a breakdown at the wrong moment. 3 reputation points lost.
+World influence is open
+Five regions to conquer, in the HQ tab, then World.
+Your rivals attack
+{0}: {1} influence points lost.
+Free drink and snack
+Hot meal
+Free Wi-Fi
+Screen at every seat
+Free checked bag
+Blanket and pillow
+Paid seat choice
+On-board sales
+On-board ads
+Under 1,500 km
+From 1,500 to 4,500 km
+Over 4,500 km
+Avoid
+Not very useful
+Liked
+Loved
+Fuel contract ended
+You pay the current price again.
+Travellers' tastes are changing
+See what they like this year, in On-board comfort.
+on a special flight
+Cargo
+World
+On-board comfort
+Meals, Wi-Fi, bags… Each extra has a cost, and travellers do not expect the same things on a short or long flight.
+Set the comfort
+Fuel
+Current price:
+{0}%</b> of normal.
+Your price is locked at <b>{0}%</b> for {1} more months.
+Lock the price when it is low. If it falls further afterwards, you still pay the contract price.
+{0} months at {1}%
+Alliances and influence
+Subsidiaries, airports, cargo and aid
+On a special flight to {0}. Back in {1} months.
+Special flights
+Your other hubs
+Open a second hub in Management: you can build there too.
+Same effects as at your headquarters, for routes leaving from this hub.
+Lease freighters and carry flowers, salmon or electronics.
+Eight markets, eight prices that move every month. Place your freighters when a price rises, and pull them out before it collapses.
+The more aircraft you put on a market, the more you push its price down.
+Create my cargo branch
+Real freighters and real cargo routes. Simulated prices.
+Manage aircraft
+Place aircraft
+{0} – {1}. Price: <b>{2}%</b> of normal. Current result:
+Each aircraft needs a deposit of 3 leases, lost when you return it.
+{0} tonnes · lease {1}/month
+One more would bring
+{0}/month</b> at today's price.
+Return {0}
+World influence
+Five regions to conquer, and rivals who attack.
+Above 50, you gain customers in the region. Below, you lose some. At 80, you dominate it.
+Monthly budget
+Each budget step costs {0} of your sales. Influence also rises with the number of countries served and your reputation.
+{0}{1}% customers · heading for {2}
+{0} countries served out of {1}
+None
+Light
+Strong
+Full
+Offensive launched this month
+Offensive, +12 · {0}
+Flights on demand, with a well-chosen aircraft. From 4 aircraft.
+Choose the right aircraft for each request. It leaves its route during the flight, then returns on its own. Completed: {0}. In progress: {1} of {2}.
+{0} · {1} · back in {2} months · {3}% chance
+{0}, {1} · {2} km · {3} months
+You need an aircraft with at least {0} seats{1}, able to get there and land there.
+{0} more months to answer
+Last month to answer
+Choose an aircraft ({0})
+No suitable aircraft
+{0}, {1} km from {2}. Duration: {3} months. Reward: <b>{4}</b> and {5}.
+A recent, freshly serviced aircraft is more likely to succeed.
+on the ground
+None of your aircraft is suitable. {0}These models would work:
+See the aircraft market
+It also needs a Business cabin: change it in the Aircraft tab.
+{0}, {1} per month
+{0} in this range. Tastes change every January.
+Effect of your choices here
+{0} €{1} per passenger · {2}
+Costs
+Earns
+Very annoying
+A bit annoying
+Well accepted
+<b>Special flights:</b> send the right aircraft to the right place, in the Missions tab.
+<b>Cargo:</b> eight markets whose prices move every month, in the HQ tab.
+<b>World influence:</b> five regions to conquer and defend against your rivals.
+<b>And also:</b> on-board comfort, the fuel price, an airport to build at each hub, 10 more research levels and 6 new chapters.
+See special flights
+Over the years, everything costs more. Research keeps you ahead: 8 fields, {0} levels each. After level 10, the effect is three times smaller. {1}
+{0}: {1}, level {2}.
+Offensive: {0}.
+Fuel price locked for {0} months.

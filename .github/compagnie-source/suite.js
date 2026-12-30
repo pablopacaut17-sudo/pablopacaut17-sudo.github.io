@@ -1,6 +1,6 @@
 // La vie d'une grande compagnie : missions, objectif annuel, crises, filiales, alliances, talents, album et défis.
 // Tout est rangé dans S.x. Les anciennes parties reçoivent un S.x neuf la première fois.
-const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0,dir:[],sou:[],ev:null,ach:0,rech:{},labo:[],tro:{},sem:null});
+const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0,dir:[],sou:[],ev:null,ach:0,rech:{},labo:[],tro:{},sem:null,fr:null,vs:null,inf:null,ku:null,co:null,go:null,ah:null,kh:null});
 const ext=S=>{if(!S.x)S.x=X0();return S.x};
 const nomP=(()=>{const D=new Intl.DisplayNames([LOC],{type:'region'}),M={};return c=>M[c]??=(()=>{try{return D.of(c)}catch{return c}})()})();
 
@@ -68,12 +68,12 @@ const partAl=(S,r)=>S.x?Math.round((r.rec+r.fret)*.012*S.x.al.length):0;
 
 // ---------- effets sur les règles de base
 const B={
-  dem:(S,l,d)=>{if(!S.x)return 1;const t=VILLES[l.c][4];return(S.x.defi?1.11:1)*(evV.has(l.c)&&evActif(S)?1.15:1)*(1+.01*(S.x.ren||0))*(tal(S,'marque')?1.05:1)*(1+.01*nivR(S,'cabine'))*(fini(S,'musee')?1.04:1)*(fini(S,'aeroport')&&l.o===S.hub?1.15:1)*(d<1500?1+.02*nivF(S,'eco'):1)*(t==='a'?1:1+.02*nivF(S,'hotel'))*(l.o===S.hub?1+.02*nivB(S,'gare'):1)*(1+.06*Math.min(3,S.x.al.filter(x=>villesDe(x.c).has(l.c)).length))},
-  vol:S=>(1-.02*nivF(S,'atelier'))*(1+Math.min(.25,S.mois/12*.0175))*(1-.015*nivR(S,'maint')),
-  rot:S=>(tal(S,'ponct')?1.04:1)*(1+.01*nivF(S,'ecole'))*(1+.01*nivR(S,'horaire'))*(1+.01*nivB(S,'piste')),
+  dem:(S,l,d)=>{if(!S.x)return 1;const t=VILLES[l.c][4];return(S.x.defi?1.11:1)*(evV.has(l.c)&&evActif(S)?1.15:1)*(1+.01*(S.x.ren||0))*(tal(S,'marque')?1.05:1)*(1+.01*effR(S,'cabine'))*(fini(S,'musee')?1.04:1)*(fini(S,'aeroport')&&l.o===S.hub?1.15:1)*(d<1500?1+.02*nivF(S,'eco'):1)*(t==='a'?1:1+.02*nivF(S,'hotel'))*(1+.02*nivH(S,l.o,'gare'))*effI(S,VILLES[l.c][5])*(1+.06*Math.min(3,S.x.al.filter(x=>villesDe(x.c).has(l.c)).length))},
+  vol:S=>(1-.02*nivF(S,'atelier'))*(1+Math.min(.25,S.mois/12*.0175))*(1-.015*effR(S,'maint')),
+  rot:S=>(tal(S,'ponct')?1.04:1)*(1+.01*nivF(S,'ecole'))*(1+.01*effR(S,'horaire'))*(1+.01*nivB(S,'piste')),
   loyer:S=>tal(S,'nego')?.94:1,
-  rep:S=>(tal(S,'accueil')?5:0)+(fini(S,'siege')?3:0)+(fini(S,'musee')?3:0)+nivF(S,'jets')+nivR(S,'accueil'),
-  fuel:S=>(fini(S,'solaire')?.9:1)*(1-.015*nivR(S,'moteur')),
+  rep:S=>(tal(S,'accueil')?5:0)+(fini(S,'siege')?3:0)+(fini(S,'musee')?3:0)+nivF(S,'jets')+effR(S,'accueil'),
+  fuel:S=>(fini(S,'solaire')?.9:1)*(1-.015*effR(S,'moteur')),
   depot:S=>Math.min(8,REGLES.depot+Math.max(0,S.avions.length-8)*.08)
 };
 const tauxImpot=S=>({detente:.18,normal:.27,expert:.31,extreme:.35})[S.mode]-(tal(S,'fisc')?.05:0);
@@ -155,7 +155,7 @@ const REPONSES=[
   ['Investir pendant la tempête','Plus cher encore, mais 25 % de clients en plus pendant 8 mois après la crise.',1.6,.85]
 ];
 const doux=(m,q)=>1+(m-1)*q;
-const garde=(S,k,q)=>q*(k==='fuel'&&fini(S,'solaire')?.67:1)*(tal(S,'sangfroid')?.67:1)*(1-.03*nivR(S,'meteo'));
+const garde=(S,k,q)=>q*(k==='fuel'&&fini(S,'solaire')?.67:1)*(tal(S,'sangfroid')?.67:1)*(1-.03*effR(S,'meteo'));
 function creerCrise(S,rnd){const x=ext(S),id=alea(Object.keys(CRISES).filter(k=>k!==x.dc1),rnd);x.dc1=id;x.dc=S.mois;S.choix={id:'crise',c:id,m:Math.round(Math.max(1e6,(S.der?.rec||0)*.3)/1e5)*1e5}}
 
 // ---------- objectif de l'année
@@ -269,7 +269,7 @@ function diagnostic(S,p=calculMois(S)){
   if(!p.pax){C.push({v:-p.net,t:'Aucun avion ne vole',d:'Les frais courent, mais rien ne rentre. Affecte un avion à une ligne.',a:'onglet',k:'lignes',b:'Voir mes lignes'});return C}
   p.lignes.filter(r=>r.places&&r.net<0).sort((x,y)=>x.net-y.net).slice(0,4).forEach(r=>{const l=ligne(S,r.k);aj(-r.net,nomL(l)+' perd '+mtP(-r.net)+' par mois',causeL(S,l),'ligne',r.k,'Régler la ligne')});
   p.lignes.filter(r=>r.places&&r.net>=0).sort((x,y)=>y.places-x.places).slice(0,8).forEach(r=>{const l=ligne(S,r.k),b=reglage(S,l),t=b.net-r.net>seuil?mieux(l,b,prixRef(r.d),r.rot):'';if(t)aj(b.net-r.net,nomL(l)+' pourrait rapporter '+mtP(b.net-r.net)+' de plus',t,'ligne',r.k,'Régler la ligne')});
-  const sol=S.avions.filter(x=>!x.l&&!x.achat).reduce((x,y)=>x+AVIONS[y.t].l,0)*B.loyer(S);
+  const sol=S.avions.filter(x=>!x.l&&!x.vs&&!x.achat).reduce((x,y)=>x+AVIONS[y.t].l,0)*B.loyer(S);
   aj(sol,'Des avions dorment au sol','Tu paies leur loyer pour rien : '+mtP(sol)+' par mois. Affecte-les à une ligne ou rends-les.','onglet','flotte','Voir mes avions');
   const fx=S.fx.length?sans({fx:[]}):0;
   if(S.x?.cr)aj(fx,CRISES[S.x.cr.id].nom,'Cette crise te coûte environ '+mtP(fx)+' ce mois-ci. C’est passager : réduis tes vols en attendant.');
@@ -289,7 +289,7 @@ const mures=L=>L.map(l=>({...l,age:Math.max(3,l.age)}));
 function moyenne(S,lignes,avions,n=12){let t=0;for(let i=0;i<12;i+=12/n)t+=calculMois(Object.assign(Object.create(S),{lignes,avions,fx:[],mois:S.mois+i})).net/n;return t}
 function projet(S,o,c,rapide){ // meilleur avion pour une ligne pas encore ouverte
   const ref=prixRef(dist(o,c)),l={...nouvelleLigne(o,c),age:3},L=[...mures(S.lignes),l],T=Object.assign(Object.create(S),{fx:[],lignes:L,caisse:S.caisse-REGLES.ouverture});
-  const X=[...S.avions.filter(x=>!x.l&&peut(x.t,o,c)).slice(0,3).map(x=>({x,t:x.t})),...meilleurs(T,l,rapide?2:4).map(m=>({t:m.t}))];if(!X.length)return null;
+  const X=[...S.avions.filter(x=>!x.l&&!x.vs&&peut(x.t,o,c)).slice(0,3).map(x=>({x,t:x.t})),...meilleurs(T,l,rapide?2:4).map(m=>({t:m.t}))];if(!X.length)return null;
   const base=moyenne(S,mures(S.lignes),S.avions,4);let b=null;
   for(const q of X){const av=q.x?S.avions.map(y=>y===q.x?{...y,l:l.k}:y):[...S.avions,{t:q.t,l:l.k,cab:'S',age:0,u:0}];
     for(const r of[1,1.1,1.2]){l.prix=Math.round(ref*r);const g=moyenne(S,L,av,4)-base;if(!b||g>b.net+Math.abs(b.net)*(r>1?.05:0))b={t:q.t,x:q.x,net:g,prix:l.prix}}}
@@ -323,7 +323,7 @@ function sauver(S){
   for(const l of S.lignes)l.prix=prixConseil(S,l);
   const perd=new Set(S.lignes.filter(l=>calculLigne(S,l).net<=0).map(l=>l.k));
   S.lignes=S.lignes.filter(l=>!perd.has(l.k));perd.forEach(k=>delete S.conc[k]);
-  S.avions=S.avions.filter(y=>y.achat||(y.l&&!perd.has(y.l)));S.avions.forEach(y=>{if(perd.has(y.l))y.l=null});
+  S.avions=S.avions.filter(y=>y.achat||y.vs||(y.l&&!perd.has(y.l)));S.avions.forEach(y=>{if(perd.has(y.l))y.l=null});
   S.dette=Math.round(S.dette/2);S.caisse=Math.max(5e6,S.caisse);S.rep=Math.max(5,S.rep-15);S.fin=false;
   if(x.dir?.length&&calculMois(S).net<0)x.dir=[];
   return{lignes:n0-S.lignes.length,avions:a0-S.avions.length};

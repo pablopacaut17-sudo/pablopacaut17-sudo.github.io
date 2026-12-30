@@ -1362,3 +1362,138 @@ Ta caisse ne suffit pas pour tous : les plus usés passent d’abord.
 Avions révisés : {0}.
 Nouvelle version prête
 Mettre à jour
+Vols spéciaux réussis : {0}
+Bénéfice du fret en un mois : {0}
+Régions dominées : {0}
+Niveaux construits dans tes autres hubs : {0}
+Le roi du fret
+Trois continents
+L’avion qu’il faut, là où il faut
+Maître des marchés
+Un réseau d’aéroports
+La Terre entière
+Colis express
+Fleurs coupées
+Saumon frais
+Médicaments
+Cerises et fruits
+Matériel pétrolier
+Vêtements
+Électronique
+Le fret s’envole
+{0} : prix à {1} % de la normale.
+Une équipe sportive en déplacement
+Une délégation officielle
+en cabine Affaires
+Un départ en croisière
+Des secours après une tempête
+Le tournage d’un film d’époque
+d’un modèle d’avant 1980
+Une expédition scientifique
+Un congrès mondial
+La tournée mondiale d’un groupe
+Vol spécial réussi
+Vol spécial raté
+{0} : une panne au mauvais moment. 3 points de réputation en moins.
+L’influence mondiale est ouverte
+Cinq régions à conquérir, dans l’onglet Siège, puis Monde.
+Tes rivales attaquent
+{0} : {1} points d’influence en moins.
+Boisson et encas offerts
+Repas chaud
+Wi-Fi gratuit
+Écran à chaque siège
+Bagage en soute offert
+Couverture et oreiller
+Choix du siège payant
+Ventes à bord
+Publicités à bord
+Moins de 1 500 km
+De 1 500 à 4 500 km
+Plus de 4 500 km
+À éviter
+Peu utile
+Apprécié
+Très apprécié
+Contrat de kérosène terminé
+Tu paies de nouveau le prix du moment.
+Les goûts des voyageurs changent
+Regarde ce qu’ils aiment cette année, dans Confort à bord.
+en vol spécial
+Cargo
+Monde
+Confort à bord
+Repas, Wi-Fi, bagages… Chaque attention a un coût, et les voyageurs n’attendent pas la même chose sur un vol court ou long.
+Régler le confort
+Kérosène
+Prix du moment :
+{0} %</b> de la normale.
+Ton prix est bloqué à <b>{0} %</b> pendant encore {1} mois.
+Bloque le prix quand il est bas. S’il baisse encore ensuite, tu paies quand même le prix du contrat.
+{0} mois à {1} %
+Alliances et influence
+Filiales, aéroports, cargo et aides
+En vol spécial vers {0}. Retour dans {1} mois.
+Vols spéciaux
+Tes autres hubs
+Ouvre un deuxième hub dans Gestion : tu pourras y construire aussi.
+Mêmes effets que dans ton siège, pour les lignes qui partent de ce hub.
+Loue des avions-cargos et transporte des fleurs, du saumon ou de l’électronique.
+Huit marchés, huit prix qui bougent chaque mois. Place tes avions-cargos quand un prix monte, retire-les avant qu’il ne s’effondre.
+Plus tu mets d’avions sur un marché, plus tu fais baisser son prix.
+Créer ma branche cargo
+Vrais avions-cargos et vraies routes de fret. Prix simulés.
+Gérer les avions
+Placer des avions
+{0} – {1}. Prix : <b>{2} %</b> de la normale. Résultat actuel :
+Un avion demande 3 loyers de dépôt, perdus quand tu le rends.
+{0} tonnes · loyer {1}/mois
+Un de plus rapporterait
+{0}/mois</b> au prix d’aujourd’hui.
+Rendre {0}
+Influence mondiale
+Cinq régions à conquérir, et des rivales qui attaquent.
+Au-dessus de 50, tu gagnes des clients dans la région. En dessous, tu en perds. À 80, tu la domines.
+Budget chaque mois
+Chaque cran de budget coûte {0} de tes ventes. L’influence monte aussi avec le nombre de pays desservis et ta réputation.
+{0}{1} % de clients · se dirige vers {2}
+{0} pays desservis sur {1}
+Rien
+Léger
+Fort
+Total
+Offensive lancée ce mois-ci
+Offensive, +12 · {0}
+Des vols à la demande, avec un avion bien choisi. À partir de 4 avions.
+Choisis le bon avion pour chaque demande. Il quitte sa ligne pendant le vol, puis y retourne seul. Réussis : {0}. En cours : {1} sur {2}.
+{0} · {1} · retour dans {2} mois · {3} % de chances
+{0}, {1} · {2} km · {3} mois
+Il faut un avion d’au moins {0} sièges{1}, capable d’y aller et de s’y poser.
+Encore {0} mois pour répondre
+Dernier mois pour répondre
+Choisir un avion ({0})
+Aucun avion adapté
+{0}, {1} km depuis {2}. Durée : {3} mois. Récompense : <b>{4}</b> et {5}.
+Un avion révisé et récent a plus de chances de réussir.
+au sol
+Aucun de tes avions ne convient. {0}Ces modèles iraient :
+Voir le marché des avions
+Il doit aussi avoir une cabine Affaires : change-la dans l’onglet Avions.
+{0}, {1} par mois
+{0} dans cette tranche. Les goûts changent chaque année en janvier.
+Effet de tes choix ici
+{0} {1} € par passager · {2}
+Coûte
+Rapporte
+Agace beaucoup
+Agace un peu
+Bien accepté
+<b>Les vols spéciaux :</b> envoie le bon avion au bon endroit, dans l’onglet Missions.
+<b>Le cargo :</b> huit marchés dont les prix bougent chaque mois, dans l’onglet Siège.
+<b>L’influence mondiale :</b> cinq régions à conquérir et à défendre contre tes rivales.
+<b>Et aussi :</b> le confort à bord, le prix du kérosène, un aéroport à construire dans chaque hub, 10 niveaux de recherche de plus et 6 nouveaux chapitres.
+Voir les vols spéciaux
+Avec les années, tout coûte plus cher. La recherche te garde en avance : 8 domaines, {0} niveaux chacun. Après le niveau 10, l’effet est trois fois plus petit. {1}
+{0} : {1}, niveau {2}.
+Offensive : {0}.
+Prix du kérosène bloqué pour {0} mois.

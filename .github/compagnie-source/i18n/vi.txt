@@ -1362,3 +1362,138 @@ Quỹ không đủ cho tất cả: máy bay hao mòn nhất được làm trư�
 Máy bay đã bảo dưỡng: {0}.
 Phiên bản mới đã sẵn sàng
 Cập nhật
+Chuyến bay đặc biệt thành công: {0}
+Lãi hàng hóa trong một tháng: {0}
+Khu vực đã thống trị: {0}
+Số cấp xây ở các trung tâm khác: {0}
+Vua hàng hóa
+Ba châu lục
+Đúng máy bay, đúng nơi
+Bậc thầy thị trường
+Mạng lưới sân bay
+Toàn Trái Đất
+Bưu kiện nhanh
+Hoa cắt cành
+Cá hồi tươi
+Thuốc men
+Anh đào và trái cây
+Thiết bị dầu khí
+Quần áo
+Đồ điện tử
+Giá hàng hóa tăng vọt
+{0}: giá bằng {1}% mức bình thường.
+Một đội thể thao đi thi đấu
+Một phái đoàn chính thức
+có khoang Thương gia
+Khởi hành du thuyền
+Cứu trợ sau cơn bão
+Quay một bộ phim cổ trang
+thuộc mẫu trước năm 1980
+Một cuộc thám hiểm khoa học
+Một hội nghị thế giới
+Chuyến lưu diễn thế giới của ban nhạc
+Chuyến bay đặc biệt thành công
+Chuyến bay đặc biệt thất bại
+{0}: hỏng hóc sai thời điểm. Mất 3 điểm uy tín.
+Ảnh hưởng toàn cầu đã mở
+Năm khu vực để chinh phục, trong thẻ Trụ sở, rồi Thế giới.
+Đối thủ tấn công
+{0}: mất {1} điểm ảnh hưởng.
+Đồ uống và đồ ăn nhẹ miễn phí
+Bữa ăn nóng
+Wi-Fi miễn phí
+Màn hình ở mỗi ghế
+Hành lý ký gửi miễn phí
+Chăn và gối
+Chọn ghế trả phí
+Bán hàng trên máy bay
+Quảng cáo trên máy bay
+Dưới 1.500 km
+Từ 1.500 đến 4.500 km
+Trên 4.500 km
+Nên tránh
+Ít hữu ích
+Được thích
+Rất được thích
+Hợp đồng nhiên liệu kết thúc
+Bạn lại trả theo giá hiện tại.
+Sở thích của hành khách thay đổi
+Xem năm nay họ thích gì, trong Tiện nghi trên máy bay.
+đang bay đặc biệt
+Hàng hóa
+Thế giới
+Tiện nghi trên máy bay
+Bữa ăn, Wi-Fi, hành lý… Mỗi tiện ích đều tốn tiền, và hành khách không mong đợi giống nhau trên chuyến ngắn hay dài.
+Chỉnh tiện nghi
+Nhiên liệu
+Giá hiện tại:
+{0}%</b> mức bình thường.
+Giá của bạn được khóa ở <b>{0}%</b> thêm {1} tháng.
+Khóa giá khi giá thấp. Nếu sau đó giá giảm thêm, bạn vẫn trả giá hợp đồng.
+{0} tháng ở mức {1}%
+Liên minh và ảnh hưởng
+Công ty con, sân bay, hàng hóa và trợ cấp
+Đang bay đặc biệt đến {0}. Trở về sau {1} tháng.
+Chuyến bay đặc biệt
+Các trung tâm khác
+Mở trung tâm thứ hai trong Quản lý: bạn cũng có thể xây ở đó.
+Hiệu quả như ở trụ sở, cho các đường bay từ trung tâm này.
+Thuê máy bay chở hàng và chở hoa, cá hồi hoặc đồ điện tử.
+Tám thị trường, tám mức giá thay đổi mỗi tháng. Đặt máy bay chở hàng khi giá tăng, rút trước khi giá sụp.
+Càng nhiều máy bay trên một thị trường, giá càng giảm.
+Lập nhánh hàng hóa
+Máy bay chở hàng và tuyến hàng hóa có thật. Giá mô phỏng.
+Quản lý máy bay
+Đặt máy bay
+{0} – {1}. Giá: <b>{2}%</b> mức bình thường. Kết quả hiện tại:
+Mỗi máy bay cần đặt cọc 3 tháng thuê, mất khi trả lại.
+{0} tấn · thuê {1}/tháng
+Thêm một chiếc sẽ mang lại
+{0}/tháng</b> theo giá hôm nay.
+Trả {0}
+Ảnh hưởng toàn cầu
+Năm khu vực để chinh phục, và đối thủ tấn công.
+Trên 50, bạn có thêm khách trong khu vực. Dưới 50, bạn mất khách. Từ 80, bạn thống trị.
+Ngân sách hằng tháng
+Mỗi mức ngân sách tốn {0} doanh số. Ảnh hưởng cũng tăng theo số quốc gia phục vụ và uy tín.
+{0}{1}% khách · đang hướng tới {2}
+Phục vụ {0} trên {1} quốc gia
+Không
+Nhẹ
+Mạnh
+Tối đa
+Đã tấn công trong tháng này
+Tấn công, +12 · {0}
+Chuyến bay theo yêu cầu với máy bay phù hợp. Từ 4 máy bay.
+Chọn đúng máy bay cho mỗi yêu cầu. Nó rời đường bay trong lúc đó, rồi tự quay lại. Thành công: {0}. Đang bay: {1} trên {2}.
+{0} · {1} · trở về sau {2} tháng · {3}% cơ hội
+{0}, {1} · {2} km · {3} tháng
+Cần máy bay ít nhất {0} ghế{1}, có thể bay đến và hạ cánh ở đó.
+Còn {0} tháng để trả lời
+Tháng cuối để trả lời
+Chọn máy bay ({0})
+Không có máy bay phù hợp
+{0}, cách {2} {1} km. Thời gian: {3} tháng. Phần thưởng: <b>{4}</b> và {5}.
+Máy bay mới và đã bảo dưỡng có nhiều cơ hội thành công hơn.
+dưới mặt đất
+Không máy bay nào của bạn phù hợp. {0}Các mẫu này phù hợp:
+Xem thị trường máy bay
+Nó cũng cần khoang Thương gia: đổi trong thẻ Máy bay.
+{0}, {1} mỗi tháng
+{0} trong khoảng này. Sở thích thay đổi mỗi tháng Một.
+Hiệu quả lựa chọn của bạn ở đây
+{0} €{1} mỗi hành khách · {2}
+Tốn
+Thu
+Rất khó chịu
+Hơi khó chịu
+Được chấp nhận
+<b>Chuyến bay đặc biệt:</b> gửi đúng máy bay đến đúng nơi, trong thẻ Nhiệm vụ.
+<b>Hàng hóa:</b> tám thị trường có giá thay đổi mỗi tháng, trong thẻ Trụ sở.
+<b>Ảnh hưởng toàn cầu:</b> năm khu vực để chinh phục và bảo vệ trước đối thủ.
+<b>Và còn:</b> tiện nghi trên máy bay, giá nhiên liệu, sân bay để xây ở mỗi trung tâm, thêm 10 cấp nghiên cứu và 6 chương mới.
+Xem chuyến bay đặc biệt
+Theo năm tháng, mọi thứ đắt hơn. Nghiên cứu giúp bạn dẫn trước: 8 lĩnh vực, mỗi lĩnh vực {0} cấp. Sau cấp 10, hiệu quả nhỏ hơn ba lần. {1}
+{0}: {1}, cấp {2}.
+Tấn công: {0}.
+Đã khóa giá nhiên liệu trong {0} tháng.

@@ -1362,3 +1362,138 @@ Uang kasmu tidak cukup untuk semua: yang paling aus didahulukan.
 Pesawat diservis: {0}.
 Versi baru siap
 Perbarui
+Penerbangan khusus berhasil: {0}
+Laba kargo dalam sebulan: {0}
+Wilayah dikuasai: {0}
+Tingkat dibangun di hub lainnya: {0}
+Raja kargo
+Tiga benua
+Pesawat tepat di tempat tepat
+Penguasa pasar
+Jaringan bandara
+Seluruh Bumi
+Paket ekspres
+Bunga potong
+Salmon segar
+Obat-obatan
+Ceri dan buah
+Peralatan minyak
+Pakaian
+Elektronik
+Harga kargo melonjak
+{0}: harga {1}% dari normal.
+Tim olahraga bepergian
+Delegasi resmi
+dengan kabin Bisnis
+Keberangkatan kapal pesiar
+Bantuan setelah badai
+Syuting film zaman dulu
+dari model sebelum 1980
+Ekspedisi ilmiah
+Kongres dunia
+Tur dunia sebuah band
+Penerbangan khusus berhasil
+Penerbangan khusus gagal
+{0}: kerusakan di saat yang salah. Reputasi turun 3 poin.
+Pengaruh dunia terbuka
+Lima wilayah untuk direbut, di tab Pusat, lalu Dunia.
+Para pesaing menyerang
+{0}: pengaruh turun {1} poin.
+Minuman dan camilan gratis
+Makanan hangat
+Wi-Fi gratis
+Layar di tiap kursi
+Bagasi gratis
+Selimut dan bantal
+Pilih kursi berbayar
+Penjualan di pesawat
+Iklan di pesawat
+Kurang dari 1.500 km
+1.500 sampai 4.500 km
+Lebih dari 4.500 km
+Hindari
+Kurang berguna
+Disukai
+Sangat disukai
+Kontrak avtur berakhir
+Kamu kembali membayar harga saat ini.
+Selera penumpang berubah
+Lihat apa yang mereka suka tahun ini, di Kenyamanan kabin.
+dalam penerbangan khusus
+Kargo
+Dunia
+Kenyamanan kabin
+Makanan, Wi-Fi, bagasi… Setiap layanan ada biayanya, dan penumpang tidak mengharapkan hal yang sama di penerbangan pendek atau panjang.
+Atur kenyamanan
+Avtur
+Harga saat ini:
+{0}%</b> dari normal.
+Hargamu terkunci di <b>{0}%</b> selama {1} bulan lagi.
+Kunci harga saat rendah. Jika kemudian turun lagi, kamu tetap membayar harga kontrak.
+{0} bulan pada {1}%
+Aliansi dan pengaruh
+Anak usaha, bandara, kargo, dan bantuan
+Penerbangan khusus ke {0}. Kembali dalam {1} bulan.
+Penerbangan khusus
+Hub lainnya
+Buka hub kedua di Pengelolaan: kamu juga bisa membangun di sana.
+Efek sama seperti di kantor pusat, untuk rute dari hub ini.
+Sewa pesawat kargo dan angkut bunga, salmon, atau elektronik.
+Delapan pasar, delapan harga yang bergerak tiap bulan. Tempatkan pesawat kargo saat harga naik, tarik sebelum anjlok.
+Makin banyak pesawat di satu pasar, makin turun harganya.
+Buat cabang kargoku
+Pesawat kargo dan rute kargo nyata. Harga simulasi.
+Kelola pesawat
+Tempatkan pesawat
+{0} – {1}. Harga: <b>{2}%</b> dari normal. Hasil saat ini:
+Tiap pesawat butuh deposit 3 kali sewa, hangus saat dikembalikan.
+{0} ton · sewa {1}/bulan
+Satu lagi akan menghasilkan
+{0}/bulan</b> dengan harga hari ini.
+Kembalikan {0}
+Pengaruh dunia
+Lima wilayah untuk direbut, dan pesaing yang menyerang.
+Di atas 50, kamu mendapat pelanggan di wilayah itu. Di bawahnya, kehilangan. Pada 80, kamu menguasainya.
+Anggaran bulanan
+Tiap tingkat anggaran memakan {0} dari penjualanmu. Pengaruh juga naik dengan jumlah negara tujuan dan reputasimu.
+{0}{1}% pelanggan · menuju {2}
+{0} negara dilayani dari {1}
+Nihil
+Ringan
+Kuat
+Penuh
+Serangan diluncurkan bulan ini
+Serangan, +12 · {0}
+Penerbangan pesanan dengan pesawat yang tepat. Mulai 4 pesawat.
+Pilih pesawat yang tepat untuk tiap permintaan. Ia meninggalkan rutenya selama penerbangan, lalu kembali sendiri. Berhasil: {0}. Berlangsung: {1} dari {2}.
+{0} · {1} · kembali dalam {2} bulan · peluang {3}%
+{0}, {1} · {2} km · {3} bulan
+Butuh pesawat minimal {0} kursi{1}, yang sanggup terbang dan mendarat di sana.
+{0} bulan lagi untuk menjawab
+Bulan terakhir untuk menjawab
+Pilih pesawat ({0})
+Tidak ada pesawat yang cocok
+{0}, {1} km dari {2}. Lama: {3} bulan. Hadiah: <b>{4}</b> dan {5}.
+Pesawat baru yang sudah diservis lebih mungkin berhasil.
+di darat
+Tidak ada pesawatmu yang cocok. {0}Model ini cocok:
+Lihat pasar pesawat
+Ia juga butuh kabin Bisnis: ubah di tab Pesawat.
+{0}, {1} per bulan
+{0} di jarak ini. Selera berubah tiap Januari.
+Efek pilihanmu di sini
+{0} €{1} per penumpang · {2}
+Biaya
+Hasil
+Sangat mengganggu
+Agak mengganggu
+Diterima baik
+<b>Penerbangan khusus:</b> kirim pesawat tepat ke tempat tepat, di tab Misi.
+<b>Kargo:</b> delapan pasar dengan harga yang bergerak tiap bulan, di tab Pusat.
+<b>Pengaruh dunia:</b> lima wilayah untuk direbut dan dipertahankan dari pesaing.
+<b>Dan juga:</b> kenyamanan kabin, harga avtur, bandara untuk dibangun di tiap hub, 10 tingkat riset lagi, dan 6 bab baru.
+Lihat penerbangan khusus
+Seiring tahun, semua makin mahal. Riset membuatmu tetap unggul: 8 bidang, masing-masing {0} tingkat. Setelah tingkat 10, efeknya tiga kali lebih kecil. {1}
+{0}: {1}, tingkat {2}.
+Serangan: {0}.
+Harga avtur dikunci selama {0} bulan.

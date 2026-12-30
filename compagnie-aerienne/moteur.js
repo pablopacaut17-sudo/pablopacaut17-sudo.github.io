@@ -80,21 +80,21 @@ const appetit=r=>2/(1+Math.exp(2.3*(r-1)));
 const usure=l=>1-Math.min(.2,Math.max(0,l.age-24)*.007);
 const partConc=(S,l,r)=>{const c=S.conc[l.k],n=Math.min(4,presentes(l.o,l.c).filter(x=>!estAl(S,x)).length);return(1-n*.075/(1+Math.exp(6*(1-r)))*1.6)*(c?1-.4/(1+Math.exp(6*(c.p-r))):1)};
 function calculLigne(S,l,alea=1){
-  const d=dist(l.o,l.c),av=avionsDe(S,l.k),H=hubInfo(l.o),sv=SERVICES[S.service];
+  const d=dist(l.o,l.c),av=avionsDe(S,l.k),H=hubInfo(l.o),sv=SERVICES[S.service],cf=confort(S,d);
   let places=0,carb=0,vol=0,aero=0,loyer=0,rot=0,gene=0,qual=0,sup=0,fret=0;
   let ann=effet(S,'rot'); if(ann<1&&a(S,'ops')) ann=1-(1-ann)/2; if(ann<1) ann=1-(1-ann)*(1-.1*nivB(S,'tour'));
   let ef=effet(S,'fuel'); if(ef>1&&a(S,'couv')) ef=1+(ef-1)/2;
   for(const x of av){
     const t=AVIONS[x.t],cb=CABINES[x.cab],n=Math.floor(rotations(d,x.t,S)*ann*fiab(x)*l.f*B.rot(S)),p=n*2*sieges(x);
-    rot+=n;places+=p;carb+=n*2*d*t.f*KEROSENE*S.fuel*ef*(a(S,'eco')?.93:1)*B.fuel(S);
+    rot+=n;places+=p;carb+=n*2*d*t.f*KEROSENE*prixK(S)*ef*(a(S,'eco')?.93:1)*B.fuel(S);
     vol+=n*2*duree(d,x.t)*t.h*(1+x.age/500)*(a(S,'ecole')?.92:1)*B.vol(S);
-    aero+=n*2*t.s*6*H.taxe*effet(S,'taxe')*(fini(S,'terminal')?.8:1)*(l.o===S.hub?1-.04*nivB(S,'term'):1)*(1-.02*nivR(S,'bruit')); if(!x.achat)loyer+=t.l*B.loyer(S);
+    aero+=n*2*t.s*6*H.taxe*effet(S,'taxe')*(fini(S,'terminal')?.8:1)*(1-.04*nivH(S,l.o,'term'))*(1-.02*effR(S,'bruit')); if(!x.achat)loyer+=t.l*B.loyer(S);
     gene+=p*cb.gene;qual+=p*(t.rec*cb.rec+(x.cab==='A'?(VILLES[l.c][4]==='a'?.1:0)+(d>3000?.08:0):0));sup+=p*cb.serv;
-    if(a(S,'fret')&&d>1500)fret+=n*2*t.s*d*.0035*(1+.05*nivR(S,'soute'));
+    if(a(S,'fret')&&d>1500)fret+=n*2*t.s*d*.0035*(1+.05*effR(S,'soute'));
   }
-  const r=l.prix/prixRef(d),perc=r+(places?gene/places:0)+sv.gene;
+  const r=l.prix/prixRef(d),perc=r+(places?gene/places:0)+sv.gene-cf.v/prixRef(d);
   const dem=potentiel(S,l.o,l.c)*([.7,.85][l.age]??1)*(.75+S.rep/200)*appetit(perc)*partConc(S,l,r)*(l.pub>0?1.22:1)*usure(l)*B.dem(S,l,d)*alea;
-  const pax=Math.round(Math.min(dem,places*.97)),rec=places?pax*l.prix*qual/places:0,serv=places?pax*(sv.cout+sup/places):0;
+  const pax=Math.round(Math.min(dem,places*.97)),rec=places?pax*l.prix*qual/places:0,serv=places?pax*(sv.cout+cf.c+sup/places):0;
   return {k:l.k,d,places,pax,rot,dem,taux:places?pax/places:0,rec,fret,carb,vol,aero,serv,loyer,net:rec+fret-carb-vol-aero-serv-loyer};
 }
 function prixConseil(S,l){
@@ -109,7 +109,7 @@ function calculMois(S,alea=()=>1){
   const r={m:S.mois,lignes:L};for(const k of ['pax','places','rec','fret',...LIGNES_COUTS])r[k]=som(k);
   r.loyer+=S.avions.filter(x=>!x.l&&!x.achat).reduce((x,y)=>x+AVIONS[y.t].l,0)*B.loyer(S);
   r.adm=Math.round((r.rec+r.fret)*(.16*(1-Math.exp(-(r.rec+r.fret)/8.5e7))));
-  r.fil=aide(S)+gainB(S);if(S.x)for(const k in S.x.fil)r.fil+=gainF(S,k);r.part=partAl(S,r);
+  r.fil=aide(S)+gainB(S)+gainH(S)+gainFr(S);r.part0=coutI(S,r.rec);if(S.x)for(const k in S.x.fil)r.fil+=gainF(S,k);r.part=partAl(S,r)+r.part0;delete r.part0;
   r.siege=siege(S);r.inter=S.dette*REGLES.taux;
   r.revis=S.revauto?S.avions.filter(x=>x.u>=30).reduce((x,y)=>x+AVIONS[y.t].l*REGLES.revision,0):0;
   r.net=Math.round(r.rec+r.fret+r.fil-r.part-r.adm-r.carb-r.vol-r.aero-r.serv-r.loyer-r.siege-r.inter-r.revis);return r;
@@ -245,12 +245,12 @@ function jouerMois(S,rnd=Math.random){
   const ap=rang(S);if(ap>avant){r.msg.push([TR(229),TR(230,RANGS[ap][0],ap+1),0,1])}
   r.msg.forEach(x=>noter(S,x[0]+' : '+x[1]));
   S.fx=S.fx.map(e=>({...e,n:e.n-1})).filter(e=>e.n>0);
-  S.fuel=Math.max(.8,Math.min(1.3,S.fuel+(rnd()-.5)*.1));
+  {const g=rang(S);S.fuel=Math.max(.8-.02*g,Math.min(1.3+.05*g,S.fuel+(rnd()-.5)*(.1+.015*g)+(1.02-S.fuel)*.04))} // plus la compagnie est grande, plus le prix compte
   S.mois++;S.fin=S.caisse<REGLES.decouvert;if(!S.fin){tirerMois(S,rnd);suiteTirage(S,rnd);if(S.x?.dir?.length){const n=direction(S),T=[`${TR(1170)} `,`${TR(1180)} `,`${TR(1166)} `,`${TR(1148)} `].map((t,i)=>n[i]?t+n[i]+'.':'').filter(Boolean);if(T.length)r.msg.push([TR(1176),T.join(' '),0])}}
   return r;
 }
 function conseils(S){
-  const C=[],sol=S.avions.filter(x=>!x.l);let nb3=0;
+  const C=[],sol=S.avions.filter(x=>!x.l&&!x.vs);let nb3=0;
   if(sol.length&&S.lignes.length)C.push([sol.length>1?TR(231,sol.length):TR(232),'flotte']);
   for(const l of actives(S)){const r=calculLigne(S,l),ref=prixRef(r.d);
     if(r.net<0&&l.age>1&&typeof causeL==='function'&&nb3++<3)C.push([nomL(l)+' : '+causeL(S,l),l.k]);

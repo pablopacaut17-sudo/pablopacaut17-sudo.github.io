@@ -44,7 +44,11 @@ const BUTS={
   ren:['Renommée : {0}',S=>S.x.ren],
   mod:['Modèles d’avions exploités : {0}',S=>S.x.mod.length],
   lieux:['Aéroports uniques visités : {0}',S=>S.x.lieux.length],
-  caisse:['Argent en caisse : {0}',S=>Math.max(0,S.caisse),1]
+  caisse:['Argent en caisse : {0}',S=>Math.max(0,S.caisse),1],
+  vsp:['Vols spéciaux réussis : {0}',S=>S.x.vs?.ok||0],
+  fre:['Bénéfice du fret en un mois : {0}',S=>S.x.fr?.max||0,1],
+  inf:['Régions dominées : {0}',S=>domines(S)],
+  ahb:['Niveaux construits dans tes autres hubs : {0}',S=>totH(S)]
 };
 const CHAPITRES=[
   ['Le premier décollage',[['lignes',3],['pax',1e4],['gain',5e5]]],
@@ -76,7 +80,13 @@ const CHAPITRES=[
   ['Un nom que tout le monde connaît',[['tro',70],['mis',150],['crise',8]]],
   ['Parmi les plus grands',[['dep',85],['pax',3e6],['avions',400]]],
   ['Avoir tout vu',[['lieux',25],['mod',120],['pays',160]]],
-  ['La plus grande aventure du ciel',[['dep',95],['rech',64],['val',1e11]]]
+  ['La plus grande aventure du ciel',[['dep',95],['rech',64],['val',1e11]]],
+  ['Le roi du fret',[['fre',3e7],['vsp',30],['ahb',15]]],
+  ['Trois continents',[['inf',3],['vsp',50],['rech',80]]],
+  ['L’avion qu’il faut, là où il faut',[['vsp',80],['mod',150],['ahb',35]]],
+  ['Maître des marchés',[['fre',9e7],['inf',4],['rech',100]]],
+  ['Un réseau d’aéroports',[['ahb',60],['vsp',120],['ren',40]]],
+  ['La Terre entière',[['inf',5],['rech',130],['tro',110]]]
 ];
 function chapitre(S){ // le chapitre en cours, ou un niveau Légende calculé sur tes propres records
   const x=ext(S),i=x.car;if(i<CHAPITRES.length)return{i,nom:CHAPITRES[i][0],B:CHAPITRES[i][1]};
@@ -102,7 +112,7 @@ const DIRS={
 const MINDIR=8,dirA=(S,k)=>!!S.x?.dir?.includes(k),salaire=S=>Math.max(8e4,Math.round((S.der?.rec||0)*.016/1e4)*1e4),salaires=S=>(S.x?.dir?.length||0)*salaire(S);
 function direction(S){ // renvoie [prix ajustés, vols modifiés, lignes relancées, avions placés]
   const N=[0,0,0,0],L=bloc(actives)(S).filter(l=>!l.moi);
-  if(dirA(S,'flotte'))for(const x of S.avions.filter(y=>!y.l).slice(0,4)){const P=S.lignes.filter(l=>!l.moi&&peut(x.t,l.o,l.c));if(!P.length)continue;const G=apports(S,x,P),i=G.indexOf(Math.max(...G));if(G[i]>(x.achat?0:-AVIONS[x.t].l)){x.l=P[i].k;N[3]++}}
+  if(dirA(S,'flotte'))for(const x of S.avions.filter(y=>!y.l&&!y.vs).slice(0,4)){const P=S.lignes.filter(l=>!l.moi&&peut(x.t,l.o,l.c));if(!P.length)continue;const G=apports(S,x,P),i=G.indexOf(Math.max(...G));if(G[i]>(x.achat?0:-AVIONS[x.t].l)){x.l=P[i].k;N[3]++}}
   // à partir d'ici, plus aucun avion ne change de ligne : la flotte n'est lue qu'une fois (bloc)
   bloc(()=>{
   if(dirA(S,'tarif')){const base=60+SERVICES[S.service].rep+B.rep(S)+(a(S,'salon')?8:0)+(a(S,'bio')?6:0),Q=Object.create(S);
@@ -154,7 +164,8 @@ const RECH={
   meteo:{nom:'Alerte avant les crises',base:8e6,txt:'Les crises mondiales font 3 % de dégâts en moins, par niveau.'},
   soute:{nom:'Soutes automatiques',base:6e6,txt:'5 % de recettes de fret en plus par niveau, avec le fret en soute.'}
 };
-const MAXR=10,nivR=(S,k)=>S.x?.rech?.[k]||0,totR=S=>Object.keys(RECH).reduce((x,k)=>x+nivR(S,k),0);
+const MAXR=20,nivR=(S,k)=>S.x?.rech?.[k]||0,effR=(S,k)=>{const n=nivR(S,k);return n>10?10+(n-10)*.3:n}, // au-delà du niveau 10, l'effet est réduit
+  totR=S=>Object.keys(RECH).reduce((x,k)=>x+nivR(S,k),0);
 const prixR=(S,k)=>Math.round(RECH[k].base*1.6**nivR(S,k)/1e6)*1e6,moisR=(S,k)=>4+Math.floor(nivR(S,k)/2),maxLabo=S=>rang(S)<2?0:Math.min(3,rang(S)-1);
 const cherche=(S,k)=>ext(S).labo.find(y=>y.k===k);
 function lancerR(S,k){const p=prixR(S,k);if(S.caisse<p||nivR(S,k)>=MAXR||cherche(S,k)||S.x.labo.length>=maxLabo(S))return false;S.caisse-=p;S.x.labo.push({k,n:moisR(S,k)});return true}
@@ -164,7 +175,7 @@ const TROPHEES={
   pax:[1e4,1e5,5e5,2e6,5e6],gain:[1e6,1e7,5e7,2e8,5e8],val:[5e7,5e8,5e9,2e10,1e11],lignes:[5,20,50,90,150],avions:[5,25,80,200,450],
   pays:[5,25,60,120,200],mod:[3,12,40,90,180],lieux:[1,5,12,20,30],mis:[5,25,75,150,300],rep:[60,72,82,90,96],
   dep:[5,25,50,75,95],aer:[3,10,18,25,30],rech:[2,12,30,55,80],crise:[1,3,6,10,15],ren:[1,3,8,15,30],
-  hubs:[2,3,4,6,7],loin:[3000,6000,9000,12000,14500],gros:[180,300,400,460,520],caisse:[2e7,2e8,1e9,5e9,2e10],car:[2,6,12,20,30]
+  hubs:[2,3,4,6,7],loin:[3000,6000,9000,12000,14500],gros:[180,300,400,460,520],caisse:[2e7,2e8,1e9,5e9,2e10],vsp:[1,10,40,100,250],fre:[5e5,5e6,25e6,6e7,12e7],inf:[1,2,3,4,5],ahb:[1,10,30,60,90],car:[2,6,12,20,30]
 };
 const RANGST=['Bronze','Argent','Or','Platine','Diamant'],ETT=[1,2,3,5,8],nivT=(S,k)=>S.x?.tro?.[k]||0,totT=S=>Object.keys(TROPHEES).reduce((x,k)=>x+nivT(S,k),0);
 const valT=(S,k)=>k==='car'?S.x.car:BUTS[k][1](S),nomT=(k,n)=>(k==='car'?'Chapitres terminés : {0}':BUTS[k][0]).replace('{0}',BUTS[k]?.[2]?eurF(n):nbF(n));
@@ -193,7 +204,7 @@ function carriereMois(S,r){
     const a=S.hist.slice(-12),b=S.hist.slice(-24,-12),so=(L,k)=>L.reduce((q,h)=>q+h[k],0),c=so(a,'pax')/Math.max(1,so(b,'pax'))-1,g=so(a,'net')>0,i=!g?-1:c>=.3?0:c>=.12?1:c>=.03?2:-1;
     if(i>=0)don(3-i,'Trophée de l’année',MEDAILLES[i]+'. '+Math.round(c*100)+' % de passagers en plus que l’an dernier.');
   }
-  butsC(S);
+  mondeMois(S,r,tirage(S));butsC(S);
   {const G=[];let e=0;for(const k in TROPHEES)while(nivT(S,k)<5&&valT(S,k)>=TROPHEES[k][nivT(S,k)]){const i=nivT(S,k);x.tro[k]=i+1;e+=ETT[i];G.push(RANGST[i]+' · '+nomT(k,TROPHEES[k][i]))}
   if(G.length)don(e,G.length>1?'Nouveaux trophées : '+G.length:'Nouveau trophée',G.slice(0,2).join('. ')+(G.length>2?'…':'.'))}
   const w=semaineS(S);if(w&&w.r<7){
