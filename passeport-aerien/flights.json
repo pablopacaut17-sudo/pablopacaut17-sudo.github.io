@@ -1,5 +1,5 @@
 {"maj":"2026-12-31","vols":[
-{"id": "f36", "n": 0, "from": "AMS", "to": "SAW", "trip": "Istanbul"},
+{"id": "f36", "n": 0, "from": "AMS", "to": "IST", "trip": "Istanbul"},
 {"id": "f01", "n": 1, "from": "SAW", "to": "LYS", "trip": "Istanbul"},
 {"id": "f02", "n": 2, "from": "ORY", "to": "MLA", "trip": "Malte"},
 {"id": "f03", "n": 3, "from": "MLA", "to": "ORY", "trip": "Malte"},
