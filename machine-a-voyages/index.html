@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La machine à voyages</title>
+<meta name="description" content="Un budget, un mois, une durée, une envie : la machine propose des destinations au départ de Paris, avec climat, budget approximatif et temps de vol.">
+<meta name="theme-color" content="#d43a25"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<style>@font-face{font-family:"Bowlby One";src:url(bowlby.woff2);font-display:swap}@font-face{font-family:Figtree;font-weight:400;src:url(figtree-400.woff2);font-display:swap}@font-face{font-family:Figtree;font-weight:600;src:url(figtree-600.woff2);font-display:swap}@font-face{font-family:Figtree;font-weight:800;src:url(figtree-800.woff2);font-display:swap}</style>
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#86d0e6,#113442);--ink:light-dark(#261310,#fbeee0);--red:light-dark(#d43a25,#a82a19);--deep:light-dark(#9c2212,#6e180c);--cream:light-dark(#fff4df,#2a1a17);--tick:light-dark(#ffffff,#1f1513);--soft:light-dark(#6b4a43,#d9bfb3);--line:light-dark(#e6d3b8,#523a34);--sun:#ffc93c;--blue:light-dark(#0b6f8c,#7fd3ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}a{color:var(--blue)}
+.w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{padding:22px 0 14px}h1{font-size:clamp(32px,8.5vw,52px)}header p{margin-top:6px;font-weight:600}
+.mach{background:var(--red);border-radius:34px 34px 20px 20px;padding:16px;overflow:hidden;box-shadow:inset 0 -12px 0 var(--deep),inset 0 5px 0 #ffffff40}
+.mach svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.pan{background:var(--cream);border-radius:20px;padding:16px;margin:14px 0 12px;display:grid;gap:18px}
+fieldset{border:0;padding:0;margin:0}legend,.lab{font-weight:800;padding:0;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px}
+.chips{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(136px,1fr))}.chips.mois{grid-template-columns:repeat(4,minmax(0,1fr))}@media(min-width:560px){.chips.mois{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.chips label{position:relative;display:grid;place-items:center;text-align:center;min-height:44px;padding:4px;border-radius:11px;border:2px solid var(--line);background:var(--tick);font-weight:600;font-size:15px;line-height:1.15;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips label:has(:checked){background:var(--red);border-color:var(--deep);color:#fff}
+.chips label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:#d43a25;margin:0}
+.num{display:flex;align-items:center;gap:6px}.num input{width:96px;height:44px;font:800 18px Figtree,sans-serif;text-align:right;border:2px solid var(--line);border-radius:11px;background:var(--tick);color:var(--ink);padding:0 8px}
+.go{width:100%;min-height:56px;border:0;border-radius:16px;background:var(--sun);color:#261310;font:400 19px "Bowlby One",Impact,sans-serif;box-shadow:0 5px 0 #b98500;cursor:pointer;margin-bottom:12px}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b98500}
+@media(min-width:860px){.mach{display:grid;grid-template-columns:5fr 6fr;gap:0 20px;align-items:center}.mach svg{max-height:none}}
+</style>
+<div class="w"><header><h1>La machine à voyages</h1><p>Au départ de Paris. Chiffres de 2026, rassemblés le 31 décembre 2026.</p>
+<style>#app{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px;font-size:15px}#app button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--sun);color:#261310;font:800 16px Figtree,sans-serif;cursor:pointer}</style>
+<div id="app"><button id="inst" type="button" hidden>Installer l’application</button><button id="maj" type="button" hidden>Nouvelle version : l’ouvrir</button><span id="hl" role="status"></span></div></header>
+<form class="mach" id="f">
+<svg viewBox="0 0 400 260" role="img" aria-label="Hublot de la machine montrant un paysage lié à votre envie">
+<defs><clipPath id="c"><circle cx="200" cy="130" r="104"/></clipPath><linearGradient id="g" x2="0" y2="1"><stop stop-color="#5cc3e6"/><stop offset="1" stop-color="#d8f3f4"/></linearGradient><linearGradient id="n" x2="0" y2="1"><stop stop-color="#1c3f6b"/><stop offset="1" stop-color="#4d8a9c"/></linearGradient></defs>
+<path d="M-400 70h452v120h-452M800 70h-452v120h452" fill="none" stroke="#6e180c" stroke-width="16"/><path d="M-400 67h452v120h-452M800 67h-452v120h452" fill="none" stroke="#e9b98a" stroke-width="8"/>
+<circle cx="200" cy="134" r="124" fill="#6e180c"/><circle cx="200" cy="130" r="122" fill="#e8c08e"/><circle cx="200" cy="130" r="110" fill="#8a5a34"/>
+<g clip-path="url(#c)" id="sc"></g>
+<g fill="#8a5a34"><circle cx="200" cy="14" r="4"/><circle cx="200" cy="246" r="4"/><circle cx="84" cy="130" r="4"/><circle cx="316" cy="130" r="4"/><circle cx="118" cy="48" r="4"/><circle cx="282" cy="48" r="4"/><circle cx="118" cy="212" r="4"/><circle cx="282" cy="212" r="4"/></g>
+<path d="M118 92a92 92 0 0 1 50-46" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="8" stroke-linecap="round"/>
+<g><circle cx="26" cy="32" r="21" fill="#6e180c"/><circle cx="26" cy="29" r="20" fill="#fff4df"/><path id="ai" d="M26 31V15" stroke="#d43a25" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="30" r="4" fill="#261310"/></g>
+<g><circle cx="374" cy="32" r="17" fill="#6e180c"/><circle cx="374" cy="29" r="16" fill="#ffc93c"/><path d="M363 25a12 12 0 0 1 9-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+</svg>
+<div><div class="pan">
+<div><div class="lab"><label for="bud">Budget par personne</label><span class="num"><input id="budn" type="number" inputmode="numeric" min="200" max="10000" step="50" aria-label="Budget en euros">€</span></div><input id="bud" type="range" min="300" max="5000" step="50"></div>
+<fieldset><legend>Mois</legend><div class="chips mois" id="mois"></div></fieldset>
+<div><div class="lab"><label for="dur">Durée</label><span id="durt"></span></div><input id="dur" type="range" min="2" max="30"></div>
+<fieldset><legend>Envie</legend><div class="chips" id="env"></div></fieldset>
+<fieldset><legend>Façon de voyager</legend><div class="chips" id="sty"></div></fieldset>
+</div><button class="go" type="submit">Voir les destinations</button></div>
+</form></div>
+
+<style>
+#res{padding-top:34px;scroll-margin-top:0}h2{font-size:clamp(25px,6.4vw,38px)}.sub{margin:8px 0 18px;font-weight:600;max-width:64ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.t{background:var(--tick);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.t header{background:var(--red);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.t h3{font-size:22px}.t header p{margin-top:3px;font-size:15px}.eur{font:400 23px/1 "Bowlby One",Impact,sans-serif;white-space:nowrap;text-align:right}.eur small{display:block;font:600 13px/1.3 Figtree,sans-serif;margin-top:5px}
+.t .b{padding:14px 16px 6px;display:grid;gap:12px;flex:1;align-content:start}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px}dt{color:var(--soft)}dd{margin:0;font-weight:600;text-align:right}
+.v{font-weight:800}.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}.bar i{background:var(--red)}.bar b{background:var(--sun)}
+.k{display:flex;justify-content:space-between;font-size:14px;gap:8px;margin-top:5px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--blue)}
+.yr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;text-align:center;font-size:13px;margin:8px 0}.yr div{display:flex;flex-direction:column;justify-content:flex-end;height:116px}.yr i{display:block;background:var(--blue);opacity:.55;border-radius:3px 3px 0 0}.yr .on{font-weight:800}.yr .on i{opacity:1;background:var(--red)}
+.src{font-size:14px;color:var(--soft)}.t .a{padding:4px 16px 8px;border-top:2px dashed var(--line)}.t .a>a{display:flex;align-items:center;min-height:44px;font-weight:800}
+.more{margin:18px 0 0;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--ink);color:var(--sky);font:800 16px Figtree,sans-serif;cursor:pointer}
+.near{margin-top:34px}.near h3{font-size:21px;margin-bottom:12px}[hidden]{display:none!important}
+</style>
+<section class="w" id="res" aria-live="polite"><h2 id="ti"></h2><p class="sub" id="su"></p><div class="grid" id="li"></div><button class="more" id="mo" type="button">Voir plus de destinations</button><div class="near" id="ne"><h3>Un peu au-dessus de votre budget</h3><div class="grid" id="nl"></div></div></section>
+
+<style>
+footer{background:var(--red);color:#fff;margin-top:44px;padding:34px 0 44px;--blue:#ffe08a}footer .c{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:18px}footer h3{font-size:18px;margin-bottom:6px}footer p+p{margin-top:8px}#old{background:var(--sun);color:#261310;padding:12px 14px;border-radius:12px;font-weight:600;margin-top:14px}
+</style>
+<footer><div class="w"><h2>D’où viennent les chiffres</h2><p id="old" hidden></p><div class="c">
+<div><h3>Dépenses sur place : mars 2026</h3><p>« Petit budget » : dépense par jour et par personne (hébergement, repas, transports, visites) de l’enquête <a href="https://www.tourdumondiste.com/pays-les-moins-chers-du-monde">Tourdumondiste</a> auprès de 1 266 voyageurs au long cours, du 15 au 20 mars 2026. Moyenne du pays : les grandes villes coûtent plus.</p><p>« Confort » : chiffres de <a href="https://www.l-itineraire.com/voyage-pratique/budget-voyage-europe-par-pays">L’Itinéraire</a> (29 mars 2026) pour 9 pays d’Europe. Ailleurs, petit budget × 2,2, l’écart médian entre ces deux sources.</p></div>
+<div><h3>Billets d’avion : 2026</h3><p>« Base relevée » : prix moyen publié, avec sa source sur chaque fiche. « Estimé » : ordre de grandeur donné par Claude, non relevé, à vérifier avant de décider.</p><p>Selon le mois, le prix varie de −10 % à +22 % (vacances scolaires et fêtes). Cette variation est estimée, sauf pour Le Cap, dont le prix est relevé mois par mois. Prévoyez ±20 %.</p></div>
+<div><h3>Climat : moyennes 1991-2020</h3><p>Normales de l’Organisation météorologique mondiale pour presque toutes les pluies (station la plus proche) et pour les températures de 18 villes. Le reste vient de deux relevés publics moins précis (<a href="https://github.com/michaelx/climate">climate</a> et <a href="https://en.wikipedia.org/wiki/List_of_cities_by_average_temperature">Wikipédia</a>), sans période garantie. C’est une moyenne, pas une prévision.</p></div>
+<div><h3>Temps de vol : indicatifs</h3><p>Durée habituelle d’un aller, escale comprise s’il en faut une. Les détours autour du Moyen-Orient peuvent l’allonger.</p></div>
+<div><h3>Avant de réserver</h3><p>Le conflit au Moyen-Orient a perturbé de nombreux vols en 2026. Dubaï, le Qatar, la Jordanie, Oman et Israël ne sont donc pas proposés. Pour tout pays, lisez les <a href="https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/">conseils de France Diplomatie</a>, visa et santé compris.</p></div>
+</div></div></footer>
+
+<script>{
+const RELEVE=new Date(2026,11,31),MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],MC=['Janv.','Févr.','Mars','Avril','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
+const ENV={plage:'Plage et soleil',culture:'Culture et histoire',nature:'Nature et randonnée',ville:'Grande ville',table:'Bien manger',neige:'Neige et froid',avion:'Avions et aéroports'};
+const STY={eco:'Petit budget',conf:'Confort'};
+// Climat : [max = maximale de l'après-midi | moy = moyenne jour et nuit, températures °C, pluie mm]
+const CLIM={"lisbonne":["max",[15,16,19,20,23,26,28,29,27,23,18,15],[104,78,69,72,58,14,3,5,39,111,134,108]],
+"tenerife":["max",[22,22,22,23,25,27,29,30,29,27,24,23],[29,33,28,10,4,1,0,4,4,24,36,37]],
+"madere":["max",[20,20,21,21,22,24,25,27,27,25,23,21],[67,72,62,45,27,8,2,1,23,91,80,95]],
+"acores":["max",[18,17,18,19,20,22,25,26,25,23,20,18],[102,87,97,80,61,44,26,46,78,118,95,153]],
+"rome":["max",[13,14,16,19,23,27,30,30,26,22,18,14],[54,58,52,47,37,19,12,23,60,90,99,73]],
+"marrakech":["max",[19,21,24,26,29,34,38,37,32,28,23,20],[25,26,35,26,10,3,2,5,15,19,30,24]],
+"agadir":["max",[21,22,23,23,24,26,27,27,26,26,24,22],[32,29,31,14,6,1,0,3,4,21,42,49]],
+"monastir":["max",[17,17,20,22,26,30,32,33,30,26,22,18],[37,30,34,22,20,6,3,15,65,55,38,41]],
+"antalya":["max",[15,16,18,22,26,32,35,35,32,27,22,17],[214,111,105,64,40,8,2,2,20,82,148,274]],
+"larnaca":["max",[17,18,20,23,27,31,33,33,31,28,23,19],[83,47,30,16,12,2,1,0,5,16,42,95]],
+"londres":["max",[9,9,12,15,18,21,24,23,20,16,12,9],[58,44,37,42,45,50,43,55,50,67,66,59]],
+"lecap":["max",[27,27,26,24,21,18,18,18,20,22,24,26],[9,10,12,40,61,92,85,72,44,28,25,13]],
+"tokyo":["max",[10,11,14,19,24,26,30,31,28,22,17,12],[60,56,116,134,140,168,156,155,225,235,96,58]],
+"buenosaires":["max",[30,29,27,23,19,16,16,18,20,23,26,29],[134,129,120,130,94,62,74,70,81,123,118,123]],
+"bogota":["max",[20,20,20,20,19,19,18,19,19,19,19,20],[33,51,83,117,109,57,49,44,57,108,107,61]],
+"mexico":["max",[21,23,25,27,26,25,24,24,23,22,22,21],[5,5,10,17,46,109,133,132,124,57,15,2]],
+"sydney":["max",[27,28,26,24,22,18,18,20,22,24,25,27],[91,132,118,114,101,143,80,75,63,68,91,73]],
+"malaga":["max",[17,18,20,22,25,28,31,31,28,24,20,18],[62,59,66,41,23,4,0,3,25,61,79,88]],
+"istanbul":["max",[9,11,14,19,24,29,31,32,27,22,16,11],[96,88,70,45,37,45,36,44,81,98,100,125]],
+"budapest":["max",[3,6,11,17,23,26,28,28,22,16,9,3],[33,30,31,32,57,60,54,54,46,44,46,38]],
+"prague":["max",[3,5,9,14,20,23,25,25,19,14,6,3],[20,18,29,28,60,73,79,67,38,34,28,26]],
+"dublin":["max",[7,8,9,11,15,17,19,18,16,13,9,7],[62,52,51,55,57,64,61,73,63,78,83,72]],
+"reykjavik":["max",[4,3,4,6,10,13,14,14,11,8,5,4],[87,91,81,59,53,43,50,64,87,80,86,95]],
+"oslo":["max",[0,2,5,10,16,20,22,22,16,10,4,1],[58,46,41,48,60,80,87,103,82,93,85,54]],
+"bangkok":["max",[33,33,34,35,34,34,33,33,33,33,33,33],[24,21,51,93,217,198,190,227,336,289,45,12]],
+"phuket":["max",[31,33,34,35,34,33,33,33,33,32,30,30],[50,24,81,135,237,249,240,309,350,336,178,82]],
+"seoul":["max",[2,5,11,18,23,27,29,30,26,20,12,5],[17,28,37,73,104,130,414,348,142,52,51,23]],
+"shanghai":["max",[8,10,14,20,25,28,32,32,28,23,17,11],[70,64,86,77,90,197,147,210,116,71,58,49]],
+"singapour":["max",[30,32,32,32,32,32,31,31,32,32,31,30],[222,105,151,164,164,137,145,149,125,166,254,332]],
+"kl":["max",[33,33,34,33,33,33,33,33,33,32,32,32],[227,193,270,302,230,146,165,174,220,284,356,281]],
+"delhi":["max",[20,24,30,37,40,38,35,34,34,33,28,23],[19,22,19,12,29,81,196,227,128,14,4,8]],
+"newyork":["max",[6,7,10,16,21,27,29,29,25,19,13,8],[92,81,109,104,101,115,117,116,110,111,91,111]],
+"miami":["max",[26,26,28,29,31,32,33,33,32,30,28,26],[47,54,62,86,161,267,187,243,260,194,90,62]],
+"losangeles":["max",[20,19,19,21,21,23,24,25,25,24,22,20],[73,76,44,15,7,2,1,0,3,12,21,57]],
+"hanoi":["max",[20,21,23,28,32,34,33,33,32,30,26,23],[26,25,47,92,155,182,221,234,137,96,59,22]],
+"hcmc":["max",[33,33,34,35,34,33,33,32,32,32,32,32],[8,12,40,34,160,205,162,184,158,211,93,33]],
+"bali":["max",[32,31,32,32,31,30,30,30,30,32,33,32],[181,167,149,53,37,26,14,11,13,36,48,126]],
+"montreal":["max",[-4,-2,3,12,20,26,27,26,22,14,7,0],[80,60,61,75,99,80,104,87,90,92,81,88]],
+"dakar":["moy",[22,22,22,22,24,26,28,28,28,28,27,24],[1,0,0,0,0,7,53,166,138,26,0,0]],
+"katmandou":["moy",[10,12,16,19,22,24,24,24,23,19,15,11],[15,24,38,63,129,242,384,343,208,43,6,8]],
+"colombo":["moy",[27,27,28,28,28,28,28,28,28,27,27,27],[80,77,103,249,314,197,123,116,264,359,346,171]],
+"tirana":["moy",[7,8,10,13,18,22,24,24,21,16,12,8],[140,126,125,103,78,60,28,39,112,146,167,164]],
+"tbilissi":["moy",[1,3,7,12,17,21,24,24,20,14,8,3],[16,18,29,64,83,84,42,39,35,46,34,21]],
+"capvert":["moy",[22,22,23,23,24,25,25,26,27,26,25,23],[3,0,0,1,0,0,2,13,34,16,1,3]],
+"zanzibar":["moy",[27,28,27,26,26,24,24,24,24,25,26,27],[74,51,177,408,298,52,31,38,37,116,201,168]],
+"sanjose":["moy",[23,23,24,24,23,22,23,22,22,22,22,22],[11,14,13,68,244,221,150,201,296,290,135,25]],
+"tachkent":["moy",[2,4,9,16,20,26,28,26,21,14,8,4],[55,72,66,63,41,17,3,2,5,24,51,58]],
+"athenes":["moy",[10,11,13,17,22,27,29,29,25,20,16,12],[53,34,57,44,17,10,5,6,24,48,67,98]],
+"lecaire":["moy",[14,15,17,21,24,27,28,27,26,23,19,15],[5,4,6,1,0,0,0,0,0,1,4,3]]};
+// Coefficient de saison du billet (estimation), janvier à décembre
+const SAISON=[.92,.95,.93,1.02,.97,1.02,1.2,1.22,.97,1,.9,1.12];
+const LECAP=[902,872,796,794,708,773,955,996,733,862,814,985];
+const DT='Digitrips / L’Écho touristique';
+// id, ville, pays, €/jour petit budget, €/jour confort (0 = x2,2), billet A/R, source ('' = estimé), heures de vol, escale (0 direct,1 escale), envies {clé:niveau 1-3}, atout
+const DEST=[
+['lisbonne','Lisbonne','Portugal',49,87,190,'',2.6,0,{ville:3,culture:3,table:3,plage:2},'Tramways, azulejos et plages de Cascais en train.'],
+['malaga','Malaga','Espagne',52,103,180,'',2.6,0,{plage:3,culture:3,table:3,ville:1,nature:2},'Vieille ville et plage ; l’Alhambra de Grenade à portée d’excursion.'],
+['tenerife','Tenerife','Espagne',52,103,280,'',4.3,0,{plage:3,nature:3},'Le volcan Teide et des plages douces même en hiver.'],
+['madere','Madère','Portugal',49,87,290,'',3.8,0,{nature:3,table:2},'Marches le long des levadas ; piste de Funchal bâtie sur piliers.'],
+['acores','Açores','Portugal',49,87,320,'',4,0,{nature:3},'Lacs de cratère, sources chaudes et baleines.'],
+['rome','Rome','Italie',53,128,265,DT+', janvier 2026 (moyenne Italie)',2.1,0,{culture:3,table:3,ville:3},'Colisée, Vatican et trattorias.'],
+['athenes','Athènes','Grèce',47,103,250,'',3.3,0,{culture:3,table:2,plage:2,ville:2},'L’Acropole, puis les îles du golfe Saronique en ferry.'],
+['tirana','Tirana et la côte','Albanie',27,58,197,DT+', septembre 2026',2.4,0,{plage:2,nature:2,culture:2,table:1},'Adriatique et montagnes à petit prix.'],
+['istanbul','Istanbul','Turquie',33,0,290,'',3.5,0,{culture:3,ville:3,table:3,avion:3},'Sainte-Sophie, le Bosphore et l’un des plus vastes aéroports du monde.'],
+['antalya','Antalya','Turquie',33,0,300,'',3.9,0,{plage:3,culture:2,nature:2},'Plages au pied du Taurus et cités antiques.'],
+['larnaca','Larnaca','Chypre',88,0,280,'',4,0,{plage:3,culture:2,avion:2},'Mer chaude tard en saison ; avions à l’atterrissage au ras de la plage Mackenzie.'],
+['marrakech','Marrakech','Maroc',35,0,282,DT+', janvier 2026 (moyenne Maroc)',3.4,0,{culture:3,table:3,nature:2},'Médina, jardins et Atlas à une heure de route.'],
+['agadir','Agadir','Maroc',35,0,282,DT+', janvier 2026 (moyenne Maroc)',3.7,0,{plage:3,nature:1},'Grande plage atlantique, surf à Taghazout.'],
+['monastir','Monastir','Tunisie',54,0,260,'',2.5,0,{plage:3,culture:2},'Plages, ribat et amphithéâtre d’El Jem.'],
+['lecaire','Le Caire','Égypte',54,0,400,'',4.6,0,{culture:3,ville:2},'Pyramides de Gizeh et trésors des pharaons.'],
+['londres','Londres','Royaume-Uni',73,0,110,'Ulysse, été 2026',1.3,0,{ville:3,culture:3,avion:3,table:2},'Musées gratuits et Heathrow à observer de près. Aussi en Eurostar.'],
+['dublin','Dublin','Irlande',55,0,160,'',1.8,0,{ville:2,culture:2,nature:2},'Pubs, Trinity College et falaises de Howth.'],
+['prague','Prague','Tchéquie',37,84,170,'',1.8,0,{culture:3,ville:2,table:2,neige:1},'Pont Charles et marchés d’hiver.'],
+['budapest','Budapest','Hongrie',30,74,170,'',2.3,0,{culture:3,ville:2,table:2,neige:1},'Bains thermaux et Danube illuminé.'],
+['oslo','Oslo','Norvège',60,220,220,'',2.4,0,{neige:3,nature:2,ville:1,culture:1},'Pistes accessibles en métro, fjord et musées. En petit budget, dépenses sans doute sous-estimées par l’enquête.'],
+['reykjavik','Reykjavik','Islande',122,250,350,'',3.7,0,{nature:3,neige:3},'Cascades, geysers et aurores boréales de septembre à mars.'],
+['capvert','Sal','Cap-Vert',21,0,520,'',6,0,{plage:3,nature:1},'Sable blanc et soleil en plein hiver. Dépenses sur place sans doute sous-estimées par l’enquête.'],
+['dakar','Dakar','Sénégal',36,0,754,'Kayak, moyenne sur 12 mois, novembre 2026',5.9,0,{plage:2,culture:2,table:2,nature:1},'Île de Gorée, surf et thiéboudiène.'],
+['lecap','Le Cap','Afrique du Sud',62,0,850,'Où et Quand, prix du mois choisi, relevé en décembre 2026',12,0,{nature:3,plage:2,table:3,culture:2,ville:2},'Montagne de la Table, vignobles et manchots.'],
+['zanzibar','Zanzibar','Tanzanie',69,0,900,'',13,1,{plage:3,culture:2},'Lagons et ruelles de Stone Town.'],
+['tbilissi','Tbilissi','Géorgie',25,0,380,'',7,1,{culture:2,table:3,nature:3},'Bains de soufre, vins en jarre et Caucase.'],
+['tachkent','Tachkent et Samarcande','Ouzbékistan',28,0,600,'',7,0,{culture:3,table:1},'Coupoles bleues de la route de la soie, en train rapide.'],
+['delhi','Delhi et Agra','Inde',31,0,650,'',8.7,0,{culture:3,table:3,ville:2},'Taj Mahal, forts moghols et cuisine de rue.'],
+['katmandou','Katmandou','Népal',35,0,1006,'Momondo, milieu des prix habituels, décembre 2026',14.5,1,{nature:3,culture:3},'Temples et départs de treks.'],
+['colombo','Colombo et le sud','Sri Lanka',30,0,800,'',13,1,{plage:3,nature:3,culture:2,table:2},'Train des plantations de thé, temples et plages.'],
+['bangkok','Bangkok','Thaïlande',35,0,700,'Trip.com, moyennes mensuelles sur 12 mois, 2026',11.4,0,{ville:3,culture:3,table:3,avion:2},'Temples, marchés et cuisine de rue.'],
+['phuket','Phuket','Thaïlande',35,0,850,'',14.5,1,{plage:3,nature:2,avion:2},'Îles calcaires ; avions au-dessus de la plage de Mai Khao.'],
+['hanoi','Hanoï et Ha Long','Vietnam',32,0,850,'',12,0,{culture:3,table:3,nature:3,ville:1},'Vieux quartier, phở et baie d’Ha Long.'],
+['hcmc','Hô Chi Minh-Ville','Vietnam',32,0,850,'',12.8,0,{ville:3,table:3,culture:2},'Énergie du Sud et delta du Mékong.'],
+['bali','Bali','Indonésie',37,0,850,'Vivre en Indonésie, milieu de fourchette, novembre 2026',18.5,1,{plage:3,nature:3,culture:3},'Rizières d’Ubud, temples et vagues.'],
+['kl','Kuala Lumpur','Malaisie',32,0,800,'',13.2,0,{ville:3,table:3,culture:1,avion:1},'Tours Petronas et trois cuisines en une.'],
+['singapour','Singapour','Singapour',55,0,850,'',13,0,{ville:3,table:3,avion:3},'Changi et sa cascade intérieure, jardins et hawker centres.'],
+['tokyo','Tokyo','Japon',67,0,1205,DT+', janvier 2026',13.8,0,{ville:3,table:3,culture:3,avion:3},'Quartiers contrastés et terrasses d’observation à Haneda.'],
+['seoul','Séoul','Corée du Sud',51,0,950,'',12.8,0,{ville:3,table:3,culture:2,neige:1},'Palais, marchés de nuit et montagnes en métro.'],
+['shanghai','Shanghai','Chine',49,0,700,'',12,0,{ville:3,table:3,culture:2,avion:3},'Le Bund, la skyline et le train magnétique de Pudong.'],
+['newyork','New York','États-Unis',89,0,848,DT+', octobre 2026 (moyenne États-Unis)',8.3,0,{ville:3,culture:3,table:2,avion:3},'Manhattan, musées et l’hôtel TWA de JFK. Sur place, bien plus cher que la moyenne du pays.'],
+['miami','Miami','États-Unis',89,0,848,DT+', octobre 2026 (moyenne États-Unis)',9.8,0,{plage:3,ville:2,nature:2,avion:2},'Art déco, océan et Everglades.'],
+['losangeles','Los Angeles','États-Unis',89,0,848,DT+', octobre 2026 (moyenne États-Unis)',11.6,0,{ville:3,avion:3,nature:2,plage:1},'Pacifique, studios et les gros-porteurs au ras de Sepulveda.'],
+['montreal','Montréal','Canada',58,0,700,'',7.6,0,{neige:3,ville:2,table:2,nature:2},'Ville sous la neige, patinoires et poutine.'],
+['mexico','Mexico','Mexique',50,0,850,'',11.7,0,{culture:3,table:3,ville:3},'Teotihuacan, musées et tacos.'],
+['sanjose','San José et les parcs','Costa Rica',54,0,850,'',11.6,0,{nature:3,plage:1},'Volcans, forêts et paresseux.'],
+['bogota','Bogota','Colombie',40,0,850,'',11,0,{culture:3,ville:2,nature:2,table:1},'Musée de l’Or et Andes à 2 600 m.'],
+['buenosaires','Buenos Aires','Argentine',45,0,1058,'Algofly, moyenne, 2026',13.6,0,{ville:3,table:3,culture:2},'Tango, grillades et été en plein hiver.'],
+['sydney','Sydney','Australie',76,0,1400,'',23,1,{plage:3,ville:3,nature:2},'Opéra, plages de surf et montagnes Bleues.']
+].map(([id,v,p,eco,conf,vol,src,h,esc,e,at])=>({id,v,p,eco,conf:conf||Math.round(eco*2.2),vol,src,h,esc,e,at,k:CLIM[id][0],t:CLIM[id][1],r:CLIM[id][2]}));
+
+const $=i=>document.getElementById(i),eur=n=>Math.round(n).toLocaleString('fr-FR')+' €',r10=n=>Math.round(n/10)*10,cl=x=>Math.max(0,Math.min(1,x));
+const KEY='machine-voyages-1';let S={b:1500,m:(new Date().getMonth()+1)%12,d:10,e:'plage',s:'eco'},all=false;
+function put(o){if(!o)return;const n=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;if(n(o.b,200,10000))S.b=o.b;if(n(o.m,0,11))S.m=o.m|0;if(n(o.d,2,30))S.d=o.d|0;if(ENV[o.e])S.e=o.e;if(STY[o.s])S.s=o.s}
+try{put(JSON.parse(localStorage.getItem(KEY)))}catch{}
+$('mois').innerHTML=MC.map((x,i)=>`<label><input type="radio" name="m" id="m${i}" value="${i}" aria-label="${MO[i]}">${x}</label>`).join('');
+$('env').innerHTML=Object.entries(ENV).map(([k,x])=>`<label><input type="radio" name="e" id="e-${k}" value="${k}">${x}</label>`).join('');
+$('sty').innerHTML=Object.entries(STY).map(([k,x])=>`<label><input type="radio" name="s" id="s-${k}" value="${k}">${x}</label>`).join('');
+
+const IDEAL={plage:[26,33,6],culture:[17,29,11],nature:[14,28,10],ville:[14,30,12],table:[14,31,13],avion:[8,32,14],neige:[-12,3,5]};
+function climat(d,m,e){const t=d.t[m]+(d.k=='moy'?5:0),[a,b,f]=IDEAL[e],q=cl(1-Math.max(a-t,t-b,0)/f);if(e=='neige')return q;const r=cl(1-(d.r[m]-60)/200);return q*(.6+.4*r)}
+const mot=c=>c>=.85?'Très favorable':c>=.65?'Favorable':c>=.45?'Mitigé':'Peu favorable';
+function calc(d){const vol=d.id=='lecap'?LECAP[S.m]:d.vol*SAISON[S.m],pl=d[S.s]*S.d,tot=vol+pl,c=climat(d,S.m,S.e),fat=cl(1-(d.h/S.d-.5)/2);
+return{d,vol,pl,tot,c,n:c*.5+d.e[S.e]/3*.28+fat*.17+cl((S.b-tot)/S.b*2)*.05}}
+const hm=h=>{let m=Math.round(h*12)*5;return Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'')};
+function card({d,vol,pl,tot,c}){const tm=Math.max(...d.t),lo=Math.min(0,...d.t),k=d.k=='max'?'l’après-midi':'en moyenne, jour et nuit';
+return`<article class="t"><header><div><h3>${d.v}</h3><p>${d.p}</p></div><div class="eur">≈ ${eur(r10(tot))}<small>${eur(r10(vol*.8+pl*.85))} à ${eur(r10(vol*1.2+pl*1.15))}</small></div></header><div class="b"><p>${d.at}</p>
+<dl><dt>Climat en ${MO[S.m]}</dt><dd class="v">${mot(c)}</dd><dt>Température</dt><dd>${d.t[S.m]} °C ${k}</dd><dt>Pluie</dt><dd>${d.r[S.m]} mm dans le mois</dd><dt>Vol aller</dt><dd>${hm(d.h)}, ${d.esc?'avec escale':'direct possible'}</dd></dl>
+<div><div class="bar"><i style="width:${vol/tot*100}%"></i><b style="width:${pl/tot*100}%"></b></div><div class="k"><span>Avion ${eur(r10(vol))} (${d.src?'base relevée':'estimé'})</span><span>Sur place ${eur(r10(pl))}</span></div></div></div>
+<div class="a"><details><summary>L’année et les sources</summary><div class="yr" aria-hidden="true">${d.t.map((t,i)=>`<div class="${i==S.m?'on':''}">${t}°<i style="height:${6+(t-lo)/(tm-lo)*62}px"></i>${MC[i][0]}</div>`).join('')}</div><p class="src">Températures ${k}. Sur place : ${d[S.s]} € par jour, ${S.s=='eco'?'enquête de mars 2026':d.conf==Math.round(d.eco*2.2)?'calculé d’après l’enquête de mars 2026':'L’Itinéraire, mars 2026'}. Billet : ${d.src||'estimation du 31 décembre 2026, non relevée'}.</p></details>
+<a href="https://www.google.com/travel/flights?hl=fr&q=${encodeURIComponent('vols de Paris à '+d.v.split(' et ')[0]+' en '+MO[S.m])}">Vérifier le prix du vol</a></div></article>`}
+const W=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M-60 0c10-9 80-10 104-6l16-20h10l-6 26c-6 8-100 12-116 6-6-2-10-4-8-6z"/><path d="M-10 2l26 28h12L20 0zM-6-7l18-20h9l-7 20z" opacity=".75"/></g>`;
+const SKY='<path fill="url(#g)" d="M90 20h220v220H90z"/><circle cx="252" cy="76" r="22" fill="#ffd95c"/>';
+const SCN={
+plage:SKY+'<path d="M90 140h220v50H90z" fill="#1597b5"/><path d="M90 160q28-9 55 0t55 0 55 0 55 0v40H90z" fill="#3fc0cb"/><path d="M90 188q70-26 220 2v60H90z" fill="#f6d28e"/><path d="M90 206q90-20 220 6v40H90z" fill="#e8b96a"/><path d="M146 214q14-54 6-104l8-1q12 52-2 106z" fill="#7a4a2a"/><path d="M155 110q-36-22-54 6 30-10 54-6-24-34-50-22 32 2 50 22 6-36 40-34-26 8-40 34 34-20 54 6-28-12-54-6 24 10 22 36-8-24-22-36z" fill="#1f7f4f"/><path d="M212 208l26-62 34 52z" fill="#d43a25"/><path d="M238 146l8 58 26-6z" fill="#9c2212"/><path d="M240 146l10 72" stroke="#fff4df" stroke-width="3"/>',
+culture:SKY+'<path d="M90 170q110-34 220 0v80H90z" fill="#e2a65f"/><path d="M122 200l66-112 66 112z" fill="#e9bd78"/><path d="M188 88l66 112h-44z" fill="#b97a3e"/><path d="M214 200l42-70 42 70z" fill="#e0ac64"/><path d="M256 130l42 70h-28z" fill="#a96b33"/><path d="M90 200q110-14 220 4v50H90z" fill="#c98544"/><path d="M118 214v-34M130 214v-34M142 214v-34M154 214v-34" stroke="#fff4df" stroke-width="7"/><path d="M110 180l26-16 26 16zM110 212h52v7h-52z" fill="#fff4df"/>',
+nature:SKY+'<path d="M80 190l58-92 40 56 30-36 90 90z" fill="#7fb0c4"/><path d="M138 98l-17 27 12-5 8 8 9-11 9 3z" fill="#fff"/><path d="M90 196l60-62 52 58 44-44 70 60v50H90z" fill="#3b7d6a"/><path d="M150 134l52 58-34 6z" fill="#2c6353"/><path d="M90 206q110-24 220 6v40H90z" fill="#5fa04e"/><path d="M182 250q30-20 8-30t14-18" stroke="#f6e2b0" stroke-width="7" fill="none"/><path d="M126 226l14-44 14 44zM246 230l15-48 15 48z" fill="#1c4a38"/>',
+ville:SKY+'<path d="M96 200v-60h26v-24h24v40h22V96h24v50h22v-36h24v52h26v-22h26v90H96z" fill="#7fb5c6"/><path d="M104 230v-54h28v-34h34v88zM172 230V104l14-26 14 26v126zM208 230v-72h36v72zM250 230v-96h34v96z" fill="#2f5d73"/><path d="M186 78l14 26v126h-14zM150 142h16v88h-16zM268 134h16v96h-16z" fill="#214556"/><path d="M178 116v100M192 116v100M112 184v40M140 152v66M218 168v50M232 168v50M258 144v76M276 144v76" stroke="#ffd95c" stroke-width="4" stroke-dasharray="5 7"/><path d="M90 220h220v30H90z" fill="#183542"/>',
+table:'<path d="M90 20h220v220H90z" fill="#f2a65a"/><path d="M90 160h220v90H90z" fill="#b5522b"/><path d="M90 160h220v8H90z" fill="#d9743e"/><ellipse cx="200" cy="206" rx="72" ry="10" fill="#7d3218"/><path d="M130 138h140q-4 62-52 66h-36q-48-4-52-66z" fill="#fff4df"/><path d="M200 138h70q-4 62-52 66h-18z" fill="#e8d3b0"/><ellipse cx="200" cy="138" rx="70" ry="17" fill="#d43a25"/><ellipse cx="200" cy="138" rx="61" ry="12" fill="#ffc93c"/><path d="M160 138q12-9 24 0t24 0 24 0" stroke="#fff4df" stroke-width="5" fill="none"/><circle cx="222" cy="134" r="8" fill="#fff"/><circle cx="222" cy="134" r="4" fill="#f08a24"/><path d="M212 126l66-72M222 128l68-64" stroke="#5a2413" stroke-width="5" stroke-linecap="round"/><path d="M166 112q-10-14 0-26t0-26M190 108q-10-14 0-26t0-26" stroke="#fff" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/>',
+neige:'<path d="M90 20h220v220H90z" fill="url(#n)"/><path d="M100 90q50-60 100-20t110-30v26q-60 50-110 26t-100 30z" fill="#6fe3b0" opacity=".6"/><path d="M80 200l66-84 44 50 34-40 80 80z" fill="#a9cfe0"/><path d="M146 116l-24 30 18-6 10 10 14-13z" fill="#fff"/><path d="M90 194q110-26 220 6v50H90z" fill="#f4fbff"/><path d="M172 212v-30l28-24 28 24v30z" fill="#a83a22"/><path d="M164 186l36-34 36 34-5 6-31-27-31 27z" fill="#fff"/><path d="M193 192h14v20h-14z" fill="#ffd95c"/><path d="M124 222l15-54 15 54zM252 224l14-50 14 50z" fill="#1c4a48"/><g fill="#fff"><circle cx="130" cy="70" r="3"/><circle cx="170" cy="100" r="3"/><circle cx="220" cy="60" r="3"/><circle cx="260" cy="110" r="3"/><circle cx="200" cy="130" r="3"/><circle cx="240" cy="150" r="3"/></g>',
+avion:SKY+'<path d="M90 182h220v70H90z" fill="#4f5f66"/><path d="M90 176h220v10H90z" fill="#5fa04e"/><path d="M130 178l5-62h16l5 62z" fill="#e8d3b0"/><path d="M143 116h8l5 62h-13z" fill="#bfa27a"/><path d="M122 98h42l-6 20h-30z" fill="#214556"/><path d="M119 92h48v7h-48z" fill="#d43a25"/><path d="M90 220h220" stroke="#fff" stroke-width="5" stroke-dasharray="24 16"/>'+W(216,140,1.05,'#fff4df')+'<path d="M156 142c30 5 90 3 110-2l-2 6c-20 5-94 6-108-4z" fill="#d43a25"/>'};
+function draw(){
+$('bud').value=S.b;if(document.activeElement!=$('budn'))$('budn').value=S.b;$('dur').value=S.d;$('durt').textContent=S.d+' jours';
+$('m'+S.m).checked=$('e-'+S.e).checked=$('s-'+S.s).checked=true;$('sc').innerHTML=SCN[S.e];$('ai').setAttribute('transform',`rotate(${cl(S.b/5000)*260-130} 26 30)`);
+const L=DEST.filter(d=>d.e[S.e]).map(calc).sort((a,b)=>b.n-a.n),ok=L.filter(x=>x.tot<=S.b),good=ok.filter(x=>x.c>=.45),bad=ok.length-good.length,sh=all?ok:good.slice(0,6),up=L.filter(x=>x.tot>S.b&&x.tot<=S.b*1.25&&x.c>=.45).slice(0,3);
+const ctx=`${ENV[S.e]}, ${S.d} jours en ${MO[S.m]}, ${eur(S.b)} par personne tout compris.`;
+if(good.length){$('ti').textContent=good.length==1?'Une destination vous attend':good.length+' destinations possibles';$('su').textContent=ctx}
+else{const m=L.filter(x=>x.c>=.45).sort((a,b)=>a.tot-b.tot)[0];$('ti').textContent='Rien d’idéal avec ces réglages';$('su').textContent=ctx+(m?` La moins chère avec un climat convenable : ${m.d.v}, environ ${eur(r10(m.tot))}.`:' Le climat ne s’y prête pas ce mois-là : essayez un autre mois.')}
+$('li').innerHTML=(all?[...good,...ok.filter(x=>x.c<.45)]:sh).map(card).join('');
+const rest=ok.length-sh.length;$('mo').hidden=all||rest<=0;$('mo').textContent=rest==bad?`Voir ${bad} autre${bad>1?'s':''}, au climat peu favorable`:`Voir ${rest} autre${rest>1?'s':''} destination${rest>1?'s':''}`;
+$('ne').hidden=!up.length;$('nl').innerHTML=up.map(card).join('');
+try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+const set=o=>{put(o);all=false;draw()};
+$('f').addEventListener('input',e=>{const t=e.target;if(t.id=='bud')set({b:+t.value});else if(t.id=='budn'){if(+t.value>=200&&+t.value<=10000)set({b:+t.value})}else if(t.id=='dur')set({d:+t.value});else if(t.name)set({[t.name]:t.name=='m'?+t.value:t.value})});
+$('budn').addEventListener('blur',e=>{const v=+e.target.value;if(v)S.b=Math.min(10000,Math.max(200,Math.round(v)));e.target.value=S.b;draw()});
+$('f').addEventListener('submit',e=>{e.preventDefault();document.activeElement?.blur();$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('mo').addEventListener('click',()=>{all=true;draw()});
+const age=Math.floor((Date.now()-RELEVE)/2629800000);if(age>=6){$('old').hidden=false;$('old').textContent=`Attention : ces chiffres ont ${age} mois. Vérifiez-les avant de décider.`}
+const H=window.claude?.hot;H?.snapshot?.(()=>S);if(H?.ready)H.ready(d=>{put(d);draw()});draw();
+}</script><script>{
+const $=i=>document.getElementById(i),dit=t=>$('hl').textContent=t;let inv,touche=false;
+for(const x of['pointerdown','keydown'])addEventListener(x,()=>touche=true,{capture:true,passive:true});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inv=e;$('inst').hidden=false});
+$('inst').onclick=async()=>{$('inst').hidden=true;await inv?.prompt()};
+addEventListener('appinstalled',()=>{$('inst').hidden=true});
+$('maj').onclick=()=>location.reload();
+const net=()=>{if(navigator.serviceWorker?.controller)dit(navigator.onLine?'Prête pour le hors ligne.':'Vous êtes hors ligne : tout marche, sauf les liens.')};
+if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let deja=!!sw.controller;
+sw.addEventListener('controllerchange',()=>{if(!deja){deja=true;net();return}if(!touche||document.hidden)location.reload();else $('maj').hidden=false});
+sw.register('sw.js',{updateViaCache:'none'}).then(()=>net()).catch(()=>{if(!sw.controller)dit('Hors ligne pas encore prêt : rouvrez la page avec Internet.')});
+const voir=()=>{net();if(navigator.onLine&&!document.hidden){touche=false;sw.getRegistration().then(r=>r?.update()).catch(()=>{})}};
+document.addEventListener('visibilitychange',voir);addEventListener('online',voir);addEventListener('offline',net);net()}
+else dit('Ce navigateur ne permet pas le hors ligne.')
+}</script></body></html>
