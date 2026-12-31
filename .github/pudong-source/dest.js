@@ -1,0 +1,17 @@
+const fs=require('fs'),R='/home/claude/pablopacaut17-sudo.github.io/compagnie-aerienne/';
+const V=new Function(fs.readFileSync(R+'aeroports.js','utf8')+';return VILLES')();
+const t=fs.readFileSync(R+'terres.js','utf8'),names=[...t.matchAll(/const (\w+)=/g)].map(m=>m[1]);console.log(names);
+const W=new Function(t+';return {'+names.join(',')+'}')();for(const n of names)console.log(n,typeof W[n],String(W[n]).length,String(W[n]).slice(0,60));
+const rad=Math.PI/180,km=(a,b,c,d)=>{const s=Math.sin((c-a)*rad/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin((d-b)*rad/2)**2;return 12742*Math.asin(Math.sqrt(s))};
+let L=Object.entries(V).filter(([k])=>!['PVG','SHA'].includes(k)).map(([k,v])=>({k,n:v[0],a:v[1],o:v[2],t:v[3],r:v[5],p:v[6],piste:v[7].piste,km:km(31.143,121.805,v[1],v[2])})).filter(v=>v.km>250&&v.km<15000&&v.piste>=2000);
+const vus={};for(const v of [...L].sort((a,b)=>b.t-a.t||a.km-b.km))if(!vus[v.p])vus[v.p]=v.k;
+const sc=v=>v.t*(v.km<4500?1.35:v.km<9500?1:.92)+(vus[v.p]===v.k?2.2:0);
+L=L.sort((a,b)=>sc(b)-sc(a)||a.km-b.km).slice(0,500);
+const w=v=>Math.pow(v.t,2.1)*(v.km<1500?1.9:v.km<4500?1.5:v.km<9500?1:.75)*(v.p==='CN'?1.5:1),S=L.reduce((s,v)=>s+w(v),0),tot=3115;
+L.forEach(v=>v.f=Math.max(1,Math.floor((tot-L.length)*w(v)/S+1)));let d=tot-L.reduce((s,v)=>s+v.f,0);L.sort((a,b)=>w(b)-w(a));for(let i=0;d>0;i=(i+1)%60,d--)L[i].f++;
+const N=new Intl.DisplayNames(['fr'],{type:'region'}),P=new Set(L.map(v=>v.p));
+console.log(L.length,'pays',P.size,'vols',L.reduce((s,v)=>s+v.f,0),'min taille',Math.min(...L.map(v=>v.t)));
+const rg={};L.forEach(v=>rg[v.r]=(rg[v.r]||0)+1);console.log(rg);console.log(L.slice(0,12).map(v=>v.n+' '+v.f).join(', '));console.log([...L].sort((a,b)=>b.km-a.km).slice(0,4).map(v=>v.n+' '+Math.round(v.km)));console.log(L.filter(v=>v.f===1).length);
+const villes=new Function(fs.readFileSync('app/contenu.js','utf8')+';return VILLES')();console.log('absentes',villes.filter(q=>!L.some(v=>v.n===q[0])).map(q=>q[0]),villes.map(q=>{const v=L.find(v=>v.n===q[0]);return v&&Math.abs(v.km-q[1])>150?q[0]+q[1]+'/'+Math.round(v.km):''}).filter(Boolean));
+console.log([...P].filter(p=>N.of(p)===p));
+module.exports={L,P,W,N};

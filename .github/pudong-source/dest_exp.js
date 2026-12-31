@@ -1,0 +1,9 @@
+const fs=require('fs'),{L,W,N}=require('./dest.js');
+const subs=W.FRONTIERES.split('M').filter(Boolean).map(s=>s.replace('Z','').split('L').map(p=>p.trim().split(/[ ,]+/).map(Number)).filter(p=>p.length===2&&p.every(isFinite)));
+function dp(p,e){if(p.length<3)return p;let m=0,k=0;const[a,b]=p[0],[c,d]=p[p.length-1],l=Math.hypot(c-a,d-b);for(let i=1;i<p.length-1;i++){const q=l?Math.abs((c-a)*(b-p[i][1])-(a-p[i][0])*(d-b))/l:Math.hypot(p[i][0]-a,p[i][1]-b);if(q>m){m=q;k=i}}return m>e?dp(p.slice(0,k+1),e).slice(0,-1).concat(dp(p.slice(k),e)):[p[0],p[p.length-1]]}
+const out=subs.map(s=>dp(s,.22)).filter(s=>{const x=s.map(p=>p[0]),y=s.map(p=>p[1]);return s.length>2||Math.hypot(Math.max(...x)-Math.min(...x),Math.max(...y)-Math.min(...y))>1.2}).map(s=>s.map(p=>[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10]));
+const tj=require('/tmp/wa/node_modules/topojson-client'),wa=require('/tmp/wa/node_modules/world-atlas/land-110m.json');
+const TE=[];for(const f of tj.feature(wa,wa.objects.land).features||[tj.feature(wa,wa.objects.land)])for(const p of f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[f.geometry.coordinates])for(const r of p)if(Math.min(...r.map(q=>q[1]))>-62)TE.push(r.map(q=>[Math.round(q[0]*10)/10,Math.round(q[1]*-12.5)/10]));
+const MO=JSON.stringify(out);
+fs.writeFileSync('app/destinations.js','// 500 destinations : aéroports réels (OurAirports, domaine public), réseau et fréquences inventés. code, ville, pays, région, latitude, longitude, km depuis Shanghai, départs par jour\nconst DEST='+JSON.stringify(L.map(v=>[v.k,v.n,N.of(v.p),v.r,+v.a.toFixed(2),+v.o.toFixed(2),Math.round(v.km),v.f]))+';\n// Côtes et frontières simplifiées : Natural Earth (domaine public). x = longitude, y = -latitude × 1,25\nconst MONDE='+MO+',TERRES='+JSON.stringify(TE)+';\n');
+console.log(fs.statSync('app/destinations.js').size);
