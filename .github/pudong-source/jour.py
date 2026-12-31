@@ -23,6 +23,6 @@ for z,k in enumerate((.375,.75,1.5,3)):
     T=2048/k
     for j in range(math.ceil(H/T)):
         for i in range(math.ceil(W/T)):
-            if i>={2:9,3:17}.get(z,99): continue
-            f='app/j/%d_%d_%d.webp'%(z,i,j);Image.fromarray(day(i*T,j*T,min(T,W-i*T),min(T,H-j*T),k)).save(f,quality=74 if z==3 else 82,method=4);tot+=os.path.getsize(f)
+            if i>={}.get(z,99): continue
+            f='app/j/%d_%d_%d.webp'%(z,i,j);Image.fromarray(day(i*T,j*T,min(T,W-i*T),min(T,H-j*T),k)).save(f,quality=70 if z==3 else 82,method=4);tot+=os.path.getsize(f)
     print(z,tot/1e6,flush=True)

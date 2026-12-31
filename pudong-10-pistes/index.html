@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pudong × 10 pistes</title>
-<meta name="claude:search" content="Application de carte interactive d'un aéroport géant imaginaire à dix pistes, organisé d'après Shanghai Pudong. On zoome jusqu'aux passerelles, on touche un avion, une piste ou un bâtiment pour lire sa fiche, on suit des vols animés en direct, on fait une visite guidée et on parcourt une galerie de photos. Plan vu du dessus, de jour ou au crépuscule, panneaux jaune et noir. Aussi : simulateur de trafic, plan d'aéroport, spotter.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="theme-color" content="#15171a"><meta name="description" content="Carte interactive d'un aéroport imaginaire à dix pistes, inspiré de Shanghai Pudong.">
+<title>Méga Aéroport Mondial</title>
+<meta name="claude:search" content="Application de carte interactive d'un aéroport géant imaginaire à douze pistes, conçu pour 500 millions de passagers par an et inspiré de Shanghai Pudong. Un calculateur donne les pistes, portes, surfaces et parkings nécessaires. On zoome jusqu'aux passerelles, on touche un avion, une piste ou un bâtiment pour lire sa fiche, on suit des vols animés en direct, on fait une visite guidée et on parcourt une galerie de photos. Plan vu du dessus, de jour ou au crépuscule, panneaux jaune et noir. Aussi : simulateur de trafic, plan d'aéroport, spotter.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="theme-color" content="#15171a"><meta name="description" content="Carte interactive d'un aéroport imaginaire de douze pistes, conçu pour 500 millions de passagers par an.">
 <style>
 @font-face{font-family:Overpass;src:url(overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* Signalétique d'aéroport : bitume, jaune panneau, blanc ; vert = axe de roulage (trafic) */
@@ -29,7 +29,7 @@ small,.m{font-size:14px;color:var(--mut)}
 #sb{flex:1;max-width:420px}#q{width:100%;height:46px;border-radius:8px;border:0;background:#15171aee;padding:3px 14px 0;font-size:16px}
 #q::placeholder{color:var(--mut)}
 #res{margin-top:6px;width:min(420px,calc(100vw - 24px));position:relative;z-index:2;background:#15171af5;border-radius:8px;max-height:46vh;overflow:auto}#res button{display:flex;gap:10px;align-items:center;width:100%;min-height:48px;padding:6px 14px;border-top:1px solid var(--ln)}#res button:first-child{border:0}
-#mini{width:132px;height:66px;border-radius:6px;background:#26352a;display:block;touch-action:none}
+#mini{width:150px;height:67px;border-radius:6px;background:#26352a;display:block;touch-action:none}
 #side{position:absolute;right:12px;top:calc(88px + var(--st));display:grid;gap:8px}
 #side .b{width:46px;height:46px;padding:0;background:#15171aee}#side .b[aria-pressed=true]{background:var(--y)}#side svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #lay{position:absolute;right:66px;top:calc(88px + var(--st));background:#15171af5;border-radius:10px;padding:8px 14px;width:250px}
@@ -47,7 +47,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12p
 .steps{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
 </style>
 <main id="map"><canvas id="cv" tabindex="0" aria-label="Carte de l'aéroport. Flèches pour se déplacer, plus et moins pour zoomer."></canvas>
-<div id="top"><div id="sb"><input id="q" type="search" autocomplete="off" placeholder="Porte, vol, piste…" aria-label="Rechercher"><div id="res" hidden></div></div><canvas id="mini" width="264" height="132" aria-label="Vue d'ensemble"></canvas></div>
+<div id="top"><div id="sb"><input id="q" type="search" autocomplete="off" placeholder="Porte, vol, piste…" aria-label="Rechercher"><div id="res" hidden></div></div><canvas id="mini" width="300" height="134" aria-label="Vue d'ensemble"></canvas></div>
 <div id="side">
 <button class="b" id="zi" aria-label="Zoomer"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 <button class="b" id="zo" aria-label="Dézoomer"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
@@ -70,7 +70,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12p
 #bd .t{font-weight:800;font-size:19px;color:var(--y);font-variant-numeric:tabular-nums}#bd .d{font-weight:700;font-size:18px}#bd .s{grid-column:2/4;font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:10px}#bd .s b{color:var(--g);font-weight:600}
 .li{display:grid;gap:8px}.li>button,.li>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;background:var(--pan);border-radius:10px;padding:14px;width:100%}.li .tag{font-size:18px;min-width:52px;text-align:center}.li p{color:var(--mut);font-size:15px;line-height:1.4}
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
-.ph{background:var(--pan);border-radius:10px;overflow:hidden;display:block;width:100%}.ph i{display:block;aspect-ratio:4/3;background:url(p/vignettes.webp) 0 0/700% 300%}.ph span{display:block;padding:9px 12px 11px;font-weight:700;line-height:1.25}
+.ph{background:var(--pan);border-radius:10px;overflow:hidden;display:block;width:100%}.ph i{display:block;aspect-ratio:4/3;background:url(p/vignettes.webp) 0 0/700% 400%}.ph span{display:block;padding:9px 12px 11px;font-weight:700;line-height:1.25}
 .ac{background:#59626f;border-radius:10px;overflow:hidden;text-align:left}.ac canvas{width:100%;aspect-ratio:1;display:block}.ac span{display:block;background:var(--pan);padding:10px 12px}.ac b{display:block}
 .vh{width:70px;height:70px;border-radius:8px;background:#59626f url(vehicules.webp) 0 0/1000% 100%}
 .sq{width:30px;height:30px;border-radius:50%;margin:4px}
@@ -82,19 +82,22 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12p
 <div class="act"><button class="b y" id="vis">Lancer la visite guidée</button><button class="b" id="spot">Suivre un avion au hasard</button></div>
 <div class="tabs" id="xt"></div><div id="xc"></div></section>
 <section class="pg" id="p-photos" hidden><h1>Photos</h1><p>Touche une photo pour l'ouvrir en grand.</p><div class="gr" id="ga" style="margin-top:18px"></div></section>
-<section class="pg" id="p-fiche" hidden></section>
+<section class="pg" id="p-calculs" hidden></section><section class="pg" id="p-fiche" hidden></section>
 <style>
 #lb{position:fixed;inset:0;background:#000;z-index:9;display:flex;flex-direction:column;padding-top:var(--st)}#lb .v{flex:1;overflow:auto;display:flex}#lb img{margin:auto;width:100%;height:100%;object-fit:contain;display:block}#lb.big img{width:320vw;max-width:none;height:auto;object-fit:initial;margin:0}
 #lb .c{padding:12px 16px calc(14px + var(--sb));background:var(--bg)}#lb .c p{color:var(--mut);font-size:15px;margin-top:2px}
 #tour{position:absolute;left:12px;right:12px;bottom:12px;background:var(--pan);border-radius:14px;padding:16px;max-width:520px;box-shadow:0 6px 30px #0009}#tour p{margin-top:6px}
 nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + var(--sb));padding-bottom:var(--sb);background:#000;display:flex;justify-content:center;z-index:5}
-nav button{flex:1;max-width:130px;font-size:13px;font-weight:700;color:var(--mut);display:grid;place-items:center;align-content:center;gap:3px}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}nav button[aria-current=page]{color:var(--y)}
-.cmp{display:grid;gap:18px}.cmp div{display:grid;gap:5px}.cmp span{display:flex;align-items:center;gap:10px;font-weight:800}.cmp i{height:24px;background:var(--y);border-radius:3px}.cmp i.o{background:#7d858d}
+nav button{flex:1;max-width:130px;font-size:13px;letter-spacing:-.01em;font-weight:700;color:var(--mut);display:grid;place-items:center;align-content:center;gap:3px}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}nav button[aria-current=page]{color:var(--y)}
+.cmp{display:grid;gap:18px}.cmp div{display:grid;gap:5px}.cmp span{display:flex;align-items:center;gap:10px;font-weight:800}.cmp .tag{display:inline-block;margin-left:6px;font-size:14px}.cmp i{height:24px;background:var(--y);border-radius:3px}.cmp i.o{background:#7d858d}
+.kb{background:var(--pan);border-radius:12px;padding:16px;margin-top:18px;display:grid;gap:12px}.kl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;margin-bottom:8px}.kl b{color:var(--y);font-size:20px}.kl input{grid-column:1/3;width:100%;height:44px;accent-color:var(--y);margin:0}.kb summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.kb summary::after{content:'+';margin-left:auto;font-size:24px;color:var(--y)}.kb details[open] summary::after{content:'–'}
+.st{list-style:none;padding:0;margin:0;display:grid}.st li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 0;border-top:1px solid var(--ln);align-items:baseline}.st b{font-size:22px;font-weight:800;color:var(--y);text-align:right}.st p{grid-column:1/3;font-size:15px;color:var(--mut)}#k-out dt{font-size:14px}
 .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:20px 16px;margin-top:22px}.big b{display:block;font-size:38px;line-height:1;font-weight:800;color:var(--y)}
 @media(min-width:900px){#card,#tour{left:12px;right:auto;bottom:70px;width:400px;border-radius:14px;max-height:70%}.pg{right:auto;width:460px;box-shadow:8px 0 30px #0008}body.pn #map{left:460px}}
 </style>
 <div id="lb" hidden role="dialog" aria-label="Photo"><div class="v"><img id="li" alt=""></div><div class="c"><h3 id="lt"></h3><p id="ld"></p><div class="act"><button class="b" id="lp" aria-label="Photo précédente">‹</button><button class="b" id="ln" aria-label="Photo suivante">›</button><button class="b" id="lz">Agrandir</button><button class="b y" id="lm">Voir sur la carte</button><button class="b" id="lx">Fermer</button></div></div></div>
 <nav id="nav"></nav>
+<script src="calcul.js"></script>
 <script src="contenu.js"></script>
 <script src="app.js"></script>
 <script src="hors-ligne.js"></script>

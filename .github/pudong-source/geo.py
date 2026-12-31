@@ -4,18 +4,19 @@ from shapely.ops import unary_union, nearest_points
 from shapely.strtree import STRtree
 from shapely import affinity
 R=random.Random(17)
-W,H=12400,6200
-RX=[350,1630,2070,4250,4690,7170,7610,9790,10230,11510]
-RL=[3800,3800,4000,3800,4000,4000,3800,4000,3800,3800]
-RN=['15R','15L','16R','16C','16L','17R','17C','17L','18R','18L']
-RS=['33L','33R','34L','34C','34R','35L','35C','35R','36L','36R']
+DX=2620
+W,H=12400+DX,6700  # v3 : 500 millions de passagers, 12 pistes de 4 500 m
+RX=[350,1630,2070,4250,4690,7170,7610,9790,10230,12410,12850,11510+DX]
+RL=[4500]*12
+RN=['15R','15L','16R','16C','16L','17R','17C','17L','18R','18L','19R','19L']
+RS=['33L','33R','34L','34C','34R','35L','35C','35R','36L','36R','01L','01R']
 Y0=1100
 RY=[Y0+l for l in RL]
 T1Y=1100
 # twys: (x, runway idx list)
-SIDE={0:[1],1:[-1,'m+'],2:['m-',1],3:[-1,'m+'],4:['m-',1],5:[-1,'m+'],6:['m-',1],7:[-1,'m+'],8:['m-',1],9:[-1]}
-ZONES=[('cargo',640,1340),('W',2360,3960),('C',4980,6880),('E',7900,9500),('mro',10520,11220)]
-EATN,EATS=640,5560
+SIDE={0:[1],11:[-1],**{i:[-1,'m+'] for i in range(1,11,2)},**{i:['m-',1] for i in range(2,11,2)}}
+ZONES=[('cargo',640,1340),('W',2360,3960),('C',4980,6880),('E',7900,9500),('X',10520,12120),('mro',10520+DX,11220+DX)]
+EATN,EATS=640,6060
 def chaikin(p,n=3):
     for _ in range(n):
         q=[p[0]]
@@ -58,13 +59,14 @@ for i,x in enumerate(RX):
         for yy in(1650,2350): rapid(x,xs[0],Y0+yy,1)
         for yy in(1650,2350): rapid(x,xs[0],y1-yy,-1)
         if len(xs)==2:
-            for y in range(1500,5000,460): Hc(xs[0],xs[1],y+ (60 if s==1 else 0))
-eatx=[540,11320]
+            for y in range(1500,5500,460): Hc(xs[0],xs[1],y+ (60 if s==1 else 0))
+eatx=[540,11320+DX]
 for y in(EATN,EATS): Hc(eatx[0],eatx[1],y,(1,1))
 runways=unary_union([box(x-30,Y0-60,x+30,RY[i]+60) for i,x in enumerate(RX)])
 # ---- landside
 LS={'W':box(2985,-50,3335,2120),'C1':box(5450,-50,6410,2520),'C2':box(5740,5060,6120,H+50),'E':box(8510,4720,8890,H+50),
-    'cargo':box(955,-50,1025,H+50),'mro':box(10845,3350,10895,H+50)}
+    'X':box(11130,4720,11510,H+50),
+    'cargo':box(955,-50,1025,H+50),'mro':box(10845+DX,3350,10895+DX,H+50)}
 landside=unary_union(list(LS.values()))
 # ---- piers
 piers=[];halls=[]
@@ -90,6 +92,11 @@ halls.append(('S3',Point(3160,4330).buffer(95)))
 for y in(1500,1980,2460,2940,3420,3900): pier('T5',[(8100,y),(9300,y)],30,mix='mix' if y%960 else 'nar')
 pier('T5',[(8700,1500),(8700,4600)],38,caps=(0,0),mix='nar')
 halls.append(('T5',unary_union([box(8480,4520,8920,4740),Point(8700,4540).buffer(190)]).buffer(-20).buffer(20)))
+def onde(x,y0,y1): return [(x+34*math.sin((y-1300)/760*2*math.pi),y) for y in [y0+(y1-y0)*i/40 for i in range(41)]]
+for dx in(-440,0,440):
+    pier('T6',onde(11320+dx,1310,2690),32,mix='mix')
+    pier('T6',onde(11320+dx,3070,4500 if dx else 4640),32,caps=(1,1 if dx else 0),mix='mix')
+halls.append(('T6',box(11110,4555,11530,4745).buffer(-20).buffer(20)))
 for p in piers:
     p['poly']=p['l'].buffer(p['hw'])
     for k in(0,1):
@@ -103,25 +110,25 @@ for n in names:
     TB[n]=unary_union(g).buffer(14).buffer(-14)
 pax=unary_union(list(TB.values()))
 wh=[]
-for y in range(1230,4900,620):
+for y in range(1230,5300,620):
     for x in(885,1035): wh.append(box(x,y,x+60,y+520))
 hang=[]
-for y in(1300,1520,1740,1960): hang+= [box(10800,y,10940,y+150)]
-hang+=[box(10780,2300,10960,2560),box(10780,2700,10960,2960)]
+for y in(1300,1520,1740,1960): hang+= [box(10800+DX,y,10940+DX,y+150)]
+hang+=[box(10780+DX,2300,10960+DX,2560),box(10780+DX,2700,10960+DX,2960)]
 builds=unary_union([pax]+wh+hang)
 main=unary_union([LineString([(x,EATN),(x,EATS)]) for x in set(vert) if x not in[r+220 for r in RX]])
 rings=[]
 reg=pax.buffer(140)
 for g in getattr(reg,'geoms',[reg]):
     for r in[g.exterior]+list(g.interiors): rings.append(LineString(r.coords))
-rings=unary_union(rings).difference(landside.buffer(45)).difference(main.buffer(75)).difference(box(0,0,W,1000)).difference(box(0,5230,W,H))
+rings=unary_union(rings).difference(landside.buffer(45)).difference(main.buffer(75)).difference(box(0,0,W,1000)).difference(box(0,5730,W,H))
 rings=[g.simplify(1) for g in getattr(rings,'geoms',[rings]) if g.length>120]
 from shapely.ops import linemerge
 rm=linemerge(rings);rings=list(getattr(rm,'geoms',[rm]))
 for g in list(rings):
     for e in(g.coords[0],g.coords[-1]):
         p=Point(e);v=min((m for m in set(vert) if m-220 not in RX),key=lambda m:abs(m-p.x))
-        if g.coords[0]!=g.coords[-1] and 30<abs(v-p.x)<130 and 1000<p.y<5230: twy.append(LineString([e,(v,p.y)])); arc(v,p.y,1 if p.x>v else -1,1);arc(v,p.y,1 if p.x>v else -1,-1)
+        if g.coords[0]!=g.coords[-1] and 30<abs(v-p.x)<130 and 1000<p.y<5730: twy.append(LineString([e,(v,p.y)])); arc(v,p.y,1 if p.x>v else -1,1);arc(v,p.y,1 if p.x>v else -1,-1)
 _n=list(rings)
 for i in range(len(_n)):
     for j in range(i):
@@ -134,10 +141,10 @@ lanes=list(rings)
 for z,a,b in ZONES:
     if z in('cargo','mro'):
         for x in((a+90),(b-90)):
-            lanes.append(LineString([(x,1180),(x,5000)]))
-            for y in range(1180,5001,382): Hc(x,a if x<a+200 else b,y)
+            lanes.append(LineString([(x,1180),(x,5500)]))
+            for y in range(1180,5501,382): Hc(x,a if x<a+200 else b,y)
         continue
-    for y in range(1230,5150,330):
+    for y in range(1230,5650,330):
         for x,s in((a,1),(b,-1)):
             ln=LineString([(x,y),(x+s*650,y)])
             it=ln.intersection(RU)
@@ -147,7 +154,7 @@ for z,a,b in ZONES:
             if seg.length<20 or seg.intersects(builds.buffer(60)) or seg.intersects(landside.buffer(40)): continue
             twy.append(seg)
             arc(x,y,s,1);arc(x,y,s,-1)
-    for y in(1000,5230):
+    for y in(1000,5730):
         Hc(a,b,y)
         for x in range(a+260,b-200,340):
             ln=LineString([(x,y),(x,y+(700 if y<3000 else -700))]); it=ln.intersection(RU)
@@ -218,13 +225,14 @@ def remotes(x0,x1,y0,y1,hd,mix,fill=.8):
 for z,a,b in ZONES:
     if z in('cargo',): continue
     if z=='mro': remotes(a+130,b-130,3100,3900,0,'com',.7)
-    elif z=='W': remotes(a+90,b-90,1080,1420,0,'wide',.8); remotes(a+90,b-90,3280,3480,0,'mix',.8); remotes(a+90,b-90,4950,5150,0,'wide',.8)
-    elif z=='C': remotes(a+90,b-90,2800,2990,0,'wide',.8); remotes(a+90,b-90,3900,4100,0,'wide',.8)
-    else: remotes(a+90,b-90,4200,5100,0,'wide',.8)
+    elif z=='W': remotes(a+90,b-90,1080,1420,0,'wide',.8); remotes(a+90,b-90,3280,3480,0,'mix',.8); remotes(a+90,b-90,4950,5650,0,'wide',.8)
+    elif z=='X': remotes(a+90,b-90,4850,5650,0,'wide',.8)
+    elif z=='C': remotes(a+90,b-90,5250,5650,0,'wide',.8); remotes(a+90,b-90,2800,2990,0,'wide',.8); remotes(a+90,b-90,3900,4100,0,'wide',.8)
+    else: remotes(a+90,b-90,4200,5650,0,'wide',.8)
 # pavement
 taxi=unary_union([l.buffer(21,cap_style=2,join_style=1) for l in twy]+[a.buffer(15) for a in arcs]+[l.buffer(21) for l in lanes]).buffer(16).buffer(-16)
-apr=unary_union([pax.buffer(166)]+[s['env'].buffer(16) for s in stands]+[RU.buffer(24)]+[box(a+45,1200,b-45,5000) for z,a,b in ZONES if z in('cargo','mro')]).buffer(45).buffer(-45)
-apr=apr.difference(landside).intersection(box(0,960,W,5260))
+apr=unary_union([pax.buffer(166)]+[s['env'].buffer(16) for s in stands]+[RU.buffer(24)]+[box(a+45,1200,b-45,5500) for z,a,b in ZONES if z in('cargo','mro')]).buffer(45).buffer(-45)
+apr=apr.difference(landside).intersection(box(0,960,W,5760))
 apr=unary_union([g for g in getattr(apr,'geoms',[apr]) if g.area>3000]).simplify(.6)
 def fillh(g):
     return unary_union([Polygon(q.exterior,[r for r in q.interiors if Polygon(r).area>5000]) for q in getattr(g,'geoms',[g])])
@@ -245,11 +253,11 @@ for i,x in enumerate(RX):
 for x in sorted(set(v for v in vert)):
     if x in[r+220 for r in RX]: continue
     y=2000+R.randint(0,500)
-    while y<5000:
+    while y<5500:
         if free(x,y,200) and not any(abs(o[0]-x)<75 and abs(o[1]-y)<75 for o in occ): addm(x,y,R.choice([0,180]) if 0 else(0 if int(x/100)%2 else 180),R.choice(allm),'taxi')
         y+=R.randint(520,1100)
-for x in(1500,3600,5250,8300,9900): addm(x,EATN,90,R.choice(allm),'taxi')
-for x in(2700,7000,10800): addm(x,EATS,-90,R.choice(allm),'taxi')
+for x in(1500,3600,5250,8300,9900,11700): addm(x,EATN,90,R.choice(allm),'taxi')
+for x in(2700,7000,10800,13400): addm(x,EATS,-90,R.choice(allm),'taxi')
 for r in rings:
     s=150
     while s<r.length-150:
@@ -261,7 +269,7 @@ import os
 if os.environ.get('NOMOV'):
     _r=random.Random(3)
     for q in stands:
-        if q['f'] and _r.random()<({'gate':.17,'rem':.12,'cargo':.16,'mro':.1}[q['k']]): q['f']=False
+        if q['f'] and _r.random()<({'gate':.27,'rem':.12,'cargo':.16,'mro':.1}[q['k']]): q['f']=False
 if __name__=='__main__':
     print(cnt); from collections import Counter
     for n in TB: print(n,round(TB[n].area), sum(1 for s in stands if s['k']=='gate' and TB[n].distance(Point(s['x'],s['y']))<75))

@@ -47,15 +47,15 @@ for _ in range(5200):
     A.drawOval(skia.Rect.MakeXYWH(R.uniform(-50,W),R.uniform(-50,H),R.uniform(30,190),R.uniform(20,110)),B(R.choice([hx('6f8a55',60),hx('4f6c42',60),hx('80925c',45),hx('56704a',70)]),9))
 for i in range(0,H,14): A.drawRect(skia.Rect.MakeXYWH(-50,i,W,7),F(hx('ffffff',7)))
 # mer + digue
-sea=[(11830+22*math.sin(y/310)+10*math.sin(y/97),y) for y in range(-60,H+80,20)]
+sea=[(11830+DX+22*math.sin(y/310)+10*math.sin(y/97),y) for y in range(-60,H+80,20)]
 sp=Polygon(sea+[(W+90,H+90),(W+90,-90)])
 A.drawPath(path(sp.buffer(34)),F(hx('8d8a7c')));A.drawPath(path(sp.buffer(22)),F(hx('b5ad95')))
 A.save();A.clipPath(path(sp),True);A.drawRect(full,F(hx('3f7286')))
 A.drawPath(path(LineString(sea)),S(hx('7fa9a8',120),70))
 for _ in range(5200):
-    x,y=R.uniform(11820,W),R.uniform(0,H);w=R.uniform(8,34);p=skia.Path();p.moveTo(x,y);p.quadTo(x+w/2,y-4,x+w,y);A.drawPath(p,S(hx('a9cfd6',R.randint(40,120)),1.1))
+    x,y=R.uniform(11820+DX,W),R.uniform(0,H);w=R.uniform(8,34);p=skia.Path();p.moveTo(x,y);p.quadTo(x+w/2,y-4,x+w,y);A.drawPath(p,S(hx('a9cfd6',R.randint(40,120)),1.1))
 A.restore()
-for x,y in((12100,900),(12230,2600),(12060,4300),(12260,5500)):
+for x,y in((12100+DX,900),(12230+DX,2600),(12060+DX,4300),(12260+DX,5900)):
     A.save();A.translate(x,y);A.rotate(R.randint(-25,25));A.drawPath(path(Polygon([(-9,50),(9,50),(10,-30),(0,-58),(-10,-30)])),F(hx('9a4038')))
     for k in range(6):
         for j in(-1,0,1):A.drawRect(skia.Rect.MakeXYWH(j*5.5-2.5,-26+k*11,5,9),F(R.choice([hx('3f7fb0'),hx('d0a040'),hx('c9c9c9'),hx('b05040')])))
@@ -71,7 +71,7 @@ def pond(x,y,w,h):
     g=Point(0,0).buffer(1);g=affinity.translate(affinity.scale(g,w,h),x,y)
     A.drawPath(path(g.buffer(7)),F(hx('7f8a63')));A.drawPath(path(g),F(hx('447587')));A.drawPath(path(affinity.scale(g,.75,.6)),F(hx('55899a')))
 for i,x in enumerate(RX):
-    if i in(1,3,5,7): 
+    if i in(1,3,5,7,9): 
         pond(x+110,3050,16,170);pond(x+110,4000,14,120);pond(x+330,3050,15,170);pond(x+330,3950,14,120)
 # ============ ROUTES
 cars=[]
@@ -97,11 +97,11 @@ def road(pts,lanes=6,lit=True,w=None):
         while s<l.length:
             p=l.interpolate(s);glow(L,p.x,p.y,42,'ffcf90',True,.8);lamp(p.x,p.y,'ffe2b0',3.5);s+=46
 def smooth(p): return chaikin(p,4)
-for y in(70,H-70): road([(-40,y),(11790,y)],10)
-road([(120,70),(120,H-70)],4);road([(11745,70),(11745,H-70)],4)
+for y in(70,H-70): road([(-40,y),(11790+DX,y)],10)
+road([(120,70),(120,H-70)],4);road([(11745+DX,70),(11745+DX,H-70)],4)
 def tree(x,y,r):
     A.drawCircle(x+r*.5,y+r*.4,r,F(hx('1c2a18',90)));A.drawCircle(x,y,r,F(R.choice([hx('3f6636'),hx('4b7540'),hx('355a30'),hx('5b8148')])));A.drawCircle(x-r*.25,y-r*.25,r*.55,F(hx('86a862',90)))
-for x in range(150,11740,17):
+for x in range(150,11740+DX,17):
     for y in(26,116,H-26,H-116):
         if R.random()<.8 and not landside.buffer(12).intersects(Point(x,y)): tree(x+R.uniform(-4,4),y+R.uniform(-4,4),R.uniform(4,7))
 # ============ CHAUSSÉES
@@ -203,7 +203,7 @@ for x,y,h,r in holds:
     A.drawRect(skia.Rect.MakeXYWH(-17,-4,34,8),F(hx('26282a')))
     for k in range(2):
         A.drawLine(-16,1+k*1.6,16,1+k*1.6,S(yl,.7));A.drawLine(-16,-2.2+k*1.6-1,16,-2.2+k*1.6-1,S(yl,.7,0,[2,2]))
-    i=min(range(10),key=lambda q:abs(RX[q]-r));t=RN[i]+'-'+RS[i]
+    i=min(range(len(RX)),key=lambda q:abs(RX[q]-r));t=RN[i]+'-'+RS[i]
     A.drawRect(skia.Rect.MakeXYWH(-14,4,12,3.4),F(hx('c22a1e')));text(A,t,-8,5.7,2.1,hx('ffffff'))
     for sx in(-1,1): A.drawRect(skia.Rect.MakeXYWH(sx*24-5,3,10,2.6),F(hx('c22a1e')));text(A,t,sx*24,4.3,1.8,hx('ffffff'))
     A.restore()
@@ -213,7 +213,7 @@ for x,y,h,r in holds:
 LET='ABCDEFGHJKLMNPQRSTUVWY'
 mains=sorted(v for v in set(vert) if v not in[r+220 for r in RX])
 for i,x in enumerate(mains):
-    for y in range(1300,5000,430):
+    for y in range(1300,5500,430):
         A.drawRect(skia.Rect.MakeXYWH(x+24,y,8,3.6),F(hx('17181a')));A.drawRect(skia.Rect.MakeXYWH(x+24.4,y+.4,7.2,2.8),S(yl,.35));text(A,LET[i%22]+str(1+i//22),x+28,y+1.8,2.6,yl)
         glow(E,x+28,y+1.8,6,'ffd860',True,.6)
 # ============ CÔTÉ VILLE
@@ -291,7 +291,7 @@ def land(n,cx,sgn,edge,curb,x0,x1):
     lamp(mx-2,ty+66*sgn,'ffffff',9)
     return used,yy,Lm
 NG=box(0,0,1,1)
-for n,cx,sg,ed,cb,x0,x1 in(('W',3160,1,-60,2030,2985,3335),('C2',5930,-1,H+60,5085,5740,6120),('E',8700,-1,H+60,4760,8510,8890)):
+for n,cx,sg,ed,cb,x0,x1 in(('W',3160,1,-60,2030,2985,3335),('C2',5930,-1,H+60,5085,5740,6120),('E',8700,-1,H+60,4760,8510,8890),('X',11320,-1,H+60,4765,11130,11510)):
     used,yy,Lm=land(n,cx,sg,ed,cb,x0,x1)
     st=box(cx+29,min(yy(100),yy(300)),cx+72,max(yy(100),yy(300)));REC.append(('gare',st.bounds[0],st.bounds[1],43,st.bounds[3]-st.bounds[1],n));bld(st,16,'c5dbe2');used.append(st)
     for k in range(9): A.drawLine(cx+29,st.bounds[1]+10+k*22,cx+72,st.bounds[1]+10+k*22,S(hx('7ea6b4'),1))
@@ -327,7 +327,7 @@ for x,y in((5660,1200),(5790,1330),(6060,1330),(6100,1200),(5490,300),(5600,300)
 for x,y in((5490,420),(5640,420),(6030,420),(6180,420),(5490,880),(5640,880),(6030,880),(6180,880)): parking(x,y,130,110,None,False);NG0.append(box(x,y,x+130,y+110))
 tower(cx-0,2200);NG0.append(Point(cx,2200).buffer(20));pond(cx,2060,24,60);NG0.append(box(cx-34,1990,cx+34,2130))
 NG=prep(unary_union(NG0).buffer(4).union(taxi));greens(LS['C1'],3600)
-road([(990,-50),(990,H+50)],6);road([(10870,3360),(10870,H+50)],4)
+road([(990,-50),(990,H+50)],6);road([(10870+DX,3360),(10870+DX,H+50)],4)
 for c in cars: car(*c[:3],truck=c[3],on=True)
 # ponts taxiway au-dessus des routes
 for g in taxi.intersection(landside).geoms if hasattr(taxi.intersection(landside),'geoms') else[]:
@@ -358,17 +358,17 @@ for i,h in enumerate(hang):
     text(A,('HANGAR %d'%(i+1)) if i<4 else 'ASSEMBLAGE %d'%(i-3),(x0+x1)/2,(y0+y1)/2,15,hx('24425c'))
 # ferme carburant, casernes, tours, radar, solaire, hôtels hors zones
 def tank(x,y,r): REC.append(('cuve',x-r,y-r,2*r,2*r,''));A.drawCircle(x+7,y+5,r,B(hx('0a0e18',120),2));A.drawCircle(x,y,r,F(hx('e4e6e6')));A.drawCircle(x,y,r-1.5,S(hx('a5aaad'),.8));[A.drawLine(x,y,x+(r-2)*math.cos(t*.785),y+(r-2)*math.sin(t*.785),S(hx('b4b9bc'),.5)) for t in range(8)];lamp(x,y,'ff5030',3)
-for bx in(10620,11050):
+for bx in(10620+DX,11050+DX):
     A.drawRect(skia.Rect.MakeXYWH(bx-15,4090,150,760),F(hx('8a8c80')))
     for j in range(8):
         for i in range(2): tank(bx+28+i*64,4140+j*92,25)
         A.drawRect(skia.Rect.MakeXYWH(bx-10,4095+j*92,140,88),S(hx('c5c6ba'),1.4))
 def free0(g): return not PVP.intersects(g)
-gaps=[(700,1300),(1900-60,1900+20),(2420,2960),(3360,3900),(5040,5430),(6430,6820),(7960,8500),(8900,9440),(10580,11160)]
-fx=0
+gaps=[(700,1300),(1900-60,1900+20),(2420,2960),(3360,3900),(5040,5430),(6430,6820),(7960,8500),(8900,9440),(10580,11120),(11520,12060),(10580+DX,11160+DX)]
+fx=0;SIL_=[]
 for a,b_ in gaps:
     if b_-a<200: continue
-    for yb,yt in((170,590),(5630,6030)):
+    for yb,yt in((170,590),(EATS+60,H-170)):
         mode=fx%4;fx+=1;g=box(a+15,yb+15,b_-15,yt-15)
         if g.intersects(landside.buffer(8)): g=max(getattr(g.difference(landside.buffer(12)),'geoms',[g.difference(landside.buffer(12))]),key=lambda q:q.area)
         x0,y0,x1,y1=g.bounds
@@ -389,19 +389,27 @@ for a,b_ in gaps:
         elif mode==2:
             pond((x0+x1)/2,(y0+y1)/2,(x1-x0)*.33,(y1-y0)*.3);NG=prep(affinity.scale(Point((x0+x1)/2,(y0+y1)/2).buffer(1),(x1-x0)*.36,(y1-y0)*.34));greens(g,900)
         else:
-            x=x0
+            x=x0;SIL_.append(1)
             while x+150<=x1:
-                parking(x,y0,140,(y1-y0)*.9,None,False);x+=165
-for x,y in((1850+190,2500),(4470,2500),(7390,2500),(10010,2500),(4470,3600),(7390,3600)):
+                parking(x,y0,140,(y1-y0)*.95,'G%d'%(len(SIL_)*4-3+int((x-x0)/165)));x+=165
+CAS=[];VOR_=[];PVB=PV.buffer(4)
+for i in range(1,len(RX)-1,2):
+    n=0
+    for y in range(2350,4300,30):
+        for x in(RX[i]+110,RX[i]+330):
+            if n<2 and (not CAS or CAS[-1][0]//440!=x//440 or abs(CAS[-1][1]-y)>900 or n==0) and not PVB.intersects(box(x-36,y-30,x+36,y+38)) and not any(abs(q[2]+q[4]/2-x)<60 and abs(q[3]+q[5]/2-y)<q[5]/2+40 for q in [(0,)+t for t in REC if t[0]=='bassin']): CAS.append((x,y));n+=1
+    for y in range(4700,5300,20):
+        if not PVB.intersects(Point(RX[i]+330,y).buffer(20)): VOR_.append((RX[i]+330,y));break
+for x,y in CAS:
     g=box(x-24,y-14,x+24,y+14);REC.append(('pompiers',x-34,y-26,68,60,''))
     A.drawRect(skia.Rect.MakeXYWH(x-34,y-26,68,60),F(hx('8b8d8c')));bld(g,8,'b8463a')
     for k in range(5): A.drawRect(skia.Rect.MakeXYWH(x-21+k*9,y+17,3.4,11),F(hx('e8382a')));A.drawRect(skia.Rect.MakeXYWH(x-20.6+k*9,y+18,2.6,2),F(hx('1b242c')))
     lamp(x,y,'4060ff',9)
-for x,y in((1850,3500),(4470,4400),(10010,3500),(445,2000),(11420,2000)):
+for x,y in VOR_:
     if PV.buffer(5).intersects(Point(x,y)): continue
     REC.append(('vor',x-17,y-17,34,34,''));A.drawCircle(x,y,17,F(hx('9da08f')));A.drawCircle(x,y,14,F(hx('eceeec')));[A.drawCircle(x+11*math.cos(t*.52),y+11*math.sin(t*.52),1.1,F(hx('c83a2a'))) for t in range(12)];A.drawCircle(x,y,3,F(hx('c83a2a')));lamp(x,y,'ff2010',7)
 # ============ TERMINAUX
-rc={'T1':'dfe6ea','T2':'e4e6e2','S1':'d5dfe5','S2':'d5dfe5','S3':'d9dfe0','T3':'e6e4dc','T4':'e8dfcf','T5':'dce4ea'}
+rc={'T1':'dfe6ea','T2':'e4e6e2','S1':'d5dfe5','S2':'d5dfe5','S3':'d9dfe0','T3':'e6e4dc','T4':'e8dfcf','T5':'dce4ea','T6':'dbe8e6'}
 for n,g in TB.items():
     shadow(g,20,150);A.drawPath(path(g.buffer(2.5)),F(hx('4d6c7c')));A.drawPath(path(g),F(hx(rc[n])))
     A.save();A.clipPath(path(g),True)

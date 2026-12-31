@@ -6,7 +6,7 @@ from geo import *
 R=random.Random(91);P=3600
 def build(z,a,b,xa,xd):
     lo,hi=xa+120,xd-20
-    clip=box(lo,620,hi,5260)
+    clip=box(lo,620,hi,5760)
     ls=[]
     for l in twy+lanes:
         g=l.intersection(clip)
@@ -89,7 +89,7 @@ def timed(p,v0,v1,vmax,t0,acc=.9,rev=False):
         if i: t+=math.dist(p[i-1],p[i])/max(.6,(v[i]+v[i-1])/2)
         o.append((p[i][0],p[i][1],t,(math.degrees(hs[i])+90+(180 if rev else 0))%360))
     return o
-ZR={'cargo':(0,1),'W':(2,3),'C':(4,5),'E':(6,7),'mro':(8,9)}
+ZR={'cargo':(0,1),'W':(2,3),'C':(4,5),'E':(6,7),'X':(8,9),'mro':(10,11)}
 flights=[]
 for z,a,b in ZONES:
     ia,idp=ZR[z];xa,xd=RX[ia],RX[idp];adj,cand=build(z,a,b,xa,xd)
@@ -144,12 +144,12 @@ for f in flights:
     da,dd=f['arr'][-1][2],f['dep'][-1][2];best=None
     ia=np.arange(0,da,Q);idd=np.arange(0,dd,Q);pa,pdp=interp(f['arr'],ia),interp(f['dep'],idd)
     tof=f['dep'][-1][2]-75
-    for _ in range(260):
+    for _ in range(420):
         t0=R.uniform(0,P);dw=R.uniform(700,max(720,P-da-dd-60))
         if da+dd+dw>P-20: dw=P-20-da-dd
         if dw<240: break
         t1=t0+da+dw
-        if any(cyc(t0,x)<88 for x in LT[f['ra']]) or any(cyc(t1+tof,x)<70 for x in TT[f['rd']]): continue
+        if any(cyc(t0,x)<80 for x in LT[f['ra']]) or any(cyc(t1+tof,x)<74 for x in TT[f['rd']]): continue
         bad=0
         for T0,p in((t0,pa),(t1,pdp)):
             for k in range(0,len(p)):
@@ -176,7 +176,7 @@ flights=keep_
 if __name__=='__main__':
     print(len(flights),sum(len(f['arr'])+len(f['dep']) for f in flights),'en mouvement moyen',sum(f['arr'][-1][2]+f['dep'][-1][2] for f in flights)/P)
     import skia
-    sf=skia.Surface(2480,1240);c=sf.getCanvas();c.clear(0xFFFFFFFF);c.scale(.2,.2)
+    sf=skia.Surface(3004,1340);c=sf.getCanvas();c.clear(0xFFFFFFFF);c.scale(.2,.2)
     for f in flights:
         for tr,co in((f['arr'],0x6000AA00),(f['dep'],0x60CC0000)):
             p=skia.Path();p.addPoly([skia.Point(q[0],q[1]) for q in tr],False);c.drawPath(p,skia.Paint(Color=co,StrokeWidth=9,Style=skia.Paint.kStroke_Style,AntiAlias=True))
