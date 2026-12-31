@@ -1497,3 +1497,199 @@ Com os anos, tudo fica mais caro. A pesquisa mantém você à frente: 8 áreas, 
 {0}: {1}, nível {2}.
 Ofensiva: {0}.
 Preço do querosene travado por {0} meses.
+Ás da pilotagem
+Voos especiais e rotas lendárias: mais 10 pontos de chance.
+Chefe de sala
+No centro de controle, a divisão automática não perde mais chances.
+Arquiteta
+Aeroportos 20 % mais baratos de construir.
+Grande negociadora
+Mais um grande contrato ao mesmo tempo.
+Cientista
+Pesquisas um terço mais rápidas.
+Boa estrela
+Mais uma estrela a cada missão cumprida.
+Trem rápido para o aeroporto
+8 % mais clientes a partir da sua sede.
+Usina de hidrogênio
+Querosene 8 % mais barato.
+Universidade da aviação
+A cidade-aeroporto
+8 % mais clientes em toda parte.
+Eras vencidas: {0}
+Coroas ganhas: {0}
+Meses sem perder nenhum incidente: {0}
+Grandes contratos cumpridos: {0}
+Rotas lendárias concluídas: {0}
+Títulos mundiais ganhos: {0}
+Uma nova era
+A sala de controle
+Nos passos dos pioneiros
+Campeã do mundo
+A coroa e a tempestade
+As rotas lendárias
+Palavra cumprida
+A dinastia
+A grande mestra
+À frente do seu tempo
+O império do céu
+A maior de todos os tempos
+A era do clima
+Querosene 25 % mais caro, e 60 % para modelos que não são mais fabricados.
+A guerra de preços
+Os viajantes querem pagar 10 % menos em toda parte.
+A falta de pilotos
+15 % menos voos, tripulações 20 % mais caras.
+O céu taxado
+Taxas de aeroporto 50 % mais caras.
+O tempo das tempestades
+Quase um mês sim, um mês não, 20 % dos voos são cancelados.
+O mundo se fecha
+Uma região perde 55 % dos viajantes. Ela muda a cada 6 meses.
+Viajantes exigentes
+A reputação desejada cai 15 pontos.
+Dinheiro caro
+Aluguel de aviões 40 % mais caro.
+Passageiros transportados durante a era: {0}
+Lucros durante a era: {0}
+Terminar a era com reputação de {0}
+Meses como número um do mundo: {0}
+Meses com pelo menos 85 % das rotas lucrativas: {0}
+Era vencida
+Nível {0}. Objetivos atingidos: {1} de 4. Coroas: {2}. {3}.
+Era perdida
+Objetivos atingidos: {0} de 4. Eram necessários 3. Você pode tentar este nível de novo.
+Lenda viva
+2 % mais clientes por nível.
+Organização perfeita
+Mestra do combustível
+Querosene 2 % mais barato por nível.
+Brilho
+Reforços
+Mais uma equipe no centro de controle, por nível.
+Negociação de ouro
+Contratos e voos especiais pagam 10 % mais por nível.
+Muralha
+Suas rivais crescem 7 % mais devagar por nível.
+Mecânicos
+Atendimento
+Motor a trocar
+Pneu estourado no pouso
+Colisão com pássaro
+Tripulação no limite de horas
+Comandante doente
+Malas perdidas
+Passagens vendidas demais
+Check-in fora do ar
+Avião desviado pela tempestade
+Avião parado longe de tudo
+Pouso de emergência
+Centro de controle
+Incidentes resolvidos: {0} de {1}.{2}
+Um grande evento esportivo
+Passageiros a levar para esta região: {0}
+Uma ponte aérea
+Meses com rotas suficientes para esta região: {0}
+A vitrine dos fabricantes
+Meses com aviões suficientes ainda fabricados: {0}
+Zero defeito
+Meses sem incidente perdido no centro de controle: {0}
+Nenhum assento vazio
+Meses com aviões 90 % cheios em média: {0}
+O contrato do século
+Lucro de carga a atingir: {0}
+Grande contrato cumprido
+Grande contrato perdido
+{0}. 6 pontos de reputação a menos.
+Nos rastros da Aéropostale
+A travessia dos pioneiros
+Uma rota do Concorde
+Um dos voos mais longos do mundo
+Uma das rotas mais movimentadas
+No fim do mundo
+Entre as montanhas
+A rota Canguru
+Rota lendária concluída
+Rota lendária fracassada
+{0}. O avião teve uma pane. Você pode tentar de novo.
+Primeira companhia do mundo
+Suas rivais vão crescer para retomar o seu lugar. Todo mês de dezembro, a primeira ganha um título.
+Primeiro lugar perdido
+{0} passou à frente. Transporte mais passageiros ou lance um contra-ataque em Classificação.
+Primeiro lugar recuperado
+Você está de novo no topo da classificação mundial.
+Título mundial
+Título número {0}. {1}.
+Dividendos
+Seu caixa está cheio: seus acionistas recebem 40 % dos lucros do ano.
+<b>faltam {0} meses</b>
+<b>👑 Uma era a escolher</b>
+<b>Nível 1</b>
+<b>🚨 Centro de controle</b>
+<b>{0} a resolver</b>
+Em voo numa rota lendária, {0} – {1}. Volta em {2} meses.
+Custo: {0}.
+Eras
+Controle
+Voos e contratos
+Períodos com regras mais duras e coroas a ganhar. Cada vitória abre um nível mais difícil, sem fim.
+Poderes
+Pagos com coroas, seus para sempre. Eras vencidas: {0}, sendo {1} perfeitas.
+Nível {0} · faltam {1} meses
+São necessários 3 objetivos de 4 para vencer a era. Os 4 dão todas as coroas.
+Abandonar esta era
+Região fechada agora: <b>{0}</b>
+18 meses com regras mais duras. Escolha sua era de nível {0}.
+Começar esta era
+Subir · 👑 {0}
+Panes, tempestades, malas perdidas: todo mês, envie as equipes certas ao lugar certo.
+O centro de controle fica fechado durante o desafio do dia.
+Nenhum incidente este mês.
+Há mais necessidades do que equipes: escolha. Um incidente perdido custa dinheiro, e reputação se for grave. Se você não tocar em nada, o jogo divide por você, com 20 pontos de chance a menos.
+Dividir por mim
+Retirar tudo
+Toque em um ofício para adicionar uma equipe e de novo para retirá-la. Uma equipe de outro ofício ajuda um pouco. Resolvidos: {0}. Meses perfeitos seguidos: {1}.
+Incômodo
+Sério
+Grave
+Grandes contratos
+Rotas lendárias
+Região: <b>{0}</b>
+Rotas pedidas: <b>{0}</b>. Você tem {1}.
+Aviões pedidos: <b>{0}</b>. Você tem {1}.
+Contratos enormes, com uma multa de verdade se você falhar.
+Grandes ganhos, mas uma multa se você falhar. Cumpridos: {0}. Em curso: {1} de {2}.
+Duração: {0} meses. Prêmio:
+{0}</b>. Multa:
+É preciso um avião com pelo menos {0} assentos, capaz de voar {1} km.{2}{3}
+Modelo de {0} no máximo.
+Ele deve ser supersônico.
+A partir de 4 aviões.
+Rotas reais e famosas, para voar uma vez com um avião à altura. Concluídas: {0} de {1}. Em voo: {2} de 3.
+Duração: {0} meses. Recompensa: {1}.
+Três aviões já estão nestas rotas. Espere a volta do primeiro.
+Nenhum dos seus aviões serve. Estes modelos serviriam:
+<b>👑 Título mundial</b>
+{0} passageiros por ano para você, {1} para ela. O crescimento dela é simulado.
+Você é a primeira. Rival mais próxima
+Próximo contra-ataque em {0} meses
+Contra-atacar, −5 % · {0}
+<b>As eras:</b> 18 meses com regras mais duras, coroas a ganhar e mais um nível a cada vitória. Sem fim.
+<b>O centro de controle:</b> todo mês, incidentes a resolver com suas equipes.
+<b>Os grandes contratos:</b> prêmios altos, mas uma multa se você falhar.
+<b>As rotas lendárias:</b> rotas reais e famosas, do Concorde à Aéropostale.
+<b>O título mundial:</b> quando você é a primeira, suas rivais crescem. Defenda seu lugar.
+<b>E mais:</b> 12 capítulos, 6 talentos, 4 obras gigantes e 35 troféus a mais.
+Ver as eras
+Dura 18 meses. Se falhar, você não perde nível.
+Vamos lá
+Começar esta era?
+Nova era, nível {0}.
+Você não ganha nenhuma coroa e mantém seu nível.
+Abandonar
+Abandonar esta era?
+Poder: {0}, nível {1}.
+Grande contrato assinado.
+Contra-ataque lançado.
+Incidentes resolvidos: {0}
+Tripulações

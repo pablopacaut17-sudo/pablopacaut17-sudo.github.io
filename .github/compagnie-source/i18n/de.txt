@@ -1497,3 +1497,199 @@ Mit den Jahren wird alles teurer. Forschung hält dich vorn: 8 Bereiche, je {0} 
 {0}: {1}, Stufe {2}.
 Offensive: {0}.
 Kerosinpreis für {0} Monate festgelegt.
+Flieger-Ass
+Sonderflüge und legendäre Strecken: 10 Punkte bessere Chancen.
+Leiterin der Zentrale
+In der Leitstelle kostet die automatische Verteilung keine Chancen mehr.
+Architektin
+Flughäfen 20 % günstiger im Bau.
+Meisterhafte Verhandlung
+Ein Großauftrag mehr gleichzeitig.
+Forscherin
+Forschung um ein Drittel schneller.
+Glücksstern
+Ein Stern mehr für jede erfüllte Mission.
+Schnellzug zum Flughafen
+8 % mehr Kunden ab deinem Hauptsitz.
+Wasserstoffwerk
+Kerosin 8 % billiger.
+Universität der Luftfahrt
+Die Flughafenstadt
+Überall 8 % mehr Kunden.
+Gewonnene Epochen: {0}
+Gewonnene Kronen: {0}
+Monate ohne verlorenen Zwischenfall: {0}
+Erfüllte Großaufträge: {0}
+Geschaffte legendäre Strecken: {0}
+Gewonnene Weltmeistertitel: {0}
+Eine neue Epoche
+Die Leitzentrale
+Auf den Spuren der Pioniere
+Weltmeisterin
+Die Krone und der Sturm
+Die legendären Strecken
+Wort gehalten
+Die Dynastie
+Die Großmeisterin
+Der Zeit voraus
+Das Imperium der Lüfte
+Die Größte aller Zeiten
+Die Klima-Epoche
+Kerosin 25 % teurer, und 60 % für Modelle, die nicht mehr gebaut werden.
+Der Preiskrieg
+Reisende wollen überall 10 % weniger zahlen.
+Der Pilotenmangel
+15 % weniger Flüge, Crews 20 % teurer.
+Der besteuerte Himmel
+Flughafengebühren 50 % höher.
+Die Zeit der Stürme
+Fast jeden zweiten Monat fallen 20 % der Flüge aus.
+Die Welt macht zu
+Eine Region verliert 55 % ihrer Reisenden. Sie wechselt alle 6 Monate.
+Anspruchsvolle Reisende
+Dein Ziel-Ruf sinkt um 15 Punkte.
+Teures Geld
+Flugzeugleasing 40 % teurer.
+Beförderte Passagiere in der Epoche: {0}
+Gewinn in der Epoche: {0}
+Die Epoche mit einem Ruf von {0} beenden
+Monate als Nummer eins der Welt: {0}
+Monate mit mindestens 85 % rentablen Strecken: {0}
+Epoche gewonnen
+Stufe {0}. Erreichte Ziele: {1} von 4. Kronen: {2}. {3}.
+Epoche verloren
+Erreichte Ziele: {0} von 4. Nötig waren 3. Du kannst diese Stufe erneut versuchen.
+Lebende Legende
+2 % mehr Kunden pro Stufe.
+Perfekte Organisation
+Meisterin des Treibstoffs
+Kerosin 2 % billiger pro Stufe.
+Glanz
+Verstärkung
+Ein Team mehr in der Leitstelle, pro Stufe.
+Goldene Verhandlung
+Aufträge und Sonderflüge zahlen 10 % mehr pro Stufe.
+Bollwerk
+Deine Rivalinnen wachsen 7 % langsamer pro Stufe.
+Technik
+Service
+Triebwerk muss getauscht werden
+Reifen bei der Landung geplatzt
+Vogelschlag
+Crew am Zeitlimit
+Kapitän krank
+Verlorenes Gepäck
+Zu viele Tickets verkauft
+Check-in ausgefallen
+Flugzeug wegen Gewitter umgeleitet
+Flugzeug weit weg gestrandet
+Notlandung
+Leitstelle
+Gelöste Zwischenfälle: {0} von {1}.{2}
+Ein großes Sportereignis
+Passagiere in diese Region zu bringen: {0}
+Eine Luftbrücke
+Monate mit genug Strecken in diese Region: {0}
+Das Schaufenster der Hersteller
+Monate mit genug noch gebauten Flugzeugen: {0}
+Null Fehler
+Monate ohne verlorenen Zwischenfall in der Leitstelle: {0}
+Kein Sitz bleibt leer
+Monate mit im Schnitt 90 % Auslastung: {0}
+Der Jahrhundertvertrag
+Zu erreichender Frachtgewinn: {0}
+Großauftrag erfüllt
+Großauftrag gescheitert
+{0}. 6 Punkte weniger Ruf.
+Auf den Spuren der Aéropostale
+Die Überquerung der Pioniere
+Eine Concorde-Strecke
+Einer der längsten Flüge der Welt
+Eine der meistgeflogenen Strecken
+Am Ende der Welt
+Zwischen den Bergen
+Die Känguru-Route
+Legendäre Strecke geschafft
+Legendäre Strecke gescheitert
+{0}. Das Flugzeug hatte eine Panne. Du kannst es erneut versuchen.
+Nummer eins der Welt
+Deine Rivalinnen werden wachsen, um dir den Platz zu nehmen. Jeden Dezember gewinnt die Erste einen Titel.
+Erster Platz verloren
+{0} ist an dir vorbeigezogen. Befördere mehr Passagiere oder starte einen Gegenangriff unter Rangliste.
+Erster Platz zurückerobert
+Du führst wieder die Weltrangliste an.
+Weltmeistertitel
+Titel Nummer {0}. {1}.
+Dividenden
+Deine Kasse ist voll: Deine Aktionäre erhalten 40 % des Jahresgewinns.
+<b>noch {0} Monate</b>
+<b>👑 Eine Epoche wählen</b>
+<b>Stufe 1</b>
+<b>🚨 Leitstelle</b>
+<b>{0} zu lösen</b>
+Auf einer legendären Strecke unterwegs, {0} – {1}. Zurück in {2} Monaten.
+Kosten: {0}.
+Epochen
+Leitstelle
+Flüge und Aufträge
+Zeiten mit härteren Regeln und Kronen zu gewinnen. Jeder Sieg öffnet eine schwerere Stufe, ohne Ende.
+Kräfte
+Mit Kronen bezahlt, für immer behalten. Gewonnene Epochen: {0}, davon {1} perfekt.
+Stufe {0} · noch {1} Monate
+Du brauchst 3 von 4 Zielen, um die Epoche zu gewinnen. Alle 4 bringen alle Kronen.
+Diese Epoche aufgeben
+Derzeit geschlossene Region: <b>{0}</b>
+18 Monate mit härteren Regeln. Wähle deine Epoche der Stufe {0}.
+Diese Epoche starten
+Verbessern · 👑 {0}
+Pannen, Gewitter, verlorenes Gepäck: Schicke jeden Monat die richtigen Teams an den richtigen Ort.
+Die Leitstelle ist während der Tagesaufgabe geschlossen.
+Keine Zwischenfälle in diesem Monat.
+Es gibt mehr Bedarf als Teams: Wähle aus. Ein verlorener Zwischenfall kostet Geld, und Ruf, wenn er schwer ist. Wenn du nichts tust, verteilt das Spiel für dich, mit 20 Punkten schlechteren Chancen.
+Für mich verteilen
+Alle entfernen
+Tippe auf einen Bereich, um ein Team hinzuzufügen, und erneut, um es zu entfernen. Ein Team aus einem anderen Bereich hilft ein wenig. Gelöst: {0}. Perfekte Monate in Folge: {1}.
+Lästig
+Ernst
+Schwer
+Großaufträge
+Legendäre Strecken
+Region: <b>{0}</b>
+Verlangte Strecken: <b>{0}</b>. Du hast {1}.
+Verlangte Flugzeuge: <b>{0}</b>. Du hast {1}.
+Sehr große Aufträge, mit einer echten Strafe beim Scheitern.
+Hohe Gewinne, aber eine Strafe, wenn du scheiterst. Erfüllt: {0}. Laufend: {1} von {2}.
+Dauer: {0} Monate. Prämie:
+{0}</b>. Strafe:
+Nötig ist ein Flugzeug mit mindestens {0} Sitzen, das {1} km schafft.{2}{3}
+Modell spätestens von {0}.
+Es muss ein Überschallflugzeug sein.
+Ab 4 Flugzeugen.
+Echte, berühmte Strecken, einmal zu fliegen mit einem passenden Flugzeug. Geschafft: {0} von {1}. Unterwegs: {2} von 3.
+Dauer: {0} Monate. Belohnung: {1}.
+Drei Flugzeuge fliegen schon auf diesen Strecken. Warte, bis das erste zurück ist.
+Keines deiner Flugzeuge passt. Diese Modelle würden gehen:
+<b>👑 Weltmeistertitel</b>
+{0} Passagiere pro Jahr für dich, {1} für sie. Ihr Wachstum ist simuliert.
+Du bist die Nummer eins. Nächste Rivalin
+Nächster Gegenangriff in {0} Monaten
+Gegenangriff, −5 % · {0}
+<b>Die Epochen:</b> 18 Monate mit härteren Regeln, Kronen zu gewinnen und eine Stufe mehr mit jedem Sieg. Ohne Ende.
+<b>Die Leitstelle:</b> jeden Monat Zwischenfälle, die deine Teams lösen müssen.
+<b>Die Großaufträge:</b> hohe Prämien, aber eine Strafe, wenn du scheiterst.
+<b>Die legendären Strecken:</b> echte, berühmte Strecken, von der Concorde bis zur Aéropostale.
+<b>Der Weltmeistertitel:</b> Bist du die Nummer eins, wachsen deine Rivalinnen. Verteidige deinen Platz.
+<b>Und außerdem:</b> 12 Kapitel, 6 Talente, 4 riesige Bauprojekte und 35 weitere Trophäen.
+Epochen ansehen
+Sie dauert 18 Monate. Wenn du scheiterst, verlierst du keine Stufe.
+Los geht’s
+Diese Epoche starten?
+Neue Epoche, Stufe {0}.
+Du gewinnst keine Krone und behältst deine Stufe.
+Aufgeben
+Diese Epoche aufgeben?
+Kraft: {0}, Stufe {1}.
+Großauftrag unterschrieben.
+Gegenangriff gestartet.
+Gelöste Zwischenfälle: {0}
+Crews

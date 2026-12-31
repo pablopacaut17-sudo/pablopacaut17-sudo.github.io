@@ -1,7 +1,7 @@
 // node build.js [liste|build]  : textes français du jeu -> T(numéro). Source jeu3/, sortie dist/, traductions i18n/xx.txt
 const {acorn,decoupe}=require('./lib.js'),fs=require('fs'),path=require('path');
 const J='/home/claude/jeu3/',D='/home/claude/dist/',I=__dirname+'/',mode=process.argv[2]||'build';
-const F=['avions.js','calendrier.js','moteur.js','suite.js','carriere.js','monde.js','boutique.js','dessins.js','comptes.js','page.js'];
+const F=['avions.js','calendrier.js','moteur.js','suite.js','carriere.js','monde.js','empire.js','boutique.js','dessins.js','comptes.js','page.js'];
 const SAUTE=new Set(['DEB','SUI','PRE','WIKI','MOTS_','CLE','ICO','LOC','marque']);
 const cles=fs.existsSync(I+'fr.txt')?fs.readFileSync(I+'fr.txt','utf8').replace(/\n$/,'').split('\n'):[];const num=new Map(cles.map((k,i)=>[k,i]));
 if(mode==='liste'){num.has=()=>true}
@@ -59,7 +59,7 @@ let h=fs.readFileSync(J+'index.html','utf8');const a=h.indexOf('<main id="accuei
  sorties['index.html']=h.slice(0,a)+o+P.slice(p)}
 if(mode==='liste'){fs.writeFileSync(I+'brut2.txt',[...vues].map(([k,f])=>f+'\t'+k).join('\n'));console.log(vues.size);process.exit()}
 const perdu=cles.filter(k=>!vues.has(k));if(perdu.length)console.log('plus utilisées',perdu.length,perdu.slice(0,10));
-const louche=[...manque].filter(([k])=>/[A-ZÀ-Þ].*[a-zé]{2}|[a-zé]{3,} [a-zé]{2,}|[éèàê’]/.test(k)&&!/^[A-Z][\w.-]* ?[\w-]*$|^http|^M\d/.test(k));console.log('non traduits ?',louche.length);fs.writeFileSync(I+'louche.txt',louche.map(x=>x[1]+'\t'+x[0]).join('\n'));
+fs.writeFileSync('/tmp/manque.json',JSON.stringify([...manque]));const louche=[...manque].filter(([k])=>/[A-ZÀ-Þ].*[a-zé]{2}|[a-zé]{3,} [a-zé]{2,}|[éèàê’]/.test(k)&&!/^[A-Z][\w.-]* ?[\w-]*$|^http|^M\d/.test(k));console.log('non traduits ?',louche.length);fs.writeFileSync(I+'louche.txt',louche.map(x=>x[1]+'\t'+x[0]).join('\n'));
 fs.rmSync(D,{recursive:true,force:true});fs.cpSync(J,D,{recursive:true});for(const f in sorties)fs.writeFileSync(D+f,sorties[f]);
 {const v=/compagnie-v(\d+)/.exec(fs.readFileSync(J+'sw.js','utf8'))[1],q=fs.readFileSync(D+'page.js','utf8');if(q.split('VERSION=0').length!==2)throw Error('VERSION');fs.writeFileSync(D+'page.js',q.replace('VERSION=0','VERSION='+v))}
 fs.mkdirSync(D+'langues');for(const l of['en','zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','mr','vi']){if(!fs.existsSync(I+l+'.txt')){console.log('pas de',l);continue}

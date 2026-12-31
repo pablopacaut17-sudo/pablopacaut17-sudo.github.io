@@ -1497,3 +1497,199 @@ Seiring tahun, semua makin mahal. Riset membuatmu tetap unggul: 8 bidang, masing
 {0}: {1}, tingkat {2}.
 Serangan: {0}.
 Harga avtur dikunci selama {0} bulan.
+Jagoan pilot
+Penerbangan khusus dan rute legendaris: peluang naik 10 poin.
+Kepala ruang kendali
+Di pusat kendali, pembagian otomatis tidak lagi mengurangi peluang.
+Arsitek
+Bandara 20% lebih murah dibangun.
+Negosiator ulung
+Satu kontrak besar lagi sekaligus.
+Ilmuwan
+Riset sepertiga lebih cepat.
+Bintang keberuntungan
+Satu bintang lagi untuk setiap misi berhasil.
+Kereta cepat ke bandara
+8% lebih banyak pelanggan dari markasmu.
+Pabrik hidrogen
+Avtur 8% lebih murah.
+Universitas penerbangan
+Kota bandara
+8% lebih banyak pelanggan di mana-mana.
+Era dimenangkan: {0}
+Mahkota didapat: {0}
+Bulan tanpa insiden gagal: {0}
+Kontrak besar berhasil: {0}
+Rute legendaris berhasil: {0}
+Gelar dunia diraih: {0}
+Era baru
+Ruang kendali
+Jejak para perintis
+Juara dunia
+Mahkota dan badai
+Rute-rute legendaris
+Janji ditepati
+Sang dinasti
+Sang mahaguru
+Mendahului zaman
+Kerajaan langit
+Terbesar sepanjang masa
+Era iklim
+Avtur 25% lebih mahal, dan 60% untuk model yang tidak diproduksi lagi.
+Perang harga
+Penumpang ingin membayar 10% lebih murah di mana-mana.
+Kekurangan pilot
+Penerbangan berkurang 15%, awak 20% lebih mahal.
+Langit berpajak
+Biaya bandara 50% lebih mahal.
+Masa badai
+Hampir setiap dua bulan, 20% penerbangan dibatalkan.
+Dunia menutup diri
+Satu wilayah kehilangan 55% penumpangnya. Berganti tiap 6 bulan.
+Penumpang yang menuntut
+Target reputasi turun 15 poin.
+Uang mahal
+Sewa pesawat 40% lebih mahal.
+Penumpang diangkut selama era: {0}
+Laba selama era: {0}
+Akhiri era dengan reputasi {0}
+Bulan sebagai nomor satu dunia: {0}
+Bulan dengan minimal 85% rute untung: {0}
+Era dimenangkan
+Tingkat {0}. Target tercapai: {1} dari 4. Mahkota: {2}. {3}.
+Era gagal
+Target tercapai: {0} dari 4. Perlu 3. Kamu bisa mencoba tingkat ini lagi.
+Legenda hidup
+2% lebih banyak pelanggan per tingkat.
+Organisasi sempurna
+Ahli bahan bakar
+Avtur 2% lebih murah per tingkat.
+Pesona
+Bala bantuan
+Satu tim lagi di pusat kendali, per tingkat.
+Negosiasi emas
+Kontrak dan penerbangan khusus dibayar 10% lebih per tingkat.
+Benteng
+Pesaingmu tumbuh 7% lebih lambat per tingkat.
+Mekanik
+Layanan
+Mesin harus diganti
+Ban pecah saat mendarat
+Tabrakan dengan burung
+Awak habis jam kerja
+Kapten sakit
+Koper hilang
+Tiket terjual berlebih
+Check-in rusak
+Pesawat dialihkan karena badai
+Pesawat tertahan jauh di sana
+Pendaratan darurat
+Pusat kendali
+Insiden beres: {0} dari {1}.{2}
+Ajang olahraga besar
+Penumpang yang harus dibawa ke wilayah ini: {0}
+Jembatan udara
+Bulan dengan cukup rute ke wilayah ini: {0}
+Etalase para pabrikan
+Bulan dengan cukup pesawat yang masih diproduksi: {0}
+Tanpa cacat
+Bulan tanpa insiden gagal di pusat kendali: {0}
+Tak ada kursi kosong
+Bulan dengan pesawat rata-rata terisi 90%: {0}
+Kontrak abad ini
+Laba kargo yang harus dicapai: {0}
+Kontrak besar berhasil
+Kontrak besar gagal
+{0}. Reputasi turun 6 poin.
+Jejak Aéropostale
+Penyeberangan para perintis
+Rute Concorde
+Salah satu penerbangan terpanjang di dunia
+Salah satu rute tersibuk
+Di ujung dunia
+Di antara pegunungan
+Rute Kanguru
+Rute legendaris berhasil
+Rute legendaris gagal
+{0}. Pesawatnya rusak. Kamu bisa mencoba lagi.
+Maskapai nomor satu dunia
+Pesaingmu akan tumbuh untuk merebut posisimu. Setiap Desember, nomor satu meraih gelar.
+Posisi pertama hilang
+{0} menyalipmu. Angkut lebih banyak penumpang, atau lancarkan serangan balik di Peringkat.
+Posisi pertama direbut kembali
+Kamu kembali memimpin peringkat dunia.
+Gelar dunia
+Gelar nomor {0}. {1}.
+Dividen
+Kasmu penuh: pemegang saham menerima 40% laba tahun ini.
+<b>{0} bulan lagi</b>
+<b>👑 Pilih sebuah era</b>
+<b>Tingkat 1</b>
+<b>🚨 Pusat kendali</b>
+<b>{0} perlu dibereskan</b>
+Terbang di rute legendaris, {0} – {1}. Kembali dalam {2} bulan.
+Biaya: {0}.
+Era
+Kendali
+Penerbangan dan kontrak
+Masa dengan aturan lebih berat dan mahkota untuk diraih. Tiap kemenangan membuka tingkat yang lebih sulit, tanpa akhir.
+Kekuatan
+Dibayar dengan mahkota, milikmu selamanya. Era dimenangkan: {0}, {1} di antaranya sempurna.
+Tingkat {0} · {1} bulan lagi
+Perlu 3 dari 4 target untuk memenangkan era. Keempatnya memberi semua mahkota.
+Tinggalkan era ini
+Wilayah yang sedang tertutup: <b>{0}</b>
+18 bulan dengan aturan lebih berat. Pilih era tingkat {0}.
+Mulai era ini
+Naikkan · 👑 {0}
+Kerusakan, badai, koper hilang: setiap bulan, kirim tim yang tepat ke tempat yang tepat.
+Pusat kendali tutup selama tantangan harian.
+Tidak ada insiden bulan ini.
+Kebutuhan lebih banyak daripada tim: pilihlah. Insiden yang gagal memakan uang, dan reputasi jika parah. Jika kamu diam saja, permainan membagi untukmu, dengan peluang 20 poin lebih rendah.
+Bagikan untukku
+Tarik semua
+Ketuk satu bidang untuk menambah tim, lalu lagi untuk menariknya. Tim dari bidang lain sedikit membantu. Beres: {0}. Bulan sempurna berturut-turut: {1}.
+Mengganggu
+Serius
+Parah
+Kontrak besar
+Rute legendaris
+Wilayah: <b>{0}</b>
+Rute yang diminta: <b>{0}</b>. Kamu punya {1}.
+Pesawat yang diminta: <b>{0}</b>. Kamu punya {1}.
+Kontrak sangat besar, dengan denda nyata jika gagal.
+Untung besar, tetapi ada denda jika gagal. Berhasil: {0}. Berjalan: {1} dari {2}.
+Durasi: {0} bulan. Bonus:
+{0}</b>. Denda:
+Perlu pesawat minimal {0} kursi yang mampu terbang {1} km.{2}{3}
+Model paling baru tahun {0}.
+Harus supersonik.
+Mulai dari 4 pesawat.
+Rute nyata yang terkenal, diterbangi sekali dengan pesawat yang sepadan. Berhasil: {0} dari {1}. Terbang: {2} dari 3.
+Durasi: {0} bulan. Hadiah: {1}.
+Tiga pesawat sudah terbang di rute ini. Tunggu yang pertama kembali.
+Tak satu pun pesawatmu cocok. Model ini bisa:
+<b>👑 Gelar dunia</b>
+{0} penumpang per tahun untukmu, {1} untuk dia. Pertumbuhannya simulasi.
+Kamu nomor satu. Pesaing terdekat
+Serangan balik berikutnya dalam {0} bulan
+Serangan balik, −5% · {0}
+<b>Era:</b> 18 bulan dengan aturan lebih berat, mahkota untuk diraih, dan satu tingkat lagi tiap kemenangan. Tanpa akhir.
+<b>Pusat kendali:</b> setiap bulan, insiden yang harus dibereskan timmu.
+<b>Kontrak besar:</b> bonus besar, tetapi ada denda jika gagal.
+<b>Rute legendaris:</b> rute nyata yang terkenal, dari Concorde sampai Aéropostale.
+<b>Gelar dunia:</b> begitu kamu nomor satu, pesaingmu tumbuh. Pertahankan posisimu.
+<b>Dan lagi:</b> 12 bab, 6 bakat, 4 proyek raksasa, dan 35 trofi tambahan.
+Lihat era
+Berlangsung 18 bulan. Jika gagal, tingkatmu tidak turun.
+Ayo mulai
+Mulai era ini?
+Era baru, tingkat {0}.
+Kamu tidak mendapat mahkota, dan tingkatmu tetap.
+Tinggalkan
+Tinggalkan era ini?
+Kekuatan: {0}, tingkat {1}.
+Kontrak besar ditandatangani.
+Serangan balik dilancarkan.
+Insiden beres: {0}
+Awak

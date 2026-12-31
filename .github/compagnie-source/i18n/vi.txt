@@ -1497,3 +1497,199 @@ Theo năm tháng, mọi thứ đắt hơn. Nghiên cứu giúp bạn dẫn trư�
 {0}: {1}, cấp {2}.
 Tấn công: {0}.
 Đã khóa giá nhiên liệu trong {0} tháng.
+Phi công cừ khôi
+Chuyến bay đặc biệt và đường bay huyền thoại: thêm 10 điểm cơ hội.
+Trưởng phòng điều hành
+Ở trung tâm điều hành, phân công tự động không còn mất cơ hội.
+Kiến trúc sư
+Xây sân bay rẻ hơn 20%.
+Nhà đàm phán lớn
+Thêm một hợp đồng lớn cùng lúc.
+Nhà khoa học
+Nghiên cứu nhanh hơn một phần ba.
+Ngôi sao may mắn
+Thêm một sao cho mỗi nhiệm vụ thành công.
+Tàu nhanh đến sân bay
+Thêm 8% khách từ trụ sở của bạn.
+Nhà máy hydro
+Nhiên liệu rẻ hơn 8%.
+Đại học hàng không
+Thành phố sân bay
+Thêm 8% khách ở mọi nơi.
+Kỷ nguyên đã thắng: {0}
+Vương miện đã giành: {0}
+Tháng không để mất sự cố nào: {0}
+Hợp đồng lớn thành công: {0}
+Đường bay huyền thoại hoàn thành: {0}
+Danh hiệu thế giới: {0}
+Kỷ nguyên mới
+Phòng điều hành
+Theo dấu người tiên phong
+Vô địch thế giới
+Vương miện và cơn bão
+Những đường bay huyền thoại
+Giữ lời hứa
+Triều đại
+Bậc thầy vĩ đại
+Đi trước thời đại
+Đế chế bầu trời
+Vĩ đại nhất mọi thời đại
+Kỷ nguyên khí hậu
+Nhiên liệu đắt hơn 25%, và 60% với mẫu máy bay không còn sản xuất.
+Cuộc chiến giá vé
+Khách muốn trả ít hơn 10% ở mọi nơi.
+Thiếu phi công
+Ít hơn 15% chuyến bay, phi hành đoàn đắt hơn 20%.
+Bầu trời đánh thuế
+Phí sân bay cao hơn 50%.
+Thời của bão tố
+Gần như cứ hai tháng một lần, 20% chuyến bay bị hủy.
+Thế giới đóng cửa
+Một khu vực mất 55% khách. Đổi khu vực mỗi 6 tháng.
+Hành khách khó tính
+Danh tiếng mục tiêu giảm 15 điểm.
+Tiền đắt đỏ
+Thuê máy bay đắt hơn 40%.
+Khách đã chở trong kỷ nguyên: {0}
+Lợi nhuận trong kỷ nguyên: {0}
+Kết thúc kỷ nguyên với danh tiếng {0}
+Số tháng đứng đầu thế giới: {0}
+Tháng có ít nhất 85% đường bay có lãi: {0}
+Thắng kỷ nguyên
+Cấp {0}. Mục tiêu đạt: {1} trên 4. Vương miện: {2}. {3}.
+Thua kỷ nguyên
+Mục tiêu đạt: {0} trên 4. Cần 3. Bạn có thể thử lại cấp này.
+Huyền thoại sống
+Thêm 2% khách mỗi cấp.
+Tổ chức hoàn hảo
+Bậc thầy nhiên liệu
+Nhiên liệu rẻ hơn 2% mỗi cấp.
+Hào quang
+Tăng viện
+Thêm một đội ở trung tâm điều hành, mỗi cấp.
+Đàm phán vàng
+Hợp đồng và chuyến bay đặc biệt trả thêm 10% mỗi cấp.
+Thành lũy
+Đối thủ lớn chậm hơn 7% mỗi cấp.
+Thợ máy
+Đón tiếp
+Động cơ cần thay
+Nổ lốp khi hạ cánh
+Va phải chim
+Phi hành đoàn hết giờ
+Cơ trưởng bị ốm
+Thất lạc hành lý
+Bán quá nhiều vé
+Quầy làm thủ tục hỏng
+Máy bay chuyển hướng vì bão
+Máy bay mắc kẹt nơi xa
+Hạ cánh khẩn cấp
+Trung tâm điều hành
+Sự cố đã xử lý: {0} trên {1}.{2}
+Một sự kiện thể thao lớn
+Khách cần chở đến khu vực này: {0}
+Một cầu hàng không
+Tháng có đủ đường bay đến khu vực này: {0}
+Tủ kính của nhà sản xuất
+Tháng có đủ máy bay còn sản xuất: {0}
+Không lỗi nào
+Tháng không mất sự cố ở trung tâm điều hành: {0}
+Không ghế nào trống
+Tháng máy bay đầy trung bình 90%: {0}
+Hợp đồng thế kỷ
+Lợi nhuận hàng hóa cần đạt: {0}
+Hợp đồng lớn thành công
+Hợp đồng lớn thất bại
+{0}. Mất 6 điểm danh tiếng.
+Theo dấu Aéropostale
+Chuyến vượt biển tiên phong
+Một đường bay Concorde
+Một trong những chuyến bay dài nhất thế giới
+Một trong những đường bay đông khách nhất
+Nơi tận cùng thế giới
+Giữa những dãy núi
+Đường bay Kangaroo
+Đường bay huyền thoại hoàn thành
+Đường bay huyền thoại thất bại
+{0}. Máy bay bị hỏng. Bạn có thể thử lại.
+Hãng bay số một thế giới
+Đối thủ sẽ lớn lên để giành lại vị trí của bạn. Mỗi tháng 12, hãng đứng đầu nhận một danh hiệu.
+Mất vị trí số một
+{0} đã vượt lên. Chở thêm khách, hoặc phản công trong mục Xếp hạng.
+Giành lại vị trí số một
+Bạn lại dẫn đầu bảng xếp hạng thế giới.
+Danh hiệu thế giới
+Danh hiệu số {0}. {1}.
+Cổ tức
+Quỹ của bạn đã đầy: cổ đông nhận 40% lợi nhuận trong năm.
+<b>còn {0} tháng</b>
+<b>👑 Chọn một kỷ nguyên</b>
+<b>Cấp 1</b>
+<b>🚨 Trung tâm điều hành</b>
+<b>{0} cần xử lý</b>
+Đang bay đường huyền thoại, {0} – {1}. Trở lại sau {2} tháng.
+Chi phí: {0}.
+Kỷ nguyên
+Điều hành
+Chuyến bay và hợp đồng
+Giai đoạn có luật khắt khe hơn và vương miện để giành. Mỗi chiến thắng mở một cấp khó hơn, không có hồi kết.
+Sức mạnh
+Trả bằng vương miện, giữ mãi mãi. Kỷ nguyên đã thắng: {0}, trong đó {1} hoàn hảo.
+Cấp {0} · còn {1} tháng
+Cần 3 trên 4 mục tiêu để thắng kỷ nguyên. Đủ 4 sẽ nhận mọi vương miện.
+Bỏ kỷ nguyên này
+Khu vực đang đóng cửa: <b>{0}</b>
+18 tháng với luật khắt khe hơn. Chọn kỷ nguyên cấp {0}.
+Bắt đầu kỷ nguyên này
+Nâng cấp · 👑 {0}
+Hỏng hóc, bão tố, thất lạc hành lý: mỗi tháng, cử đúng đội đến đúng nơi.
+Trung tâm điều hành đóng cửa trong thử thách hằng ngày.
+Tháng này không có sự cố.
+Nhu cầu nhiều hơn số đội: hãy chọn. Để mất một sự cố sẽ tốn tiền, và mất danh tiếng nếu nghiêm trọng. Nếu bạn không làm gì, trò chơi sẽ phân công giúp, với cơ hội thấp hơn 20 điểm.
+Phân công giúp tôi
+Rút hết
+Chạm vào một nghề để thêm đội, chạm nữa để rút. Đội nghề khác giúp được một chút. Đã xử lý: {0}. Tháng hoàn hảo liên tiếp: {1}.
+Phiền toái
+Đáng lo
+Nghiêm trọng
+Hợp đồng lớn
+Đường bay huyền thoại
+Khu vực: <b>{0}</b>
+Đường bay yêu cầu: <b>{0}</b>. Bạn có {1}.
+Máy bay yêu cầu: <b>{0}</b>. Bạn có {1}.
+Những hợp đồng rất lớn, bị phạt thật nếu thất bại.
+Lợi lớn, nhưng bị phạt nếu thất bại. Thành công: {0}. Đang làm: {1} trên {2}.
+Thời hạn: {0} tháng. Thưởng:
+{0}</b>. Phạt:
+Cần máy bay ít nhất {0} ghế, bay được {1} km.{2}{3}
+Mẫu ra đời muộn nhất năm {0}.
+Phải là máy bay siêu thanh.
+Từ 4 máy bay trở lên.
+Những đường bay nổi tiếng có thật, bay một lần với máy bay xứng tầm. Hoàn thành: {0} trên {1}. Đang bay: {2} trên 3.
+Thời hạn: {0} tháng. Phần thưởng: {1}.
+Đã có ba máy bay trên các đường này. Hãy đợi chiếc đầu tiên trở về.
+Không máy bay nào của bạn phù hợp. Các mẫu này thì được:
+<b>👑 Danh hiệu thế giới</b>
+Bạn: {0} khách mỗi năm, đối thủ: {1}. Mức tăng của họ là mô phỏng.
+Bạn đứng đầu. Đối thủ gần nhất
+Phản công tiếp theo sau {0} tháng
+Phản công, −5% · {0}
+<b>Các kỷ nguyên:</b> 18 tháng luật khắt khe hơn, vương miện để giành, và thêm một cấp sau mỗi chiến thắng. Không hồi kết.
+<b>Trung tâm điều hành:</b> mỗi tháng, các sự cố cần đội của bạn xử lý.
+<b>Hợp đồng lớn:</b> thưởng lớn, nhưng bị phạt nếu thất bại.
+<b>Đường bay huyền thoại:</b> những đường bay nổi tiếng có thật, từ Concorde đến Aéropostale.
+<b>Danh hiệu thế giới:</b> khi bạn đứng đầu, đối thủ sẽ lớn lên. Hãy giữ vị trí.
+<b>Và còn nữa:</b> 12 chương, 6 tài năng, 4 công trình khổng lồ và thêm 35 cúp.
+Xem các kỷ nguyên
+Kéo dài 18 tháng. Nếu thất bại, bạn không mất cấp.
+Bắt đầu thôi
+Bắt đầu kỷ nguyên này?
+Kỷ nguyên mới, cấp {0}.
+Bạn không nhận vương miện nào và giữ nguyên cấp.
+Bỏ
+Bỏ kỷ nguyên này?
+Sức mạnh: {0}, cấp {1}.
+Đã ký hợp đồng lớn.
+Đã phản công.
+Sự cố đã xử lý: {0}
+Phi hành đoàn

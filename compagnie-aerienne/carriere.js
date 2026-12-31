@@ -11,7 +11,7 @@ const BATS={
   parc:{nom:TR(1078),base:6e6,txt:TR(1128)}
 };
 const MAXB=5,nivB=(S,k)=>S.x?.aer?.[k]||0,totB=S=>Object.keys(BATS).reduce((x,k)=>x+nivB(S,k),0);
-const prixB=(S,k)=>Math.round(BATS[k].base*2.2**nivB(S,k)/1e6)*1e6,maxB=S=>Math.min(MAXB,1+rang(S));
+const prixB=(S,k)=>Math.round(BATS[k].base*2.2**nivB(S,k)*(tal(S,'archi')?.8:1)/1e6)*1e6,maxB=S=>Math.min(MAXB,1+rang(S));
 const NOMSA=[[TR(1046),0],[TR(1051),4],[TR(1050),10],[TR(1049),18],[TR(1057),26]];
 const nomAer=S=>NOMSA.filter(x=>totB(S)>=x[1]).at(-1);
 const paxSiege=S=>S.der?S.der.lignes.reduce((x,r)=>x+(r.k.startsWith(S.hub+'-')?r.pax:0),0):0;
@@ -48,7 +48,14 @@ const BUTS={
   vsp:[TR(1364),S=>S.x.vs?.ok||0],
   fre:[TR(1365),S=>S.x.fr?.max||0,1],
   inf:[TR(1366),S=>domines(S)],
-  ahb:[TR(1367),S=>totH(S)]
+  ahb:[TR(1367),S=>totH(S)],
+  ere:[TR(1518),S=>S.x.er?.n||0],
+  cou:[TR(1519),S=>S.x.cot||0],
+  inc:[TR(1693),S=>S.x.ct?.ok||0],
+  sdf:[TR(1520),S=>S.x.ct?.p||0],
+  gct:[TR(1521),S=>S.x.gc?.ok||0],
+  leg:[TR(1522),S=>Object.keys(S.x.lg||{}).length],
+  tit:[TR(1523),S=>S.x.rv?.ti||0]
 };
 const CHAPITRES=[
   [TR(1086),[['lignes',3],['pax',1e4],['gain',5e5]]],
@@ -86,20 +93,32 @@ const CHAPITRES=[
   [TR(1370),[['vsp',80],['mod',150],['ahb',35]]],
   [TR(1371),[['fre',9e7],['inf',4],['rech',100]]],
   [TR(1372),[['ahb',60],['vsp',120],['ren',40]]],
-  [TR(1373),[['inf',5],['rech',130],['tro',110]]]
+  [TR(1373),[['inf',5],['rech',130],['tro',110]]],
+  [TR(1524),[['ere',1],['inc',40],['gct',3]]],
+  [TR(1525),[['inc',120],['sdf',5],['cou',6]]],
+  [TR(1526),[['leg',5],['vsp',150],['ere',2]]],
+  [TR(1527),[['tit',1],['gct',8],['tal',14]]],
+  [TR(1528),[['ere',4],['crise',10],['cou',15]]],
+  [TR(1529),[['leg',14],['inc',300],['mis',250]]],
+  [TR(1530),[['gct',18],['sdf',20],['ren',50]]],
+  [TR(1531),[['tit',4],['ere',7],['chant',7]]],
+  [TR(1532),[['cou',45],['leg',22],['inc',600]]],
+  [TR(1533),[['rech',160],['tro',140],['gct',30]]],
+  [TR(1534),[['ere',12],['tit',8],['chant',9]]],
+  [TR(1535),[['ere',20],['cou',120],['tro',155]]]
 ];
 function chapitre(S){ // le chapitre en cours, ou un niveau Légende calculé sur tes propres records
   const x=ext(S),i=x.car;if(i<CHAPITRES.length)return{i,nom:CHAPITRES[i][0],B:CHAPITRES[i][1]};
   if(!x.leg||x.leg.i!==i){const a=(v,p)=>Math.ceil(v/p)*p;x.leg={i,p:a(BUTS.pax[1](S)*1.12,1e4),v:a(Math.max(1e9,valeur(S))*1.3,1e8),m:(x.ok||0)+8}}
   return{i,leg:i-CHAPITRES.length+1,nom:TR(1091,i-CHAPITRES.length+1),B:[['pax',x.leg.p],['val',x.leg.v],['mis',x.leg.m]]};
 }
-const etoilesC=i=>Math.min(12,3+i),primeC=(S,i)=>Math.round(Math.max(1e6*(1+i),(S.der?.rec||0)*.08)/1e5)*1e5;
+const etoilesC=i=>i<36?Math.min(12,3+i):Math.min(30,i-21),primeC=(S,i)=>Math.round(Math.max(1e6*(1+i),(S.der?.rec||0)*.08)/1e5)*1e5;
 function butsC(S){const x=ext(S),C=chapitre(S);return C.B.map(([k,n],j)=>{const v=BUTS[k][1](S);if(v>=n&&!(x.cg>>j&1))x.cg|=1<<j;return{k,n,v,ok:!!(x.cg>>j&1)}})}
 const chapFini=S=>!(S.x?.defi?.id==='jour'&&!S.x.defi.f)&&butsC(S).every(b=>b.ok);
 function reclamer(S){if(!chapFini(S))return null;const x=ext(S),C=chapitre(S),e=etoilesC(C.i),m=primeC(S,C.i);x.car++;x.cg=0;x.et+=e;x.nm+=e;S.caisse+=m;noter(S,TR(1059,C.nom));return{nom:C.nom,e,m,suite:chapitre(S)}}
 
 // ---------- la prochaine vraie compagnie à dépasser
-const rivale=S=>{const p=S.x?.dp?Math.min(S.x.dp,place(S)):place(S),c=CLASSEMENT[Math.min(CLASSEMENT.length,p-1)-1];return c&&{nom:c.nom,p:Math.min(CLASSEMENT.length,p-1),but:Math.round(c.m*1e6),fait:parAn(S)}};
+const rivale=S=>{const p=S.x?.dp?Math.min(S.x.dp,place(S)):place(S),c=CLASSEMENT[Math.min(CLASSEMENT.length,p-1)-1];return c&&{nom:c.nom,p:Math.min(CLASSEMENT.length,p-1),but:Math.round(mR(S,c,CLASSEMENT.indexOf(c))*1e6),fait:parAn(S)}};
 
 // ---------- l'équipe de direction : elle règle la compagnie chaque mois, contre un salaire
 const coutPub=(S,l)=>Math.round(Math.max(12e4,potentiel(S,l.o,l.c)*prixRef(dist(l.o,l.c))*.12)/1e4)*1e4;
@@ -166,7 +185,7 @@ const RECH={
 };
 const MAXR=20,nivR=(S,k)=>S.x?.rech?.[k]||0,effR=(S,k)=>{const n=nivR(S,k);return n>10?10+(n-10)*.3:n}, // au-delà du niveau 10, l'effet est réduit
   totR=S=>Object.keys(RECH).reduce((x,k)=>x+nivR(S,k),0);
-const prixR=(S,k)=>Math.round(RECH[k].base*1.6**nivR(S,k)/1e6)*1e6,moisR=(S,k)=>4+Math.floor(nivR(S,k)/2),maxLabo=S=>rang(S)<2?0:Math.min(3,rang(S)-1);
+const prixR=(S,k)=>Math.round(RECH[k].base*1.6**nivR(S,k)/1e6)*1e6,moisR=(S,k)=>Math.ceil((4+Math.floor(nivR(S,k)/2))*(tal(S,'savant')?.67:1)),maxLabo=S=>rang(S)<2?0:Math.min(3,rang(S)-1);
 const cherche=(S,k)=>ext(S).labo.find(y=>y.k===k);
 function lancerR(S,k){const p=prixR(S,k);if(S.caisse<p||nivR(S,k)>=MAXR||cherche(S,k)||S.x.labo.length>=maxLabo(S))return false;S.caisse-=p;S.x.labo.push({k,n:moisR(S,k)});return true}
 
@@ -175,7 +194,7 @@ const TROPHEES={
   pax:[1e4,1e5,5e5,2e6,5e6],gain:[1e6,1e7,5e7,2e8,5e8],val:[5e7,5e8,5e9,2e10,1e11],lignes:[5,20,50,90,150],avions:[5,25,80,200,450],
   pays:[5,25,60,120,200],mod:[3,12,40,90,180],lieux:[1,5,12,20,30],mis:[5,25,75,150,300],rep:[60,72,82,90,96],
   dep:[5,25,50,75,95],aer:[3,10,18,25,30],rech:[2,12,30,55,80],crise:[1,3,6,10,15],ren:[1,3,8,15,30],
-  hubs:[2,3,4,6,7],loin:[3000,6000,9000,12000,14500],gros:[180,300,400,460,520],caisse:[2e7,2e8,1e9,5e9,2e10],vsp:[1,10,40,100,250],fre:[5e5,5e6,25e6,6e7,12e7],inf:[1,2,3,4,5],ahb:[1,10,30,60,90],car:[2,6,12,20,30]
+  hubs:[2,3,4,6,7],loin:[3000,6000,9000,12000,14500],gros:[180,300,400,460,520],caisse:[2e7,2e8,1e9,5e9,2e10],vsp:[1,10,40,100,250],fre:[5e5,5e6,25e6,6e7,12e7],inf:[1,2,3,4,5],ahb:[1,10,30,60,90],ere:[1,3,6,12,25],cou:[3,12,35,80,180],inc:[10,60,200,600,1500],sdf:[1,5,15,40,100],gct:[1,5,15,35,80],leg:[1,5,12,20,26],tit:[1,2,4,8,15],car:[2,6,12,20,30]
 };
 const RANGST=[TR(352),TR(351),TR(350),TR(1327),TR(1191)],ETT=[1,2,3,5,8],nivT=(S,k)=>S.x?.tro?.[k]||0,totT=S=>Object.keys(TROPHEES).reduce((x,k)=>x+nivT(S,k),0);
 const valT=(S,k)=>k==='car'?S.x.car:BUTS[k][1](S),nomT=(k,n)=>(k==='car'?TR(1328):BUTS[k][0]).replace('{0}',BUTS[k]?.[2]?eurF(n):nbF(n));

@@ -1,6 +1,6 @@
 // La vie d'une grande compagnie : missions, objectif annuel, crises, filiales, alliances, talents, album et défis.
 // Tout est rangé dans S.x. Les anciennes parties reçoivent un S.x neuf la première fois.
-const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0,dir:[],sou:[],ev:null,ach:0,rech:{},labo:[],tro:{},sem:null,fr:null,vs:null,inf:null,ku:null,co:null,go:null,ah:null,kh:null});
+const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0,dir:[],sou:[],ev:null,ach:0,rech:{},labo:[],tro:{},sem:null,fr:null,vs:null,inf:null,ku:null,co:null,go:null,ah:null,kh:null,er:null,ct:null,gc:null,lg:null,lv:null,rv:null,pv:null,cou:0,cot:0});
 const ext=S=>{if(!S.x)S.x=X0();return S.x};
 const nomP=(()=>{const D=new Intl.DisplayNames([LOC],{type:'region'}),M={};return c=>M[c]??=(()=>{try{return D.of(c)}catch{return c}})()})();
 
@@ -13,7 +13,13 @@ const TALENTS={
   bureau:{nom:'Quatrième mission',e:7,txt:'Une mission de plus en même temps.'},
   sangfroid:{nom:'Sang-froid',e:8,txt:'Les crises mondiales font un tiers de dégâts en moins.'},
   fisc:{nom:'Bon comptable',e:9,txt:'L’impôt sur les bénéfices baisse de 5 points.'},
-  diplo:{nom:'Diplomatie',e:10,txt:'Une alliance de plus.'}
+  diplo:{nom:'Diplomatie',e:10,txt:'Une alliance de plus.'},
+  as:{nom:'As du pilotage',e:15,txt:'Vols spéciaux et routes de légende : 10 points de chances en plus.'},
+  chef:{nom:'Chef de salle',e:20,txt:'Au centre de contrôle, la répartition automatique ne perd plus de chances.'},
+  archi:{nom:'Architecte',e:25,txt:'Aéroports 20 % moins chers à construire.'},
+  nego2:{nom:'Grand négociateur',e:30,txt:'Un grand contrat de plus en même temps.'},
+  savant:{nom:'Savante',e:40,txt:'Recherches un tiers plus rapides.'},
+  etoile:{nom:'Bonne étoile',e:60,txt:'Une étoile de plus à chaque mission réussie.'}
 };
 const prixRen=S=>6+2*ext(S).ren;   // renommée : sans limite, 1 % de clients en plus à chaque fois
 const tal=(S,k)=>!!S.x&&S.x.tal.includes(k);
@@ -46,7 +52,11 @@ const CHANTIERS={
   terminal:{nom:'Ton propre terminal',prix:18e7,n:16,e:5,rang:3,txt:'Taxes d’aéroport 20 % moins chères.'},
   solaire:{nom:'Usine de carburant durable',prix:45e7,n:20,e:7,rang:4,txt:'Kérosène 10 % moins cher, et un tiers de choc pétrolier en moins.'},
   musee:{nom:'Musée de l’aviation',prix:9e8,n:22,e:9,rang:4,txt:'4 % de clients en plus partout, et 3 points de réputation visée.'},
-  aeroport:{nom:'Un nouvel aéroport géant',prix:25e8,n:30,e:15,rang:5,txt:'15 % de clients en plus sur toutes les lignes de ton siège.'}
+  aeroport:{nom:'Un nouvel aéroport géant',prix:25e8,n:30,e:15,rang:5,txt:'15 % de clients en plus sur toutes les lignes de ton siège.'},
+  train:{nom:'Train rapide vers l’aéroport',prix:6e9,n:24,e:15,rang:5,txt:'8 % de clients en plus au départ de ton siège.'},
+  hydro:{nom:'Usine d’hydrogène',prix:15e9,n:30,e:20,rang:6,txt:'Kérosène 8 % moins cher.'},
+  campus:{nom:'Université de l’aviation',prix:3e10,n:30,e:25,rang:6,txt:'Équipages et entretien 8 % moins chers.'},
+  ville:{nom:'La ville-aéroport',prix:6e10,n:36,e:40,rang:6,txt:'8 % de clients en plus partout.'}
 };
 const fini=(S,k)=>S.x?.ch2?.[k]===0;
 const enCours=S=>Object.keys(ext(S).ch2).find(k=>S.x.ch2[k]>0);
@@ -68,11 +78,11 @@ const partAl=(S,r)=>S.x?Math.round((r.rec+r.fret)*.012*S.x.al.length):0;
 
 // ---------- effets sur les règles de base
 const B={
-  dem:(S,l,d)=>{if(!S.x)return 1;const t=VILLES[l.c][4];return(S.x.defi?1.11:1)*(evV.has(l.c)&&evActif(S)?1.15:1)*(1+.01*(S.x.ren||0))*(tal(S,'marque')?1.05:1)*(1+.01*effR(S,'cabine'))*(fini(S,'musee')?1.04:1)*(fini(S,'aeroport')&&l.o===S.hub?1.15:1)*(d<1500?1+.02*nivF(S,'eco'):1)*(t==='a'?1:1+.02*nivF(S,'hotel'))*(1+.02*nivH(S,l.o,'gare'))*effI(S,VILLES[l.c][5])*(1+.06*Math.min(3,S.x.al.filter(x=>villesDe(x.c).has(l.c)).length))},
-  vol:S=>(1-.02*nivF(S,'atelier'))*(1+Math.min(.25,S.mois/12*.0175))*(1-.015*effR(S,'maint')),
-  rot:S=>(tal(S,'ponct')?1.04:1)*(1+.01*nivF(S,'ecole'))*(1+.01*effR(S,'horaire'))*(1+.01*nivB(S,'piste')),
-  loyer:S=>tal(S,'nego')?.94:1,
-  rep:S=>(tal(S,'accueil')?5:0)+(fini(S,'siege')?3:0)+(fini(S,'musee')?3:0)+nivF(S,'jets')+effR(S,'accueil'),
+  dem:(S,l,d)=>{if(!S.x)return 1;const t=VILLES[l.c][4];return EE.dem(S,l)*(S.x.defi?1.11:1)*(evV.has(l.c)&&evActif(S)?1.15:1)*(1+.01*(S.x.ren||0))*(tal(S,'marque')?1.05:1)*(1+.01*effR(S,'cabine'))*(fini(S,'musee')?1.04:1)*(fini(S,'aeroport')&&l.o===S.hub?1.15:1)*(d<1500?1+.02*nivF(S,'eco'):1)*(t==='a'?1:1+.02*nivF(S,'hotel'))*(1+.02*nivH(S,l.o,'gare'))*effI(S,VILLES[l.c][5])*(1+.06*Math.min(3,S.x.al.filter(x=>villesDe(x.c).has(l.c)).length))},
+  vol:S=>(1-.02*nivF(S,'atelier'))*(1+Math.min(.25,S.mois/12*.0175))*(1-.015*effR(S,'maint'))*EE.vol(S),
+  rot:S=>(tal(S,'ponct')?1.04:1)*(1+.01*nivF(S,'ecole'))*(1+.01*effR(S,'horaire'))*(1+.01*nivB(S,'piste'))*EE.rot(S),
+  loyer:S=>(tal(S,'nego')?.94:1)*EE.loyer(S),
+  rep:S=>(tal(S,'accueil')?5:0)+(fini(S,'siege')?3:0)+(fini(S,'musee')?3:0)+nivF(S,'jets')+effR(S,'accueil')+EE.rep(S),
   fuel:S=>(fini(S,'solaire')?.9:1)*(1-.015*effR(S,'moteur')),
   depot:S=>Math.min(8,REGLES.depot+Math.max(0,S.avions.length-8)*.08)
 };
@@ -204,7 +214,7 @@ function suiteMois(S,r,rnd){
   // missions
   for(const m of [...x.mis]){const D=MISSIONS[m.t];if(!D){x.mis.splice(x.mis.indexOf(m),1);continue}
     m.fait=Math.round(D.fait(S,r,m));m.n--;
-    if(m.fait>=m.but){x.mis.splice(x.mis.indexOf(m),1);x.ok=(x.ok||0)+1;don(m.e,'Mission réussie',D.nom(m)+'.',m.m)}
+    if(m.fait>=m.but){x.mis.splice(x.mis.indexOf(m),1);x.ok=(x.ok||0)+1;don(m.e+(tal(S,'etoile')?1:0),'Mission réussie',D.nom(m)+'.',m.m)}
     else if(m.n<1){x.mis.splice(x.mis.indexOf(m),1);r.msg.push(['Mission expirée',D.nom(m)+'.',0])}}
   // album
   for(const y of lignesOk(S,r)){const l=ligne(S,y.k);for(const c of[l.c,l.o]){const p=VILLES[c][6];if(!x.pays.includes(p))x.pays.push(p)}

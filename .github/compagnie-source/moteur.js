@@ -86,13 +86,13 @@ function calculLigne(S,l,alea=1){
   let ef=effet(S,'fuel'); if(ef>1&&a(S,'couv')) ef=1+(ef-1)/2;
   for(const x of av){
     const t=AVIONS[x.t],cb=CABINES[x.cab],n=Math.floor(rotations(d,x.t,S)*ann*fiab(x)*l.f*B.rot(S)),p=n*2*sieges(x);
-    rot+=n;places+=p;carb+=n*2*d*t.f*KEROSENE*prixK(S)*ef*(a(S,'eco')?.93:1)*B.fuel(S);
+    rot+=n;places+=p;carb+=n*2*d*t.f*KEROSENE*prixK(S)*ef*(a(S,'eco')?.93:1)*B.fuel(S)*EE.carb(S,x.t);
     vol+=n*2*duree(d,x.t)*t.h*(1+x.age/500)*(a(S,'ecole')?.92:1)*B.vol(S);
-    aero+=n*2*t.s*6*H.taxe*effet(S,'taxe')*(fini(S,'terminal')?.8:1)*(1-.04*nivH(S,l.o,'term'))*(1-.02*effR(S,'bruit')); if(!x.achat)loyer+=t.l*B.loyer(S);
+    aero+=n*2*t.s*6*H.taxe*effet(S,'taxe')*EE.taxe(S)*(fini(S,'terminal')?.8:1)*(1-.04*nivH(S,l.o,'term'))*(1-.02*effR(S,'bruit')); if(!x.achat)loyer+=t.l*B.loyer(S);
     gene+=p*cb.gene;qual+=p*(t.rec*cb.rec+(x.cab==='A'?(VILLES[l.c][4]==='a'?.1:0)+(d>3000?.08:0):0));sup+=p*cb.serv;
     if(a(S,'fret')&&d>1500)fret+=n*2*t.s*d*.0035*(1+.05*effR(S,'soute'));
   }
-  const r=l.prix/prixRef(d),perc=r+(places?gene/places:0)+sv.gene-cf.v/prixRef(d);
+  const r=l.prix/prixRef(d),perc=r+(places?gene/places:0)+sv.gene+EE.gene(S)-cf.v/prixRef(d);
   const dem=potentiel(S,l.o,l.c)*([.7,.85][l.age]??1)*(.75+S.rep/200)*appetit(perc)*partConc(S,l,r)*(l.pub>0?1.22:1)*usure(l)*B.dem(S,l,d)*alea;
   const pax=Math.round(Math.min(dem,places*.97)),rec=places?pax*l.prix*qual/places:0,serv=places?pax*(sv.cout+cf.c+sup/places):0;
   return {k:l.k,d,places,pax,rot,dem,taux:places?pax/places:0,rec,fret,carb,vol,aero,serv,loyer,net:rec+fret-carb-vol-aero-serv-loyer};
@@ -153,7 +153,7 @@ const OBJECTIFS=[
   ['cl1','Devenir la première compagnie du monde',S=>place(S)===1,200e6],
   ['p1m','Un million de passagers en un mois',S=>S.hist.some(h=>h.pax>=1e6),15e6]
 ];
-const paxDer=S=>S.hist.at(-1)?.pax||0, parAn=S=>S.hist.slice(-12).reduce((x,h)=>x+h.pax,0), place=S=>CLASSEMENT.filter(c=>c.m*1e6>=parAn(S)).length+1;
+const paxDer=S=>S.hist.at(-1)?.pax||0, parAn=S=>S.hist.slice(-12).reduce((x,h)=>x+h.pax,0), place=S=>{const p=parAn(S);return CLASSEMENT.filter((c,i)=>mR(S,c,i)*1e6>=p).length+1};
 
 // Actualités : [condition, effet qui renvoie [titre, texte, bonne nouvelle ?]]
 const hiver=S=>[11,0,1].includes(S.mois%12), ete=S=>[5,6,7].includes(S.mois%12);

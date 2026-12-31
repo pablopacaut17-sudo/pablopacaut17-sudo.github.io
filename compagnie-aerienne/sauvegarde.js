@@ -29,7 +29,7 @@ function valider(p){
     delete p.riv;for(const k in p.conc)if(!COMPAGNIES[p.conc[k].r]||!num(p.conc[k],'p','n'))delete p.conc[k];
     if(p.choix&&(p.choix.id==='contrat'?!a(VILLES,p.choix.c):p.choix.id==='annee'?!Array.isArray(p.choix.b):p.choix.id==='crise'?!a(CRISES,p.choix.c):!a(DECISIONS,p.choix.id)))return null;
     if(!p.x&&p.hist.length>2){ext(p).nouv=1;for(const l of p.lignes)l.age=Math.min(l.age,12)}   // partie d'avant les missions : on repart avec des lignes fraîches
-    {const x=ext(p);if(x.kh===undefined&&p.hist.length)x.nouv=1;for(const k in X0())if(x[k]===undefined)x[k]=X0()[k];for(const k of['mis','tal','al','pays','mod','lieux','pal','dir','sou','labo'])if(!Array.isArray(x[k]))return null;
+    {const x=ext(p);if(x.er===undefined&&p.hist.length)x.nouv=1;for(const k in X0())if(x[k]===undefined)x[k]=X0()[k];for(const k of['mis','tal','al','pays','mod','lieux','pal','dir','sou','labo'])if(!Array.isArray(x[k]))return null;
       for(const k in x.aer)if(!a(BATS,k)||!Number.isInteger(x.aer[k])||x.aer[k]<0||x.aer[k]>MAXB)delete x.aer[k];
       if(!x.rech||typeof x.rech!=='object')x.rech={};for(const k in x.rech)if(!a(RECH,k)||!Number.isInteger(x.rech[k])||x.rech[k]<0||x.rech[k]>MAXR)delete x.rech[k];x.labo=x.labo.filter(y=>y&&a(RECH,y.k)&&num(y,'n'));
       if(!x.tro||typeof x.tro!=='object')x.tro={};for(const k in x.tro)if(!a(TROPHEES,k)||!Number.isInteger(x.tro[k])||x.tro[k]<0||x.tro[k]>5)delete x.tro[k];
@@ -38,7 +38,7 @@ function valider(p){
       if(!num(x,'et','ben','nm','dc','car','cg','dp','crok')||x.car<0||typeof x.fil!=='object'||!x.fil)return null;
       x.mis=x.mis.filter(m=>m&&a(MISSIONS,m.t)&&num(m,'but','fait','n','e','m')&&(!['duel','lieu'].includes(m.t)||m.p.split('-').every(c=>a(VILLES,c))));x.al=x.al.filter(y=>a(COMPAGNIES,y.c)&&num(y,'n'));x.mod=x.mod.filter(t=>a(AVIONS,t));x.lieux=x.lieux.filter(c=>a(VILLES,c));
       for(const k in x.fil)if(!a(FILIALES,k)||!num(x.fil[k],'n','f'))delete x.fil[k];if(x.cr&&!a(CRISES,x.cr.id))x.cr=null;if(x.defi&&!a(DEFIS,x.defi.id))x.defi=null}
-    validerMonde(p);
+    validerMonde(p);validerEmpire(p);
     if(p.contrat&&!a(VILLES,p.contrat.c))return null;
     p.info=info&&typeof info.t==='string'?{t:info.t,d:String(info.d),bon:info.bon?1:0}:null;
     if(!Array.isArray(p.journal))p.journal=[];const faux=/Volmira|Zéphalia|Kestrane|Orbelys|Tramontel/;p.journal=p.journal.filter(j=>typeof j.m==='number'&&typeof j.t==='string'&&!faux.test(j.t));if(p.info&&faux.test(p.info.t))p.info=null;

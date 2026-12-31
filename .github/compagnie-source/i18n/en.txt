@@ -1497,3 +1497,199 @@ Over the years, everything costs more. Research keeps you ahead: 8 fields, {0} l
 {0}: {1}, level {2}.
 Offensive: {0}.
 Fuel price locked for {0} months.
+Flying ace
+Special flights and legendary routes: 10 points more chance of success.
+Control room chief
+At the control center, automatic assignment no longer costs you any chances.
+Architect
+Airports 20% cheaper to build.
+Master negotiator
+One more major contract at the same time.
+Scientist
+Research takes a third less time.
+Lucky star
+One more star for every completed mission.
+High-speed train to the airport
+8% more customers from your home base.
+Hydrogen plant
+Fuel 8% cheaper.
+Aviation university
+The airport city
+8% more customers everywhere.
+Eras won: {0}
+Crowns won: {0}
+Months without losing a single incident: {0}
+Major contracts completed: {0}
+Legendary routes completed: {0}
+World titles won: {0}
+A new era
+The control room
+In the pioneers' footsteps
+World champion
+The crown and the storm
+The legendary routes
+A promise kept
+The dynasty
+The grand master
+Ahead of its time
+The empire of the sky
+The greatest of all time
+The climate era
+Fuel 25% more expensive, and 60% for models no longer in production.
+The price war
+Travelers want to pay 10% less everywhere.
+The pilot shortage
+15% fewer flights, crews 20% more expensive.
+The taxed sky
+Airport fees 50% higher.
+The age of storms
+Almost every other month, 20% of flights are canceled.
+The world closes down
+One region loses 55% of its travelers. It changes every 6 months.
+Demanding travelers
+Your target reputation drops by 15 points.
+Expensive money
+Aircraft leases 40% more expensive.
+Passengers carried during the era: {0}
+Profits during the era: {0}
+End the era with a reputation of {0}
+Months spent as world number one: {0}
+Months with at least 85% of routes profitable: {0}
+Era won
+Level {0}. Goals reached: {1} out of 4. Crowns: {2}. {3}.
+Era lost
+Goals reached: {0} out of 4. You needed 3. You can try this level again.
+Living legend
+2% more customers per level.
+Perfect organization
+Fuel master
+Fuel 2% cheaper per level.
+Radiance
+Reinforcements
+One more team at the control center, per level.
+Golden negotiation
+Contracts and special flights pay 10% more per level.
+Rampart
+Your rivals grow 7% slower per level.
+Mechanics
+Customer service
+Engine to replace
+Tire burst on landing
+Bird strike
+Crew out of hours
+Captain is ill
+Lost luggage
+Too many tickets sold
+Check-in is down
+Aircraft diverted by a storm
+Aircraft stuck far away
+Emergency landing
+Control center
+Incidents solved: {0} out of {1}.{2}
+A major sporting event
+Passengers to carry to this region: {0}
+An air bridge
+Months with enough routes to this region: {0}
+The manufacturers' showcase
+Months with enough aircraft still in production: {0}
+Zero defects
+Months without a lost incident at the control center: {0}
+Not one empty seat
+Months with aircraft 90% full on average: {0}
+The contract of the century
+Cargo profit to reach: {0}
+Major contract completed
+Major contract failed
+{0}. 6 reputation points lost.
+In the footsteps of Aéropostale
+The pioneers' crossing
+A Concorde route
+One of the longest flights in the world
+One of the busiest routes
+To the ends of the Earth
+Between the mountains
+The Kangaroo Route
+Legendary route completed
+Legendary route failed
+{0}. The aircraft broke down. You can try again.
+World's number one airline
+Your rivals will grow to take your place back. Every December, number one wins a title.
+First place lost
+{0} has moved ahead. Carry more passengers, or launch a counterattack in Ranking.
+First place regained
+You are back on top of the world ranking.
+World title
+Title number {0}. {1}.
+Dividends
+Your cash is overflowing: your shareholders receive 40% of the year's profits.
+<b>{0} months left</b>
+<b>👑 An era to choose</b>
+<b>Level 1</b>
+<b>🚨 Control center</b>
+<b>{0} to solve</b>
+Flying a legendary route, {0} – {1}. Back in {2} months.
+Cost: {0}.
+Eras
+Control
+Flights and contracts
+Periods with tougher rules and crowns to win. Each victory opens a harder level, with no end.
+Powers
+Paid for with crowns, yours forever. Eras won: {0}, including {1} perfect.
+Level {0} · {1} months left
+You need 3 goals out of 4 to win the era. All 4 give you every crown.
+Give up this era
+Region closed right now: <b>{0}</b>
+18 months with tougher rules. Choose your level {0} era.
+Start this era
+Upgrade · 👑 {0}
+Breakdowns, storms, lost luggage: every month, send the right teams to the right place.
+The control center is closed during the daily challenge.
+No incidents this month.
+There are more needs than teams: choose. A lost incident costs money, and reputation if it is serious. If you touch nothing, the game assigns teams for you, with 20 points less chance.
+Assign for me
+Remove all
+Tap a trade to add a team, then again to remove it. A team from another trade helps a little. Solved: {0}. Perfect months in a row: {1}.
+Annoying
+Serious
+Critical
+Major contracts
+Legendary routes
+Region: <b>{0}</b>
+Routes required: <b>{0}</b>. You have {1}.
+Aircraft required: <b>{0}</b>. You have {1}.
+Very large contracts, with a real penalty if you fail.
+Big rewards, but a penalty if you fail. Completed: {0}. In progress: {1} of {2}.
+Duration: {0} months. Bonus:
+{0}</b>. Penalty:
+You need an aircraft with at least {0} seats, able to fly {1} km.{2}{3}
+Model from {0} at the latest.
+It must be supersonic.
+From 4 aircraft.
+Real, famous routes to fly once with an aircraft that is up to it. Completed: {0} of {1}. In flight: {2} of 3.
+Duration: {0} months. Reward: {1}.
+Three aircraft are already flying these routes. Wait for the first to return.
+None of your aircraft is suitable. These models would work:
+<b>👑 World title</b>
+{0} passengers a year for you, {1} for them. Their growth is simulated.
+You are number one. Closest rival
+Next counterattack in {0} months
+Counterattack, −5% · {0}
+<b>Eras:</b> 18 months with tougher rules, crowns to win, and one more level with each victory. No end.
+<b>The control center:</b> every month, incidents to solve with your teams.
+<b>Major contracts:</b> big bonuses, but a penalty if you fail.
+<b>Legendary routes:</b> real, famous routes to fly, from Concorde to Aéropostale.
+<b>The world title:</b> once you are number one, your rivals grow. Defend your place.
+<b>And more:</b> 12 chapters, 6 talents, 4 giant projects and 35 more trophies.
+See the eras
+It lasts 18 months. If you fail, you do not lose a level.
+Let's go
+Start this era?
+New era, level {0}.
+You win no crowns, and you keep your level.
+Give up
+Give up this era?
+Power: {0}, level {1}.
+Major contract signed.
+Counterattack launched.
+Incidents solved: {0}
+Crews

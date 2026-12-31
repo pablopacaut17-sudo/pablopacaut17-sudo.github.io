@@ -54,17 +54,17 @@ const VOLS={
 };
 const maxVs=S=>3+rang(S),avVs=S=>S.avions.filter(x=>x.vs);
 const okVs=(S,o,x)=>!x.neuf&&!x.vs&&AVIONS[x.t].s>=o.s&&peut(x.t,S.hub,o.c)&&(!VOLS[o.t].cab||x.cab===VOLS[o.t].cab)&&(!VOLS[o.t].ok||VOLS[o.t].ok(x));
-const chance=x=>borne(.97-Math.max(0,x.u-10)*.015-Math.max(0,x.age-180)*.0008,.45,.97);
+const chance=(x,S)=>borne((S&&tal(S,'as')?.1:0)+.97-Math.max(0,x.u-10)*.015-Math.max(0,x.age-180)*.0008,.45,.97);
 function offreVs(S,rnd){
   const t=alea(Object.keys(VOLS),rnd),V=VOLS[t],en=(a,b)=>a+rnd()*(b-a);
   const L=Object.keys(VILLES).filter(c=>{if(c===S.hub)return false;const n=VILLES[c][3];if(V.petit?n>=1:n<2)return false;const d=dist(S.hub,c);return d>=V.d[0]&&d<=V.d[1]});if(!L.length)return null;
   const c=alea(L,rnd),s=Math.round(en(...V.s)/5)*5,n=Math.round(en(...V.n)),b=Math.max(25e4,(S.der?.rec||0)*.009);
   if(!Object.keys(AVIONS).some(k=>AVIONS[k].s>=s&&peut(k,S.hub,c)&&(!V.ok||V.ok({t:k}))))return null;
-  return{id:S.x.vs.n=(S.x.vs.n||0)+1,t,c,s,n,l:3,m:Math.round(b*V.q*n**.85*en(.8,1.35)/1e4)*1e4};
+  return{id:S.x.vs.n=(S.x.vs.n||0)+1,t,c,s,n,l:3,m:Math.round(b*V.q*n**.85*en(.8,1.35)*(1+.1*nivP(S,'primes'))/1e4)*1e4};
 }
 function remplirVs(S,rnd=Math.random){const v=S.x.vs;let g=12;while(v.o.length<4&&g--){const o=offreVs(S,rnd);if(o&&!v.o.some(y=>y.t===o.t))v.o.push(o)}}
 function lancerVs(S,id,av){const v=S.x.vs,i=v.o.findIndex(o=>o.id===id),o=v.o[i],x=S.avions.find(y=>y.id===av);if(!o||!x||!okVs(S,o,x)||v.c.length>=maxVs(S))return false;
-  v.o.splice(i,1);v.c.push({...o,av,p:Math.round(chance(x)*100)});x.vs=id;x.vl=x.l;x.l=null;return true}
+  v.o.splice(i,1);v.c.push({...o,av,p:Math.round(chance(x,S)*100)});x.vs=id;x.vl=x.l;x.l=null;return true}
 function vsMois(S,r,rnd){
   const v=S.x.vs;if(!v)return;
   v.o=v.o.filter(o=>--o.l>0);
@@ -107,20 +107,21 @@ const avisC=(S,k,h)=>{const q=valC(S,k,h)-CONFORT[k].c;return q>3?3:q>.3?2:q>-1.
 
 // ---------- aéroports des autres hubs
 const BATSH=['term','bout','gare'],nivH=(S,h,k)=>h===S.hub?nivB(S,k):S.x?.ah?.[h]?.[k]||0,totH=S=>Object.values(S.x?.ah||{}).reduce((x,y)=>x+Object.values(y).reduce((p,q)=>p+q,0),0);
-const prixH=(S,h,k)=>Math.round(BATS[k].base*2.2**nivH(S,h,k)/1e6)*1e6;
+const prixH=(S,h,k)=>Math.round(BATS[k].base*2.2**nivH(S,h,k)*(tal(S,'archi')?.8:1)/1e6)*1e6;
 const gainH=S=>{if(!S.x?.ah||!S.der)return 0;let g=0;for(const h in S.x.ah){const n=S.x.ah[h].bout||0;if(n)g+=2.2*n*S.der.lignes.reduce((x,r)=>x+(r.k.startsWith(h+'-')?r.pax:0),0)}return Math.round(g)};
 
 function mondeMois(S,r,rnd){
   const x=S.x;fretMois(S,r,rnd);vsMois(S,r,rnd);if(x.vs)remplirVs(S,rnd);infMois(S,r,rnd);
   if(x.ku?.n>0&&--x.ku.n<1)r.msg.push([TR(1417),TR(1418),0]);
   (x.kh??=[]).push(Math.round(S.fuel*100));if(x.kh.length>14)x.kh.shift();
+  empireMois(S,r,rnd);
   if(x.co&&S.mois%12===11){nouvGouts(S,rnd);r.msg.push([TR(1419),TR(1420),0])}
 }
 function validerMonde(p){ // anciennes ou mauvaises données : on enlève la partie abîmée, jamais la compagnie
   const x=p.x,n=v=>typeof v==='number'&&isFinite(v),ent=v=>Number.isInteger(v)&&v>=0,o=v=>v&&typeof v==='object'&&!Array.isArray(v);
   if(x.fr&&!(o(x.fr)&&n(x.fr.max)&&Object.keys(MARCHES).every(m=>n(x.fr.p?.[m])&&n(x.fr.v?.[m])&&Array.isArray(x.fr.h?.[m])&&o(x.fr.n?.[m])&&Object.entries(x.fr.n[m]).every(([t,q])=>CARGOS[t]&&ent(q)))))x.fr=null;
   if(x.vs&&!(o(x.vs)&&Array.isArray(x.vs.o)&&Array.isArray(x.vs.c)&&ent(x.vs.ok)&&[...x.vs.o,...x.vs.c].every(y=>y&&VOLS[y.t]&&VILLES[y.c]&&n(y.n)&&n(y.m)&&n(y.id)&&n(y.s))))x.vs=null;
-  for(const a of p.avions){if(a.vs&&!x.vs?.c.some(c=>c.id===a.vs&&c.av===a.id)){delete a.vs;delete a.vl}}
+  for(const a of p.avions){if(a.vs&&!(typeof a.vs==='string'&&Array.isArray(x.lv)&&x.lv.some(c=>c&&c.av===a.id&&'L'+c.r===a.vs))&&!x.vs?.c.some(c=>c.id===a.vs&&c.av===a.id)){delete a.vs;delete a.vl}}
   if(x.vs)x.vs.c=x.vs.c.filter(c=>p.avions.some(a=>a.id===c.av&&a.vs===c.id));
   if(x.inf&&!(o(x.inf)&&Object.keys(REGIONS).every(g=>o(x.inf[g])&&n(x.inf[g].v)&&ent(x.inf[g].b)&&x.inf[g].b<4)))x.inf=null;
   if(x.ku&&!(n(x.ku.p)&&n(x.ku.n)))x.ku=null;
