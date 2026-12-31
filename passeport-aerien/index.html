@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Mon passeport aérien</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5e1428">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:B612;font-weight:400;src:url(b612-400.woff2);font-display:swap}@font-face{font-family:B612;font-weight:700;src:url(b612-700.woff2);font-display:swap}@font-face{font-family:'B612 Mono';src:url(b612-mono.woff2);font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fbeff1,#1c0a10);--ink:light-dark(#2b1017,#f8e8ea);--soft:light-dark(#74505a,#c9a5ad);--line:light-dark(#e3c5cb,#4a2430);--panel:light-dark(#fff,#2a1119);--blue:light-dark(#1d3fbb,#a6baff);--onblue:light-dark(#fff,#14205a);--cover:light-dark(#5e1428,#41101d);--gold:#ffdca3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 B612,Verdana,sans-serif;overflow-x:clip}
+.band{padding:36px max(16px,calc(50vw - 560px))}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,7vw,48px);line-height:1.05}h2{font-size:clamp(24px,5vw,34px);line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--panel);padding:8px 14px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.main{background:var(--blue);color:var(--onblue);border-color:transparent;font-weight:700}
+.soft{color:var(--soft);font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--cover);color:#fff}
+header .top{padding:26px max(16px,calc(50vw - 560px)) 12px;color:var(--gold)}
+#inst{margin-top:12px;background:var(--gold);color:#41101d;border:0;font-weight:700}header .top p{margin-top:6px;color:#f5d5da}
+#map{display:block;width:100%;height:clamp(300px,48vh,540px);touch-action:none;cursor:grab}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:10px max(16px,calc(50vw - 560px)) 0}
+.ctl button{background:#ffffff1c;border-color:#ffffff38;color:#fff}.ctl button:focus-visible{outline-color:var(--gold)}
+#info{padding:10px max(16px,calc(50vw - 560px)) 0;min-height:58px;font-size:15px;color:#ffe9ec}
+#nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;padding:14px max(16px,calc(50vw - 560px)) 28px;margin:0}
+#nums dt{font-size:14px;color:#f5d5da}#nums dd{margin:0;font-weight:700;font-size:clamp(26px,7.4vw,42px);line-height:1.1;color:var(--gold);white-space:nowrap}
+#nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+@media(min-width:700px){#nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<header>
+<div class="top"><h1>Mon passeport aérien</h1><p id="sub">Chargement de tes vols…</p><button id="inst" hidden>Installer l’appli</button></div>
+<canvas id="map" role="img" aria-label="Carte de tous les vols"></canvas>
+<div class="ctl"><button id="zAll">Tout</button><button id="zEu">Europe</button><button id="zAs">Asie</button><button id="zIn" aria-label="Zoomer">+</button><button id="zOut" aria-label="Dézoomer">−</button></div>
+<p id="info" aria-live="polite">Touche un aéroport pour voir ses liaisons.</p>
+<dl id="nums"></dl>
+</header>
+<style>
+#recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px;margin-top:14px}
+#recs div{border-top:1px solid var(--line);padding:14px 0}#recs b{display:block;font-size:20px;line-height:1.25}#recs em{font-style:normal;color:var(--blue);font-weight:700}
+</style>
+<section class="band"><h2>Records</h2><div id="recs"></div></section>
+<style>
+.visas{background:light-dark(#f4dde1,#2a1119);background-image:repeating-radial-gradient(circle at 12% 120%,transparent 0 9px,light-dark(#ecccd2,#35161f) 9px 10px)}
+#stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 14px;margin-top:20px}
+.st{border:3px solid;border-radius:10px;padding:10px 8px;text-align:center;color:var(--c);min-height:104px;display:flex;flex-direction:column;justify-content:center;outline:1px solid;outline-offset:-8px}
+.st:nth-child(3n){border-radius:50px}.st:nth-child(odd){transform:rotate(-2.5deg)}.st:nth-child(even){transform:rotate(1.8deg)}
+.st b{font-size:16px;line-height:1.15;padding:0 6px}.st span{font:13px/1.4 "B612 Mono",monospace;padding:0 8px}
+</style>
+<section class="band visas"><h2>Pays tamponnés</h2><p class="soft">Chaque pays où tu as décollé ou atterri, escales comprises.</p><div id="stamps"></div></section>
+<style>
+.bars{list-style:none;padding:0;margin:16px 0 0}.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 0;font-size:15px}
+.bars i{grid-column:1/-1;height:8px;background:var(--blue);border-radius:2px;display:block}
+.two{columns:2 320px;column-gap:44px}.two li{break-inside:avoid}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px 40px}
+</style>
+<section class="band"><h2>Aéroports</h2><p class="soft">Nombre de décollages et d'atterrissages.</p><ol class="bars two" id="aps"></ol></section>
+<section class="band" style="padding-top:0"><div class="tri">
+<div><h2>Compagnies</h2><p class="soft" id="alN"></p><ol class="bars" id="als"></ol></div>
+<div><h2>Avions</h2><p class="soft" id="plN"></p><ol class="bars" id="pls"></ol></div>
+<div><h2>Années</h2><p class="soft" id="yrN"></p><ol class="bars" id="yrs"></ol></div>
+</div></section>
+<style>
+.log{background:light-dark(#fff,#241017)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}.tools input{flex:1 1 180px}
+.tools input,.tools select,dialog input,dialog select,dialog textarea{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 10px;width:100%;font-size:16px}.tools select{width:auto}
+#list h3{margin:22px 0 4px;font-size:18px;color:var(--blue)}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:11px 0}
+.fl b{font-size:16px}.fl span{font-size:14px;color:var(--soft)}.fl .r{text-align:right;color:var(--ink);white-space:nowrap}.fl .todo{color:var(--blue)}
+</style>
+<section class="band log"><h2>Carnet de vols</h2><p class="soft">Pour compléter ou ajouter un vol, donne les informations à Claude : l’appli se met à jour toute seule.</p>
+<div class="tools"><input id="q" type="search" placeholder="Chercher une ville, une compagnie…" aria-label="Chercher"><select id="sort" aria-label="Trier"><option value="n">Par voyage</option><option value="d">Par date</option><option value="k">Du plus long au plus court</option><option value="t">À compléter</option></select></div>
+<div id="list"></div></section>
+<footer class="band soft"><p>Distances à vol d'oiseau, en suivant l'arc le plus court. Les durées marquées « ≈ » sont estimées : 30 minutes, plus la distance à 800 km/h.</p><p id="maj" style="margin-top:10px"></p></footer>
+<script src="d3.min.js"></script>
+<script src="topojson.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=new Intl.NumberFormat('fr-FR'),dn=new Intl.DisplayNames('fr',{type:'region'});
+const MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+let AP={},F=[],live=false,sel=null;
+// --- calculs
+const R=6371.0088,km=f=>{const a=AP[f.from],b=AP[f.to];return a&&b?d3.geoDistance([a.lon,a.lat],[b.lon,b.lat])*R:0};
+const mins=f=>f.min||30+km(f)/800*60,hm=(m,e)=>{m=Math.round(m/5)*5;return(e?'≈ ':'')+Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')},dur=f=>f.min?Math.floor(f.min/60)+' h '+String(f.min%60).padStart(2,'0'):hm(mins(f),1);
+const city=c=>AP[c]?.city||c,cn=c=>{try{return dn.of(c)}catch{return c}},pair=f=>city(f.from)+' – '+city(f.to);
+const dateS=f=>!f.y?'':(f.d&&f.m?(f.d==1?'1er':f.d)+' ':'')+(f.m?MO[f.m-1]+' ':'')+f.y;
+const today=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
+const future=f=>{const v=f.arr||(f.y&&f.m&&f.d?f.y*1e4+f.m*100+f.d:0);return v>today()};
+const count=(xs)=>{const m=new Map;xs.forEach(x=>x&&m.set(x,(m.get(x)||0)+1));return[...m].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(b[0],'fr'))};
+const pl=(n,s)=>nf.format(n)+' '+s+(n>1?'s':'');
+const bars=(el,rows,u)=>{const mx=Math.max(1,...rows.map(r=>r[1]));$(el).innerHTML=rows.map(r=>`<li><span>${esc(r[0])}</span><b>${u?pl(r[1],u):r[1]}</b><i style="width:${r[1]/mx*100}%"></i></li>`).join('')};
+// --- rendu
+function render(){
+ const K=F.reduce((s,f)=>s+km(f),0),H=F.reduce((s,f)=>s+mins(f),0)/60,V=count(F.flatMap(f=>[f.from,f.to])),C=d3.rollups(V.filter(v=>AP[v[0]]),x=>d3.sum(x,v=>v[1]),v=>AP[v[0]].cc).sort((a,b)=>b[1]-a[1]),fu=F.filter(future);
+ const est=F.some(f=>!f.min);
+ $('sub').textContent=F.length?(fu.length?'Dont '+pl(fu.length,'vol')+' à venir : '+fu.map(pair).join(', ')+'.':'Tous les vols de Pablo.'):(live?'Le carnet est vide : donne tes vols à Claude.':'Chargement de tes vols…');
+ $('nums').innerHTML=[['vols',nf.format(F.length)],['kilomètres',nf.format(Math.round(K))],['heures de vol'+(est?' (estimation)':''),nf.format(Math.round(H))],['aéroports',V.length],['pays',C.length],['fois le tour de la Terre',(K/40075).toFixed(1).replace('.',',')]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+ // records
+ const by=[...F].sort((a,b)=>km(b)-km(a)),A=V.map(v=>AP[v[0]]).filter(Boolean),ext=(k,s)=>[...A].sort((a,b)=>s*(b[k]-a[k]))[0],rec=[];
+ if(F.length&&A.length){const l=by[0],s=by[by.length-1],rt=count(F.map(f=>[f.from,f.to].sort().join('|'))),top=rt.filter(r=>r[1]==rt[0][1]),ll=x=>x.toFixed(1).replace('.',',').replace('-','');
+ const trips=d3.rollups(F.filter(f=>f.trip),v=>d3.sum(v,km),f=>f.trip).sort((a,b)=>b[1]-a[1])[0];
+ rec.push(['Vol le plus long',pair(l),nf.format(Math.round(km(l)))+' km, '+dur(l)],['Vol le plus court',pair(s),nf.format(Math.round(km(s)))+' km, '+dur(s)]);
+ if(trips)rec.push(['Plus grand voyage',trips[0],nf.format(Math.round(trips[1]))+' km en '+pl(F.filter(f=>f.trip==trips[0]).length,'vol')]);
+ rec.push(['Aéroport le plus fréquenté',city(V[0][0]),V[0][1]+' passages']);
+ if(top.length<4&&rt[0][1]>1)rec.push(['Ligne la plus empruntée',top.map(r=>r[0].split('|').map(city).join(' – ')).join(', '),rt[0][1]+' fois']);
+ const n=ext('lat',1),so=ext('lat',-1),e=ext('lon',1),w=ext('lon',-1),hi=ext('elev',1);
+ rec.push(['Le plus au nord',n.city,ll(n.lat)+'° '+(n.lat<0?'S':'N')],['Le plus au sud',so.city,ll(so.lat)+'° '+(so.lat<0?'S':'N')],['Le plus à l’est',e.city,ll(e.lon)+'° '+(e.lon<0?'O':'E')],['Le plus à l’ouest',w.city,ll(w.lon)+'° '+(w.lon<0?'O':'E')],['Aéroport le plus haut',hi.city,nf.format(hi.elev)+' m d’altitude']);}
+ $('recs').innerHTML=rec.map(r=>`<div><span class="soft">${r[0]}</span><b>${esc(r[1])}</b><em>${esc(r[2])}</em></div>`).join('');
+ const ink=['var(--blue)','light-dark(#8c1d3b,#ff9fb4)','light-dark(#4b2a86,#cdb2ff)','light-dark(#1b5a63,#8fd9e2)'];
+ $('stamps').innerHTML=C.map(([c],i)=>{const v=V.filter(x=>AP[x[0]]?.cc==c);return`<div class="st" style="--c:${ink[i%4]}"><b>${esc(cn(c))}</b><span>${v.map(x=>x[0]).join(' ')}</span><span>${pl(d3.sum(v,x=>x[1]),'passage')}</span></div>`}).join('');
+ bars('aps',V.map(v=>[city(v[0])+' ('+v[0]+')',v[1]]));
+ for(const[k,l,n,w]of[['airline','als','alN','compagnie'],['plane','pls','plN','avion'],['y','yrs','yrN','année']]){const x=F.filter(f=>f[k]);$(n).textContent=x.length==F.length?'':F.length-x.length+' vols sur '+F.length+' : '+w+' à compléter.';let c=count(x.map(f=>String(f[k])));if(k=='y')c.sort((a,b)=>a[0]-b[0]);bars(l,c,'vol')}
+ list();draw();
+}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function list(){
+ const q=norm($('q').value.trim()),s=$('sort').value,dv=f=>(f.y||9999)*1e4+(f.m||0)*100+(f.d||0),todo=f=>!f.y||!f.airline||!f.plane;
+ let L=F.filter(f=>!q||norm([f.from,f.to,city(f.from),city(f.to),cn(AP[f.from]?.cc),cn(AP[f.to]?.cc),f.airline,f.plane,f.num,f.trip,f.note,dateS(f)].join(' ')).includes(q));
+ if(s=='d')L.sort((a,b)=>dv(a)-dv(b)||a.n-b.n);if(s=='k')L.sort((a,b)=>km(b)-km(a));if(s=='t')L=L.filter(todo);
+ let last=null;
+ $('list').innerHTML=L.map(f=>{let h='';if((s=='n'||s=='t')&&f.trip!==last){h=`<h3>${esc(f.trip||'Autres vols')}</h3>`;last=f.trip}
+ const m=[!f.y&&'date',!f.airline&&'compagnie',!f.plane&&'avion'].filter(Boolean);
+ return h+`<div class="fl"><b>${esc(pair(f))}</b><span class="r">${nf.format(Math.round(km(f)))} km</span><span>${esc([dateS(f),f.airline,f.plane,f.num,f.cls,f.seat&&'siège '+f.seat].filter(Boolean).join(', '))}${m.length?` <span class="todo">à compléter : ${m.join(', ')}</span>`:''}${f.note?'<br>'+esc(f.note):''}</span><span class="r">${dur(f)}</span></div>`}).join('')||`<p class="soft" style="padding:20px 0">${F.length?'Aucun vol ne correspond.':live?'Aucun vol enregistré.':'Chargement…'}</p>`;
+}
+$('q').oninput=$('sort').onchange=list;
+// --- carte
+const cv=$('map'),cx=cv.getContext('2d'),proj=d3.geoNaturalEarth1().scale(300).translate([0,0]).rotate([-40,0]).precision(.02),gp=d3.geoPath(proj);let T=d3.zoomIdentity,W=0,Hh=0,land=null,feats=[],routes=[],moved=false;
+const pt=c=>proj([AP[c].lon,AP[c].lat]);
+const zoom=d3.zoom().scaleExtent([.2,60]).filter(e=>e.type=='wheel'?e.ctrlKey||e.metaKey:!e.button).on('zoom',e=>{T=e.transform;if(e.sourceEvent)moved=true;paint()});
+const zs=d3.select(cv).call(zoom);
+function fit(test,an){const P=[...new Set(F.flatMap(f=>[f.from,f.to]))].filter(c=>AP[c]&&test(AP[c])).map(pt);if(!P.length||!W)return;
+ const[x0,x1]=d3.extent(P,p=>p[0]),[y0,y1]=d3.extent(P,p=>p[1]),k=Math.min((W-70)/Math.max(x1-x0,20),(Hh-70)/Math.max(y1-y0,20),30),t=d3.zoomIdentity.translate(W/2-k*(x0+x1)/2,Hh/2-k*(y0+y1)/2).scale(k);
+ (an&&!matchMedia('(prefers-reduced-motion:reduce)').matches?zs.transition().duration(500):zs).call(zoom.transform,t)}
+const view={all:()=>1,eu:a=>a.lon<45&&a.lon>-30,as:a=>a.lon>=50};let cur='all';
+for(const[b,k]of[['zAll','all'],['zEu','eu'],['zAs','as']])$(b).onclick=()=>{cur=k;moved=false;fit(view[k],1)};
+$('zIn').onclick=()=>{moved=true;zs.transition().duration(200).call(zoom.scaleBy,1.7)};$('zOut').onclick=()=>{moved=true;zs.transition().duration(200).call(zoom.scaleBy,1/1.7)};
+function draw(){
+ const vis=new Set(F.flatMap(f=>[AP[f.from]?.cc,AP[f.to]?.cc]));
+ if(feats.length){land=[new Path2D,new Path2D];feats.forEach(f=>gp.context(land[+vis.has(f.properties.c)])(f))}
+ routes=d3.groups(F.filter(f=>AP[f.from]&&AP[f.to]),f=>[f.from,f.to].sort().join('|')).map(([k,v])=>{const p=new Path2D,[a,b]=k.split('|');gp.context(p)({type:'LineString',coordinates:[[AP[a].lon,AP[a].lat],[AP[b].lon,AP[b].lat]]});return{a,b,n:v.length,p,fu:v.every(future)}});
+ if(!moved)fit(view[cur]);paint();
+}
+function paint(){
+ const D=devicePixelRatio||1,k=T.k;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,Hh);cx.save();cx.translate(T.x,T.y);cx.scale(k,k);
+ if(land){cx.fillStyle='#7d2a40';cx.fill(land[0]);cx.fillStyle='#b4566b';cx.fill(land[1]);cx.lineWidth=.6/k;cx.strokeStyle='#5e1428';cx.stroke(land[0]);cx.stroke(land[1])}
+ cx.lineCap='round';
+ for(const r of routes){const on=!sel||r.a==sel||r.b==sel;cx.globalAlpha=on?1:.18;cx.strokeStyle='#ffdca3';cx.lineWidth=(r.n>1?2:1.4)/k;cx.setLineDash(r.fu?[6/k,5/k]:[]);cx.stroke(r.p)}
+ cx.restore();cx.setLineDash([]);cx.globalAlpha=1;
+ const V=count(F.flatMap(f=>[f.from,f.to])).filter(v=>AP[v[0]]),bx=[];if(sel)V.sort((a,b)=>(b[0]==sel)-(a[0]==sel));
+ const P=V.map(([c,n])=>{const p=T.apply(pt(c));return[c,p[0],p[1],Math.min(3+n*.35,7)]}).filter(p=>p[1]>-20&&p[1]<W+20&&p[2]>-20&&p[2]<Hh+20);
+ for(const[c,x,y,r]of P){cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=c==sel?'#fff':'#ffdca3';cx.fill();cx.lineWidth=1.5;cx.strokeStyle='#5e1428';cx.stroke()}
+ cx.font='700 13px B612,Verdana,sans-serif';cx.textBaseline='middle';cx.lineJoin='round';
+ for(const[c,x,y,r]of P){const t=k>4?city(c):c,w=cx.measureText(t).width;
+  for(const[dx,dy]of[[r+4,0],[-r-4-w,0],[-w/2,-r-10],[-w/2,r+10]]){const b=[x+dx-2,y+dy-8,x+dx+w+2,y+dy+8];if(b[0]<2||b[2]>W-2||b[1]<2||b[3]>Hh-2||bx.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])||P.some(q=>q[0]!=c&&q[1]>b[0]-3&&q[1]<b[2]+3&&q[2]>b[1]&&q[2]<b[3]))continue;
+  bx.push(b);cx.lineWidth=3.5;cx.strokeStyle='#5e1428cc';cx.strokeText(t,x+dx,y+dy);cx.fillStyle='#fff';cx.fillText(t,x+dx,y+dy);break}}
+}
+cv.addEventListener('click',e=>{const[x,y]=d3.pointer(e,cv);let b=null,m=26;for(const c of new Set(F.flatMap(f=>[f.from,f.to]))){if(!AP[c])continue;const p=T.apply(pt(c)),d=Math.hypot(p[0]-x,p[1]-y);if(d<m){m=d;b=c}}
+ sel=b;if(b){const v=F.filter(f=>f.from==b||f.to==b);$('info').textContent=`${city(b)} (${b}), ${cn(AP[b].cc)} : ${pl(v.length,'passage')}, vers ou depuis ${count(v.map(f=>city(f.from==b?f.to:f.from))).map(x=>x[0]).join(', ')}.`}else $('info').textContent='Touche un aéroport pour voir ses liaisons.';paint()});
+const ro=new ResizeObserver(()=>{W=cv.clientWidth;Hh=cv.clientHeight;const D=devicePixelRatio||1;cv.width=W*D;cv.height=Hh*D;if(!moved)fit(view[cur]);paint()});ro.observe(cv);
+document.fonts?.ready.then(paint);
+// --- données : flights.json est relu à chaque ouverture ; sans réseau, le service worker rend la dernière copie
+let last='';
+async function load(){try{const t=await(await fetch('flights.json',{cache:'no-cache'})).text();if(t===last)return;const j=JSON.parse(t);last=t;F=j.vols.sort((a,b)=>a.n-b.n);live=true;$('maj').textContent='Carnet mis à jour le '+new Date(j.maj+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+'.';if(AP.CDG)render()}catch{if(!live)$('sub').textContent='Ouvre l’appli une première fois avec Internet pour charger tes vols.'}}
+d3.csv('airports.csv',d=>({...d,lat:+d.lat,lon:+d.lon,elev:+d.elev})).then(r=>{r.forEach(a=>AP[a.iata]=a);render()}).catch(()=>{});
+d3.json('world.json').then(w=>{feats=topojson.feature(w,w.objects.countries).features.filter(f=>f.properties.c!='AQ');draw()}).catch(()=>{});
+load();
+let reg=null;const again=()=>{if(document.visibilityState=='visible'){load();reg?.update().catch(()=>{})}};
+document.addEventListener('visibilitychange',again);addEventListener('online',again);
+if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>reg=r).catch(()=>{});let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}})}
+navigator.storage?.persist?.();
+let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});$('inst').onclick=()=>{ask?.prompt();ask=null;$('inst').hidden=true};addEventListener('appinstalled',()=>$('inst').hidden=true);
+}
+</script></body></html>
