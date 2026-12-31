@@ -15,7 +15,7 @@ def overlay(k,ty,th):
     for n,x,y in(('T1',5485,1910),('T2',6375,1910),('T3',5930,4950),('T4',3160,2250),('T5',8700,2700),('S1',5475,3385),('S2',6385,3385),('S3',3160,4330),('T6',11320,2900)):
         pill(n,x,y,105 if n[0]=='T' else 82,'%d portes'%g(n))
     pill('GARE MAGLEV',5930,1705,40);pill('FRET',990,1080,95,'%d postes cargo'%cnt['cargo']);pill('MAINTENANCE',10870+DX,1100,80,'hangars + assemblage')
-    pill('DÉPÔT CARBURANT',10870+DX,4940,52);pill('TOUR DE CONTRÔLE',5930,2270,34)
+    pill('DÉPÔT CARBURANT',10870+DX,4940,52);[pill('TOUR %d m'%h,x,y+62,38) for h,x,y in((140,5930,2200),(60,2460,3180),(60,9420,3660),(60,10620,3000),(75,820,1120),(75,13320,1120))]
     for i,x in enumerate(RX):
         pill(RN[i],x,150,58,'%d %03d m'%(RL[i]//1000,RL[i]%1000),bg='a81f1f');pill(RS[i],x,5985,58,bg='a81f1f')
     pill('MER',12130+DX,3300,70,bg='14405a',rot=90)

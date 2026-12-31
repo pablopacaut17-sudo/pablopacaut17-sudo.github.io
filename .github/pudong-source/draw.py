@@ -261,8 +261,8 @@ def parking(x,y,w,h,label=None,roof=True):
 def hotel(x,y,w,h):
     REC.append(('hotel',x,y,w,h,''));g=box(x,y,x+w,y+h);bld(g,34,'d9d4c8');hvac(g,8);A.drawRect(skia.Rect.MakeXYWH(x+w/2-8,y+h/2-8,16,16),F(hx('4b86a0')))
 def rrect(x0,y0,x1,y1,r): return list(box(x0,y0,x1,y1).buffer(-r).buffer(r).exterior.coords)
-def tower(x,y,big=True):
-    REC.append(('tour',x-16,y-16,32,32,''))
+def tower(x,y,big=True,nm='centrale'):
+    REC.append(('tour',x-16,y-16,32,32,nm))
     k=1 if big else .7;A.drawPath(path(affinity.translate(LineString([(0,0),(58*k,42*k)]).buffer(5*k).union(Point(58*k,42*k).buffer(13*k)),x,y)),B(hx('0a0e18',130),2))
     A.drawCircle(x,y,15*k,F(hx('c9ced3')));A.drawCircle(x,y,12*k,F(hx('27475a')));A.drawCircle(x,y,9*k,F(hx('eef0f2')));A.drawCircle(x,y,2,F(hx('d03020')))
     glow(E,x,y,20*k,'8fe6ff',True,.9);lamp(x,y,'ff2010',9)
@@ -408,6 +408,8 @@ for x,y in CAS:
 for x,y in VOR_:
     if PV.buffer(5).intersects(Point(x,y)): continue
     REC.append(('vor',x-17,y-17,34,34,''));A.drawCircle(x,y,17,F(hx('9da08f')));A.drawCircle(x,y,14,F(hx('eceeec')));[A.drawCircle(x+11*math.cos(t*.52),y+11*math.sin(t*.52),1.1,F(hx('c83a2a'))) for t in range(12)];A.drawCircle(x,y,3,F(hx('c83a2a')));lamp(x,y,'ff2010',7)
+for nm,x,y in (('ouest',2460,3180),('est',9420,3660),('T6',10620,3000),('fret',820,1120),('maintenance',13320,1120)):
+    A.drawCircle(x,y,24,F(hx('8b8d8c')));A.drawCircle(x,y,24,S(hx('d5d8da'),.8));tower(x,y,False,nm)
 # ============ TERMINAUX
 rc={'T1':'dfe6ea','T2':'e4e6e2','S1':'d5dfe5','S2':'d5dfe5','S3':'d9dfe0','T3':'e6e4dc','T4':'e8dfcf','T5':'dce4ea','T6':'dbe8e6'}
 for n,g in TB.items():

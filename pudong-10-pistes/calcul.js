@@ -13,6 +13,6 @@ r.paxJour=N/365;r.paxH=r.paxJour*1.1*h.pointe/100;
 const arr=r.mvH/2*r.mvPax/r.mv*1.35;r.arrVague=arr;r.occ=r.types.reduce((s,a)=>s+a.part*a.occ,0);r.postes=arr*r.occ/.8;r.portes=r.postes*.95;r.large=r.postes*.05+r.mvFret/365*1.1/2*6/24/.7;
 r.surf=r.paxH*65;
 const od=1-h.corr/100;r.od=N*od;r.odJour=r.od/365;r.paxVoit=r.odJour/2*.12/1.6*3.5;r.emplois=h.pax*850;r.persVoit=r.emplois*.5*.2;r.places=(r.paxVoit+r.persVoit)/.9;r.surfPark=r.places*28;
-const dep=r.paxH/2;r.surete=(dep*od*1+dep*(1-od)*.5)/200/.85;r.enreg=dep*od*.3*2.5/60/.85;r.bornes=dep*od*.7*1.5/60/.8;r.pass=r.paxH*.55*.35*.6/60/.85;r.bagH=r.paxH*.9;r.train=r.paxH*od/2*.55/1000;
+const dep=r.paxH/2;r.surete=(dep*od*1+dep*(1-od)*.5)/200/.85;r.enreg=dep*od*.3*2.5/60/.85;r.bornes=dep*od*.7*1.5/60/.8;r.pass=r.paxH*.55*od*.6/60/.85;r.bagH=r.paxH*.9;r.train=r.paxH*od/2*.55/1000;
 r.fretT=r.mvFret*70+r.mvPax*.52*8;return r}
 if(typeof module!=='undefined')module.exports=calcul;

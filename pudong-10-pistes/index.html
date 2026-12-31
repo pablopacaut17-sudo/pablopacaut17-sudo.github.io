@@ -91,6 +91,9 @@ nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + var(--sb));p
 nav button{flex:1;max-width:130px;font-size:13px;letter-spacing:-.01em;font-weight:700;color:var(--mut);display:grid;place-items:center;align-content:center;gap:3px}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}nav button[aria-current=page]{color:var(--y)}
 .cmp{display:grid;gap:18px}.cmp div{display:grid;gap:5px}.cmp span{display:flex;align-items:center;gap:10px;font-weight:800}.cmp .tag{display:inline-block;margin-left:6px;font-size:14px}.cmp i{height:24px;background:var(--y);border-radius:3px}.cmp i.o{background:#7d858d}
 .kb{background:var(--pan);border-radius:12px;padding:16px;margin-top:18px;display:grid;gap:12px}.kl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;margin-bottom:8px}.kl b{color:var(--y);font-size:20px}.kl input{grid-column:1/3;width:100%;height:44px;accent-color:var(--y);margin:0}.kb summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.kb summary::after{content:'+';margin-left:auto;font-size:24px;color:var(--y)}.kb details[open] summary::after{content:'–'}
+.dx{background:var(--pan);border-radius:10px;margin-top:8px;padding:0 14px}.dx summary{min-height:52px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;cursor:pointer}.dx summary small{margin-left:auto}.dx>p{font-size:15px;color:var(--mut);padding-bottom:10px}.dx ul{list-style:none;margin:0;padding:0 0 8px}.dx li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:2px 14px;padding:11px 0;border-top:1px solid var(--ln);align-items:baseline}.dx li b{color:var(--y);text-align:right;max-width:46vw}.dx li p{grid-column:1/3;font-size:14px;line-height:1.4;color:var(--mut);padding-left:18px}
+i.o.P,i.o.C,i.o.X,i.o.R{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--y)}i.o.C{background:var(--g)}i.o.X{background:#c9a4ff}i.o.R{background:#fff}p.m i.o{margin-left:6px;margin-right:5px}
+.tw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:var(--pan);border-radius:10px;padding:14px 6px 10px}.tw button{display:grid;justify-items:center;text-align:center;font-size:13px;line-height:1.2;align-content:end}.tw svg{height:190px;width:100%}.tw span{min-height:32px;overflow-wrap:anywhere}
 .st{list-style:none;padding:0;margin:0;display:grid}.st li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 0;border-top:1px solid var(--ln);align-items:baseline}.st b{font-size:22px;font-weight:800;color:var(--y);text-align:right}.st p{grid-column:1/3;font-size:15px;color:var(--mut)}#k-out dt{font-size:14px}
 .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:20px 16px;margin-top:22px}.big b{display:block;font-size:38px;line-height:1;font-weight:800;color:var(--y)}
 @media(min-width:900px){#card,#tour{left:12px;right:auto;bottom:70px;width:400px;border-radius:14px;max-height:70%}.pg{right:auto;width:460px;box-shadow:8px 0 30px #0008}body.pn #map{left:460px}}
@@ -99,6 +102,7 @@ nav button{flex:1;max-width:130px;font-size:13px;letter-spacing:-.01em;font-weig
 <nav id="nav"></nav>
 <script src="calcul.js"></script>
 <script src="contenu.js"></script>
+<script src="details.js"></script>
 <script src="app.js"></script>
 <script src="hors-ligne.js"></script>
 </body></html>
