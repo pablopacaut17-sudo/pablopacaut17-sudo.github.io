@@ -1781,3 +1781,118 @@ Améliorer : {0} par mois<br>
 Confirmer
 {0} par mois.
 Défi éclair commencé.
+Licences de pilote obtenues : {0}
+Atterrissages parfaits : {0}
+Aéroports célèbres réussis : {0}
+Les mains sur les commandes
+L’œil sur la piste
+Là où les autres font demi-tour
+La légende du cockpit
+Élève pilote
+Copilote
+Commandant de bord
+Instructeur
+Pilote d’essai
+As des as
+Piloter
+vitesse, nœuds
+hauteur, pieds
+pieds par minute
+Quitter
+Lever le nez
+Nez
+Baisser le nez
+FREINER
+Gaz automatiques
+Plus de gaz
+Gaz
+Moins de gaz
+Posé ! Freinage automatique.
+Posé ! Freine.
+Ralentis encore.
+Décrochage : baisse le nez !
+Panne d’un moteur ! Mets plus de gaz.
+Trop lent : baisse un peu le nez.
+Trop lent : mets des gaz.
+Laisse descendre doucement.
+Arrondis : lève doucement le nez.
+Trop vite : réduis les gaz.
+Tu descends trop vite : lève le nez.
+Trop haut, mais ça descend bien.
+Trop haut : baisse le nez.
+Trop bas, mais ça remonte bien.
+Trop bas : lève le nez.
+Sur la bonne pente : relève un peu le nez.
+Sur la bonne pente : rebaisse un peu le nez.
+Garde deux lumières blanches et deux rouges.
+Parfait, continue comme ça.
+pente de {0}°
+fortes rafales
+vent calme
+de nuit
+piste mouillée
+panne d’un moteur
+gaz automatiques
+tu gères les gaz
+{0} points</b>
+{0}Atterrissages : {1}, dont {2} parfaits.
+Vol du mois
+Licences
+Trente examens de plus en plus durs. Il faut 60 sur 100. Obtenues : {0} sur {1}.
+Aéroports célèbres
+Les plus redoutés du monde, avec leurs vraies pistes. Sans aide à la descente.
+Simulation de jeu, pas un entraînement de pilote. Un vol raté ne coûte rien à ta compagnie.
+Prochain grade à {0} points : {1}.
+<b>{0}</b>, arrivée à {1}
+Piste de {0} m · {1}
+Prendre les commandes
+Récompense du mois déjà gagnée. Tu peux voler autant que tu veux.
+Jusqu’à 3 étoiles, une fois par mois.
+Mets un avion sur une ligne pour piloter ton premier vol.
+<b>Examen {0} : {1}</b>
+{0}, piste de {1} m
+Passer l’examen
+<b>Toutes les licences sont obtenues.</b>
+Piste de {0} m{1}{2}
+Atterrir
+, à {0} m d’altitude
+, montée de {0} %
+Posé avant la piste
+Garde deux lumières blanches et deux rouges, et ne descends pas trop tôt.
+Posé après la piste
+Vise la zone verte, au début de la piste.
+Trop dur !
+Lève doucement le nez juste avant de toucher, vers 30 pieds.
+Sorti au bout de la piste
+Pose-toi plus tôt, moins vite, et freine dès que les roues touchent.
+Remise de gaz
+Bonne décision : mieux vaut recommencer qu’un mauvais atterrissage.
+Atterrissage parfait !
+Bel atterrissage
+Atterrissage correct
+Atterrissage à améliorer
+Douceur : {0} pieds par minute
+Endroit : {0} m après le seuil
+Vitesse : {0} nœuds
+Piste restante : {0} m
+{0} : −{1} points.
+La roue avant a touché en premier
+La queue a failli toucher
+<b>Gagné : {0}</b>
+Licence obtenue.
+Il faut 60 points pour cette licence.
+Examen suivant
+Recommencer
+<b>▲ et ▼</b> lèvent et baissent le nez. Appuie par petites touches : l’avion garde ensuite sa pente tout seul.
+<b>+ et −</b> règlent les gaz. Aux premiers niveaux, ils sont automatiques.
+<b>Les quatre lumières</b> en haut à gauche sont celles des vrais aéroports : deux blanches et deux rouges, tu es sur la bonne pente. Trop de blanches, tu es trop haut. Trop de rouges, trop bas.
+<b>Vers 30 pieds</b>, lève doucement le nez pour te poser en douceur dans la zone verte.
+Comment piloter
+Tu peux maintenant <b>piloter tes avions</b> et les poser toi-même, sur de vraies pistes.
+<b>Vol du mois :</b> un de tes avions, sur une de tes lignes.
+<b>Licences :</b> 30 examens, avec la nuit, la pluie, les rafales et les pannes.
+<b>Aéroports célèbres :</b> {0} des plus redoutés du monde.
+<b>Et aussi :</b> 4 chapitres et 15 trophées de plus.
+Prends les commandes !
+rafales
+brume

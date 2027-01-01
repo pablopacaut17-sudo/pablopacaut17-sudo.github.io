@@ -1781,3 +1781,118 @@ Improve: {0} per month<br>
 Confirm
 {0} per month.
 Flash challenge started.
+Pilot licenses earned: {0}
+Perfect landings: {0}
+Famous airports completed: {0}
+Hands on the controls
+Eyes on the runway
+Where others turn back
+The legend of the cockpit
+Student pilot
+First officer
+Captain
+Instructor
+Test pilot
+Ace of aces
+Fly
+speed, knots
+height, feet
+feet per minute
+Quit
+Nose up
+Nose
+Nose down
+BRAKE
+Automatic thrust
+More thrust
+Thrust
+Less thrust
+Touchdown! Automatic braking.
+Touchdown! Brake.
+Keep slowing down.
+Stall: nose down!
+Engine failure! Add thrust.
+Too slow: lower the nose a little.
+Too slow: add thrust.
+Let it settle gently.
+Flare: raise the nose gently.
+Too fast: reduce thrust.
+You are descending too fast: nose up.
+Too high, but coming down nicely.
+Too high: nose down.
+Too low, but coming back up.
+Too low: nose up.
+On the right slope: raise the nose a little.
+On the right slope: lower the nose a little.
+Keep two white lights and two red ones.
+Perfect, keep it up.
+{0}° slope
+strong gusts
+light wind
+at night
+wet runway
+engine failure
+automatic thrust
+you control the thrust
+{0} points</b>
+{0}Landings: {1}, including {2} perfect.
+Flight of the month
+Licenses
+Thirty exams, each harder than the last. You need 60 out of 100. Earned: {0} of {1}.
+Famous airports
+The most feared in the world, with their real runways. No descent guide.
+A game simulation, not pilot training. A failed flight costs your airline nothing.
+Next rank at {0} points: {1}.
+<b>{0}</b>, arriving in {1}
+Runway of {0} m · {1}
+Take the controls
+This month's reward is already earned. You can fly as much as you like.
+Up to 3 stars, once a month.
+Put an aircraft on a route to fly your first flight.
+<b>Exam {0}: {1}</b>
+{0}, runway of {1} m
+Take the exam
+<b>All licenses are earned.</b>
+Runway of {0} m{1}{2}
+Land
+, {0} m above sea level
+, {0}% uphill
+Landed short of the runway
+Keep two white lights and two red ones, and do not descend too early.
+Landed past the runway
+Aim for the green zone at the start of the runway.
+Too hard!
+Raise the nose gently just before touching down, at about 30 feet.
+Ran off the end of the runway
+Land earlier and slower, and brake as soon as the wheels touch.
+Go-around
+Good decision: better to start again than to land badly.
+Perfect landing!
+Nice landing
+Decent landing
+Landing to improve
+Softness: {0} feet per minute
+Spot: {0} m past the threshold
+Speed: {0} knots
+Runway left: {0} m
+{0}: −{1} points.
+The nose wheel touched first
+The tail almost touched
+<b>Earned: {0}</b>
+License earned.
+You need 60 points for this license.
+Next exam
+Start again
+<b>▲ and ▼</b> raise and lower the nose. Use short taps: the aircraft then holds its slope by itself.
+<b>+ and −</b> set the thrust. At the first levels it is automatic.
+<b>The four lights</b> at the top left are the ones at real airports: two white and two red means you are on the right slope. Too many white, you are too high. Too many red, too low.
+<b>At about 30 feet</b>, raise the nose gently to touch down softly in the green zone.
+How to fly
+You can now <b>fly your aircraft</b> and land them yourself, on real runways.
+<b>Flight of the month:</b> one of your aircraft, on one of your routes.
+<b>Licenses:</b> 30 exams, with night, rain, gusts and failures.
+<b>Famous airports:</b> {0} of the most feared in the world.
+<b>And more:</b> 4 more chapters and 15 more trophies.
+Take the controls!
+gusts
+mist

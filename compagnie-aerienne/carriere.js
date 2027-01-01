@@ -58,7 +58,10 @@ const BUTS={
   tit:[TR(1523),S=>S.x.rv?.ti||0],
   ecl:[TR(1695),S=>S.x.ec?.md||0],
   mai:[TR(1696),S=>totMx(S)],
-  sau:[TR(1697),S=>S.x.sv?.ok||0]
+  sau:[TR(1697),S=>S.x.sv?.ok||0],
+  lic:[TR(1783),S=>S.x.pi?.n||0],
+  atp:[TR(1784),S=>S.x.pi?.or||0],
+  cel:[TR(1785),S=>medC(S)]
 };
 const CHAPITRES=[
   [TR(1086),[['lignes',3],['pax',1e4],['gain',5e5]]],
@@ -114,7 +117,11 @@ const CHAPITRES=[
   [TR(1700),[['sau',10],['gct',45],['ere',24]]],
   [TR(1701),[['inc',1000],['sdf',45],['cou',180]]],
   [TR(1702),[['mai',400],['ecl',60],['tit',15]]],
-  [TR(1703),[['ere',35],['sau',25],['tro',170]]]
+  [TR(1703),[['ere',35],['sau',25],['tro',170]]],
+  [TR(1786),[['lic',5],['atp',3],['cel',2]]],
+  [TR(1787),[['lic',12],['atp',15],['cel',6]]],
+  [TR(1788),[['cel',11],['lic',20],['leg',28]]],
+  [TR(1789),[['cel',15],['lic',30],['atp',60]]]
 ];
 function chapitre(S){ // le chapitre en cours, ou un niveau Légende calculé sur tes propres records
   const x=ext(S),i=x.car;if(i<CHAPITRES.length)return{i,nom:CHAPITRES[i][0],B:CHAPITRES[i][1]};
@@ -203,7 +210,7 @@ const TROPHEES={
   pax:[1e4,1e5,5e5,2e6,5e6],gain:[1e6,1e7,5e7,2e8,5e8],val:[5e7,5e8,5e9,2e10,1e11],lignes:[5,20,50,90,150],avions:[5,25,80,200,450],
   pays:[5,25,60,120,200],mod:[3,12,40,90,180],lieux:[1,5,12,20,30],mis:[5,25,75,150,300],rep:[60,72,82,90,96],
   dep:[5,25,50,75,95],aer:[3,10,18,25,30],rech:[2,12,30,55,80],crise:[1,3,6,10,15],ren:[1,3,8,15,30],
-  hubs:[2,3,4,6,7],loin:[3000,6000,9000,12000,14500],gros:[180,300,400,460,520],caisse:[2e7,2e8,1e9,5e9,2e10],vsp:[1,10,40,100,250],fre:[5e5,5e6,25e6,6e7,12e7],inf:[1,2,3,4,5],ahb:[1,10,30,60,90],ere:[1,3,6,12,25],cou:[3,12,35,80,180],inc:[10,60,200,600,1500],sdf:[1,5,15,40,100],gct:[1,5,15,35,80],leg:[1,5,12,20,26],tit:[1,2,4,8,15],ecl:[1,5,15,40,100],mai:[3,20,80,250,700],sau:[1,3,8,20,50],car:[2,6,12,20,30]
+  hubs:[2,3,4,6,7],loin:[3000,6000,9000,12000,14500],gros:[180,300,400,460,520],caisse:[2e7,2e8,1e9,5e9,2e10],vsp:[1,10,40,100,250],fre:[5e5,5e6,25e6,6e7,12e7],inf:[1,2,3,4,5],ahb:[1,10,30,60,90],ere:[1,3,6,12,25],cou:[3,12,35,80,180],inc:[10,60,200,600,1500],sdf:[1,5,15,40,100],gct:[1,5,15,35,80],leg:[1,5,12,20,26],tit:[1,2,4,8,15],ecl:[1,5,15,40,100],mai:[3,20,80,250,700],sau:[1,3,8,20,50],lic:[1,5,12,20,30],atp:[1,5,15,40,100],cel:[1,3,7,11,15],car:[2,6,12,20,30]
 };
 const RANGST=[TR(352),TR(351),TR(350),TR(1327),TR(1191)],ETT=[1,2,3,5,8],nivT=(S,k)=>S.x?.tro?.[k]||0,totT=S=>Object.keys(TROPHEES).reduce((x,k)=>x+nivT(S,k),0);
 const valT=(S,k)=>k==='car'?S.x.car:BUTS[k][1](S),nomT=(k,n)=>(k==='car'?TR(1328):BUTS[k][0]).replace('{0}',BUTS[k]?.[2]?eurF(n):nbF(n));

@@ -1781,3 +1781,118 @@ Melhorar: {0} por mês<br>
 Confirmar
 {0} por mês.
 Desafio relâmpago iniciado.
+Licenças de piloto obtidas: {0}
+Pousos perfeitos: {0}
+Aeroportos famosos vencidos: {0}
+As mãos nos comandos
+Os olhos na pista
+Onde os outros dão meia-volta
+A lenda da cabine
+Aluno piloto
+Copiloto
+Comandante
+Instrutor
+Piloto de testes
+Ás dos ases
+Pilotar
+velocidade, nós
+altura, pés
+pés por minuto
+Sair
+Subir o nariz
+Nariz
+Baixar o nariz
+FREAR
+Potência automática
+Mais potência
+Potência
+Menos potência
+Tocou! Frenagem automática.
+Tocou! Freie.
+Continue freando.
+Estol: baixe o nariz!
+Pane de um motor! Mais potência.
+Lento demais: baixe um pouco o nariz.
+Lento demais: dê potência.
+Deixe descer suavemente.
+Arredonde: suba o nariz suavemente.
+Rápido demais: reduza a potência.
+Você desce rápido demais: suba o nariz.
+Alto demais, mas descendo bem.
+Alto demais: baixe o nariz.
+Baixo demais, mas subindo bem.
+Baixo demais: suba o nariz.
+Na rampa certa: suba um pouco o nariz.
+Na rampa certa: baixe um pouco o nariz.
+Mantenha duas luzes brancas e duas vermelhas.
+Perfeito, continue assim.
+rampa de {0}°
+rajadas fortes
+vento calmo
+à noite
+pista molhada
+pane de um motor
+potência automática
+você controla a potência
+{0} pontos</b>
+{0}Pousos: {1}, sendo {2} perfeitos.
+Voo do mês
+Licenças
+Trinta exames cada vez mais difíceis. São necessários 60 de 100. Obtidas: {0} de {1}.
+Aeroportos famosos
+Os mais temidos do mundo, com suas pistas reais. Sem guia de descida.
+Simulação de jogo, não treinamento de piloto. Um voo perdido não custa nada à sua companhia.
+Próximo posto com {0} pontos: {1}.
+<b>{0}</b>, chegada a {1}
+Pista de {0} m · {1}
+Assumir os comandos
+Recompensa do mês já ganha. Você pode voar quanto quiser.
+Até 3 estrelas, uma vez por mês.
+Coloque um avião em uma rota para pilotar seu primeiro voo.
+<b>Exame {0}: {1}</b>
+{0}, pista de {1} m
+Fazer o exame
+<b>Todas as licenças foram obtidas.</b>
+Pista de {0} m{1}{2}
+Pousar
+, a {0} m de altitude
+, subida de {0} %
+Pouso antes da pista
+Mantenha duas luzes brancas e duas vermelhas, e não desça cedo demais.
+Pouso depois da pista
+Mire na zona verde, no começo da pista.
+Duro demais!
+Suba o nariz suavemente pouco antes de tocar, por volta de 30 pés.
+Saiu no fim da pista
+Pouse mais cedo e mais devagar, e freie assim que as rodas tocarem.
+Arremetida
+Boa decisão: melhor recomeçar do que pousar mal.
+Pouso perfeito!
+Belo pouso
+Pouso correto
+Pouso a melhorar
+Suavidade: {0} pés por minuto
+Local: {0} m após a cabeceira
+Velocidade: {0} nós
+Pista restante: {0} m
+{0}: −{1} pontos.
+A roda dianteira tocou primeiro
+A cauda quase tocou
+<b>Ganho: {0}</b>
+Licença obtida.
+São necessários 60 pontos para esta licença.
+Próximo exame
+Recomeçar
+<b>▲ e ▼</b> sobem e baixam o nariz. Dê toques curtos: o avião mantém a rampa sozinho.
+<b>+ e −</b> ajustam a potência. Nos primeiros níveis ela é automática.
+<b>As quatro luzes</b> no alto à esquerda são as dos aeroportos reais: duas brancas e duas vermelhas, você está na rampa certa. Brancas demais, está alto. Vermelhas demais, está baixo.
+<b>Por volta de 30 pés</b>, suba o nariz suavemente para tocar de leve na zona verde.
+Como pilotar
+Agora você pode <b>pilotar seus aviões</b> e pousá-los você mesmo, em pistas reais.
+<b>Voo do mês:</b> um dos seus aviões, em uma das suas rotas.
+<b>Licenças:</b> 30 exames, com noite, chuva, rajadas e panes.
+<b>Aeroportos famosos:</b> {0} dos mais temidos do mundo.
+<b>E mais:</b> 4 capítulos e 15 troféus a mais.
+Assuma os comandos!
+rajadas
+névoa

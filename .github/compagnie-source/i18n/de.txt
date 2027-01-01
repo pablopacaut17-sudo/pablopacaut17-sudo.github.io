@@ -1781,3 +1781,118 @@ Verbessern: {0} pro Monat<br>
 Bestätigen
 {0} pro Monat.
 Blitzaufgabe begonnen.
+Erworbene Pilotenlizenzen: {0}
+Perfekte Landungen: {0}
+Geschaffte berühmte Flughäfen: {0}
+Hände am Steuer
+Die Piste im Blick
+Wo andere umkehren
+Die Legende des Cockpits
+Flugschüler
+Copilot
+Kapitän
+Fluglehrer
+Testpilot
+Ass der Asse
+Fliegen
+Tempo, Knoten
+Höhe, Fuß
+Fuß pro Minute
+Beenden
+Nase hoch
+Nase
+Nase runter
+BREMSEN
+Automatischer Schub
+Mehr Schub
+Schub
+Weniger Schub
+Gelandet! Automatische Bremsung.
+Gelandet! Bremsen.
+Weiter bremsen.
+Strömungsabriss: Nase runter!
+Triebwerksausfall! Mehr Schub.
+Zu langsam: Nase etwas senken.
+Zu langsam: mehr Schub.
+Sanft sinken lassen.
+Abfangen: Nase sanft heben.
+Zu schnell: Schub verringern.
+Du sinkst zu schnell: Nase hoch.
+Zu hoch, aber du sinkst gut.
+Zu hoch: Nase runter.
+Zu tief, aber du steigst gut.
+Zu tief: Nase hoch.
+Auf dem richtigen Gleitweg: Nase etwas heben.
+Auf dem richtigen Gleitweg: Nase etwas senken.
+Halte zwei weiße und zwei rote Lichter.
+Perfekt, weiter so.
+{0}° Gleitwinkel
+starke Böen
+ruhiger Wind
+bei Nacht
+nasse Piste
+Triebwerksausfall
+automatischer Schub
+du steuerst den Schub
+{0} Punkte</b>
+{0}Landungen: {1}, davon {2} perfekt.
+Flug des Monats
+Lizenzen
+Dreißig immer schwerere Prüfungen. Nötig sind 60 von 100. Erworben: {0} von {1}.
+Berühmte Flughäfen
+Die gefürchtetsten der Welt, mit ihren echten Pisten. Ohne Gleitweghilfe.
+Eine Spielsimulation, keine Pilotenausbildung. Ein misslungener Flug kostet deine Airline nichts.
+Nächster Rang bei {0} Punkten: {1}.
+<b>{0}</b>, Ankunft in {1}
+Piste von {0} m · {1}
+Steuer übernehmen
+Belohnung des Monats schon erhalten. Du kannst fliegen, so oft du willst.
+Bis zu 3 Sterne, einmal im Monat.
+Setze ein Flugzeug auf einer Strecke ein, um deinen ersten Flug zu steuern.
+<b>Prüfung {0}: {1}</b>
+{0}, Piste von {1} m
+Prüfung ablegen
+<b>Alle Lizenzen sind erworben.</b>
+Piste von {0} m{1}{2}
+Landen
+, auf {0} m Höhe
+, {0} % Steigung
+Vor der Piste gelandet
+Halte zwei weiße und zwei rote Lichter und sinke nicht zu früh.
+Hinter der Piste gelandet
+Ziele auf die grüne Zone am Anfang der Piste.
+Zu hart!
+Hebe die Nase kurz vor dem Aufsetzen sanft an, bei etwa 30 Fuß.
+Über das Pistenende hinaus
+Lande früher und langsamer und bremse, sobald die Räder aufsetzen.
+Durchstarten
+Gute Entscheidung: lieber neu anfangen als schlecht landen.
+Perfekte Landung!
+Schöne Landung
+Ordentliche Landung
+Ausbaufähige Landung
+Sanftheit: {0} Fuß pro Minute
+Stelle: {0} m hinter der Schwelle
+Tempo: {0} Knoten
+Restliche Piste: {0} m
+{0}: −{1} Punkte.
+Das Bugrad hat zuerst aufgesetzt
+Das Heck hätte fast aufgesetzt
+<b>Gewonnen: {0}</b>
+Lizenz erworben.
+Für diese Lizenz sind 60 Punkte nötig.
+Nächste Prüfung
+Neu starten
+<b>▲ und ▼</b> heben und senken die Nase. Tippe kurz: Das Flugzeug hält seinen Gleitweg dann allein.
+<b>+ und −</b> regeln den Schub. In den ersten Stufen ist er automatisch.
+<b>Die vier Lichter</b> oben links gibt es an echten Flughäfen: zwei weiße und zwei rote, du bist auf dem richtigen Gleitweg. Zu viele weiße: zu hoch. Zu viele rote: zu tief.
+<b>Bei etwa 30 Fuß</b> hebst du die Nase sanft an, um weich in der grünen Zone aufzusetzen.
+So fliegst du
+Du kannst jetzt <b>deine Flugzeuge selbst fliegen</b> und auf echten Pisten landen.
+<b>Flug des Monats:</b> eines deiner Flugzeuge auf einer deiner Strecken.
+<b>Lizenzen:</b> 30 Prüfungen mit Nacht, Regen, Böen und Ausfällen.
+<b>Berühmte Flughäfen:</b> {0} der gefürchtetsten der Welt.
+<b>Und außerdem:</b> 4 weitere Kapitel und 15 weitere Trophäen.
+Übernimm das Steuer!
+Böen
+Nebel

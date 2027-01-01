@@ -1781,3 +1781,118 @@ Cải thiện: {0} mỗi tháng<br>
 Xác nhận
 {0} mỗi tháng.
 Đã bắt đầu thử thách chớp nhoáng.
+Bằng lái đã đạt: {0}
+Hạ cánh hoàn hảo: {0}
+Sân bay nổi tiếng đã chinh phục: {0}
+Tay trên cần lái
+Mắt dõi đường băng
+Nơi người khác quay đầu
+Huyền thoại buồng lái
+Học viên bay
+Cơ phó
+Cơ trưởng
+Giáo viên bay
+Phi công thử nghiệm
+Át chủ bài
+Lái máy bay
+tốc độ, hải lý/giờ
+độ cao, feet
+feet mỗi phút
+Thoát
+Nâng mũi
+Mũi
+Hạ mũi
+PHANH
+Ga tự động
+Thêm ga
+Ga
+Bớt ga
+Đã chạm đất! Phanh tự động.
+Đã chạm đất! Phanh đi.
+Giảm tốc tiếp.
+Thất tốc: hạ mũi!
+Hỏng một động cơ! Thêm ga.
+Quá chậm: hạ mũi một chút.
+Quá chậm: thêm ga.
+Để máy bay hạ nhẹ nhàng.
+Kéo bằng: nâng mũi nhẹ nhàng.
+Quá nhanh: bớt ga.
+Xuống quá nhanh: nâng mũi.
+Quá cao, nhưng đang xuống tốt.
+Quá cao: hạ mũi.
+Quá thấp, nhưng đang lên tốt.
+Quá thấp: nâng mũi.
+Đúng đường trượt: nâng mũi một chút.
+Đúng đường trượt: hạ mũi một chút.
+Giữ hai đèn trắng và hai đèn đỏ.
+Hoàn hảo, cứ thế nhé.
+góc {0}°
+gió giật mạnh
+gió lặng
+ban đêm
+đường băng ướt
+hỏng một động cơ
+ga tự động
+bạn điều khiển ga
+{0} điểm</b>
+{0}Hạ cánh: {1}, trong đó {2} hoàn hảo.
+Chuyến bay của tháng
+Bằng lái
+Ba mươi kỳ thi ngày càng khó. Cần 60 trên 100. Đã đạt: {0} trên {1}.
+Sân bay nổi tiếng
+Những nơi đáng sợ nhất thế giới, với đường băng thật. Không có hướng dẫn hạ độ cao.
+Đây là mô phỏng trong trò chơi, không phải huấn luyện phi công. Chuyến bay hỏng không làm hãng mất gì.
+Bậc tiếp theo ở {0} điểm: {1}.
+<b>{0}</b>, đến {1}
+Đường băng {0} m · {1}
+Cầm lái
+Đã nhận thưởng tháng này. Bạn có thể bay bao nhiêu tùy thích.
+Tối đa 3 sao, mỗi tháng một lần.
+Đặt một máy bay vào đường bay để lái chuyến đầu tiên.
+<b>Kỳ thi {0}: {1}</b>
+{0}, đường băng {1} m
+Dự thi
+<b>Đã đạt mọi bằng lái.</b>
+Đường băng {0} m{1}{2}
+Hạ cánh
+, ở độ cao {0} m
+, dốc lên {0}%
+Chạm đất trước đường băng
+Giữ hai đèn trắng và hai đèn đỏ, đừng xuống quá sớm.
+Chạm đất quá đường băng
+Nhắm vào vùng xanh ở đầu đường băng.
+Quá mạnh!
+Nâng mũi nhẹ nhàng ngay trước khi chạm, khoảng 30 feet.
+Lao khỏi cuối đường băng
+Hạ cánh sớm hơn, chậm hơn, và phanh ngay khi bánh chạm đất.
+Bay lại vòng
+Quyết định đúng: thà làm lại còn hơn hạ cánh tệ.
+Hạ cánh hoàn hảo!
+Hạ cánh đẹp
+Hạ cánh ổn
+Hạ cánh cần cải thiện
+Độ êm: {0} feet mỗi phút
+Vị trí: {0} m sau ngưỡng
+Tốc độ: {0} hải lý/giờ
+Đường băng còn lại: {0} m
+{0}: −{1} điểm.
+Bánh mũi chạm trước
+Đuôi suýt chạm đất
+<b>Nhận được: {0}</b>
+Đã đạt bằng lái.
+Cần 60 điểm cho bằng này.
+Kỳ thi tiếp theo
+Làm lại
+<b>▲ và ▼</b> nâng và hạ mũi. Chạm ngắn thôi: máy bay sẽ tự giữ đường trượt.
+<b>+ và −</b> chỉnh ga. Ở các cấp đầu, ga tự động.
+<b>Bốn đèn</b> ở góc trên bên trái giống ở sân bay thật: hai trắng hai đỏ là đúng đường trượt. Nhiều trắng quá là cao, nhiều đỏ quá là thấp.
+<b>Khoảng 30 feet</b>, nâng mũi nhẹ nhàng để chạm đất êm trong vùng xanh.
+Cách lái
+Giờ bạn có thể <b>lái máy bay của mình</b> và tự hạ cánh trên đường băng thật.
+<b>Chuyến bay của tháng:</b> một máy bay của bạn, trên một đường bay của bạn.
+<b>Bằng lái:</b> 30 kỳ thi, với đêm, mưa, gió giật và hỏng hóc.
+<b>Sân bay nổi tiếng:</b> {0} nơi đáng sợ nhất thế giới.
+<b>Và còn nữa:</b> thêm 4 chương và 15 cúp.
+Hãy cầm lái!
+gió giật
+sương mù

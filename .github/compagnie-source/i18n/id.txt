@@ -1781,3 +1781,118 @@ Tingkatkan: {0} per bulan<br>
 Konfirmasi
 {0} per bulan.
 Tantangan kilat dimulai.
+Lisensi pilot diraih: {0}
+Pendaratan sempurna: {0}
+Bandara terkenal ditaklukkan: {0}
+Tangan di kemudi
+Mata ke landasan
+Tempat yang lain putar balik
+Legenda kokpit
+Siswa pilot
+Kopilot
+Kapten
+Instruktur
+Pilot uji
+Jagoan para jagoan
+Terbangkan
+kecepatan, knot
+ketinggian, kaki
+kaki per menit
+Keluar
+Angkat hidung
+Hidung
+Turunkan hidung
+REM
+Gas otomatis
+Tambah gas
+Gas
+Kurangi gas
+Mendarat! Rem otomatis.
+Mendarat! Rem.
+Terus kurangi laju.
+Stall: turunkan hidung!
+Satu mesin mati! Tambah gas.
+Terlalu lambat: turunkan hidung sedikit.
+Terlalu lambat: tambah gas.
+Biarkan turun perlahan.
+Flare: angkat hidung perlahan.
+Terlalu cepat: kurangi gas.
+Turun terlalu cepat: angkat hidung.
+Terlalu tinggi, tapi sudah turun dengan baik.
+Terlalu tinggi: turunkan hidung.
+Terlalu rendah, tapi sudah naik lagi.
+Terlalu rendah: angkat hidung.
+Di jalur yang benar: angkat hidung sedikit.
+Di jalur yang benar: turunkan hidung sedikit.
+Jaga dua lampu putih dan dua merah.
+Sempurna, pertahankan.
+sudut {0}°
+angin kencang
+angin tenang
+malam hari
+landasan basah
+satu mesin mati
+gas otomatis
+kamu mengatur gas
+{0} poin</b>
+{0}Pendaratan: {1}, sempurna {2}.
+Penerbangan bulan ini
+Lisensi
+Tiga puluh ujian yang makin sulit. Perlu 60 dari 100. Diraih: {0} dari {1}.
+Bandara terkenal
+Yang paling ditakuti di dunia, dengan landasan aslinya. Tanpa panduan turun.
+Simulasi permainan, bukan pelatihan pilot. Penerbangan gagal tidak merugikan maskapaimu.
+Pangkat berikutnya pada {0} poin: {1}.
+<b>{0}</b>, tiba di {1}
+Landasan {0} m · {1}
+Ambil kemudi
+Hadiah bulan ini sudah didapat. Kamu boleh terbang sesukamu.
+Hingga 3 bintang, sekali sebulan.
+Tempatkan pesawat di rute untuk menerbangkan penerbangan pertamamu.
+<b>Ujian {0}: {1}</b>
+{0}, landasan {1} m
+Ikuti ujian
+<b>Semua lisensi sudah diraih.</b>
+Landasan {0} m{1}{2}
+Mendarat
+, di ketinggian {0} m
+, menanjak {0}%
+Mendarat sebelum landasan
+Jaga dua lampu putih dan dua merah, dan jangan turun terlalu dini.
+Mendarat melewati landasan
+Bidik zona hijau di awal landasan.
+Terlalu keras!
+Angkat hidung perlahan tepat sebelum menyentuh, sekitar 30 kaki.
+Keluar dari ujung landasan
+Mendaratlah lebih awal dan lebih pelan, lalu rem begitu roda menyentuh.
+Naik lagi
+Keputusan bagus: lebih baik mengulang daripada mendarat buruk.
+Pendaratan sempurna!
+Pendaratan bagus
+Pendaratan cukup baik
+Pendaratan perlu diperbaiki
+Kelembutan: {0} kaki per menit
+Titik: {0} m setelah ambang
+Kecepatan: {0} knot
+Sisa landasan: {0} m
+{0}: −{1} poin.
+Roda depan menyentuh lebih dulu
+Ekor hampir menyentuh
+<b>Didapat: {0}</b>
+Lisensi diraih.
+Perlu 60 poin untuk lisensi ini.
+Ujian berikutnya
+Ulangi
+<b>▲ dan ▼</b> mengangkat dan menurunkan hidung. Ketuk sebentar saja: pesawat lalu menjaga jalurnya sendiri.
+<b>+ dan −</b> mengatur gas. Di tingkat awal, gasnya otomatis.
+<b>Empat lampu</b> di kiri atas sama seperti di bandara nyata: dua putih dan dua merah berarti jalurmu benar. Terlalu banyak putih, terlalu tinggi. Terlalu banyak merah, terlalu rendah.
+<b>Sekitar 30 kaki</b>, angkat hidung perlahan agar mendarat lembut di zona hijau.
+Cara menerbangkan
+Sekarang kamu bisa <b>menerbangkan pesawatmu</b> dan mendaratkannya sendiri di landasan nyata.
+<b>Penerbangan bulan ini:</b> salah satu pesawatmu, di salah satu rutemu.
+<b>Lisensi:</b> 30 ujian, dengan malam, hujan, angin kencang, dan kerusakan.
+<b>Bandara terkenal:</b> {0} yang paling ditakuti di dunia.
+<b>Dan lagi:</b> 4 bab dan 15 trofi tambahan.
+Ambil kemudi!
+angin bertiup
+kabut

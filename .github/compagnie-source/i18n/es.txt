@@ -1781,3 +1781,118 @@ Mejorar: {0} al mes<br>
 Confirmar
 {0} al mes.
 Desafío relámpago empezado.
+Licencias de piloto obtenidas: {0}
+Aterrizajes perfectos: {0}
+Aeropuertos famosos superados: {0}
+Las manos en los mandos
+La vista en la pista
+Donde otros dan media vuelta
+La leyenda de la cabina
+Alumno piloto
+Copiloto
+Comandante
+Instructor
+Piloto de pruebas
+As de ases
+Pilotar
+velocidad, nudos
+altura, pies
+pies por minuto
+Salir
+Subir el morro
+Morro
+Bajar el morro
+FRENAR
+Gases automáticos
+Más gases
+Gases
+Menos gases
+¡En tierra! Frenado automático.
+¡En tierra! Frena.
+Sigue frenando.
+Pérdida: ¡baja el morro!
+¡Fallo de un motor! Mete más gases.
+Muy lento: baja un poco el morro.
+Muy lento: mete gases.
+Deja que baje suavemente.
+Recoge: sube suavemente el morro.
+Muy rápido: reduce gases.
+Bajas muy rápido: sube el morro.
+Muy alto, pero ya baja bien.
+Muy alto: baja el morro.
+Muy bajo, pero ya sube bien.
+Muy bajo: sube el morro.
+En la senda correcta: sube un poco el morro.
+En la senda correcta: baja un poco el morro.
+Mantén dos luces blancas y dos rojas.
+Perfecto, sigue así.
+pendiente de {0}°
+rachas fuertes
+viento en calma
+de noche
+pista mojada
+fallo de un motor
+gases automáticos
+tú controlas los gases
+{0} puntos</b>
+{0}Aterrizajes: {1}, de ellos {2} perfectos.
+Vuelo del mes
+Licencias
+Treinta exámenes cada vez más duros. Hacen falta 60 de 100. Obtenidas: {0} de {1}.
+Aeropuertos famosos
+Los más temidos del mundo, con sus pistas reales. Sin guía de descenso.
+Simulación de juego, no un entrenamiento de piloto. Un vuelo fallido no cuesta nada a tu aerolínea.
+Próximo grado a los {0} puntos: {1}.
+<b>{0}</b>, llegada a {1}
+Pista de {0} m · {1}
+Tomar los mandos
+Recompensa del mes ya ganada. Puedes volar cuanto quieras.
+Hasta 3 estrellas, una vez al mes.
+Pon un avión en una ruta para pilotar tu primer vuelo.
+<b>Examen {0}: {1}</b>
+{0}, pista de {1} m
+Hacer el examen
+<b>Tienes todas las licencias.</b>
+Pista de {0} m{1}{2}
+Aterrizar
+, a {0} m de altitud
+, subida del {0} %
+Aterrizaje antes de la pista
+Mantén dos luces blancas y dos rojas, y no bajes demasiado pronto.
+Aterrizaje pasada la pista
+Apunta a la zona verde, al principio de la pista.
+¡Demasiado duro!
+Sube suavemente el morro justo antes de tocar, hacia los 30 pies.
+Salida por el final de la pista
+Aterriza antes y más despacio, y frena en cuanto toquen las ruedas.
+Motor y al aire
+Buena decisión: mejor repetir que aterrizar mal.
+¡Aterrizaje perfecto!
+Buen aterrizaje
+Aterrizaje correcto
+Aterrizaje mejorable
+Suavidad: {0} pies por minuto
+Lugar: {0} m tras el umbral
+Velocidad: {0} nudos
+Pista restante: {0} m
+{0}: −{1} puntos.
+La rueda delantera tocó primero
+La cola casi tocó
+<b>Ganado: {0}</b>
+Licencia obtenida.
+Hacen falta 60 puntos para esta licencia.
+Siguiente examen
+Repetir
+<b>▲ y ▼</b> suben y bajan el morro. Da toques cortos: el avión mantiene luego su senda solo.
+<b>+ y −</b> ajustan los gases. En los primeros niveles son automáticos.
+<b>Las cuatro luces</b> de arriba a la izquierda son las de los aeropuertos reales: dos blancas y dos rojas, vas en la senda correcta. Muchas blancas, vas alto. Muchas rojas, vas bajo.
+<b>Hacia los 30 pies</b>, sube suavemente el morro para posarte con suavidad en la zona verde.
+Cómo pilotar
+Ahora puedes <b>pilotar tus aviones</b> y aterrizarlos tú mismo en pistas reales.
+<b>Vuelo del mes:</b> uno de tus aviones, en una de tus rutas.
+<b>Licencias:</b> 30 exámenes, con noche, lluvia, rachas y averías.
+<b>Aeropuertos famosos:</b> {0} de los más temidos del mundo.
+<b>Y además:</b> 4 capítulos y 15 trofeos más.
+¡Toma los mandos!
+rachas
+neblina
