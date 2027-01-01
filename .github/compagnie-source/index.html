@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Crée ta compagnie aérienne</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Crée ta compagnie aérienne"><meta property="og:description" content="Dirige ta compagnie et pilote tes avions : 294 vrais avions, 4 211 vrais aéroports. Gratuit, sans publicité."><meta property="og:url" content="https://pablopacaut17-sudo.github.io/compagnie-aerienne/"><meta property="og:image" content="https://pablopacaut17-sudo.github.io/compagnie-aerienne/partage.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Dirige ta compagnie aérienne : 4 211 aéroports réels, 294 vrais avions, tes lignes, tes prix et tes bénéfices mois par mois. Gratuit, sur téléphone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="theme-color" content="#0d2236">
@@ -21,6 +22,7 @@ textarea{width:100%;font:16px/1.4 ui-monospace,monospace;background:var(--pan);b
 input[type=range]{width:100%;height:40px;accent-color:var(--vif);margin:0}
 :focus-visible{outline:3px solid var(--vif);outline-offset:2px}
 .w{max-width:760px;width:100%;margin:auto;padding-inline:16px}.rg{display:flex;justify-content:space-between;align-items:center;gap:12px}.fx{display:flex;flex-wrap:wrap;gap:8px}.d{color:var(--doux)}.s{font-size:14px}.plus{color:var(--plus)}.moins{color:var(--moins)}.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}.menu button{position:relative;min-height:42px;padding:2px 4px;font-size:14px;line-height:1.15;overflow-wrap:anywhere}.menu [aria-pressed=true]{background:var(--ink);color:var(--bg)}.menu .pt{position:absolute;top:5px;inset-inline-end:6px;width:9px;height:9px;border-radius:50%;background:#e0a100}.afa{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center}.afa>span{font-size:20px}
 .puces{display:flex;gap:6px;overflow-x:auto;padding-block:4px}.puces button{flex:none;padding-inline:14px}[aria-pressed=true].p,.puces [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:374px){[id^="o-"]{font-size:.7rem!important;padding-inline:0!important}}
@@ -35,6 +37,7 @@ dialog.haute{height:90dvh}
 #heros{position:absolute;left:50%;top:14%;width:min(94%,680px);height:auto;translate:-50% 0;animation:vol 9s ease-in-out infinite alternate}@keyframes vol{from{transform:translate(-4px,5px)}to{transform:translate(5px,-5px) rotate(-.7deg)}}#heros svg{width:100%;max-width:none}@media(prefers-reduced-motion:reduce){#heros{animation:none}}
 .peche h1{font-size:clamp(34px,9vw,52px);margin:20px 0 6px}.peche h2{margin:28px 0 10px}
 #accueil{padding-bottom:40px}.cies{display:grid;gap:10px;margin-top:18px}.cie{background:#17293c;border-radius:14px;padding:14px}.cie .avion{max-width:210px;margin-bottom:-8px}
+.essai{padding:0;overflow:hidden;margin-top:14px}.essai img{display:block;width:100%;height:auto}.essai>div{padding:14px}.dc{margin-top:12px}.dc summary{min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:underline;cursor:pointer;font-weight:600;list-style:none;text-align:center}.dc summary[hidden]{display:none}.dc summary::-webkit-details-marker{display:none}.dc[hidden]{display:none}
 .grand{width:100%;min-height:54px;font-size:18px}#creer{padding-bottom:110px}.ch{width:100%;height:50px;border:2px solid var(--trait);border-radius:10px;background:var(--bg);padding:0 14px}.puces button{white-space:nowrap}
 #nom{height:50px;flex:1;border:2px solid #38506a;border-radius:10px;background:#0f1e2e;padding:0 14px;font-weight:600}
 .teintes{display:flex;gap:10px;flex-wrap:wrap}.teintes button{width:44px;height:44px;border-radius:50%;padding:0;border:4px solid #0b1622}.teintes [aria-pressed=true]{box-shadow:0 0 0 3px #fff}
@@ -51,19 +54,21 @@ dialog.haute{height:90dvh}
 <main id="accueil" class="peche" hidden>
   <div class="aff"><img id="heros" src="avion.webp" width="1500" height="418" alt="Airbus A350-900 de Turkish Airlines en vol au-dessus des Alpes"></div>
   <div class="w">
-    <button id="blangue" data-a="langues" style="margin-top:14px;background:#17293c"></button>
     <h1>Crée ta compagnie aérienne</h1>
     <p>Un hub, une flotte, le monde entier. À toi de faire décoller les bénéfices.</p>
-    <div id="compte"></div>
-    <div class="cie" id="jour" style="margin-top:18px"></div>
     <div class="cies" id="cies"></div>
-    <button class="go grand" id="neuve" data-a="creer0" style="margin-top:12px">Créer ma compagnie</button>
-    <button class="grand" data-a="defis" style="margin-top:8px">Relever un défi</button>
+    <button class="go grand" id="neuve" data-a="creer0" style="margin-top:14px">Créer ma compagnie</button>
+    <div class="cie essai"><img src="cockpit.webp" width="1080" height="630" alt="" loading="lazy"><div><h3>Pose un avion de ligne</h3><p class="s">Un Airbus A320 à Nice, en une minute. Sans compte, gratuit.</p><button data-a="essai" style="width:100%;margin-top:10px;background:#f2f6fa;color:#0e1c2a">Essayer un atterrissage</button></div></div>
+    <details id="dcompte" class="dc"><summary id="scompte">J’ai déjà un compte, ou je veux en créer un</summary><div id="compte"></div></details>
+    <div class="cie" id="jour" style="margin-top:12px"></div>
+    <button class="grand" data-a="defis" style="margin-top:12px">Relever un défi</button>
     <button class="grand" data-a="code0" style="margin-top:8px">J’ai un code de sauvegarde</button>
+    <button id="blangue" class="grand" data-a="langues" style="margin-top:8px"></button>
     <p class="s" id="etat" role="status" style="margin-top:14px"></p>
     <h2>Comment ça marche</h2>
     <p><b>Installe-toi.</b> Choisis ta base parmi les 4 211 aéroports du monde qui ont des vols réguliers et peins tes avions.</p>
     <p style="margin-top:8px"><b>Fais voler.</b> Loue ou achète 294 vrais avions de ligne, du DC-3 à l’A380, ouvre des lignes, règle prix, cabines et nombre de vols.</p>
+    <p style="margin-top:8px"><b>Pilote.</b> Prends les commandes de tes avions en vue cockpit, avec de vraies pistes, puis revois ton atterrissage.</p>
     <p style="margin-top:8px"><b>Grandis.</b> Remplis des missions, gagne des étoiles, crée des filiales, noue des alliances, traverse les crises mondiales et vise la première place.</p>
     <p class="s" style="margin-top:20px">Jeu indépendant, sans lien avec les compagnies, les constructeurs ni les aéroports cités. La concurrence, les prix et les résultats sont simulés.</p>
     <p class="s" style="margin-top:12px"><b>Tes données.</b> Si tu crées un compte, ton e-mail et tes parties sont enregistrés chez Firebase, un service de Google, uniquement pour te faire retrouver tes compagnies.</p>
@@ -97,7 +102,7 @@ dialog.haute{height:90dvh}
 #dessus>button{pointer-events:auto}#dessus button{background:#cf3314;color:#fff;margin-top:8px}#dessus .x{background:none;color:#0e1c2a;margin:-8px -8px 0 0}
 #defile{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}#corps{padding-block:18px 28px}
 #bas{flex:none;border-top:1px solid var(--trait);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}#bas .jo{padding-block:8px}#jouer{min-height:50px}
-#onglets{display:grid;grid-template-columns:repeat(6,1fr);max-width:760px;margin:auto}#onglets button{position:relative;background:none;border-radius:0;padding:4px 0 7px;font-size:13px;display:grid;justify-items:center;gap:2px;color:var(--doux)}#onglets svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#onglets [aria-selected=true]{color:light-dark(#cf3314,#ff9c84)}
+#onglets{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:760px;margin:auto}#onglets button{position:relative;background:none;border-radius:0;padding:4px 0 7px;font-size:12px;display:grid;justify-items:center;gap:2px;color:var(--doux)}#onglets svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#onglets [aria-selected=true]{color:light-dark(#cf3314,#ff9c84)}
 .jauge+.s,.jauge+.rg{margin-top:5px}.conf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}.conf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:conf 2.1s cubic-bezier(.3,.2,.7,1) both}@keyframes conf{to{transform:translate(var(--x),105vh) rotate(var(--r));opacity:.2}}
 #onglets .pt{position:absolute;top:3px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#e0a100}.et{width:17px;height:17px;fill:#e0a100;vertical-align:-3px;margin-right:4px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.jauge.cl{background:var(--bg)}.jauge.ko i{background:var(--vif)}@media(max-width:345px){#prev{font-size:15px!important}#bas .jo button{padding-inline:9px}#bas .jo .lg{padding:0}}html[lang=ru] #prev,html[lang=de] #prev{font-size:16px!important}html[lang=ru] #onglets button,html[lang=mr] #onglets button{font-size:11px}#bas .jo{gap:8px}.evt{border:2px solid #e0a100}.villes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.villes button{background:var(--bg);min-height:40px;padding:6px 12px;font-weight:500}.livs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.livs button,.livs div{background:var(--pan);border-radius:10px;padding:8px;text-align:center}.livs [aria-pressed=true]{outline:3px solid #e0a100;color:inherit;background:var(--pan)}.livs svg{width:100%;height:auto;display:block}.coller{position:sticky;top:0;background:var(--bg);z-index:2;padding-block:6px}.cad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cad div{background:var(--pan);border-radius:10px;padding:8px 4px;text-align:center;display:grid;gap:4px;align-content:center;min-height:66px}.cad div:last-child{grid-column:span 2}.cad .pris{opacity:.45}.cad .la{outline:3px solid #e0a100}#dessus .pas{background:#0e1c2ae6;color:#fff;margin:0;display:flex;justify-content:space-between;gap:10px;text-align:start;font-weight:400;min-height:44px}.langs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.langs button{min-height:48px}.mods{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mods button{padding:8px;font-weight:400}
 .li{border-top:1px solid var(--trait);padding-block:12px}.li button.lg,button.lg{display:block;width:100%;text-align:start;background:none;padding:0;font-weight:400;border-radius:4px}

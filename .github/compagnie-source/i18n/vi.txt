@@ -2043,3 +2043,47 @@ Nhẹ
 Bình thường
 Nhạy
 Độ nhạy cần lái
+Quảng cáo miễn phí 3 tháng đến {0}
+Chơi ngay
+<b>📋 Việc cần làm</b>
+Tháng này bạn sắp lỗ
+Xem lý do
+Nhận
+Máy bay cần bảo dưỡng
+Bảo dưỡng
+Sự cố cần xử lý
+Xem
+Đường bay chưa có máy bay
+Máy bay đang nằm đất
+Phân công
+Đường bay thua lỗ
+Kiểm tra cài đặt đường bay
+Phân tích
+Bạn có thể trả hết nợ
+Trả nợ
+Có chuyến bay đặc biệt
+Chọn
+Có hợp đồng lớn
+Chọn một thử thách chớp nhoáng
+Chọn một kỷ nguyên
+Cấp {0}
+Có sao để dùng
+Mở mảng hàng hóa
+Lái chuyến bay của tháng
+Bảo dưỡng máy bay và cử các đội
+Mọi thứ ổn. Bạn có thể chơi tháng tiếp theo.
+Điện thoại không hiển thị được 3D. Phần còn lại của trò chơi vẫn chạy.
+Trong hãng của mình, bạn lái chính máy bay của bạn tại 4.211 sân bay.
+Đơn vị triệu
+Đơn vị tỷ euro
+cần làm
+{0} trên {1}</b>
+Đã cử các đội đến xử lý sự cố.
+Hạ cánh một máy bay chở khách
+Airbus A320 tại Nice, trong một phút. Không cần tài khoản, miễn phí.
+Thử hạ cánh
+Tôi đã có tài khoản, hoặc muốn tạo mới
+<b>Lái.</b> Cầm lái máy bay của bạn từ buồng lái, trên đường băng thật, rồi xem lại cú hạ cánh.
+{0} tỷ €
+tỷ €
+Ưu tiên của bạn

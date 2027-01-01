@@ -2043,3 +2043,47 @@ Douce
 Normale
 Vive
 Sensibilité du manche
+Publicité offerte 3 mois vers {0}
+Jouer maintenant
+<b>📋 À faire</b>
+Tu vas perdre de l’argent ce mois-ci
+Voir pourquoi
+Prendre
+Avions à réviser
+Réviser
+Incidents à régler
+Voir
+Lignes sans avion
+Avions au sol
+Placer
+Lignes qui perdent de l’argent
+Vérifier les réglages de tes lignes
+Analyser
+Tu peux rembourser ta dette
+Rembourser
+Vols spéciaux proposés
+Choisir
+Grands contrats proposés
+Un défi éclair à choisir
+Une ère à choisir
+Niveau {0}
+Des étoiles à dépenser
+Lance ta branche cargo
+Pilote le vol du mois
+Réviser les avions et envoyer les équipes
+Tout est en ordre. Tu peux jouer le mois suivant.
+Ton téléphone n’affiche pas la 3D. Le reste du jeu marche.
+Dans ta compagnie, tu pilotes tes propres avions sur 4 211 aéroports.
+En millions
+En milliards d’euros
+à faire
+{0} sur {1}</b>
+Équipes envoyées sur les incidents.
+Pose un avion de ligne
+Un Airbus A320 à Nice, en une minute. Sans compte, gratuit.
+Essayer un atterrissage
+J’ai déjà un compte, ou je veux en créer un
+<b>Pilote.</b> Prends les commandes de tes avions en vue cockpit, avec de vraies pistes, puis revois ton atterrissage.
+{0} Md€
+Md€
+Tes priorités

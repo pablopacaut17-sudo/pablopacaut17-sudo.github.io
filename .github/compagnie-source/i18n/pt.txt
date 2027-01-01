@@ -2043,3 +2043,47 @@ Suave
 Normal
 Rápida
 Sensibilidade do manche
+Publicidade grátis por 3 meses para {0}
+Jogar agora
+<b>📋 A fazer</b>
+Você vai perder dinheiro este mês
+Ver por quê
+Pegar
+Aviões para revisar
+Revisar
+Incidentes para resolver
+Ver
+Rotas sem avião
+Aviões no chão
+Alocar
+Rotas que perdem dinheiro
+Verifique os ajustes das suas rotas
+Analisar
+Você pode quitar sua dívida
+Quitar
+Voos especiais propostos
+Escolher
+Grandes contratos propostos
+Um desafio relâmpago para escolher
+Uma era para escolher
+Nível {0}
+Estrelas para gastar
+Lance sua divisão de carga
+Pilote o voo do mês
+Revisar os aviões e enviar as equipes
+Tudo em ordem. Você pode jogar o próximo mês.
+Seu telefone não mostra 3D. O resto do jogo funciona.
+Na sua companhia, você pilota seus próprios aviões em 4.211 aeroportos.
+Em milhões
+Em bilhões de euros
+a fazer
+{0} de {1}</b>
+Equipes enviadas aos incidentes.
+Pouse um avião comercial
+Um Airbus A320 em Nice, em um minuto. Sem conta, grátis.
+Tentar um pouso
+Já tenho conta, ou quero criar uma
+<b>Pilote.</b> Assuma os comandos dos seus aviões na cabine, em pistas reais, e depois reveja seu pouso.
+{0} bi €
+bi €
+Suas prioridades

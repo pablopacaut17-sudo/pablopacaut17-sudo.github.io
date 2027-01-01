@@ -2043,3 +2043,47 @@ Sanft
 Normal
 Direkt
 Empfindlichkeit des Knüppels
+3 Monate Gratiswerbung nach {0}
+Jetzt spielen
+<b>📋 Zu erledigen</b>
+Du wirst diesen Monat Geld verlieren
+Grund ansehen
+Abholen
+Flugzeuge zu warten
+Warten
+Zwischenfälle zu lösen
+Ansehen
+Strecken ohne Flugzeug
+Flugzeuge am Boden
+Zuweisen
+Strecken mit Verlust
+Prüfe die Einstellungen deiner Strecken
+Analysieren
+Du kannst deine Schulden tilgen
+Tilgen
+Sonderflüge im Angebot
+Wählen
+Großaufträge im Angebot
+Eine Blitz-Herausforderung wählen
+Eine Ära wählen
+Stufe {0}
+Sterne auszugeben
+Starte deine Frachtsparte
+Fliege den Flug des Monats
+Flugzeuge warten und Teams losschicken
+Alles in Ordnung. Du kannst den nächsten Monat spielen.
+Dein Handy zeigt kein 3D an. Der Rest des Spiels funktioniert.
+In deiner Airline fliegst du deine eigenen Flugzeuge auf 4.211 Flughäfen.
+In Millionen
+In Milliarden Euro
+zu erledigen
+{0} von {1}</b>
+Teams zu den Zwischenfällen geschickt.
+Lande ein Verkehrsflugzeug
+Ein Airbus A320 in Nizza, in einer Minute. Ohne Konto, kostenlos.
+Eine Landung versuchen
+Ich habe ein Konto oder möchte eins erstellen
+<b>Fliege.</b> Übernimm deine Flugzeuge im Cockpit, auf echten Pisten, und sieh dir deine Landung noch einmal an.
+{0} Mrd. €
+Mrd. €
+Deine Prioritäten

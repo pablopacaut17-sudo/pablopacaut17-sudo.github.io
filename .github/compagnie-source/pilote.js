@@ -65,7 +65,7 @@ function noteP(s){ // sur 100 : douceur 40, endroit 30, vitesse 15, distance res
 function gagnerP(S,V,n){ // ce que le vol rapporte ; rien n'est jamais perdu
   const x=S.x,p=x.pi??=PI0(),G=[];const et=e=>{if(e){x.et+=e;x.nm+=e;G.push(plur(e,'étoile'))}};const g0=grade(p.xp);
   p.ap??=[];p.av??=[];const dec=V.ph==='dec';n>0&&!dec&&p.t++;p.xp+=Math.round(n*(V.as===2?1.6:V.as===1?1.25:1));if(n>=90&&!dec)p.or++;if(n>=50){if(!p.av.includes(V.t)){p.av.push(V.t);G.push('Nouvel avion au carnet : '+AVIONS[V.t].nom);if(p.av.length%10===0)et(2)}if(!p.ap.includes(V.c)){p.ap.push(V.c);G.push('Nouvel aéroport au carnet : '+nomV(V.c));if(p.ap.length%10===0)et(2)}}
-  if(V.k==='ligne'&&p.m!==S.mois&&n>=50){p.m=S.mois;et(n>=90?3:n>=70?2:1);if(n>=90)rep(S,1)}
+  if(V.k==='ligne'&&p.m!==S.mois&&n>=50){p.m=S.mois;et(n>=90?3:n>=70?2:1);if(n>=90)rep(S,1);const l=n>=70&&S.lignes.find(l=>l.c===V.c&&!l.pub&&S.avions.some(a=>a.l===l.k&&a.t===V.t));if(l){l.pub=3;G.push('Publicité offerte 3 mois vers '+nomV(l.c))}}
   if(V.k==='lic'&&n>=60&&V.n===p.n){p.n++;et(3+Math.floor(V.n/5))}
   if(V.k==='cel'){const a=p.ex[V.c]||0,q=v=>v>=90?3:v>=70?2:v>=50?1:0;if(n>a)p.ex[V.c]=n;et((q(n)-q(a))*2>0?(q(n)-q(a))*2:0)}
   if(grade(p.xp)>g0){et(5);G.push(GRADES[grade(p.xp)][1])}

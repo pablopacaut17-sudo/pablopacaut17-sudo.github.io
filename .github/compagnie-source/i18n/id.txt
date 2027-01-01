@@ -2043,3 +2043,47 @@ Lembut
 Normal
 Tajam
 Kepekaan kemudi
+Iklan gratis 3 bulan ke {0}
+Main sekarang
+<b>📋 Perlu dilakukan</b>
+Kamu akan rugi bulan ini
+Lihat alasannya
+Ambil
+Pesawat perlu servis
+Servis
+Insiden perlu ditangani
+Lihat
+Rute tanpa pesawat
+Pesawat di darat
+Tempatkan
+Rute yang merugi
+Periksa pengaturan rutemu
+Analisis
+Kamu bisa melunasi utang
+Lunasi
+Penerbangan khusus ditawarkan
+Pilih
+Kontrak besar ditawarkan
+Pilih tantangan kilat
+Pilih sebuah era
+Level {0}
+Bintang untuk dibelanjakan
+Luncurkan cabang kargomu
+Terbangkan penerbangan bulan ini
+Servis pesawat dan kirim tim
+Semua beres. Kamu bisa memainkan bulan berikutnya.
+Ponselmu tidak bisa menampilkan 3D. Bagian lain permainan tetap jalan.
+Di maskapaimu, kamu menerbangkan pesawatmu sendiri di 4.211 bandara.
+Dalam juta
+Dalam miliar euro
+perlu dilakukan
+{0} dari {1}</b>
+Tim dikirim ke insiden.
+Daratkan pesawat penumpang
+Airbus A320 di Nice, satu menit. Tanpa akun, gratis.
+Coba mendarat
+Saya punya akun, atau ingin membuatnya
+<b>Terbangkan.</b> Pegang kemudi pesawatmu dari kokpit, di landasan nyata, lalu tonton ulang pendaratanmu.
+{0} M. €
+M. €
+Prioritasmu

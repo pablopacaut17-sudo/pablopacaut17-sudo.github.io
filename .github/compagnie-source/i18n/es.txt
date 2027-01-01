@@ -2043,3 +2043,47 @@ Suave
 Normal
 Rápida
 Sensibilidad del mando
+Publicidad gratis 3 meses hacia {0}
+Jugar ahora
+<b>📋 Por hacer</b>
+Vas a perder dinero este mes
+Ver por qué
+Recoger
+Aviones por revisar
+Revisar
+Incidentes por resolver
+Ver
+Rutas sin avión
+Aviones en tierra
+Asignar
+Rutas que pierden dinero
+Comprueba los ajustes de tus rutas
+Analizar
+Puedes pagar tu deuda
+Pagar
+Vuelos especiales propuestos
+Elegir
+Grandes contratos propuestos
+Un reto relámpago por elegir
+Una era por elegir
+Nivel {0}
+Estrellas por gastar
+Lanza tu rama de carga
+Pilota el vuelo del mes
+Revisar los aviones y enviar los equipos
+Todo en orden. Puedes jugar el mes siguiente.
+Tu teléfono no muestra 3D. El resto del juego funciona.
+En tu aerolínea pilotas tus propios aviones en 4.211 aeropuertos.
+En millones
+En miles de millones de euros
+por hacer
+{0} de {1}</b>
+Equipos enviados a los incidentes.
+Aterriza un avión de línea
+Un Airbus A320 en Niza, en un minuto. Sin cuenta, gratis.
+Probar un aterrizaje
+Ya tengo cuenta, o quiero crear una
+<b>Pilota.</b> Toma los mandos de tus aviones desde la cabina, en pistas reales, y vuelve a ver tu aterrizaje.
+{0} mil M€
+mil M€
+Tus prioridades

@@ -2043,3 +2043,47 @@ Soft
 Normal
 Sharp
 Stick sensitivity
+Free advertising for 3 months to {0}
+Play now
+<b>📋 To do</b>
+You are about to lose money this month
+See why
+Collect
+Aircraft to service
+Service
+Incidents to handle
+View
+Routes without aircraft
+Aircraft on the ground
+Assign
+Routes losing money
+Check your route settings
+Analyze
+You can pay off your debt
+Pay off
+Special flights on offer
+Choose
+Big contracts on offer
+A flash challenge to choose
+An era to choose
+Level {0}
+Stars to spend
+Launch your cargo branch
+Fly the flight of the month
+Service the aircraft and send the teams
+All in order. You can play the next month.
+Your phone cannot show 3D. The rest of the game works.
+In your airline, you fly your own aircraft at 4,211 airports.
+In millions
+In billions of euros
+to do
+{0} of {1}</b>
+Teams sent to the incidents.
+Land an airliner
+An Airbus A320 in Nice, in one minute. No account, free.
+Try a landing
+I have an account, or want to create one
+<b>Fly.</b> Take the controls of your aircraft in cockpit view, on real runways, then watch your landing again.
+€{0}B
+B
+Your priorities
