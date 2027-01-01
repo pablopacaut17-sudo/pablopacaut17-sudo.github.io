@@ -2195,3 +2195,36 @@ Download: {0} de {1}
 Aeroportos guardados: {0}. Toque de novo no botão para continuar.
 Todos os seus destinos estão guardados.
 Download interrompido. O que já chegou fica guardado.
+Chegadas ao portão taxiando: {0}
+Primeira chegada ao portão aqui, {0}
+Taxiar até o portão
+Terminar aqui
+Portão {0}, a {1} m pelas pistas de táxi reais.
+Seu portão está a {0} m pelas pistas de táxi reais.
+Chegou ao portão. Motores desligados.
+Alinhado na pista. Empurre a manete até o fim.
+Volte para a linha verde.
+Avance bem devagar e freie no portão.
+Quase no portão.
+Um pouco de potência e siga a linha verde.
+Siga a linha verde com o manche. Seu avião avança sozinho.
+Siga a linha verde: portão em {0} m.
+Siga a linha verde: pista em {0} m.
+Preparando a visita…
+Chegou ao portão {0}
+Chegou ao portão
+Visitar este aeroporto em 3D
+Táxi e decolagem
+De portão a portão
+Você sai do portão e taxia pelas pistas reais, quando o mapa do aeroporto as traz.
+O táxi precisa dos cenários reais: reative-os na aba Pilotar.
+Visitar {0} em 3D
+Pilotar esta rota
+Visitar meu aeroporto real em 3D
+Tirar uma foto
+Pular o táxi
+Longe demais: freie.
+Reduza antes da curva.
+À direita em {0} m.
+À esquerda em {0} m.
+Um dedo para girar, dois para avançar e dar zoom.

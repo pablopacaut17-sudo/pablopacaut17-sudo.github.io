@@ -2195,3 +2195,36 @@ Descarga: {0} de {1}
 Aeropuertos guardados: {0}. Toca otra vez el botón para seguir.
 Todos tus destinos están guardados.
 Descarga detenida. Lo que ya ha llegado se conserva.
+Llegadas a la puerta rodando: {0}
+Primera llegada a la puerta aquí, {0}
+Rodar hasta la puerta
+Terminar aquí
+Puerta {0}, a {1} m por las calles reales.
+Tu puerta está a {0} m por las calles reales.
+Has llegado a la puerta. Motores apagados.
+Alineado en la pista. Empuja la palanca de gas a fondo.
+Vuelve a la línea verde.
+Avanza muy despacio y frena en la puerta.
+Casi en la puerta.
+Un poco de gas y sigue la línea verde.
+Sigue la línea verde con la palanca. Tu avión avanza solo.
+Sigue la línea verde: puerta en {0} m.
+Sigue la línea verde: pista en {0} m.
+Preparando la visita…
+Has llegado a la puerta {0}
+Has llegado a la puerta
+Visitar este aeropuerto en 3D
+Rodaje y despegue
+De puerta a puerta
+Sales de la puerta y ruedas por las calles reales, cuando el plano del aeropuerto las incluye.
+El rodaje necesita los decorados reales: actívalos en la pestaña Pilotar.
+Visitar {0} en 3D
+Pilotar esta ruta
+Visitar mi aeropuerto real en 3D
+Hacer una foto
+Saltar el rodaje
+Demasiado lejos: frena.
+Frena antes de la curva.
+A la derecha en {0} m.
+A la izquierda en {0} m.
+Un dedo para girar, dos para avanzar y hacer zoom.

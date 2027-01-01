@@ -80,8 +80,10 @@ function volJour(j=jourN()){
   return{t,c,te:['jour','jour','soir','nuit','gris','pluie','jour','neige','brouillard'][Math.floor(g(3)*(Math.abs(VILLES[c][1])>40?9:6))],ve:['calme','moyen','moyen','fort'][Math.floor(g(4)*4)],jd:j};
 }
 function volEcole(i){const L=LECONS[i],o=volLibre({t:typeN('Airbus A320neo'),c:'NCE',r:0,e:0,ph:L.ph,te:'jour',ve:'calme',as:0,pn:0,g:3});return{...o,k:'ecole',le:i,D:L.D,o:null,vent:[o.vent[0],0],raf:0}}
+// arriver à la porte : une étoile par nouvel aéroport, des points à chaque fois
+function gagnerT(S,V,tx){const x=S.x,p=x.pi,G=[];if(!p||!tx)return G;p.pg=(p.pg|0)+1;p.xp+=Math.round(tx.n*.4);p.po??=[];if(tx.n>=50&&!p.po.includes(V.c)){p.po.push(V.c);x.et++;x.nm++;G.push(TR(2198,plur(1,TXT[353])))}return G}
 const medC=S=>Object.values(S.x.pi?.ex||{}).filter(n=>n>=50).length;
-function validerPilote(p){const q=p.x.pi,e=v=>Number.isInteger(v);if(!q)return;if(typeof q!=='object'||!['xp','n','m','or','t'].every(k=>e(q[k]))||!q.ex||typeof q.ex!=='object'||!Object.values(q.ex).every(e)||q.n>MAXLIC){p.x.pi=null;return}for(const k of['ec','jd','jr','js','jb','jm','jq'])if(k in q&&!(e(q[k])&&q[k]>=0&&q[k]<1e6))delete q[k];if(q.ec>6)q.ec=6;for(const[k,D]of[['ap',VILLES],['av',AVIONS]])q[k]=Array.isArray(q[k])?[...new Set(q[k])].filter(c=>typeof c==='string'&&D[c]):[]}
+function validerPilote(p){const q=p.x.pi,e=v=>Number.isInteger(v);if(!q)return;if(typeof q!=='object'||!['xp','n','m','or','t'].every(k=>e(q[k]))||!q.ex||typeof q.ex!=='object'||!Object.values(q.ex).every(e)||q.n>MAXLIC){p.x.pi=null;return}for(const k of['ec','jd','jr','js','jb','jm','jq'])if(k in q&&!(e(q[k])&&q[k]>=0&&q[k]<1e6))delete q[k];if(q.ec>6)q.ec=6;if('pg'in q&&!(e(q.pg)&&q.pg>=0))delete q.pg;for(const[k,D]of[['ap',VILLES],['po',VILLES],['av',AVIONS]])q[k]=Array.isArray(q[k])?[...new Set(q[k])].filter(c=>typeof c==='string'&&D[c]):[]}
 
 // ---------- les mêmes vols, vus du cockpit
 const NIVP=[TR(1904),TR(1905),TR(1906)];let nvPi=0;try{nvPi=+(localStorage.getItem('compagnie-niveau')||0)%3||0}catch{}
@@ -96,7 +98,7 @@ const TEMPS={jour:{ciel:'jour'},soir:{ciel:'soir'},nuit:{ciel:'nuit'},gris:{ciel
 function volLibre(o){ // o : t, c, r, e, ph, te, ve, as, pn
   const ap=aeroport(o.c),F=ficheVol(o.t),[kt,raf]=VENTS[o.ve],g=i=>{const v=Math.sin((o.g||1)*3.7+i*17.1)*9871.3;return v-Math.floor(v)};let r=o.r,e=o.e,d;if(r==null||!ap.P[r]){const p=ap.P.reduce((a,p,i)=>p.l>ap.P[a].l?i:a,0);r=p;e=g(1)<.5?0:1}
   d=(ap.P[r].h+(e?180:0)+(g(2)-.5)*(o.ve==='calme'?120:90)+360)%360;const pente=CELEBRES.find(c=>c[0]===o.c);
-  return{k:'libre',c:o.c,t:o.t,r,e,ph:o.ph==='tout'?'dec':o.ph,as:o.as,vent:[Math.round(d),kt],raf,...TEMPS[o.te],panne:o.pn,gs:pente?pente[2]:3,pp:pente&&pente[3]?(ap.P[r].n[e].startsWith(BOUTC[o.c])?1:-1)*pente[3]:null,m:o.ph==='dec'||o.ph==='tout'?1.08:.92,o};
+  return{k:'libre',c:o.c,t:o.t,r,e,ph:o.ph==='tout'||o.ph==='roul'?'dec':o.ph,porte:o.ph==='tout'||o.ph==='roul'?1:0,as:o.as,vent:[Math.round(d),kt],raf,...TEMPS[o.te],panne:o.pn,gs:pente?pente[2]:3,pp:pente&&pente[3]?(ap.P[r].n[e].startsWith(BOUTC[o.c])?1:-1)*pente[3]:null,m:o.ph==='dec'||o.ph==='roul'||o.ph==='tout'?1.08:.92,o};
 }
 const pisteCourte=(t,l,dec)=>l<AVIONS[t].p*(dec?.8:.62);
 

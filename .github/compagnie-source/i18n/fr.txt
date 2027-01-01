@@ -2195,3 +2195,36 @@ Téléchargement : {0} sur {1}
 Aéroports gardés : {0}. Touche encore le bouton pour la suite.
 Toutes tes destinations sont gardées.
 Téléchargement arrêté. Ce qui est déjà reçu est gardé.
+Arrivées à la porte en roulant : {0}
+Première arrivée à la porte ici, {0}
+Rouler jusqu’à la porte
+Terminer ici
+Porte {0}, à {1} m par les vraies voies.
+Ta porte est à {0} m par les vraies voies.
+Arrivé à la porte. Moteurs coupés.
+Aligné sur la piste. Pousse la manette des gaz tout en haut.
+Reviens sur la ligne verte.
+Avance tout doucement, puis freine à la porte.
+Presque à la porte.
+Un peu de gaz, et suis la ligne verte.
+Suis la ligne verte avec le manche. Ton avion avance tout seul.
+Suis la ligne verte : porte dans {0} m.
+Suis la ligne verte : piste dans {0} m.
+Préparation de la visite…
+Arrivé à la porte {0}
+Arrivé à la porte
+Visiter cet aéroport en 3D
+Roulage et décollage
+De porte à porte
+Tu pars de la porte et tu roules sur les vraies voies, quand le plan de l’aéroport les donne.
+Le roulage demande les vrais décors : remets-les dans l’onglet Piloter.
+Visiter {0} en 3D
+Piloter cette ligne
+Visiter mon vrai aéroport en 3D
+Prendre une photo
+Passer le roulage
+Trop loin : freine.
+Ralentis avant le virage.
+À droite dans {0} m.
+À gauche dans {0} m.
+Un doigt pour tourner, deux pour avancer et zoomer.

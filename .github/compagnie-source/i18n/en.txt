@@ -2195,3 +2195,36 @@ Download: {0} of {1}
 Airports kept: {0}. Tap the button again for the rest.
 All your destinations are kept.
 Download stopped. What has already arrived is kept.
+Gate arrivals by taxiing: {0}
+First gate arrival here, {0}
+Taxi to the gate
+Finish here
+Gate {0}, {1} m along the real taxiways.
+Your gate is {0} m away along the real taxiways.
+Arrived at the gate. Engines off.
+Lined up on the runway. Push the throttle all the way up.
+Get back on the green line.
+Creep forward, then brake at the gate.
+Almost at the gate.
+A little power, and follow the green line.
+Follow the green line with the stick. Your aircraft moves by itself.
+Follow the green line: gate in {0} m.
+Follow the green line: runway in {0} m.
+Getting the visit ready…
+Arrived at gate {0}
+Arrived at the gate
+Visit this airport in 3D
+Taxi and take-off
+Gate to gate
+You leave from the gate and taxi on the real taxiways, when the airport map has them.
+Taxiing needs the real scenery: turn it back on in the Fly tab.
+Visit {0} in 3D
+Fly this route
+Visit my real airport in 3D
+Take a photo
+Skip the taxi
+Too far: brake.
+Slow down before the turn.
+Right in {0} m.
+Left in {0} m.
+One finger to turn, two to move and zoom.

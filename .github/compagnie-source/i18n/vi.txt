@@ -2195,3 +2195,36 @@ Mọi điểm đến của bạn đã được lưu.
 Sân bay đã lưu: {0}. Chạm nút lần nữa để tải tiếp.
 Mọi điểm đến của bạn đã lưu xong.
 Đã dừng tải. Phần đã nhận vẫn được giữ.
+Số lần lăn bánh tới cổng: {0}
+Lần đầu tới cổng ở đây, {0}
+Lăn bánh tới cổng
+Kết thúc tại đây
+Cổng {0}, cách {1} m theo đường lăn thật.
+Cổng của bạn cách {0} m theo đường lăn thật.
+Đã tới cổng. Tắt động cơ.
+Đã thẳng hàng trên đường băng. Đẩy cần ga lên hết cỡ.
+Quay lại vạch xanh.
+Tiến thật chậm rồi phanh ở cổng.
+Gần tới cổng rồi.
+Thêm chút ga và theo vạch xanh.
+Dùng cần lái theo vạch xanh. Máy bay tự tiến.
+Theo vạch xanh: còn {0} m tới cổng.
+Theo vạch xanh: còn {0} m tới đường băng.
+Đang chuẩn bị chuyến tham quan…
+Đã tới cổng {0}
+Đã tới cổng
+Tham quan sân bay này bằng 3D
+Lăn bánh và cất cánh
+Từ cổng tới cổng
+Bạn rời cổng và lăn trên đường lăn thật, khi bản đồ sân bay có dữ liệu.
+Lăn bánh cần khung cảnh thật: hãy bật lại trong thẻ Lái.
+Tham quan {0} bằng 3D
+Lái đường bay này
+Tham quan sân bay thật của tôi bằng 3D
+Chụp ảnh
+Bỏ qua lăn bánh
+Quá xa: phanh lại.
+Giảm tốc trước khúc cua.
+Rẽ phải sau {0} m.
+Rẽ trái sau {0} m.
+Một ngón để xoay, hai ngón để di chuyển và thu phóng.

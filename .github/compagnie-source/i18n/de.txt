@@ -2195,3 +2195,36 @@ Download: {0} von {1}
 Gespeicherte Flughäfen: {0}. Tippe noch einmal für den Rest.
 Alle deine Ziele sind gespeichert.
 Download gestoppt. Was schon da ist, bleibt gespeichert.
+Ankünfte am Gate durch Rollen: {0}
+Erste Ankunft am Gate hier, {0}
+Zum Gate rollen
+Hier beenden
+Gate {0}, {1} m über die echten Rollwege.
+Dein Gate ist {0} m entfernt, über die echten Rollwege.
+Am Gate angekommen. Triebwerke aus.
+Auf der Bahn ausgerichtet. Schieb den Schubhebel ganz nach oben.
+Zurück auf die grüne Linie.
+Roll ganz langsam vor und bremse am Gate.
+Fast am Gate.
+Etwas Schub, und folge der grünen Linie.
+Folge der grünen Linie mit dem Knüppel. Dein Flugzeug rollt von selbst.
+Folge der grünen Linie: Gate in {0} m.
+Folge der grünen Linie: Bahn in {0} m.
+Der Besuch wird vorbereitet …
+Angekommen an Gate {0}
+Am Gate angekommen
+Diesen Flughafen in 3D besuchen
+Rollen und Start
+Von Gate zu Gate
+Du startest am Gate und rollst über die echten Rollwege, wenn der Flughafenplan sie enthält.
+Das Rollen braucht die echte Umgebung: Schalte sie im Reiter Fliegen wieder ein.
+{0} in 3D besuchen
+Diese Strecke fliegen
+Meinen echten Flughafen in 3D besuchen
+Ein Foto machen
+Rollen überspringen
+Zu weit: bremsen.
+Vor der Kurve langsamer.
+Rechts in {0} m.
+Links in {0} m.
+Ein Finger zum Drehen, zwei zum Bewegen und Zoomen.

@@ -2195,3 +2195,36 @@ Unduhan: {0} dari {1}
 Bandara disimpan: {0}. Ketuk tombol lagi untuk sisanya.
 Semua tujuanmu sudah tersimpan.
 Unduhan dihentikan. Yang sudah diterima tetap disimpan.
+Tiba di gerbang dengan taxi: {0}
+Pertama kali tiba di gerbang sini, {0}
+Taxi ke gerbang
+Selesai di sini
+Gerbang {0}, {1} m lewat landas hubung asli.
+Gerbangmu {0} m lewat landas hubung asli.
+Tiba di gerbang. Mesin mati.
+Sejajar di landasan. Dorong tuas gas sampai atas.
+Kembali ke garis hijau.
+Maju pelan sekali, lalu rem di gerbang.
+Hampir sampai gerbang.
+Sedikit gas, dan ikuti garis hijau.
+Ikuti garis hijau dengan tuas. Pesawatmu maju sendiri.
+Ikuti garis hijau: gerbang {0} m lagi.
+Ikuti garis hijau: landasan {0} m lagi.
+Menyiapkan kunjungan…
+Tiba di gerbang {0}
+Tiba di gerbang
+Kunjungi bandara ini dalam 3D
+Taxi dan lepas landas
+Dari gerbang ke gerbang
+Kamu berangkat dari gerbang dan taxi di landas hubung asli, jika peta bandara memuatnya.
+Taxi memerlukan pemandangan asli: aktifkan lagi di tab Terbang.
+Kunjungi {0} dalam 3D
+Terbangkan rute ini
+Kunjungi bandara asliku dalam 3D
+Ambil foto
+Lewati taxi
+Terlalu jauh: rem.
+Pelankan sebelum belokan.
+Kanan dalam {0} m.
+Kiri dalam {0} m.
+Satu jari untuk memutar, dua untuk bergerak dan zoom.
