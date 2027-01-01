@@ -39,3 +39,6 @@ Accueil réorganisé (`GRP`), `plan`, « Mon pays » (`mpl()`, stockage local), 
 
 ## Version 19
 `grand/plus19.py` (à lancer après `langues.mjs`) écrit `g-liens.dat` : gaz de l'UE (Eurostat), vetos (ONU), sanctions (OFAC), satellites (GCAT), migrants disparus par zone (OIM), terres (Land Matrix). Pages `lien-aaa-bbb`, `gaz`, `gaz-iso`, `terres`, `terre-iso`, `sanctions`, `vetos`, `satellites`, `disparus`. La recherche ignore les petits mots. Essais : `test_v19.py`, `verif_v19.js`.
+
+## Version 20
+`grand/plus20.py` (après `plus19.py`) écrit `g-inventions.dat` : base CHAT ramenée à la population, valeurs aberrantes retirées (liste affichée). Pages `inventions`, `invention-xxx` (`INV`). Treize questions de plus (`QS.push`). Essais : `test_v20.py`, `verif_v20.py`.
