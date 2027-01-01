@@ -55,6 +55,24 @@ for r in csv.DictReader(open(R+'pop.csv')):
   if r['Value']:
     i=r['Country Code'];y=int(r['Year'])
     if i not in pop or y>pop[i][0]:pop[i]=[y,int(float(r['Value']))]
+OW={}
+def ow(f,ks,mn=1900):
+  for r in csv.DictReader(open(R+f)):
+    i=r['iso_code'];i='WLD' if r['country']=='World' else ('XKX' if r['country']=='Kosovo' else i)
+    if len(i)!=3:continue
+    for k,k2 in ks.items():
+      if r.get(k) and int(r['year'])>=mn:OW.setdefault(i,{}).setdefault(k2,[]).append([int(r['year']),float(f"{float(r[k]):.4g}")])
+ow('energy.csv',{'renewables_share_elec':'re','nuclear_share_elec':'nu','fossil_share_elec':'fo','electricity_generation':'el','oil_production':'oil','gas_production':'gaz','coal_production':'cha','primary_energy_consumption':'en','fossil_share_energy':'fe','solar_share_elec':'so','wind_share_elec':'wi','hydro_share_elec':'hy','coal_share_elec':'ce','gas_share_elec':'ge'},1965)
+ow('co2.csv',{'co2':'co','co2_per_capita':'ch','trade_co2_share':'ct','trade_co2':'cx'},1960)
+L=lambda i,k:(OW.get(i,{}).get(k) or [None])[-1]
+def pct(o):
+  t=txt(o);m=re.match(r'(-?[\d.]+)',t);y=re.search(r'\((\d{4})',t)
+  return [int(y[1]),float(m[1])] if m and y else None
+def pctl(o):
+  r=[pct(v) for k,v in (o or {}).items() if isinstance(v,dict)];r=sorted(x for x in r if x);return r[-1] if r else None
+MIG={}
+for l in open('migrants.txt'):
+  n,v=l.rsplit('|',1);n=n.strip();i={'Russian Federation':'RUS','Lebanese Republic':'LBN','Ethiopia PDR':'ETH','Taiwan Province of China':'TWN','Congo DR':'COD','Hong Kong SAR':'HKG'}.get(n) or EN[n];MIG[i]=int(v.replace(',',''))
 C={}
 for f in sorted(glob.glob(R+'factbook.json-master/*/*.json')):
   reg=f.split('/')[-2]
@@ -67,7 +85,19 @@ for f in sorted(glob.glob(R+'factbook.json-master/*/*.json')):
   c=dict(n=NAME[i],r=reg,x=series(e.get('Exports')),m=series(e.get('Imports')),xp=partners(e.get('Exports - partners')),mp=partners(e.get('Imports - partners')),xg=goods(e.get('Exports - commodities')),mg=goods(e.get('Imports - commodities')),
    g=gdp.get(i) or [],go=money(txt(e.get('GDP (official exchange rate)'))),p=pop.get(i),
    ap=num(t.get('Airports')),rw=num((t.get('Railways') or {}).get('total')),mm=num((t.get('Merchant marine') or {}).get('total')),po=num((t.get('Ports') or {}).get('total ports')),kp=txt((t.get('Ports') or {}).get('key ports')) or None)
+  co=d.get('Communications',{});pe=d.get('People and Society',{})
+  c.update(net=pct((co.get('Internet users') or {}).get('percent of population')),urb=pct((pe.get('Urbanization') or {}).get('urban population')),nm=pct(pe.get('Net migration rate')),rem=pctl(e.get('Remittances')),ref=num((((d.get('Transnational Issues') or {}).get('Refugees and internally displaced persons') or {}).get('refugees'))),gini=pctl(e.get('Gini Index coefficient - distribution of family income')),cho=pctl(e.get('Unemployment rate')),inf=pctl(e.get('Inflation rate (consumer prices)')),sec=[pct((e.get('GDP - composition, by sector of origin') or {}).get(k)) for k in('agriculture','industry','services')],mi=[2024,MIG[i]] if i in MIG else None)
+  if not all(c['sec']):c['sec']=None
+  a=re.match(r'([\d.,]+)( million)?',txt(next((v for k,v in (d.get('Geography',{}).get('Area') or {}).items() if k.strip()=='total'),None)))
+  c['sup']=float(a[1].replace(',',''))*(1e6 if a[2] else 1) if a and a[1].strip('.,') else None
+  for k in('re','nu','fo','oil','gaz','cha','en','ch','ct'):c[k]=L(i,k)
+  for k in('oil','gaz','cha'):
+    if c[k] and (c[k][1]==0 or c[k][0]<2023):c[k]=None
+  c['co']=OW.get(i,{}).get('co')
   if not(c['x'] or c['xp'] or c['g']):continue
   C[i]={k:v for k,v in c.items() if v}
 print(len(C),unk);print({k:v for k,v in C['FRA'].items() if k!='g'});print(sum('x' in c for c in C.values()),sum('xp' in c for c in C.values()),sum('g' in c for c in C.values()))
+WO=OW['WLD'];json.dump({k:WO[k] for k in('oil','gaz','cha','co','re','nu','fo','so','wi','hy','ce','ge','en','fe')},open('monde.json','w'))
+tx=[(i,OW[i]['cx'][-1]) for i in OW if i!='WLD' and OW[i].get('cx')];pos=sum(v[1] for i,v in tx if v[1]>0 and v[0]==2024);print('CO2 importé net',pos,pos/[v for y,v in WO['co'] if y==2024][0])
+for k in('net','urb','nm','rem','ref','gini','cho','inf','sec','mi','sup','re','oil','gaz','cha','en','ch','ct','co'):print(k,sum(k in c for c in C.values()),end=' ')
 json.dump({'C':C,'NUM':NUM,'NAME':NAME},open('pays.json','w'),ensure_ascii=False,separators=(',',':'))
