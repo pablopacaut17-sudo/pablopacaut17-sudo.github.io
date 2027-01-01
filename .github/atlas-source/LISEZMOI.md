@@ -30,3 +30,6 @@ Grands textes (chiffres clés et axes ne débordent plus), cartes décrites par 
 
 ## Version 15
 `QS` dans app.js : 18 questions, réponses calculées (`question-…`). `sol-iso` : mines d'un pays. `voir()` relie produits, codes douaniers, prix et mines. Essais : `test_v15.py`, `verif_v15.py`.
+
+## Version 16
+`CHN` dans app.js : 48 chaînes de fabrication (`chaine-…`, `chaines`), faites de codes douaniers à 4 chiffres. `rupt()` signale les sauts aux années de révision des codes. 11 mots de plus au lexique. Essais : `test_v16.py`, `verif_v16.js`.
