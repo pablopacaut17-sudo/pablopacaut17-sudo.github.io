@@ -10,3 +10,4 @@ Règles : chaque chiffre a une source et une année ; « non trouvé » plutôt 
 `extra.mjs` : tracés des câbles et des routes de la soie. `migrants.txt` : migrants par pays (ONU 2024). `energy.csv` et `co2.csv` (Our World in Data) dans `../raw`.
 Version 4 : `mer.js` (bateaux, avions-cargos, accords, monnaies) s'édite directement. `produits.js` et `lieux.js` sont produits par `prod.py` puis `map.mjs`. `obj2.mjs` : neuf objets de plus. `mer.mjs` : ports en tonnes.
 Dépôts publics attendus dans `../raw/mc` : crop-production-prediction (FAO), usgs-mineral-commodity-summaries, metals-production-by-country, owid-datasets, ports.
+Version 5 : `monde.js` (villes, environnement, travail, culture, numérique, santé, armes, débats) s'édite directement. `monde2.js` : plastique et Big Mac. `villes.mjs`, `obj3.mjs` : villes et quatre objets. Dépôt attendu en plus : TheEconomist/big-mac-data.

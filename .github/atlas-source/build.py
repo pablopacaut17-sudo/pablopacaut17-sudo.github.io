@@ -64,6 +64,12 @@ def ow(f,ks,mn=1900):
       if r.get(k) and int(r['year'])>=mn:OW.setdefault(i,{}).setdefault(k2,[]).append([int(r['year']),float(f"{float(r[k]):.4g}")])
 ow('energy.csv',{'renewables_share_elec':'re','nuclear_share_elec':'nu','fossil_share_elec':'fo','electricity_generation':'el','oil_production':'oil','gas_production':'gaz','coal_production':'cha','primary_energy_consumption':'en','fossil_share_energy':'fe','solar_share_elec':'so','wind_share_elec':'wi','hydro_share_elec':'hy','coal_share_elec':'ce','gas_share_elec':'ge'},1965)
 ow('co2.csv',{'co2':'co','co2_per_capita':'ch','trade_co2_share':'ct','trade_co2':'cx'},1960)
+BM={r['iso_a3']:[2026,round(float(r['dollar_price']),2)] for r in csv.DictReader(open(R+'mc/big-mac-data/output-data/big-mac-full-index.csv')) if r['date']=='2026-07-01'}
+EUR='AUT BEL BGR HRV CYP EST FIN FRA DEU GRC IRL ITA LVA LTU LUX MLT NLD PRT SVK SVN ESP'.split()
+import glob
+FOR={}
+for r in csv.DictReader(open(glob.glob(R+'mc/owid-datasets/datasets/Forest land*/*.csv')[0])):
+  if r['Year']=='2020' and r['Forest cover'] and EN.get(r['Entity']):FOR[EN[r['Entity']]]=[2020,round(float(r['Forest cover']),1)]
 L=lambda i,k:(OW.get(i,{}).get(k) or [None])[-1]
 def pct(o):
   t=txt(o);m=re.match(r'(-?[\d.]+)',t);y=re.search(r'\((\d{4})',t)
@@ -94,10 +100,14 @@ for f in sorted(glob.glob(R+'factbook.json-master/*/*.json')):
   for k in('oil','gaz','cha'):
     if c[k] and (c[k][1]==0 or c[k][0]<2023):c[k]=None
   c['co']=OW.get(i,{}).get('co')
+  le=(pe.get('Life expectancy at birth') or {}).get('total population');t=txt(le);m=re.match(r'([\d.]+) years.*?\((\d{4})',t);c['vie']=[int(m[2]),float(m[1])] if m else None
+  t=txt(pe.get('Total fertility rate'));m=re.match(r'([\d.]+) children.*?\((\d{4})',t);c['fec']=[int(m[2]),float(m[1])] if m else None
+  c['mil']=pctl((d.get('Military and Security') or {}).get('Military expenditures'))
+  c['bm']=BM.get(i) or (BM['EUZ'] if i in EUR else None);c['bois']=FOR.get(i)
   if not(c['x'] or c['xp'] or c['g']):continue
   C[i]={k:v for k,v in c.items() if v}
 print(len(C),unk);print({k:v for k,v in C['FRA'].items() if k!='g'});print(sum('x' in c for c in C.values()),sum('xp' in c for c in C.values()),sum('g' in c for c in C.values()))
 WO=OW['WLD'];json.dump({k:WO[k] for k in('oil','gaz','cha','co','re','nu','fo','so','wi','hy','ce','ge','en','fe')},open('monde.json','w'))
 tx=[(i,OW[i]['cx'][-1]) for i in OW if i!='WLD' and OW[i].get('cx')];pos=sum(v[1] for i,v in tx if v[1]>0 and v[0]==2024);print('CO2 importé net',pos,pos/[v for y,v in WO['co'] if y==2024][0])
-for k in('net','urb','nm','rem','ref','gini','cho','inf','sec','mi','sup','re','oil','gaz','cha','en','ch','ct','co'):print(k,sum(k in c for c in C.values()),end=' ')
+for k in('vie','fec','mil','bm','bois','net','urb','nm','rem','ref','gini','cho','inf','sec','mi','sup','re','oil','gaz','cha','en','ch','ct','co'):print(k,sum(k in c for c in C.values()),end=' ')
 json.dump({'C':C,'NUM':NUM,'NAME':NAME},open('pays.json','w'),ensure_ascii=False,separators=(',',':'))
