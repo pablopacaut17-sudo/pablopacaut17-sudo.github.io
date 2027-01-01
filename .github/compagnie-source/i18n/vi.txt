@@ -2259,3 +2259,8 @@ Những bước đầu
 Xong.
 Mở
 <b>Giỏi lắm, bạn đã nắm mọi điều cơ bản.</b> Giờ hãy phát triển hãng bay của bạn.
+Vuốt trên khung nhìn để ngắm toàn bộ buồng lái. Chạm để nhìn thẳng lại.
+Nhà ga, cửa {0} đến {1}
+Nhà ga
+Đường băng {0} · {1} m
+Đường băng: {0} · Cửa: {1} · Độ cao: {2} m

@@ -2259,3 +2259,8 @@ Your first steps
 Done.
 Open
 <b>Well done, you know all the basics.</b> Now it’s up to you to grow your airline.
+Drag across the view to look around the cockpit. Tap to face forward again.
+Terminal, gates {0} to {1}
+Terminal
+Runway {0} · {1} m
+Runways: {0} · Gates: {1} · Elevation: {2} m

@@ -2259,3 +2259,8 @@ Seus primeiros passos
 Feito.
 Abrir
 <b>Parabéns, você já sabe o essencial.</b> Agora é com você fazer sua companhia crescer.
+Deslize o dedo na vista para olhar toda a cabine. Toque para voltar à frente.
+Terminal, portões {0} a {1}
+Terminal
+Pista {0} · {1} m
+Pistas: {0} · Portões: {1} · Altitude: {2} m

@@ -2259,3 +2259,8 @@ Tus comienzos
 Hecho.
 Abrir
 <b>Enhorabuena, ya conoces lo esencial.</b> Ahora te toca hacer crecer tu compañía.
+Desliza el dedo por la vista para mirar toda la cabina. Toca para volver al frente.
+Terminal, puertas {0} a {1}
+Terminal
+Pista {0} · {1} m
+Pistas: {0} · Puertas: {1} · Altitud: {2} m

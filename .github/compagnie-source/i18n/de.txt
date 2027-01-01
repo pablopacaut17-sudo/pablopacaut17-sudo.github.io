@@ -2259,3 +2259,8 @@ Deine ersten Schritte
 Erledigt.
 Öffnen
 <b>Bravo, du kennst alles Wichtige.</b> Jetzt liegt es an dir, deine Airline wachsen zu lassen.
+Wische über die Ansicht, um dich im Cockpit umzusehen. Tippe, um wieder nach vorn zu schauen.
+Terminal, Gates {0} bis {1}
+Terminal
+Bahn {0} · {1} m
+Bahnen: {0} · Gates: {1} · Höhe: {2} m

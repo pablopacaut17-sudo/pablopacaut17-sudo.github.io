@@ -2259,3 +2259,8 @@ Tes débuts
 C’est fait.
 Ouvrir
 <b>Bravo, tu connais tout l’essentiel.</b> À toi de faire grandir ta compagnie.
+Glisse le doigt sur la vue pour regarder tout le cockpit. Touche pour revenir devant.
+Aérogare, portes {0} à {1}
+Aérogare
+Piste {0} · {1} m
+Pistes : {0} · Portes : {1} · Altitude : {2} m

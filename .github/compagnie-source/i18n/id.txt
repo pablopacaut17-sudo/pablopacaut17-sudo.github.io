@@ -2259,3 +2259,8 @@ Langkah awalmu
 Selesai.
 Buka
 <b>Hebat, kamu sudah tahu semua dasarnya.</b> Sekarang giliranmu membesarkan maskapai.
+Geser jari pada tampilan untuk melihat seluruh kokpit. Ketuk untuk kembali ke depan.
+Terminal, gerbang {0} sampai {1}
+Terminal
+Landasan {0} · {1} m
+Landasan: {0} · Gerbang: {1} · Ketinggian: {2} m
