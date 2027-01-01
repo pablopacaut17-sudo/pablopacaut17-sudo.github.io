@@ -7,7 +7,10 @@ photo(){ adb exec-out screencap -p > /tmp/essai/$1.png || true; }
 adb install -r .github/android/app/build/outputs/apk/debug/app-debug.apk || rate installation
 adb logcat -c; adb shell am start -W -n $A/.MainActivity; relie; sleep 4; photo 1-accueil
 node $E partie || rate partie; photo 2-partie
-adb shell input keyevent BACK; node $E retour || rate retour
+foyer(){ echo "ESSAI $1 : $(timeout 20 adb shell dumpsys window | grep -m2 -E "mCurrentFocus|mFocusedApp" | tr -d "\r" | tr "\n" " ")"; }
+foyer "fenêtre avant retour"; adb shell input keyevent BACK
+# un simulateur lent affiche parfois un message du système par-dessus : on le ferme et on rappuie une seule fois
+node $E retour || { foyer "fenêtre après retour"; photo 2b-retour; adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1; sleep 3; adb shell input keyevent BACK; node $E retour || rate retour; }
 # Sans connexion : internet est coupé pour l'application seulement
 adb shell input keyevent HOME; sleep 2; adb shell am force-stop $A; sleep 2; adb root; sleep 4; adb wait-for-device
 U=$(adb shell dumpsys package $A | grep -oE '(appId|userId)=[0-9]+' | head -1 | cut -d= -f2); echo "ESSAI identifiant $U"
