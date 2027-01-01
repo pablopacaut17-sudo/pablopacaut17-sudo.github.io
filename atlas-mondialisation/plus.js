@@ -49,6 +49,12 @@ ports:[['Haropa (Le Havre, Rouen, Paris)',3.2,84.7],['Marseille-Fos',1.45,74],['
 hors:[['USA',809],['IND',609],['DEU',504],['ESP',467],['BRA',437],['GBR',428],['CHN',355],['ITA',324],['POL',235],['MEX',207]],
 chez:[['USA',501532],['DEU',338209],['CHE',257074],['NLD',215104],['GBR',171363],['LUX',135239],['BEL',111246],['JPN',104328],['ITA',84407],['SWE',73468],['ESP',68866],['IRL',40716],['CHN',30645],['CAN',26356],['DNK',24829]]}};
 Object.assign(S,{
+wdi:["Banque mondiale","Indicateurs du développement dans le monde, version d'octobre 2026, copie publique Open Numbers","https://github.com/open-numbers/ddf--open_numbers--world_development_indicators","r"],
+baci:["CEPII","Base BACI, commerce par produit 1995-2024 (version de janvier 2026, licence Etalab), relevée sur Mirror Flows","https://www.cepii.fr/CEPII/fr/bdd_modele/bdd_modele_item.asp?id=37","r"],
+imts:["FMI","Commerce mensuel de marchandises (IMTS), relevé sur Mirror Flows","https://data.imf.org/en/datasets/IMF.STA:IMTS","r"],
+faog:["FAO (ONU)","Production agricole FAOSTAT 2019-2023, copie publique","https://www.fao.org/faostat/fr/#data/QCL","r"],
+wri:["World Resources Institute","Base mondiale des centrales électriques, version 1.3 (2021)","https://github.com/wri/global-power-plant-database","o"],
+ofl:["OpenFlights","Lignes aériennes, aéroports et compagnies (juin 2014)","https://openflights.org/data.php","o"],
 tresor:["Direction générale du Trésor","Rapport annuel 2026 du commerce extérieur de la France, chiffres 2025","https://www.tresor.economie.gouv.fr/Articles/2026/02/06/rapport-2026-sur-le-commerce-exterieur-de-la-france","o"],
 insee392:["Insee","Les firmes multinationales françaises en 2024, Insee Focus 392 (25 novembre 2026)","https://insee.fr/fr/statistiques/9125951","o"],
 insee393:["Insee","L'emploi en France sous contrôle étranger en 2024, Insee Focus 393 (novembre 2026)","https://insee.fr/fr/statistiques/9148373","o"],
