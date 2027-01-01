@@ -27,3 +27,6 @@ Pages `crises` et `avant-AAAA-AAAA[-iso]` (deux années du commerce, textes dans
 
 ## Version 14
 Grands textes (chiffres clés et axes ne débordent plus), cartes décrites par « couleur vive », juste aussi en mode sombre. Essai : `test_taille_texte.py`.
+
+## Version 15
+`QS` dans app.js : 18 questions, réponses calculées (`question-…`). `sol-iso` : mines d'un pays. `voir()` relie produits, codes douaniers, prix et mines. Essais : `test_v15.py`, `verif_v15.py`.
