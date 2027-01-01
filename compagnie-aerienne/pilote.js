@@ -64,15 +64,24 @@ function noteP(s){ // sur 100 : douceur 40, endroit 30, vitesse 15, distance res
 }
 function gagnerP(S,V,n){ // ce que le vol rapporte ; rien n'est jamais perdu
   const x=S.x,p=x.pi??=PI0(),G=[];const et=e=>{if(e){x.et+=e;x.nm+=e;G.push(plur(e,TXT[353]))}};const g0=grade(p.xp);
-  p.ap??=[];p.av??=[];const dec=V.ph==='dec';n>0&&!dec&&p.t++;p.xp+=Math.round(n*(V.as===2?1.6:V.as===1?1.25:1));if(n>=90&&!dec)p.or++;if(n>=50){if(!p.av.includes(V.t)){p.av.push(V.t);G.push(TR(1902,AVIONS[V.t].nom));if(p.av.length%10===0)et(2)}if(!p.ap.includes(V.c)){p.ap.push(V.c);G.push(TR(1903,nomV(V.c)));if(p.ap.length%10===0)et(2)}}
+  p.ap??=[];p.av??=[];const dec=V.ph==='dec'||V.le<4;n>0&&!dec&&p.t++;p.xp+=Math.round(n*(V.as===2?1.6:V.as===1?1.25:1));if(n>=90&&!dec)p.or++;if(n>=50&&!(V.le<4)){if(!p.av.includes(V.t)){p.av.push(V.t);G.push(TR(1902,AVIONS[V.t].nom));if(p.av.length%10===0)et(2)}if(!p.ap.includes(V.c)){p.ap.push(V.c);G.push(TR(1903,nomV(V.c)));if(p.ap.length%10===0)et(2)}}
   if(V.k==='ligne'&&p.m!==S.mois&&n>=50){p.m=S.mois;et(n>=90?3:n>=70?2:1);if(n>=90)rep(S,1);const l=n>=70&&S.lignes.find(l=>l.c===V.c&&!l.pub&&S.avions.some(a=>a.l===l.k&&a.t===V.t));if(l){l.pub=3;G.push(TR(2045,nomV(l.c)))}}
+  if(V.k==='ecole'&&n>=50&&V.le===(p.ec|0)){p.ec=V.le+1;et(p.ec===6?4:1)}
+  if(V.k==='jour'){const j=V.jd;if(p.jd!==j)p.jb=0;if(n>=50&&p.jr!==j){p.js=p.jr===j-1?(p.js|0)+1:1;p.jr=j;p.jm=Math.max(p.jm|0,p.js);et(p.js%7===0?6:2)}if(n>=90&&(p.jb|0)<90)et(1);p.jb=Math.max(p.jb|0,n);p.jd=j}
   if(V.k==='lic'&&n>=60&&V.n===p.n){p.n++;et(3+Math.floor(V.n/5))}
   if(V.k==='cel'){const a=p.ex[V.c]||0,q=v=>v>=90?3:v>=70?2:v>=50?1:0;if(n>a)p.ex[V.c]=n;et((q(n)-q(a))*2>0?(q(n)-q(a))*2:0)}
   if(grade(p.xp)>g0){et(5);G.push(GRADES[grade(p.xp)][1])}
   return G;
 }
+// l'atterrissage du jour : le même avion, la même piste et le même temps pour tout le monde
+const jourN=(d=new Date())=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),serie=p=>p?.jr>=jourN()-1?p.js|0:0;
+function volJour(j=jourN()){
+  const g=i=>{const x=Math.sin(j*12.9898+i*78.233)*43758.5453;return x-Math.floor(x)},T=Object.keys(AVIONS).filter(t=>AVIONS[t].s>=40&&AVIONS[t].y>=1958).sort(),t=T[Math.floor(g(1)*T.length)],C=Object.keys(VILLES).filter(c=>VILLES[c][3]>=5&&piste(c).l>=Math.max(1900,AVIONS[t].p*.9)).sort(),c=C[Math.floor(g(2)*C.length)]||'CDG';
+  return{t,c,te:['jour','jour','soir','nuit','gris','pluie','jour','neige','brouillard'][Math.floor(g(3)*(Math.abs(VILLES[c][1])>40?9:6))],ve:['calme','moyen','moyen','fort'][Math.floor(g(4)*4)],jd:j};
+}
+function volEcole(i){const L=LECONS[i],o=volLibre({t:typeN('Airbus A320neo'),c:'NCE',r:0,e:0,ph:L.ph,te:'jour',ve:'calme',as:0,pn:0,g:3});return{...o,k:'ecole',le:i,D:L.D,o:null,vent:[o.vent[0],0],raf:0}}
 const medC=S=>Object.values(S.x.pi?.ex||{}).filter(n=>n>=50).length;
-function validerPilote(p){const q=p.x.pi,e=v=>Number.isInteger(v);if(!q)return;if(typeof q!=='object'||!['xp','n','m','or','t'].every(k=>e(q[k]))||!q.ex||typeof q.ex!=='object'||!Object.values(q.ex).every(e)||q.n>MAXLIC){p.x.pi=null;return}for(const[k,D]of[['ap',VILLES],['av',AVIONS]])q[k]=Array.isArray(q[k])?[...new Set(q[k])].filter(c=>typeof c==='string'&&D[c]):[]}
+function validerPilote(p){const q=p.x.pi,e=v=>Number.isInteger(v);if(!q)return;if(typeof q!=='object'||!['xp','n','m','or','t'].every(k=>e(q[k]))||!q.ex||typeof q.ex!=='object'||!Object.values(q.ex).every(e)||q.n>MAXLIC){p.x.pi=null;return}for(const k of['ec','jd','jr','js','jb','jm'])if(k in q&&!(e(q[k])&&q[k]>=0&&q[k]<1e5))delete q[k];if(q.ec>6)q.ec=6;for(const[k,D]of[['ap',VILLES],['av',AVIONS]])q[k]=Array.isArray(q[k])?[...new Set(q[k])].filter(c=>typeof c==='string'&&D[c]):[]}
 
 // ---------- les mêmes vols, vus du cockpit
 const NIVP=[TR(1904),TR(1905),TR(1906)];let nvPi=0;try{nvPi=+(localStorage.getItem('compagnie-niveau')||0)%3||0}catch{}

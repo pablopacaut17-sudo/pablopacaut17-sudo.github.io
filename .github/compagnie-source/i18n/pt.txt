@@ -2087,3 +2087,67 @@ Já tenho conta, ou quero criar uma
 {0} bi €
 bi €
 Suas prioridades
+O manche
+Virar, subir, descer.
+Empurre o manche para a direita: o avião se inclina.
+Agora para a esquerda.
+Solte o manche: as asas se nivelam.
+Puxe o manche para baixo: o avião sobe.
+Empurre para cima: o avião desce.
+Deixe o avião nivelado e solte.
+A potência
+Acelerar, desacelerar, deixar o automático agir.
+Suba a manete: acelere até {0} nós.
+Baixe a manete: desacelere até {0} nós.
+Toque em A/THR: a potência se ajusta sozinha.
+Veja a velocidade, à esquerda: ela fica na marca rosa.
+Flaps e trem de pouso
+Preparar o avião para pousar.
+Toque em FLAPS +: os flaps saem e o avião pode desacelerar.
+Toque em GEAR: o trem de pouso sai.
+Espere os três triângulos verdes.
+Toque em FLAPS + até o último ponto. Se for recusado, espere a velocidade cair.
+O avião está pronto para pousar.
+Seguir as barras verdes
+Achar a pista e a rampa certa.
+A barra verde vertical mostra o lado. Vire em direção a ela, suavemente.
+A barra horizontal mostra a altura. Mantenha o cruzamento no centro.
+Guie-se pelas quatro luzes perto da pista: duas brancas, duas vermelhas.
+O arredondamento
+Tocar a pista com suavidade.
+Seu primeiro pouso
+Tudo junto, do começo ao fim.
+Seu celular não informa a inclinação: use o manche na tela.
+Pouso do dia
+tempo bom
+ao pôr do sol
+céu encoberto
+na chuva
+na neve
+na neblina
+vento moderado
+vento forte
+tempestade
+Escola de pilotagem
+Diploma conquistado. Você pode refazer cada lição.
+Seis lições de um minuto, uma coisa de cada vez.
+Refazer
+Voar
+<b>Sua melhor pontuação: {0} {1}/100</b>
+Sequência atual: {0}. Volte amanhã para mantê-la.
+Consiga hoje para manter sua sequência: {0}.
+2 estrelas por dia concluído, 6 a cada sete dias seguidos.
+Diploma conquistado!
+Lição concluída
+Quase!
+Você sabe pousar um avião comercial. Os exames e o voo livre esperam por você.
+“{0}” está dominado.
+São necessários 50 pontos. Tente de novo, falta pouco.
+Lição {0}: {1}
+Na tela
+Inclinar o celular
+Segure o celular como quiser no início: esse é o neutro. Incline para virar, traga a parte de cima para você para subir. Toque no manche para refazer o neutro.
+Pouso do dia ✈️ {0}, {1}: {2} {3}/100{4}. Consegue fazer melhor? https://pablopacaut17-sudo.github.io/compagnie-aerienne/
+Copiado. Cole onde quiser.
+{0}, {1}. O mesmo voo para todos, um novo a cada dia.
+dia;dias

@@ -2087,3 +2087,67 @@ I have an account, or want to create one
 €{0}B
 B
 Your priorities
+The stick
+Turn, climb, descend.
+Push the stick to the right: the aircraft banks.
+Now to the left.
+Let go of the stick: the wings level out.
+Pull the stick down: the aircraft climbs.
+Push it up: the aircraft descends.
+Bring the aircraft level, then let go.
+The throttle
+Speed up, slow down, let the autothrottle do it.
+Raise the lever: speed up to {0} knots.
+Lower the lever: slow down to {0} knots.
+Tap A/THR: the throttle manages itself.
+Look at the speed, on the left: it stays on the pink marker.
+Flaps and gear
+Get the aircraft ready to land.
+Tap FLAPS +: the flaps extend and the aircraft can slow down.
+Tap GEAR: the landing gear comes down.
+Wait for the three green triangles.
+Tap FLAPS + up to the last notch. If it’s refused, wait for the speed to drop.
+The aircraft is ready to land.
+Follow the green bars
+Find the runway and the right slope.
+The vertical green bar shows the side. Turn towards it, gently.
+The horizontal bar shows the height. Keep the crossing in the centre.
+Aim with the four lights near the runway: two white, two red.
+The flare
+Touch the runway softly.
+Your first landing
+Everything together, from start to finish.
+Your phone doesn’t report its tilt: use the on-screen stick.
+Landing of the day
+fair weather
+at sunset
+overcast
+in the rain
+in the snow
+in the fog
+moderate wind
+strong wind
+storm
+Flight school
+Diploma earned. You can redo any lesson.
+Six one-minute lessons, one thing at a time.
+Redo
+Fly
+<b>Your best score: {0} {1}/100</b>
+Current streak: {0}. Come back tomorrow to keep it.
+Succeed today to keep your streak: {0}.
+2 stars per successful day, 6 every seven days in a row.
+Diploma earned!
+Lesson passed
+Almost!
+You can land an airliner. The exams and free flight await you.
+“{0}” is mastered.
+You need 50 points. Try again, you’re almost there.
+Lesson {0}: {1}
+On screen
+Tilt the phone
+Hold your phone however you like at the start: that’s neutral. Tilt it to turn, bring the top towards you to climb. Touch the stick to reset neutral.
+Landing of the day ✈️ {0}, {1}: {2} {3}/100{4}. Can you do better? https://pablopacaut17-sudo.github.io/compagnie-aerienne/
+Copied. Paste it wherever you like.
+{0}, {1}. The same flight for everyone, a new one every day.
+day;days

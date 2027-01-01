@@ -2087,3 +2087,67 @@ Tôi đã có tài khoản, hoặc muốn tạo mới
 {0} tỷ €
 tỷ €
 Ưu tiên của bạn
+Cần lái
+Rẽ, lên, xuống.
+Đẩy cần sang phải: máy bay nghiêng.
+Giờ sang trái.
+Thả cần: cánh trở lại thăng bằng.
+Kéo cần xuống dưới: máy bay lên cao.
+Đẩy lên trên: máy bay hạ xuống.
+Đưa máy bay về ngang bằng rồi thả ra.
+Cần ga
+Tăng tốc, giảm tốc, để tự động lo.
+Đẩy cần ga lên: tăng tốc tới {0} hải lý/giờ.
+Hạ cần ga xuống: giảm tốc tới {0} hải lý/giờ.
+Chạm A/THR: ga tự điều chỉnh.
+Nhìn tốc độ ở bên trái: nó giữ ở vạch hồng.
+Cánh tà và càng
+Chuẩn bị máy bay để hạ cánh.
+Chạm FLAPS +: cánh tà mở ra và máy bay có thể giảm tốc.
+Chạm GEAR: càng hạ xuống.
+Chờ ba tam giác xanh.
+Chạm FLAPS + đến nấc cuối. Nếu bị từ chối, hãy chờ tốc độ giảm.
+Máy bay đã sẵn sàng hạ cánh.
+Theo các vạch xanh
+Tìm đường băng và độ dốc đúng.
+Vạch xanh dọc chỉ hướng. Rẽ nhẹ về phía nó.
+Vạch ngang chỉ độ cao. Giữ giao điểm ở giữa.
+Nhìn bốn đèn gần đường băng: hai trắng, hai đỏ.
+Nâng mũi tiếp đất
+Chạm đường băng thật êm.
+Lần hạ cánh đầu tiên
+Tất cả cùng lúc, từ đầu đến cuối.
+Điện thoại không báo độ nghiêng: hãy dùng cần trên màn hình.
+Hạ cánh hôm nay
+trời đẹp
+lúc hoàng hôn
+trời u ám
+dưới mưa
+dưới tuyết
+trong sương mù
+gió vừa
+gió mạnh
+bão
+Trường bay
+Đã có bằng. Bạn có thể học lại từng bài.
+Sáu bài học một phút, mỗi lần một việc.
+Học lại
+Bay
+<b>Điểm cao nhất của bạn: {0} {1}/100</b>
+Chuỗi hiện tại: {0}. Mai quay lại để giữ chuỗi.
+Thành công hôm nay để giữ chuỗi: {0}.
+2 sao mỗi ngày thành công, 6 sao sau mỗi bảy ngày liên tiếp.
+Đã nhận bằng!
+Đã qua bài
+Gần được rồi!
+Bạn đã biết hạ cánh máy bay chở khách. Các kỳ thi và bay tự do đang chờ bạn.
+Đã nắm vững “{0}”.
+Cần 50 điểm. Thử lại đi, sắp được rồi.
+Bài {0}: {1}
+Trên màn hình
+Nghiêng điện thoại
+Lúc đầu cầm điện thoại thế nào cũng được: đó là vị trí trung lập. Nghiêng để rẽ, kéo đầu trên về phía bạn để lên cao. Chạm cần để đặt lại trung lập.
+Hạ cánh hôm nay ✈️ {0}, {1}: {2} {3}/100{4}. Bạn làm tốt hơn được không? https://pablopacaut17-sudo.github.io/compagnie-aerienne/
+Đã sao chép. Dán vào đâu tùy bạn.
+{0}, {1}. Cùng một chuyến bay cho mọi người, mỗi ngày một chuyến mới.
+ngày

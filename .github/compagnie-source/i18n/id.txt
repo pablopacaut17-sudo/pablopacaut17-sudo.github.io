@@ -2087,3 +2087,67 @@ Saya punya akun, atau ingin membuatnya
 {0} M. €
 M. €
 Prioritasmu
+Tuas kemudi
+Berbelok, naik, turun.
+Dorong tuas ke kanan: pesawat miring.
+Sekarang ke kiri.
+Lepaskan tuas: sayap kembali datar.
+Tarik tuas ke bawah: pesawat naik.
+Dorong ke atas: pesawat turun.
+Datarkan pesawat, lalu lepaskan.
+Tuas gas
+Lebih cepat, lebih lambat, biarkan otomatis bekerja.
+Naikkan tuas gas: percepat hingga {0} knot.
+Turunkan tuas gas: perlambat hingga {0} knot.
+Ketuk A/THR: gas mengatur sendiri.
+Lihat kecepatan di kiri: tetap di tanda merah muda.
+Flap dan roda
+Menyiapkan pesawat untuk mendarat.
+Ketuk FLAPS +: flap keluar dan pesawat bisa melambat.
+Ketuk GEAR: roda pendarat keluar.
+Tunggu tiga segitiga hijau.
+Ketuk FLAPS + sampai tingkat terakhir. Jika ditolak, tunggu kecepatan turun.
+Pesawat siap mendarat.
+Ikuti garis hijau
+Menemukan landasan dan kemiringan yang tepat.
+Garis hijau tegak menunjukkan arah. Berbeloklah ke sana dengan lembut.
+Garis mendatar menunjukkan ketinggian. Jaga persilangannya di tengah.
+Perhatikan empat lampu di dekat landasan: dua putih, dua merah.
+Flare
+Menyentuh landasan dengan lembut.
+Pendaratan pertamamu
+Semuanya sekaligus, dari awal sampai akhir.
+Ponselmu tidak memberi data kemiringan: pakai tuas di layar.
+Pendaratan hari ini
+cuaca cerah
+saat matahari terbenam
+langit mendung
+saat hujan
+saat bersalju
+dalam kabut
+angin sedang
+angin kencang
+badai
+Sekolah terbang
+Ijazah diraih. Kamu bisa mengulang setiap pelajaran.
+Enam pelajaran satu menit, satu hal setiap kali.
+Ulangi
+Terbang
+<b>Skor terbaikmu: {0} {1}/100</b>
+Rentetan saat ini: {0}. Kembali besok untuk menjaganya.
+Berhasil hari ini untuk menjaga rentetanmu: {0}.
+2 bintang per hari berhasil, 6 setiap tujuh hari berturut-turut.
+Ijazah diraih!
+Pelajaran lulus
+Hampir!
+Kamu bisa mendaratkan pesawat penumpang. Ujian dan terbang bebas menantimu.
+“{0}” sudah dikuasai.
+Perlu 50 poin. Coba lagi, sedikit lagi.
+Pelajaran {0}: {1}
+Di layar
+Miringkan ponsel
+Pegang ponsel sesukamu di awal: itulah posisi netral. Miringkan untuk berbelok, dekatkan bagian atas ke arahmu untuk naik. Sentuh tuas untuk mengatur ulang netral.
+Pendaratan hari ini ✈️ {0}, {1}: {2} {3}/100{4}. Bisa lebih baik? https://pablopacaut17-sudo.github.io/compagnie-aerienne/
+Disalin. Tempel di mana saja.
+{0}, {1}. Penerbangan yang sama untuk semua, baru setiap hari.
+hari

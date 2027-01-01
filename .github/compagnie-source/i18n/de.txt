@@ -2087,3 +2087,67 @@ Ich habe ein Konto oder möchte eins erstellen
 {0} Mrd. €
 Mrd. €
 Deine Prioritäten
+Der Steuerknüppel
+Kurven, steigen, sinken.
+Drück den Knüppel nach rechts: Das Flugzeug neigt sich.
+Jetzt nach links.
+Lass den Knüppel los: Die Flügel richten sich auf.
+Zieh den Knüppel nach unten: Das Flugzeug steigt.
+Drück ihn nach oben: Das Flugzeug sinkt.
+Bring das Flugzeug in die Waagerechte, dann loslassen.
+Der Schub
+Schneller, langsamer, und die Automatik machen lassen.
+Schieb den Hebel hoch: Beschleunige auf {0} Knoten.
+Zieh den Hebel runter: Werde langsamer bis {0} Knoten.
+Tippe auf A/THR: Der Schub regelt sich selbst.
+Schau links auf die Geschwindigkeit: Sie bleibt auf der rosa Marke.
+Klappen und Fahrwerk
+Das Flugzeug für die Landung vorbereiten.
+Tippe auf FLAPS +: Die Klappen fahren aus und das Flugzeug kann langsamer werden.
+Tippe auf GEAR: Das Fahrwerk fährt aus.
+Warte auf die drei grünen Dreiecke.
+Tippe auf FLAPS + bis zur letzten Stufe. Wird es abgelehnt, warte, bis du langsamer bist.
+Das Flugzeug ist bereit zur Landung.
+Den grünen Balken folgen
+Die Bahn und den richtigen Gleitweg finden.
+Der senkrechte grüne Balken zeigt die Seite. Kurve sanft darauf zu.
+Der waagerechte Balken zeigt die Höhe. Halte das Kreuz in der Mitte.
+Richte dich nach den vier Lichtern an der Bahn: zwei weiß, zwei rot.
+Das Abfangen
+Sanft auf der Bahn aufsetzen.
+Deine erste Landung
+Alles zusammen, von Anfang bis Ende.
+Dein Handy meldet seine Neigung nicht: Nutze den Knüppel auf dem Bildschirm.
+Landung des Tages
+schönes Wetter
+bei Sonnenuntergang
+bedeckt
+bei Regen
+bei Schnee
+im Nebel
+mäßiger Wind
+starker Wind
+Sturm
+Flugschule
+Diplom erhalten. Du kannst jede Lektion wiederholen.
+Sechs Lektionen von einer Minute, immer nur eine Sache.
+Wiederholen
+Fliegen
+<b>Deine beste Punktzahl: {0} {1}/100</b>
+Aktuelle Serie: {0}. Komm morgen wieder, um sie zu halten.
+Schaff es heute, um deine Serie zu halten: {0}.
+2 Sterne pro geschafftem Tag, 6 alle sieben Tage in Folge.
+Diplom erhalten!
+Lektion geschafft
+Fast!
+Du kannst ein Verkehrsflugzeug landen. Die Prüfungen und der freie Flug warten auf dich.
+„{0}“ sitzt.
+Du brauchst 50 Punkte. Versuch es noch mal, du bist fast da.
+Lektion {0}: {1}
+Auf dem Bildschirm
+Handy neigen
+Halte dein Handy am Anfang, wie du willst: Das ist neutral. Neige es zum Kurven, zieh die Oberkante zu dir, um zu steigen. Berühre den Knüppel, um neu auf neutral zu setzen.
+Landung des Tages ✈️ {0}, {1}: {2} {3}/100{4}. Schaffst du mehr? https://pablopacaut17-sudo.github.io/compagnie-aerienne/
+Kopiert. Füge es ein, wo du willst.
+{0}, {1}. Derselbe Flug für alle, jeden Tag ein neuer.
+Tag;Tage

@@ -2087,3 +2087,67 @@ Ya tengo cuenta, o quiero crear una
 {0} mil M€
 mil M€
 Tus prioridades
+La palanca
+Girar, subir, bajar.
+Empuja la palanca a la derecha: el avión se inclina.
+Ahora a la izquierda.
+Suelta la palanca: las alas se nivelan.
+Tira de la palanca hacia abajo: el avión sube.
+Empújala hacia arriba: el avión baja.
+Pon el avión horizontal y suelta.
+El gas
+Acelerar, frenar, dejar que el automático lo haga.
+Sube la palanca de gas: acelera hasta {0} nudos.
+Baja la palanca de gas: frena hasta {0} nudos.
+Toca A/THR: el gas se regula solo.
+Mira la velocidad, a la izquierda: se queda en la marca rosa.
+Flaps y tren
+Preparar el avión para aterrizar.
+Toca FLAPS +: los flaps salen y el avión puede frenar.
+Toca GEAR: sale el tren de aterrizaje.
+Espera los tres triángulos verdes.
+Toca FLAPS + hasta el último punto. Si no te deja, espera a que baje la velocidad.
+El avión está listo para aterrizar.
+Seguir las barras verdes
+Encontrar la pista y la pendiente correcta.
+La barra verde vertical indica el lado. Gira hacia ella, con suavidad.
+La barra horizontal indica la altura. Mantén el cruce en el centro.
+Guíate por las cuatro luces junto a la pista: dos blancas, dos rojas.
+La recogida
+Tocar la pista con suavidad.
+Tu primer aterrizaje
+Todo junto, de principio a fin.
+Tu teléfono no indica su inclinación: usa la palanca en pantalla.
+Aterrizaje del día
+buen tiempo
+al atardecer
+cielo cubierto
+bajo la lluvia
+bajo la nieve
+con niebla
+viento moderado
+viento fuerte
+tormenta
+Escuela de pilotaje
+Diploma obtenido. Puedes repetir cada lección.
+Seis lecciones de un minuto, una sola cosa a la vez.
+Repetir
+Volar
+<b>Tu mejor puntuación: {0} {1}/100</b>
+Racha actual: {0}. Vuelve mañana para mantenerla.
+Consíguelo hoy para mantener tu racha: {0}.
+2 estrellas por día logrado, 6 cada siete días seguidos.
+¡Diploma obtenido!
+Lección superada
+¡Casi!
+Ya sabes aterrizar un avión de línea. Te esperan los exámenes y el vuelo libre.
+«{0}» está dominado.
+Necesitas 50 puntos. Inténtalo otra vez, ya casi está.
+Lección {0}: {1}
+En pantalla
+Inclinar el teléfono
+Sujeta el teléfono como quieras al empezar: ese es el neutro. Inclínalo para girar, acerca la parte de arriba hacia ti para subir. Toca la palanca para rehacer el neutro.
+Aterrizaje del día ✈️ {0}, {1}: {2} {3}/100{4}. ¿Puedes hacerlo mejor? https://pablopacaut17-sudo.github.io/compagnie-aerienne/
+Copiado. Pégalo donde quieras.
+{0}, {1}. El mismo vuelo para todos, uno nuevo cada día.
+día;días

@@ -2087,3 +2087,67 @@ J’ai déjà un compte, ou je veux en créer un
 {0} Md€
 Md€
 Tes priorités
+Le manche
+Tourner, monter, descendre.
+Pousse le manche vers la droite : l’avion s’incline.
+Maintenant vers la gauche.
+Lâche le manche : les ailes reviennent à plat.
+Tire le manche vers le bas : l’avion monte.
+Pousse-le vers le haut : l’avion descend.
+Remets l’avion à l’horizontale, puis lâche.
+Les gaz
+Aller plus vite, ralentir, laisser faire l’automanette.
+Monte la manette : accélère jusqu’à {0} nœuds.
+Baisse la manette : ralentis jusqu’à {0} nœuds.
+Touche A/THR : les gaz se règlent tout seuls.
+Regarde la vitesse, à gauche : elle reste sur le repère rose.
+Volets et train
+Préparer l’avion pour se poser.
+Touche FLAPS + : les volets sortent et l’avion peut ralentir.
+Touche GEAR : le train sort.
+Attends les trois triangles verts.
+Touche FLAPS + jusqu’au dernier cran. Si c’est refusé, attends que la vitesse baisse.
+L’avion est prêt à se poser.
+Suivre les barres vertes
+Trouver la piste et la bonne pente.
+La barre verte verticale montre le côté. Tourne vers elle, doucement.
+La barre horizontale montre la hauteur. Garde le croisement au centre.
+Vise les quatre lumières près de la piste : deux blanches, deux rouges.
+L’arrondi
+Toucher la piste en douceur.
+Ton premier atterrissage
+Tout ensemble, du début à la fin.
+Ton téléphone ne donne pas son inclinaison : utilise le manche à l’écran.
+Atterrissage du jour
+beau temps
+au coucher du soleil
+ciel couvert
+sous la pluie
+sous la neige
+dans le brouillard
+vent moyen
+vent fort
+tempête
+École de pilotage
+Diplôme obtenu. Tu peux refaire chaque leçon.
+Six leçons d’une minute, une seule chose à la fois.
+Refaire
+Voler
+<b>Ton meilleur score : {0} {1}/100</b>
+Série en cours : {0}. Reviens demain pour la garder.
+Réussis aujourd’hui pour garder ta série : {0}.
+2 étoiles par jour réussi, 6 tous les sept jours de suite.
+Diplôme obtenu !
+Leçon réussie
+Presque !
+Tu sais poser un avion de ligne. Les examens et le vol libre t’attendent.
+« {0} » est acquis.
+Il faut 50 points. Essaie encore, tu y es presque.
+Leçon {0} : {1}
+À l’écran
+Incliner le téléphone
+Tiens ton téléphone comme tu veux au départ : c’est le neutre. Penche-le pour tourner, ramène le haut vers toi pour monter. Touche le manche pour refaire le neutre.
+Atterrissage du jour ✈️ {0}, {1} : {2} {3}/100{4}. Tu fais mieux ? https://pablopacaut17-sudo.github.io/compagnie-aerienne/
+Copié. Colle-le où tu veux.
+{0}, {1}. Le même vol pour tout le monde, un nouveau chaque jour.
+jour;jours

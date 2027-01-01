@@ -147,5 +147,5 @@ function Carte(boite,donnees,toucher){
   boite.querySelector('.zoom').onclick=e=>{const b=e.target.closest('button');if(b){const[W,H]=taille();zoom(+b.dataset.z,W/2,H/2)}};
   const obs=new ResizeObserver(()=>{if(el.clientWidth)plus()});obs.observe(el);
   return{trace,el,ech,accelerer(ms,fini){if(!vols.length||calme.matches)return fini();vit=28;setTimeout(()=>{vit=1;fini()},ms)},
-    cadrer(L){const[W,H]=taille(),X=L.map(c=>xy(c)[0]),Y=L.map(c=>xy(c)[1]),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y);cx=(a+b)/2;cy=(c+d)/2;w=Math.max(24,(b-a)*1.35,(d-c)*1.5*W/H);trace()}};
+    cadrer(L){const[W,H]=taille(),X=L.map(c=>xy(c)[0]),Y=L.map(c=>xy(c)[1]),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y);cx=(a+b)/2;cy=(c+d)/2;w=Math.max(24,(b-a)*1.35,(d-c)*1.5*W/H);if(w*H/W>185){w=150*W/H;const h=xy(L[0]);cx=Math.max(-180+w/2,Math.min(180-w/2,h[0]));cy=Math.max(-37,Math.min(37,h[1]-8))}trace()}};
 }
