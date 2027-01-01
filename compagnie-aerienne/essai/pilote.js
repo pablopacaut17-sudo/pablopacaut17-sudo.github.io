@@ -81,7 +81,7 @@ function volJour(j=jourN()){
 }
 function volEcole(i){const L=LECONS[i],o=volLibre({t:typeN('Airbus A320neo'),c:'NCE',r:0,e:0,ph:L.ph,te:'jour',ve:'calme',as:0,pn:0,g:3});return{...o,k:'ecole',le:i,D:L.D,o:null,vent:[o.vent[0],0],raf:0}}
 // arriver à la porte : une étoile par nouvel aéroport, des points à chaque fois
-function gagnerT(S,V,tx){const x=S.x,p=x.pi,G=[];if(!p||!tx)return G;p.pg=(p.pg|0)+1;p.xp+=Math.round(tx.n*.4);p.po??=[];if(tx.n>=50&&!p.po.includes(V.c)){p.po.push(V.c);x.et++;x.nm++;G.push('Première arrivée à la porte ici, '+plur(1,TXT[353]))}return G}
+function gagnerT(S,V,tx){const x=S.x,p=x.pi,G=[];if(!p||!tx)return G;p.pg=(p.pg|0)+1;p.xp+=Math.round(tx.n*.4);p.po??=[];if(tx.n>=50&&!p.po.includes(V.c)){p.po.push(V.c);x.et++;x.nm++;G.push(TR(2198,plur(1,TXT[353])))}return G}
 const medC=S=>Object.values(S.x.pi?.ex||{}).filter(n=>n>=50).length;
 function validerPilote(p){const q=p.x.pi,e=v=>Number.isInteger(v);if(!q)return;if(typeof q!=='object'||!['xp','n','m','or','t'].every(k=>e(q[k]))||!q.ex||typeof q.ex!=='object'||!Object.values(q.ex).every(e)||q.n>MAXLIC){p.x.pi=null;return}for(const k of['ec','jd','jr','js','jb','jm','jq'])if(k in q&&!(e(q[k])&&q[k]>=0&&q[k]<1e6))delete q[k];if(q.ec>6)q.ec=6;if('pg'in q&&!(e(q.pg)&&q.pg>=0))delete q.pg;for(const[k,D]of[['ap',VILLES],['po',VILLES],['av',AVIONS]])q[k]=Array.isArray(q[k])?[...new Set(q[k])].filter(c=>typeof c==='string'&&D[c]):[]}
 

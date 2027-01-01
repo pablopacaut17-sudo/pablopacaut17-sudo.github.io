@@ -29,10 +29,10 @@ const Roulage={
   P_(T,s){const h=T.h*RD,dx=s.x-T.but[0],dy=s.y-T.but[1];return[dx*Math.sin(h)+dy*Math.cos(h),dx*Math.cos(h)-dy*Math.sin(h)]},
   note(T){const e=T.sn?T.sd/T.sn:0,c=v=>borne(v,0,1);return Math.max(1,Math.round(40*c(1-(e-1.2)/9)+40*c(1-(Math.hypot(T.av||0,T.la||0)-1.6)/11)+20*c(1-T.vit/12)))},
   dire(T,s){const m=Math.round((T.r||0)/10)*10;
-    if(T.e>14)return'Reviens sur la ligne verte.';if(T.sens==='arr'&&T.av>6)return'Trop loin : freine.';
-    if(T.sens==='arr'&&T.r<45)return s.V.as?'Avance tout doucement, puis freine à la porte.':'Presque à la porte.';if(s.gsol>T.vm+4)return'Ralentis avant le virage.';
-    if(T.vir&&T.dv<170)return T.vir>0?`À droite dans ${Math.max(10,Math.round(T.dv/10)*10)} m.`:`À gauche dans ${Math.max(10,Math.round(T.dv/10)*10)} m.`;
-    if(T.t<7)return s.V.as?'Un peu de gaz, et suis la ligne verte.':'Suis la ligne verte avec le manche. Ton avion avance tout seul.';return T.sens==='arr'?`Suis la ligne verte : porte dans ${nbF(m)} m.`:`Suis la ligne verte : piste dans ${nbF(m)} m.`}
+    if(T.e>14)return TR(2205);if(T.sens==='arr'&&T.av>6)return TR(2225);
+    if(T.sens==='arr'&&T.r<45)return s.V.as?TR(2206):TR(2207);if(s.gsol>T.vm+4)return TR(2226);
+    if(T.vir&&T.dv<170)return T.vir>0?TR(2227,Math.max(10,Math.round(T.dv/10)*10)):TR(2228,Math.max(10,Math.round(T.dv/10)*10));
+    if(T.t<7)return s.V.as?TR(2208):TR(2209);return T.sens==='arr'?TR(2210,nbF(m)):TR(2211,nbF(m))}
 };
 // ---------- une photo de ton avion, à partager
 const photoOK=()=>location.hostname!=='appassets.androidplatform.net';
@@ -47,7 +47,7 @@ async function decorVol(c,te,e){
 }
 // ---------- visiter un aéroport, sans piloter
 function visiter(c,S,t,fini){
-  const el=document.createElement('div');let ciel='jour',sc=null,s=null,D=null,act=1,or=[.7,.42],d=900,ce=[0,0,0],t0=0,tt=0,cli=0,cg;el.id='vol3';el.className='vis';el.innerHTML='<p class="v3-att">Préparation de la visite…</p>';document.body.append(el);const kd=e=>{if(e.key==='Escape')fin()};addEventListener('keydown',kd);
+  const el=document.createElement('div');let ciel='jour',sc=null,s=null,D=null,act=1,or=[.7,.42],d=900,ce=[0,0,0],t0=0,tt=0,cli=0,cg;el.id='vol3';el.className='vis';el.innerHTML=`<p class="v3-att">${TR(2212)}</p>`;document.body.append(el);const kd=e=>{if(e.key==='Escape')fin()};addEventListener('keydown',kd);
   const q=x=>el.querySelector(x),ta=()=>{if(!cg)return;const k=Math.min(1.6,devicePixelRatio||1);cg.width=el.clientWidth*k;cg.height=el.clientHeight*k};function fin(){act=0;removeEventListener('resize',ta);removeEventListener('keydown',kd);sc?.fin();el.remove();fini?.()}
   async function scene(){sc?.fin();cg?.remove();cg=document.createElement('canvas');cg.className='v3-gl';cg.style.height='100%';cg.style.touchAction='none';el.prepend(cg);const te=await teinteSol(c),V=volLibre({t,c,r:null,e:0,ph:'fin',te:ciel,ve:'calme',as:0,pn:0,g:5});try{s=departC(V);s.decor=D;sc=scene3D(cg,s,te,S)}catch(e){console.warn(e);sc=null}if(!sc)return fin();ta();gestes()}
   function gestes(){const P=new Map();let ec=0;cg.onpointerdown=e=>{try{cg.setPointerCapture(e.pointerId)}catch{}P.set(e.pointerId,[e.clientX,e.clientY]);ec=0};cg.onpointerup=cg.onpointercancel=e=>{P.delete(e.pointerId);ec=0};
@@ -56,7 +56,7 @@ function visiter(c,S,t,fini){
   function glisse(dx,dy){const k=d/el.clientHeight*1.1,a=or[0],s_=Math.sin(a),c_=Math.cos(a);ce[0]+=(dx*c_+dy*s_*-1)*k*1;ce[1]+=(-dx*s_+dy*c_*-1)*k*1;ce[0]=borne(ce[0],-6e3,6e3);ce[1]=borne(ce[1],-6e3,6e3)}
   (async()=>{await chargerPistes();const te=await teinteSol(c);D=await decorVol(c,te,q('.v3-att'));if(!el.isConnected)return;q('.v3-att')?.remove();await scene();if(!act)return;
     const P=(D?.stands||[]).filter(x=>x.occ);if(P.length){ce=[P.reduce((a,p)=>a+p.x,0)/P.length,P.reduce((a,p)=>a+p.y,0)/P.length,0];const p=P.reduce((a,p)=>Math.hypot(p.x-ce[0],p.y-ce[1])<Math.hypot(a.x-ce[0],a.y-ce[1])?p:a);ce=[p.x,p.y,0];or[0]=(p.h+150)*RD;d=380}else{ce=[s.b.p.x,s.b.p.y,0];d=1500}
-    el.insertAdjacentHTML('beforeend',`<p class="vis-t"><b>${nomV(c)}</b><br><span>Un doigt pour tourner, deux pour avancer et zoomer.</span></p>${D?'<small class="v3-osm">OpenFreeMap © OpenMapTiles · Data from OpenStreetMap</small>':''}<button id="v3-x" aria-label="${TR(1800)}">×</button>${photoOK()?'<button id="v3-v" aria-label="Prendre une photo">📷</button>':''}<div class="v3-cam">${[['jour',TR(2008)],['soir',TR(2009)],['nuit',TR(2010)]].map(([k,n])=>`<button data-c="${k}" aria-pressed="${k===ciel}">${n}</button>`).join('')}</div>`);
+    el.insertAdjacentHTML('beforeend',`<p class="vis-t"><b>${nomV(c)}</b><br><span>${TR(2229)}</span></p>${D?'<small class="v3-osm">OpenFreeMap © OpenMapTiles · Data from OpenStreetMap</small>':''}<button id="v3-x" aria-label="${TR(1800)}">×</button>${photoOK()?`<button id="v3-v" aria-label="${TR(2223)}">📷</button>`:''}<div class="v3-cam">${[['jour',TR(2008)],['soir',TR(2009)],['nuit',TR(2010)]].map(([k,n])=>`<button data-c="${k}" aria-pressed="${k===ciel}">${n}</button>`).join('')}</div>`);
     q('#v3-x').onclick=fin;if(q('#v3-v'))q('#v3-v').onclick=()=>{cli=1};for(const b of el.querySelectorAll('[data-c]'))b.onclick=async()=>{ciel=b.dataset.c;el.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));const o=sc;sc=null;o?.fin();await scene()};addEventListener('resize',ta);
     const im=n=>{if(!act)return;requestAnimationFrame(im);if(document.hidden||!sc)return;const dt=t0?Math.min(.06,(n-t0)/1e3):0;t0=n;tt+=dt;const z=terrain(s.ap,ce[0],ce[1],s.b),a=or[0],o=[ce[0]+Math.sin(a)*Math.cos(or[1])*d,ce[1]+Math.cos(a)*Math.cos(or[1])*d,z+4+Math.sin(or[1])*d],m=terrain(s.ap,o[0],o[1],s.b)+2;if(o[2]<m)o[2]=m;const v=vise(o,[ce[0],ce[1],z+4]);sc.rendu(v.o,v.f,v.r,v.u,cg.width,cg.height,tt,0,cg.width>cg.height?38:50);window.__vis={tt,d};if(cli){cli=0;photo(cg,S?.nom||'',nomV(c))}};requestAnimationFrame(im);
   })();
