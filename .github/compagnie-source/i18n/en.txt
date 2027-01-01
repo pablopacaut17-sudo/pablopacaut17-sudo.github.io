@@ -2151,3 +2151,32 @@ Landing of the day ✈️ {0}, {1}: {2} {3}/100{4}. Can you do better? https://p
 Copied. Paste it wherever you like.
 {0}, {1}. The same flight for everyone, a new one every day.
 day;days
+Landings of the day succeeded in a row: {0}
+Launch {0}, aircraft included
+A passenger: <i>{0}</i>
+“Did we land twice, or was that me?”
+“Are we down? I didn’t feel a thing.”
+“Beautiful landing, thank you!”
+“A bit firm, but we made it.”
+“My coffee is on my shirt.”
+Open several routes at once
+If you play this month now, you lose <b>{0}</b> in costs and earn nothing.
+Play anyway
+Put an aircraft on {0}
+The game is looking for the best routes…
+Open several routes
+The most profitable from your hubs, with the aircraft to lease. Tap a route to remove or add it.
+Extra profit, all included
+Open these routes: {0} ({1})
+Not enough money for all of them: remove a route.
+No new profitable route for now. Improve your routes, or open a new hub.
+Open and assign my {0} ({1})
+Open and lease a {0} ({1})
+Open the route without an aircraft
+Open the route
+Landing of the day: {0}, {1}. Pilot level: 10 extra points. Captain: 20 extra points.
+Publish my score: {0} points
+{0} points
+New routes opened: {0}.
+New routes opened: {0}. They need three months to become known.
+<b>Choose your first route. The most profitable for you:</b>{0}{1}

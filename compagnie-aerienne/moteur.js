@@ -264,12 +264,12 @@ function conseils(S){
 }
 const memA={},aisance=o=>memA[o]??=hubInfo(o).dem*Object.keys(VILLES).reduce((x,c)=>{const d=dist(o,c);return x+(c!==o&&d<7000?VILLES[c][3]*(d<350?.4:d<4500?1:.6):0)},0)/hubInfo(o).taxe;
 // Les avions (hors modèles historiques) qui rapporteraient le plus sur une ligne, parmi ceux que la caisse permet de louer
-function meilleurs(S,l,n=5){
+function meilleurs(S,l,n=5,f){
   const d=dist(l.o,l.c),ref=prixRef(d),T=Object.create(S),L=[],deja=avionsDe(S,l.k).length?calculLigne(S,l).net:0;
-  for(const t in AVIONS){const A=AVIONS[t];if(interdit(S,t)||(A.y<1980&&!S.x?.defi)||A.l*B.depot(S)>S.caisse||!peut(t,l.o,l.c))continue;
-    T.avions=[...avionsDe(S,l.k),{t,l:l.k,cab:'S',age:0,u:0}];let b=-1e12;
-    for(const r of deja?[l.prix/ref]:[.9,1.05,1.2,1.4,1.7])b=Math.max(b,calculLigne(T,{...l,age:3,prix:Math.round(ref*r)}).net);
-    L.push({t,net:b-deja})}
+  for(const t in AVIONS){const A=AVIONS[t];if(f&&!f(A)||interdit(S,t)||(A.y<1980&&!S.x?.defi)||A.l*B.depot(S)>S.caisse||!peut(t,l.o,l.c))continue;
+    T.avions=[...avionsDe(S,l.k),{t,l:l.k,cab:'S',age:0,u:0}];let b=-1e12,pr=l.prix;
+    for(const r of deja?[l.prix/ref]:[.9,1.05,1.2,1.4,1.7]){const g=calculLigne(T,{...l,age:3,prix:Math.round(ref*r)}).net;if(g>b){b=g;pr=Math.round(ref*r)}}
+    L.push({t,net:b-deja,prix:pr})}
   return L.sort((a,b)=>b.net-a.net).slice(0,n);
 }
 conseils=bloc(conseils);calculMois=bloc(calculMois);meilleurs=bloc(meilleurs);prixConseil=bloc(prixConseil);

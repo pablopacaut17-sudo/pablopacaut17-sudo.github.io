@@ -2151,3 +2151,32 @@ Atterrissage du jour ✈️ {0}, {1} : {2} {3}/100{4}. Tu fais mieux ? https://p
 Copié. Colle-le où tu veux.
 {0}, {1}. Le même vol pour tout le monde, un nouveau chaque jour.
 jour;jours
+Atterrissages du jour réussis à la suite : {0}
+Lancer {0}, avion compris
+Un passager : <i>{0}</i>
+« On s’est posés deux fois, non ? »
+« On est au sol ? Je n’ai rien senti. »
+« Très bel atterrissage, merci ! »
+« Un peu ferme, mais on est bien arrivés. »
+« Mon café est sur ma chemise. »
+Ouvrir plusieurs lignes d’un coup
+Si tu joues ce mois maintenant, tu perds <b>{0}</b> de frais et tu ne gagnes rien.
+Jouer quand même
+Mettre un avion sur {0}
+Le jeu cherche les meilleures lignes…
+Ouvrir plusieurs lignes
+Les plus rentables depuis tes hubs, avec l’avion à louer. Touche une ligne pour la retirer ou l’ajouter.
+Bénéfice en plus, tout compris
+Ouvrir ces lignes : {0} ({1})
+Pas assez d’argent pour tout : retire une ligne.
+Aucune nouvelle ligne rentable pour l’instant. Améliore tes lignes, ou ouvre un nouveau hub.
+Ouvrir et y mettre mon {0} ({1})
+Ouvrir et louer un {0} ({1})
+Ouvrir la ligne sans avion
+Ouvrir la ligne
+Atterrissage du jour : {0}, {1}. Niveau Pilote : 10 points de plus. Commandant : 20 points de plus.
+Publier mon score : {0} points
+{0} points
+Nouvelles lignes ouvertes : {0}.
+Nouvelles lignes ouvertes : {0}. Il leur faut trois mois pour se faire connaître.
+<b>Choisis ta première ligne. Les plus rentables pour toi :</b>{0}{1}

@@ -2151,3 +2151,32 @@ Hạ cánh hôm nay ✈️ {0}, {1}: {2} {3}/100{4}. Bạn làm tốt hơn đư�
 Đã sao chép. Dán vào đâu tùy bạn.
 {0}, {1}. Cùng một chuyến bay cho mọi người, mỗi ngày một chuyến mới.
 ngày
+Số lần hạ cánh hôm nay thành công liên tiếp: {0}
+Mở {0}, kèm máy bay
+Một hành khách: <i>{0}</i>
+“Mình hạ cánh hai lần à?”
+“Xuống đất rồi sao? Tôi chẳng thấy gì.”
+“Hạ cánh tuyệt đẹp, cảm ơn!”
+“Hơi mạnh, nhưng đã đến nơi an toàn.”
+“Cà phê đổ hết lên áo tôi.”
+Mở nhiều đường bay cùng lúc
+Nếu chơi tháng này ngay, bạn mất <b>{0}</b> chi phí và không thu được gì.
+Vẫn chơi
+Đưa máy bay vào {0}
+Trò chơi đang tìm các đường bay tốt nhất…
+Mở nhiều đường bay
+Những đường bay lãi nhất từ các hub của bạn, kèm máy bay cần thuê. Chạm một đường bay để bỏ hoặc thêm.
+Lợi nhuận thêm, đã gồm tất cả
+Mở các đường bay này: {0} ({1})
+Không đủ tiền cho tất cả: hãy bỏ một đường bay.
+Hiện chưa có đường bay mới nào có lãi. Hãy cải thiện đường bay hoặc mở hub mới.
+Mở và dùng {0} của tôi ({1})
+Mở và thuê {0} ({1})
+Mở đường bay không có máy bay
+Mở đường bay
+Hạ cánh hôm nay: {0}, {1}. Cấp Phi công: thêm 10 điểm. Cơ trưởng: thêm 20 điểm.
+Đăng điểm của tôi: {0} điểm
+{0} điểm
+Đường bay mới đã mở: {0}.
+Đường bay mới đã mở: {0}. Cần ba tháng để được biết đến.
+<b>Chọn đường bay đầu tiên. Có lãi nhất cho bạn:</b>{0}{1}

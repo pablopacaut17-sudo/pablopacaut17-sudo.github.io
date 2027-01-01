@@ -2151,3 +2151,32 @@ Landung des Tages ✈️ {0}, {1}: {2} {3}/100{4}. Schaffst du mehr? https://pab
 Kopiert. Füge es ein, wo du willst.
 {0}, {1}. Derselbe Flug für alle, jeden Tag ein neuer.
 Tag;Tage
+Landungen des Tages in Folge geschafft: {0}
+{0} starten, Flugzeug inklusive
+Ein Fluggast: <i>{0}</i>
+„Sind wir zweimal gelandet?“
+„Sind wir unten? Ich habe nichts gespürt.“
+„Wunderschöne Landung, danke!“
+„Etwas hart, aber gut angekommen.“
+„Mein Kaffee ist auf meinem Hemd.“
+Mehrere Strecken auf einmal eröffnen
+Wenn du diesen Monat jetzt spielst, verlierst du <b>{0}</b> an Kosten und verdienst nichts.
+Trotzdem spielen
+Ein Flugzeug auf {0} einsetzen
+Das Spiel sucht die besten Strecken …
+Mehrere Strecken eröffnen
+Die rentabelsten ab deinen Hubs, mit dem passenden Leasingflugzeug. Tippe auf eine Strecke, um sie zu entfernen oder hinzuzufügen.
+Mehr Gewinn, alles inbegriffen
+Diese Strecken eröffnen: {0} ({1})
+Nicht genug Geld für alle: Entferne eine Strecke.
+Zurzeit keine neue rentable Strecke. Verbessere deine Strecken oder eröffne einen neuen Hub.
+Eröffnen und meine {0} einsetzen ({1})
+Eröffnen und eine {0} leasen ({1})
+Strecke ohne Flugzeug eröffnen
+Strecke eröffnen
+Landung des Tages: {0}, {1}. Stufe Pilot: 10 Punkte mehr. Kapitän: 20 Punkte mehr.
+Mein Ergebnis veröffentlichen: {0} Punkte
+{0} Punkte
+Neue Strecken eröffnet: {0}.
+Neue Strecken eröffnet: {0}. Sie brauchen drei Monate, um bekannt zu werden.
+<b>Wähle deine erste Strecke. Die rentabelsten für dich:</b>{0}{1}

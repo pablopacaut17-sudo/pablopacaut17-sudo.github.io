@@ -2151,3 +2151,32 @@ Aterrizaje del día ✈️ {0}, {1}: {2} {3}/100{4}. ¿Puedes hacerlo mejor? htt
 Copiado. Pégalo donde quieras.
 {0}, {1}. El mismo vuelo para todos, uno nuevo cada día.
 día;días
+Aterrizajes del día logrados seguidos: {0}
+Lanzar {0}, avión incluido
+Un pasajero: <i>{0}</i>
+«¿Hemos aterrizado dos veces?»
+«¿Ya estamos en tierra? No he notado nada.»
+«¡Precioso aterrizaje, gracias!»
+«Un poco firme, pero hemos llegado bien.»
+«Tengo el café en la camisa.»
+Abrir varias rutas a la vez
+Si juegas este mes ahora, pierdes <b>{0}</b> en gastos y no ganas nada.
+Jugar de todos modos
+Poner un avión en {0}
+El juego busca las mejores rutas…
+Abrir varias rutas
+Las más rentables desde tus hubs, con el avión que alquilar. Toca una ruta para quitarla o añadirla.
+Beneficio extra, todo incluido
+Abrir estas rutas: {0} ({1})
+No hay dinero para todo: quita una ruta.
+Ninguna ruta nueva rentable por ahora. Mejora tus rutas o abre un nuevo hub.
+Abrir y asignar mi {0} ({1})
+Abrir y alquilar un {0} ({1})
+Abrir la ruta sin avión
+Abrir la ruta
+Aterrizaje del día: {0}, {1}. Nivel Piloto: 10 puntos más. Comandante: 20 puntos más.
+Publicar mi puntuación: {0} puntos
+{0} puntos
+Nuevas rutas abiertas: {0}.
+Nuevas rutas abiertas: {0}. Necesitan tres meses para darse a conocer.
+<b>Elige tu primera ruta. Las más rentables para ti:</b>{0}{1}

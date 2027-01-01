@@ -2151,3 +2151,32 @@ Pouso do dia ✈️ {0}, {1}: {2} {3}/100{4}. Consegue fazer melhor? https://pab
 Copiado. Cole onde quiser.
 {0}, {1}. O mesmo voo para todos, um novo a cada dia.
 dia;dias
+Pousos do dia concluídos em sequência: {0}
+Lançar {0}, avião incluído
+Um passageiro: <i>{0}</i>
+“A gente pousou duas vezes?”
+“Já pousamos? Não senti nada.”
+“Que pouso lindo, obrigado!”
+“Um pouco firme, mas chegamos bem.”
+“Meu café está na minha camisa.”
+Abrir várias rotas de uma vez
+Se você jogar este mês agora, perde <b>{0}</b> em despesas e não ganha nada.
+Jogar mesmo assim
+Colocar um avião em {0}
+O jogo procura as melhores rotas…
+Abrir várias rotas
+As mais rentáveis a partir dos seus hubs, com o avião a alugar. Toque numa rota para tirar ou adicionar.
+Lucro a mais, tudo incluído
+Abrir estas rotas: {0} ({1})
+Dinheiro insuficiente para tudo: tire uma rota.
+Nenhuma nova rota rentável por enquanto. Melhore suas rotas ou abra um novo hub.
+Abrir e usar meu {0} ({1})
+Abrir e alugar um {0} ({1})
+Abrir a rota sem avião
+Abrir a rota
+Pouso do dia: {0}, {1}. Nível Piloto: 10 pontos a mais. Comandante: 20 pontos a mais.
+Publicar minha pontuação: {0} pontos
+{0} pontos
+Novas rotas abertas: {0}.
+Novas rotas abertas: {0}. Elas precisam de três meses para ficar conhecidas.
+<b>Escolha sua primeira rota. As mais lucrativas para você:</b>{0}{1}

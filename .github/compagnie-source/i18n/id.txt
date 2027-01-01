@@ -2151,3 +2151,32 @@ Pendaratan hari ini ✈️ {0}, {1}: {2} {3}/100{4}. Bisa lebih baik? https://pa
 Disalin. Tempel di mana saja.
 {0}, {1}. Penerbangan yang sama untuk semua, baru setiap hari.
 hari
+Pendaratan hari ini berhasil berturut-turut: {0}
+Luncurkan {0}, termasuk pesawat
+Seorang penumpang: <i>{0}</i>
+“Kita mendarat dua kali, ya?”
+“Sudah di darat? Saya tidak merasakan apa-apa.”
+“Pendaratan yang indah, terima kasih!”
+“Agak keras, tapi kita sampai dengan selamat.”
+“Kopi saya tumpah ke baju.”
+Buka beberapa rute sekaligus
+Jika kamu memainkan bulan ini sekarang, kamu rugi <b>{0}</b> dan tidak mendapat apa-apa.
+Tetap main
+Tempatkan pesawat di {0}
+Permainan mencari rute terbaik…
+Buka beberapa rute
+Yang paling menguntungkan dari hub-mu, dengan pesawat sewaannya. Ketuk rute untuk menghapus atau menambahkannya.
+Tambahan laba, semua termasuk
+Buka rute ini: {0} ({1})
+Uang tidak cukup untuk semua: hapus satu rute.
+Belum ada rute baru yang menguntungkan. Perbaiki rutemu, atau buka hub baru.
+Buka dan pakai {0} milikku ({1})
+Buka dan sewa {0} ({1})
+Buka rute tanpa pesawat
+Buka rute
+Pendaratan hari ini: {0}, {1}. Tingkat Pilot: tambah 10 poin. Kapten: tambah 20 poin.
+Terbitkan skorku: {0} poin
+{0} poin
+Rute baru dibuka: {0}.
+Rute baru dibuka: {0}. Perlu tiga bulan agar dikenal.
+<b>Pilih rute pertama Anda. Yang paling untung untuk Anda:</b>{0}{1}

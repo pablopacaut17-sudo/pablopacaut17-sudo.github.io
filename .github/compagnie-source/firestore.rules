@@ -10,6 +10,9 @@ service cloud.firestore {
     function jour(t) {
       return 'j' + string(t.year() * 10000 + t.month() * 100 + t.day());
     }
+    function atterrissage(t) {
+      return 'a' + string(t.year() * 10000 + t.month() * 100 + t.day());
+    }
     match /classements/{tab}/scores/{uid} {
       allow read: if true;
       allow delete: if request.auth != null && request.auth.uid == uid;
@@ -25,6 +28,8 @@ service cloud.firestore {
         && request.resource.data.s is int && request.resource.data.s > 0
         && (resource == null || request.resource.data.s >= resource.data.s)
         && ((tab == 'monde' && request.resource.data.s < 1000000000)
+          || (request.resource.data.s < 121000
+            && tab in [atterrissage(request.time), atterrissage(request.time - duration.value(1, 'd')), atterrissage(request.time + duration.value(14, 'h'))])
           || (request.resource.data.s < 400000000
             && tab in [jour(request.time), jour(request.time - duration.value(1, 'd')), jour(request.time + duration.value(14, 'h'))]));
     }
