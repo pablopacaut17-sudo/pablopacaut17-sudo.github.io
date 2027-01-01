@@ -24,3 +24,6 @@ Pages `crises` et `avant-AAAA-AAAA[-iso]` (deux années du commerce, textes dans
 
 ## Version 13
 `grand/plus13.py` ajoute 76 indicateurs (thèmes 16 à 20, fichiers i16 à i20) et les fichiers g-*.dat : migrants et réfugiés entre pays, prix mensuels, mines, 28 détroits, Maddison, baromètre. Sources clonées : dépôts `datasets/*` (DataHub), `cran/refugees` (HCR), copie du Pink Sheet. À lancer après `meta.py`. Pages `migr-`, `refu-`, `prix-`, `mine-`, `detroit-`, `long`, `barometre`. OICA et SIPRI n'ont pas été repris : leurs conditions ne le permettent pas librement. Essais : `test_v13.py`, `verif_v13.py` (comparaison aux fichiers d'origine).
+
+## Version 14
+Grands textes (chiffres clés et axes ne débordent plus), cartes décrites par « couleur vive », juste aussi en mode sombre. Essai : `test_taille_texte.py`.
