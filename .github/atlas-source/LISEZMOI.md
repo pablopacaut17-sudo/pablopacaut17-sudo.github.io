@@ -47,4 +47,7 @@ Accueil réorganisé (`GRP`), `plan`, « Mon pays » (`mpl()`, stockage local), 
 `grand/plus21.py` (après `plus20.py`) écrit `g-monde.dat` (guerres UCDP, eau Aqueduct) et `i21.dat` (thème 21 : bonheur, eau, Ukrainiens protégés, satellites, terres ; sources dans `SRQ`). Pages `guerres`, `guerre-iso`, `eau`. Quatre débats et six parcours ajoutés dans app.js (`R2.deb.push`, `R5.parc.push`) : leurs chiffres sont écrits à la main, à revoir si les données changent. Essais : `test_v21.py`, `verif_v21.py`.
 
 ## Version 22
-`grand/plus22.py` (après `plus21.py`) écrit `g-climat.dat` (NASA, NOAA, casques bleus). Pages `climat`, `casques`. Recherche par sujet (`SJ`, `sujets`), capitales, habitants d'un pays dans un autre (`gens9`), repli quand aucun texte ne contient tous les mots. Migrants ou réfugiés absents de la base : « non trouvé », plus « 0 ». Fiches pays : liens rangés en quatre groupes. Essais : `test_v22.py` (parcourt tout le site : clair, sombre, grand texte, contrastes), `test_recherche.py` (147 questions).
+`grand/plus22.py` (après `plus21.py`) écrit `g-climat.dat` (NASA, NOAA, casques bleus). Pages `climat`, `casques`. Recherche par sujet (`SJ`, `sujets`), capitales, habitants d'un pays dans un autre (`gens9`), repli quand aucun texte ne contient tous les mots. Migrants ou réfugiés absents de la base : « non trouvé », plus « 0 ». Fiches pays : liens rangés en quatre groupes. Essais : `test_v22.py` (parcourt tout le site : clair, sombre, grand texte, contrastes), `test_recherche.py` (143 questions).
+
+## Version 23
+Relecture : nombre de débats calculé, titres des dépendances entre deux pays, six records de plus.
