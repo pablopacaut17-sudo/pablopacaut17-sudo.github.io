@@ -1,4 +1,4 @@
-import {geoNaturalEarth1,geoPath,geoCentroid,geoArea} from 'd3-geo';import {feature} from 'topojson-client';import fs from 'fs';
+import {geoNaturalEarth1,geoPath,geoCentroid,geoArea} from 'd3-geo';import {feature} from 'topojson-client';import fs from 'fs';import obj from './obj.mjs';
 const W=JSON.parse(fs.readFileSync('../lib/world-atlas-2.0.2/package/countries-50m.json'));
 const {C,NUM,NAME}=JSON.parse(fs.readFileSync('pays.json'));const cur=JSON.parse(fs.readFileSync('cur.json'));
 const fc=feature(W,W.objects.countries);fc.features=fc.features.filter(f=>f.id!=='010');
@@ -17,6 +17,8 @@ for(const p of cur.ports){p.xy=pt(p.ll);delete p.ll}for(const a of Object.values
 for(const s of [...cur.st,...cur.can]){s.xy=pt(s.ll);delete s.ll}for(const s of cur.sea){s.d=line(s.l);delete s.l}
 cur.rail.d=line(cur.rail.l);delete cur.rail.l;
 for(const i in C)C[i].xy=cen[i];
+const nb=v=>typeof v==='string'?v.replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u202f').replace(/(\d) (?=(%|kg|L|€|\$|Mt)(?![a-zà-ÿ]))/g,'$1\u00a0'):Array.isArray(v)?v.map(nb):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,nb(x)])):v;
+cur.obj=nb(obj).map(o=>({...o,cx:pt(o.cx),et:o.et.map(e=>{const[t,l,c,ll,x]=e;return{t,l,c,xy:pt(ll),x}})}));
 fs.writeFileSync('../app/donnees.js','window.D='+JSON.stringify({...cur,C,NAME:Object.fromEntries(Object.entries(NAME).filter(([k])=>C[k]))})+';\n');
 fs.writeFileSync('../app/carte.js','window.CARTE='+JSON.stringify({h:H,land})+';\n');
 console.log(H,land.length,fs.statSync('../app/donnees.js').size,fs.statSync('../app/carte.js').size);

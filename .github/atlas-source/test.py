@@ -5,7 +5,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
   def __init__(s,*a,**k):super().__init__(*a,directory='../app',**k)
   def log_message(s,*a):pass
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',8123),Q);threading.Thread(target=sv.serve_forever,daemon=True).start()
-pages='accueil transports transports-ports transports-aeroports transports-passages transports-routes transports-flotte commerce commerce-classements commerce-pays commerce-flux recherche sources lexique port-shanghai port-balboa aeroport-cdg aeroport-dvt canal-suez canal-panama canal-kiel passage-ormuz pays-fra pays-chn pays-tuv pays-prk pays-twn'.split()
+pages='accueil transports transports-ports transports-aeroports transports-passages transports-routes transports-flotte commerce commerce-classements commerce-pays commerce-flux recherche sources lexique port-shanghai port-balboa aeroport-cdg aeroport-dvt canal-suez canal-panama canal-kiel passage-ormuz pays-fra pays-chn objets objet-jean objet-smartphone objet-cafe pays-tuv pays-prk pays-twn'.split()
 with sync_playwright() as p:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
   c=b.new_context(viewport={'width':390,'height':780},device_scale_factor=1.5,has_touch=True,is_mobile=True,locale='fr-FR');g=c.new_page();err=[]
