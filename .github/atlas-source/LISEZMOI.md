@@ -33,3 +33,6 @@ Grands textes (chiffres clés et axes ne débordent plus), cartes décrites par 
 
 ## Version 16
 `CHN` dans app.js : 48 chaînes de fabrication (`chaine-…`, `chaines`), faites de codes douaniers à 4 chiffres. `rupt()` signale les sauts aux années de révision des codes. 11 mots de plus au lexique. Essais : `test_v16.py`, `verif_v16.js`.
+
+## Version 17
+Accueil réorganisé (`GRP`), `plan`, « Mon pays » (`mpl()`, stockage local), fiches pays avec clients et produits CEPII 2024 (`avecH`), langues par pays (`grand/langues.mjs`, à lancer après `plus13.py`). Essais : `test_v17.py`, `test_liens.py` (liens morts).
