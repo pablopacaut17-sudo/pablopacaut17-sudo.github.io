@@ -2264,3 +2264,11 @@ Aérogare, portes {0} à {1}
 Aérogare
 Piste {0} · {1} m
 Pistes : {0} · Portes : {1} · Altitude : {2} m
+Glisse le doigt pour regarder le cockpit, et touche ses boutons. L’œil ouvre le plein écran.
+Graphismes
+Automatique
+Rapide
+Beau
+Le jeu s’adapte à ton téléphone.
+Image plus simple : à choisir si ça saccade.
+Image la plus nette : pour un téléphone récent.

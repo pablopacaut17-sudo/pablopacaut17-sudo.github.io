@@ -2264,3 +2264,11 @@ Terminal, puertas {0} a {1}
 Terminal
 Pista {0} · {1} m
 Pistas: {0} · Puertas: {1} · Altitud: {2} m
+Desliza para mirar la cabina y toca sus botones. El ojo abre la pantalla completa.
+Gráficos
+Automático
+Rápido
+Bonito
+El juego se adapta a tu teléfono.
+Imagen más sencilla: elígela si va a tirones.
+La imagen más nítida: para un teléfono reciente.

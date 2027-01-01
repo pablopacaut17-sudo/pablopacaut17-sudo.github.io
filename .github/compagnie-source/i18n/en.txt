@@ -2264,3 +2264,11 @@ Terminal, gates {0} to {1}
 Terminal
 Runway {0} · {1} m
 Runways: {0} · Gates: {1} · Elevation: {2} m
+Drag to look around the cockpit, and tap its buttons. The eye opens full screen.
+Graphics
+Automatic
+Fast
+Beautiful
+The game adapts to your phone.
+Simpler picture: choose it if the game stutters.
+Sharpest picture: for a recent phone.

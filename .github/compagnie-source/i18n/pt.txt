@@ -2264,3 +2264,11 @@ Terminal, portões {0} a {1}
 Terminal
 Pista {0} · {1} m
 Pistas: {0} · Portões: {1} · Altitude: {2} m
+Deslize para olhar a cabine e toque nos botões. O olho abre a tela cheia.
+Gráficos
+Automático
+Rápido
+Bonito
+O jogo se adapta ao seu telefone.
+Imagem mais simples: escolha se estiver travando.
+Imagem mais nítida: para um telefone recente.

@@ -2264,3 +2264,11 @@ Terminal, gerbang {0} sampai {1}
 Terminal
 Landasan {0} · {1} m
 Landasan: {0} · Gerbang: {1} · Ketinggian: {2} m
+Geser untuk melihat kokpit, lalu ketuk tombolnya. Ikon mata membuka layar penuh.
+Grafis
+Otomatis
+Cepat
+Indah
+Game menyesuaikan dengan ponselmu.
+Gambar lebih sederhana: pilih ini jika tersendat.
+Gambar paling tajam: untuk ponsel terbaru.

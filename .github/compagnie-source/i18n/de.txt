@@ -2264,3 +2264,11 @@ Terminal, Gates {0} bis {1}
 Terminal
 Bahn {0} · {1} m
 Bahnen: {0} · Gates: {1} · Höhe: {2} m
+Wische, um dich im Cockpit umzusehen, und tippe auf die Knöpfe. Das Auge öffnet den Vollbildmodus.
+Grafik
+Automatisch
+Schnell
+Schön
+Das Spiel passt sich deinem Handy an.
+Einfacheres Bild: wähle es, wenn es ruckelt.
+Schärfstes Bild: für ein neueres Handy.

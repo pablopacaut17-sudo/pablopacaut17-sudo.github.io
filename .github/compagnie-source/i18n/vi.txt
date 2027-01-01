@@ -2264,3 +2264,11 @@ Nhà ga, cửa {0} đến {1}
 Nhà ga
 Đường băng {0} · {1} m
 Đường băng: {0} · Cửa: {1} · Độ cao: {2} m
+Vuốt để ngắm buồng lái và chạm vào các nút. Biểu tượng mắt mở toàn màn hình.
+Đồ họa
+Tự động
+Nhanh
+Đẹp
+Trò chơi tự thích ứng với điện thoại.
+Hình đơn giản hơn: chọn nếu bị giật.
+Hình sắc nét nhất: cho điện thoại mới.
