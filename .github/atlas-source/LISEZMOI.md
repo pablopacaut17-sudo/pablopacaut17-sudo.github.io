@@ -42,3 +42,6 @@ Accueil réorganisé (`GRP`), `plan`, « Mon pays » (`mpl()`, stockage local), 
 
 ## Version 20
 `grand/plus20.py` (après `plus19.py`) écrit `g-inventions.dat` : base CHAT ramenée à la population, valeurs aberrantes retirées (liste affichée). Pages `inventions`, `invention-xxx` (`INV`). Treize questions de plus (`QS.push`). Essais : `test_v20.py`, `verif_v20.py`.
+
+## Version 21
+`grand/plus21.py` (après `plus20.py`) écrit `g-monde.dat` (guerres UCDP, eau Aqueduct) et `i21.dat` (thème 21 : bonheur, eau, Ukrainiens protégés, satellites, terres ; sources dans `SRQ`). Pages `guerres`, `guerre-iso`, `eau`. Quatre débats et six parcours ajoutés dans app.js (`R2.deb.push`, `R5.parc.push`) : leurs chiffres sont écrits à la main, à revoir si les données changent. Essais : `test_v21.py`, `verif_v21.py`.
