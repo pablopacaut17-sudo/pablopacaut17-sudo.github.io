@@ -2180,3 +2180,18 @@ Terbitkan skorku: {0} poin
 Rute baru dibuka: {0}.
 Rute baru dibuka: {0}. Perlu tiga bulan agar dikenal.
 <b>Pilih rute pertama Anda. Yang paling untung untuk Anda:</b>{0}{1}
+Memuat pemandangan asli…
+Berangkat tanpa menunggu
+Pemandangan asli
+Terminal, apron, landas hubung, jalan, kota, hutan, dan pantai: semuanya asli, dari OpenStreetMap. Perlu internet pertama kali, sekitar 1–5 MB per bandara. Setelah itu bisa luring.
+Ya
+Tidak
+Hentikan unduhan
+Simpan tujuanku untuk luring
+Bandara yang sudah disimpan: {0}.
+Semua tujuanmu sudah disimpan.
+Unduhan: {0} dari {1}{2}
+Unduhan: {0} dari {1}
+Bandara disimpan: {0}. Ketuk tombol lagi untuk sisanya.
+Semua tujuanmu sudah tersimpan.
+Unduhan dihentikan. Yang sudah diterima tetap disimpan.

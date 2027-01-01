@@ -2180,3 +2180,18 @@ Mein Ergebnis veröffentlichen: {0} Punkte
 Neue Strecken eröffnet: {0}.
 Neue Strecken eröffnet: {0}. Sie brauchen drei Monate, um bekannt zu werden.
 <b>Wähle deine erste Strecke. Die rentabelsten für dich:</b>{0}{1}
+Die echte Umgebung wird geladen …
+Ohne Warten starten
+Echte Umgebung
+Terminals, Vorfelder, Rollwege, Straßen, Städte, Wälder und Küsten: die echten, nach OpenStreetMap. Beim ersten Mal brauchst du Internet, etwa 1–5 MB pro Flughafen. Danach geht es offline.
+Ja
+Nein
+Download stoppen
+Meine Ziele offline behalten
+Schon gespeicherte Flughäfen: {0}.
+Alle deine Ziele sind schon gespeichert.
+Download: {0} von {1}{2}
+Download: {0} von {1}
+Gespeicherte Flughäfen: {0}. Tippe noch einmal für den Rest.
+Alle deine Ziele sind gespeichert.
+Download gestoppt. Was schon da ist, bleibt gespeichert.

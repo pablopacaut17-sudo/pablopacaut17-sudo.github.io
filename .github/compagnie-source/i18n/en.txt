@@ -2180,3 +2180,18 @@ Publish my score: {0} points
 New routes opened: {0}.
 New routes opened: {0}. They need three months to become known.
 <b>Choose your first route. The most profitable for you:</b>{0}{1}
+Loading the real scenery…
+Leave without waiting
+Real scenery
+Terminals, aprons, taxiways, roads, towns, woods and shorelines: the real ones, from OpenStreetMap. You need a connection the first time, about 1–5 MB per airport. After that, they work offline.
+Yes
+No
+Stop the download
+Keep my destinations offline
+Airports already kept: {0}.
+All your destinations are already kept.
+Download: {0} of {1}{2}
+Download: {0} of {1}
+Airports kept: {0}. Tap the button again for the rest.
+All your destinations are kept.
+Download stopped. What has already arrived is kept.

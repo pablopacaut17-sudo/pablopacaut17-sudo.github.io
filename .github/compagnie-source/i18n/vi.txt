@@ -2180,3 +2180,18 @@ Hạ cánh hôm nay: {0}, {1}. Cấp Phi công: thêm 10 điểm. Cơ trưởng:
 Đường bay mới đã mở: {0}.
 Đường bay mới đã mở: {0}. Cần ba tháng để được biết đến.
 <b>Chọn đường bay đầu tiên. Có lãi nhất cho bạn:</b>{0}{1}
+Đang tải khung cảnh thật…
+Bay luôn không chờ
+Khung cảnh thật
+Nhà ga, sân đỗ, đường lăn, đường sá, thành phố, rừng và bờ biển: đều là thật, theo OpenStreetMap. Lần đầu cần có mạng, khoảng 1–5 MB mỗi sân bay. Sau đó dùng được ngoại tuyến.
+Có
+Không
+Dừng tải
+Giữ các điểm đến để dùng ngoại tuyến
+Sân bay đã lưu: {0}.
+Mọi điểm đến của bạn đã được lưu.
+Đang tải: {0} trên {1}{2}
+Đang tải: {0} trên {1}
+Sân bay đã lưu: {0}. Chạm nút lần nữa để tải tiếp.
+Mọi điểm đến của bạn đã lưu xong.
+Đã dừng tải. Phần đã nhận vẫn được giữ.

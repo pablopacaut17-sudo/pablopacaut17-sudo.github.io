@@ -2180,3 +2180,18 @@ Publicar mi puntuación: {0} puntos
 Nuevas rutas abiertas: {0}.
 Nuevas rutas abiertas: {0}. Necesitan tres meses para darse a conocer.
 <b>Elige tu primera ruta. Las más rentables para ti:</b>{0}{1}
+Cargando el decorado real…
+Salir sin esperar
+Decorados reales
+Terminales, plataformas, calles de rodaje, carreteras, ciudades, bosques y costas: los reales, según OpenStreetMap. Hace falta conexión la primera vez, unos 1–5 MB por aeropuerto. Después funcionan sin conexión.
+Sí
+No
+Parar la descarga
+Guardar mis destinos sin conexión
+Aeropuertos ya guardados: {0}.
+Todos tus destinos ya están guardados.
+Descarga: {0} de {1}{2}
+Descarga: {0} de {1}
+Aeropuertos guardados: {0}. Toca otra vez el botón para seguir.
+Todos tus destinos están guardados.
+Descarga detenida. Lo que ya ha llegado se conserva.

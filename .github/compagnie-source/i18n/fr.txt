@@ -2180,3 +2180,18 @@ Publier mon score : {0} points
 Nouvelles lignes ouvertes : {0}.
 Nouvelles lignes ouvertes : {0}. Il leur faut trois mois pour se faire connaître.
 <b>Choisis ta première ligne. Les plus rentables pour toi :</b>{0}{1}
+Chargement du vrai décor…
+Partir sans attendre
+Vrais décors
+Aérogares, parkings, voies, routes, villes, bois et rivages : les vrais, d’après OpenStreetMap. Il faut du réseau la première fois, environ 1–5 Mo par aéroport. Ensuite, ils marchent hors ligne.
+Oui
+Non
+Arrêter le téléchargement
+Garder mes destinations hors ligne
+Aéroports déjà gardés : {0}.
+Toutes tes destinations sont déjà gardées.
+Téléchargement : {0} sur {1}{2}
+Téléchargement : {0} sur {1}
+Aéroports gardés : {0}. Touche encore le bouton pour la suite.
+Toutes tes destinations sont gardées.
+Téléchargement arrêté. Ce qui est déjà reçu est gardé.

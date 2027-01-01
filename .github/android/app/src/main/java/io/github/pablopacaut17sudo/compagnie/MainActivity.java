@@ -48,6 +48,7 @@ public class MainActivity extends ComponentActivity {
         });
 
         WebSettings r = page.getSettings();
+        r.setUserAgentString(r.getUserAgentString() + " CreeTaCompagnieAerienne/1.0");
         r.setJavaScriptEnabled(true);
         r.setDomStorageEnabled(true);
         r.setAllowFileAccess(false);

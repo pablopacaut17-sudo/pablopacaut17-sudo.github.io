@@ -26,6 +26,7 @@ const PST={};
 function aeroport(c){
   if(PST[c])return PST[c];const v=VILLES[c],L=(window.PISTES?.[c]||'||').split('|'),al=v[7]?.alt||0;
   let P=L[0]?L[0].split(';').map(x=>{const p=x.split(',');return{n:[p[0],p[1]],h:+p[2],l:+p[3],w:+p[4]||30,s:p[5],lum:+p[6],x:+p[7],y:+p[8],d:[+p[9],+p[10]],pp:+p[11]/10}}):[];
+  if(P.length>1)P=P.filter(p=>!/H$/.test(p.n[0]));
   if(!P.length)P=[{n:['',''],h:90,l:v[7]?.piste||1500,w:30,s:'a',lum:0,x:0,y:0,d:[0,0],pp:0,inc:1}];
   const B='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',M=new Uint8Array(1600).fill(1);if(L[1]){let k=0;for(let i=0;i<L[1].length;i+=2){const n=B.indexOf(L[1][i+1]);M.fill(+L[1][i],k,k+=n)}}
   let R=null;if(L[2]){const[lo,hi,z]=L[2].split(',');R=new Float32Array(576);for(let i=0;i<576;i++)R[i]=+lo+B.indexOf(z[i])/63*(hi-lo)}

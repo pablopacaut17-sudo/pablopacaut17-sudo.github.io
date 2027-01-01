@@ -2180,3 +2180,18 @@ Publicar minha pontuação: {0} pontos
 Novas rotas abertas: {0}.
 Novas rotas abertas: {0}. Elas precisam de três meses para ficar conhecidas.
 <b>Escolha sua primeira rota. As mais lucrativas para você:</b>{0}{1}
+Carregando o cenário real…
+Partir sem esperar
+Cenários reais
+Terminais, pátios, pistas de táxi, estradas, cidades, bosques e litorais: os reais, segundo o OpenStreetMap. Precisa de internet na primeira vez, cerca de 1–5 MB por aeroporto. Depois funcionam offline.
+Sim
+Não
+Parar o download
+Guardar meus destinos offline
+Aeroportos já guardados: {0}.
+Todos os seus destinos já estão guardados.
+Download: {0} de {1}{2}
+Download: {0} de {1}
+Aeroportos guardados: {0}. Toque de novo no botão para continuar.
+Todos os seus destinos estão guardados.
+Download interrompido. O que já chegou fica guardado.
