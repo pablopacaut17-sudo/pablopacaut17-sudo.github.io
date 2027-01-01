@@ -883,7 +883,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 let larg=0;const obsB=new ResizeObserver(()=>{if(S&&tab==='bilan'&&larg!==$('corps').clientWidth){larg=$('corps').clientWidth;barres()}});obsB.observe($('corps'));
 
 // Touche « retour » d'Android : fermer la feuille, puis revenir à la carte, puis à l'accueil. Renvoie false pour quitter.
-window.retourAppli=()=>{if(enVol)return true;if(dlg.open){dlg.close();return true}if(!$('jeu').hidden){if(tab!=='carte'){$('o-carte').click();return true}ACT.quitter?ACT.quitter():accueil();return true}if(!$('creer').hidden){accueil();return true}return false};
+window.retourAppli=()=>{if(enVol)return true;{const v=document.getElementById('vol3');if(v){v.querySelector('#v3-x')?.click();return true}}if(dlg.open){dlg.close();return true}if(!$('jeu').hidden){if(tab!=='carte'){$('o-carte').click();return true}ACT.quitter?ACT.quitter():accueil();return true}if(!$('creer').hidden){accueil();return true}return false};
 // ================= mise à jour toute seule (site et site installé ; dans l'application, le Play Store s'en charge)
 // La nouvelle version se télécharge en arrière-plan. Elle s'installe quand on quitte l'écran, ou tout de suite avec le bouton,
 // puis la compagnie ouverte est reprise. VERSION est remplie par build.js avec le numéro de sw.js.
