@@ -2228,3 +2228,34 @@ Frena antes de la curva.
 A la derecha en {0} m.
 A la izquierda en {0} m.
 Un dedo para girar, dos para avanzar y hacer zoom.
+al amanecer
+Ahora mismo: {0}, {1} °C, viento de {2}° a {3} nudos.
+En directo
+Leyendo el tiempo…
+Tiempo no disponible por ahora.
+Tiempo no disponible por ahora. Elige otro.
+Prima por cobrar
+Prima de principiante: {0}.
+Abre una segunda ruta
+Con dos rutas tienes el doble de posibilidades de ganar dinero.
+Mira los consejos para tus rutas
+El juego compara tus precios, vuelos y aviones, y los corrige con un toque.
+Haz tu primera lección de pilotaje
+Un minuto, una sola cosa que aprender.
+Visita tu aeropuerto en 3D
+Date una vuelta, sin pilotar.
+Visitar
+Pon tres aviones a volar
+Una flota se construye poco a poco.
+Ver mi flota
+Compra tu primera mejora
+Sirve a toda la compañía, para siempre.
+Cobra la recompensa de tu primer capítulo
+Tres objetivos por cumplir, a tu ritmo.
+Gana tres millones de euros en un mes
+El verdadero despegue de tu compañía.
+Ocho pasos para empezar bien, en el orden que quieras. Cada uno da una prima.
+Tus comienzos
+Hecho.
+Abrir
+<b>Enhorabuena, ya conoces lo esencial.</b> Ahora te toca hacer crecer tu compañía.

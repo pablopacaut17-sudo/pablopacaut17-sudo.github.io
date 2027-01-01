@@ -2228,3 +2228,34 @@ Giảm tốc trước khúc cua.
 Rẽ phải sau {0} m.
 Rẽ trái sau {0} m.
 Một ngón để xoay, hai ngón để di chuyển và thu phóng.
+lúc bình minh
+Hiện tại: {0}, {1} °C, gió từ {2}° tốc độ {3} hải lý/giờ.
+Trực tiếp
+Đang đọc thời tiết…
+Hiện chưa có thông tin thời tiết.
+Hiện chưa có thông tin thời tiết. Hãy chọn kiểu khác.
+Có thưởng để nhận
+Thưởng người mới: {0}.
+Mở đường bay thứ hai
+Hai đường bay là gấp đôi cơ hội kiếm tiền.
+Xem lời khuyên cho các đường bay
+Trò chơi so sánh giá vé, chuyến bay và máy bay, rồi sửa chỉ bằng một chạm.
+Học bài lái máy bay đầu tiên
+Một phút, chỉ học một điều.
+Tham quan sân bay của bạn bằng 3D
+Dạo một vòng, không cần lái.
+Tham quan
+Cho ba máy bay cất cánh
+Đội bay được xây dựng từng chút một.
+Xem đội bay
+Mua nâng cấp đầu tiên
+Có ích cho cả hãng, mãi mãi.
+Nhận phần thưởng chương đầu tiên
+Ba mục tiêu, theo nhịp của bạn.
+Kiếm ba triệu euro trong một tháng
+Khởi đầu thực sự của hãng bay.
+Tám bước để khởi đầu tốt, theo thứ tự bạn thích. Mỗi bước có thưởng.
+Những bước đầu
+Xong.
+Mở
+<b>Giỏi lắm, bạn đã nắm mọi điều cơ bản.</b> Giờ hãy phát triển hãng bay của bạn.

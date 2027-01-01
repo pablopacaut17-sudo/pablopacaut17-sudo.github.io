@@ -2228,3 +2228,34 @@ Pelankan sebelum belokan.
 Kanan dalam {0} m.
 Kiri dalam {0} m.
 Satu jari untuk memutar, dua untuk bergerak dan zoom.
+saat matahari terbit
+Saat ini: {0}, {1} °C, angin dari {2}° berkecepatan {3} knot.
+Langsung
+Membaca cuaca…
+Cuaca belum tersedia saat ini.
+Cuaca belum tersedia saat ini. Pilih cuaca lain.
+Bonus siap diambil
+Bonus pemula: {0}.
+Buka rute kedua
+Dua rute berarti dua kali peluang untuk untung.
+Lihat saran untuk rutemu
+Game membandingkan harga, penerbangan, dan pesawatmu, lalu memperbaikinya dengan satu ketukan.
+Ikuti pelajaran terbang pertamamu
+Satu menit, satu hal saja untuk dipelajari.
+Kunjungi bandaramu dalam 3D
+Lihat-lihat, tanpa menerbangkan pesawat.
+Kunjungi
+Terbangkan tiga pesawat
+Armada dibangun sedikit demi sedikit.
+Lihat armadaku
+Beli peningkatan pertamamu
+Berguna untuk seluruh maskapai, selamanya.
+Ambil hadiah bab pertamamu
+Tiga target, sesuai ritmemu.
+Raih tiga juta euro dalam sebulan
+Awal sesungguhnya maskapaimu.
+Delapan langkah untuk memulai dengan baik, urutannya bebas. Setiap langkah memberi bonus.
+Langkah awalmu
+Selesai.
+Buka
+<b>Hebat, kamu sudah tahu semua dasarnya.</b> Sekarang giliranmu membesarkan maskapai.

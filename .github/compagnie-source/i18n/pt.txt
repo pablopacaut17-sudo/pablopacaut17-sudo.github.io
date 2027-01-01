@@ -2228,3 +2228,34 @@ Reduza antes da curva.
 À direita em {0} m.
 À esquerda em {0} m.
 Um dedo para girar, dois para avançar e dar zoom.
+ao nascer do sol
+Neste momento: {0}, {1} °C, vento de {2}° a {3} nós.
+Ao vivo
+Lendo o tempo…
+Tempo indisponível no momento.
+Tempo indisponível no momento. Escolha outro.
+Bônus a receber
+Bônus de iniciante: {0}.
+Abra uma segunda rota
+Com duas rotas, você tem o dobro de chances de ganhar dinheiro.
+Veja os conselhos para suas rotas
+O jogo compara seus preços, voos e aviões e corrige tudo com um toque.
+Faça sua primeira aula de pilotagem
+Um minuto, uma única coisa para aprender.
+Visite seu aeroporto em 3D
+Dê uma volta, sem pilotar.
+Visitar
+Coloque três aviões para voar
+Uma frota se constrói aos poucos.
+Ver minha frota
+Compre sua primeira melhoria
+Ela serve a toda a companhia, para sempre.
+Receba a recompensa do seu primeiro capítulo
+Três metas a cumprir, no seu ritmo.
+Ganhe três milhões de euros em um mês
+A verdadeira decolagem da sua companhia.
+Oito passos para começar bem, na ordem que você quiser. Cada um rende um bônus.
+Seus primeiros passos
+Feito.
+Abrir
+<b>Parabéns, você já sabe o essencial.</b> Agora é com você fazer sua companhia crescer.

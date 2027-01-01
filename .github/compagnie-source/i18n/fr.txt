@@ -2228,3 +2228,34 @@ Ralentis avant le virage.
 À droite dans {0} m.
 À gauche dans {0} m.
 Un doigt pour tourner, deux pour avancer et zoomer.
+au lever du soleil
+En ce moment : {0}, {1} °C, vent du {2}° à {3} nœuds.
+En direct
+Météo en cours de lecture…
+Météo indisponible pour l’instant.
+Météo indisponible pour l’instant. Choisis un autre temps.
+Prime à prendre
+Prime de débutant : {0}.
+Ouvre une deuxième ligne
+Deux lignes, c’est deux fois plus de chances de gagner de l’argent.
+Regarde les conseils pour tes lignes
+Le jeu compare tes prix, tes vols et tes avions, puis corrige en un geste.
+Fais ta première leçon de pilotage
+Une minute, une seule chose à apprendre.
+Visite ton aéroport en 3D
+Fais le tour, sans piloter.
+Visiter
+Fais voler trois avions
+Une flotte se construit petit à petit.
+Voir ma flotte
+Achète ta première amélioration
+Elle sert à toute la compagnie, pour toujours.
+Prends la récompense de ton premier chapitre
+Trois objectifs à remplir, à ton rythme.
+Gagne trois millions d’euros en un mois
+Le vrai départ de ta compagnie.
+Huit étapes pour bien démarrer, dans l’ordre que tu veux. Chacune rapporte une prime.
+Tes débuts
+C’est fait.
+Ouvrir
+<b>Bravo, tu connais tout l’essentiel.</b> À toi de faire grandir ta compagnie.

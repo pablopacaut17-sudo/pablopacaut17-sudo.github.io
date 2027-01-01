@@ -2228,3 +2228,34 @@ Slow down before the turn.
 Right in {0} m.
 Left in {0} m.
 One finger to turn, two to move and zoom.
+at sunrise
+Right now: {0}, {1} °C, wind from {2}° at {3} knots.
+Live
+Reading the weather…
+Weather unavailable right now.
+Weather unavailable right now. Pick another setting.
+Bonus to collect
+Beginner bonus: {0}.
+Open a second route
+Two routes give you twice as many chances to make money.
+Check the advice for your routes
+The game compares your fares, flights and aircraft, then fixes them in one tap.
+Take your first flying lesson
+One minute, just one thing to learn.
+Visit your airport in 3D
+Look around, no flying needed.
+Visit
+Get three aircraft flying
+A fleet is built little by little.
+See my fleet
+Buy your first upgrade
+It helps the whole airline, forever.
+Collect your first chapter reward
+Three goals to reach, at your own pace.
+Earn three million euros in a month
+The real take-off of your airline.
+Eight steps to get off to a good start, in any order you like. Each one pays a bonus.
+Your first steps
+Done.
+Open
+<b>Well done, you know all the basics.</b> Now it’s up to you to grow your airline.

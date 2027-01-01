@@ -2228,3 +2228,34 @@ Vor der Kurve langsamer.
 Rechts in {0} m.
 Links in {0} m.
 Ein Finger zum Drehen, zwei zum Bewegen und Zoomen.
+bei Sonnenaufgang
+Gerade: {0}, {1} °C, Wind aus {2}° mit {3} Knoten.
+Live
+Wetter wird gelesen…
+Wetter gerade nicht verfügbar.
+Wetter gerade nicht verfügbar. Wähle ein anderes.
+Prämie abholen
+Anfängerprämie: {0}.
+Eröffne eine zweite Strecke
+Zwei Strecken bedeuten doppelt so viele Chancen, Geld zu verdienen.
+Sieh dir die Tipps für deine Strecken an
+Das Spiel vergleicht Preise, Flüge und Flugzeuge und korrigiert sie mit einem Tipp.
+Mach deine erste Flugstunde
+Eine Minute, nur eine Sache zu lernen.
+Besuche deinen Flughafen in 3D
+Schau dich um, ganz ohne zu fliegen.
+Besuchen
+Lass drei Flugzeuge fliegen
+Eine Flotte entsteht Schritt für Schritt.
+Meine Flotte ansehen
+Kaufe deine erste Verbesserung
+Sie nützt der ganzen Airline, für immer.
+Hol dir die Belohnung deines ersten Kapitels
+Drei Ziele, in deinem Tempo.
+Verdiene drei Millionen Euro in einem Monat
+Der wahre Start deiner Airline.
+Acht Schritte für einen guten Start, in beliebiger Reihenfolge. Jeder bringt eine Prämie.
+Deine ersten Schritte
+Erledigt.
+Öffnen
+<b>Bravo, du kennst alles Wichtige.</b> Jetzt liegt es an dir, deine Airline wachsen zu lassen.
