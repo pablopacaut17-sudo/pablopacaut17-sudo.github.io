@@ -2183,7 +2183,7 @@ Rute baru dibuka: {0}. Perlu tiga bulan agar dikenal.
 Memuat pemandangan asli…
 Berangkat tanpa menunggu
 Pemandangan asli
-Terminal, apron, landas hubung, jalan, kota, hutan, dan pantai: semuanya asli, dari OpenStreetMap. Perlu internet pertama kali, sekitar 1–5 MB per bandara. Setelah itu bisa luring.
+Terminal, apron, landas hubung, jalan, kota, hutan, dan pantai: semuanya asli, dari OpenStreetMap. Perlu internet pertama kali, sekitar 4–8 MB per bandara. Setelah itu bisa luring.
 Ya
 Tidak
 Hentikan unduhan
@@ -2272,3 +2272,44 @@ Indah
 Game menyesuaikan dengan ponselmu.
 Gambar lebih sederhana: pilih ini jika tersendat.
 Gambar paling tajam: untuk ponsel terbaru.
+Suara
+Taksi ke landasan
+Menanjak
+Jelajah
+Turun
+Pendekatan dan pendaratan
+Taksi ke gerbang
+Tahap {0} dari 7: {1}
+Lewati
+Kapten Anda berbicara. Kita telah mencapai ketinggian jelajah. Anda boleh melepas sabuk pengaman.
+Turun menuju {0}
+Autopilot mengikuti penurunan. Turunkan flap dan roda, lalu mendarat.
+Kita mulai turun menuju {0}. Kenakan sabuk pengaman Anda.
+Tahap 2 dari 7: {0}. Dorong tuas gas sampai atas.
+Selamat datang di penerbangan {0} menuju {1}. Kenakan sabuk pengaman Anda.
+Selamat datang di {0}. Terima kasih telah terbang bersama {1}.
+Misimu
+Misi berhasil!
+{0} dari {1} target
+<b>Penerbangan {0}</b> · {1}<br>Bawa {2} penumpang dari {3} ke {4}, dari gerbang ke gerbang.
+Jalannya penerbangan
+Taksi dari gerbang ke landasan, ikuti garis hijau.
+Lepas landas: gas penuh, tarik perlahan, naikkan roda.
+Menanjak: autopilot mengambil alih.
+Jelajah: lihat ke luar, percepat waktu jika mau.
+Turun menuju tujuanmu.
+Pendekatan dan pendaratan: flap, roda, lalu mendarat.
+Taksi sampai gerbang.
+Targetmu
+Naik pesawat
+Ubah penerbangan
+Kedatangan
+Perkiraan durasi
+Ketinggian jelajah
+Bahan bakar, kira-kira
+Cuaca saat berangkat
+Cuaca saat tiba
+Lepas landas bernilai 60 atau lebih
+Menyentuh landasan kurang dari 300 kaki per menit
+Tidak pernah miring lebih dari 30°
+Antar penumpang sampai gerbang

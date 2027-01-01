@@ -2183,7 +2183,7 @@ Neue Strecken eröffnet: {0}. Sie brauchen drei Monate, um bekannt zu werden.
 Die echte Umgebung wird geladen …
 Ohne Warten starten
 Echte Umgebung
-Terminals, Vorfelder, Rollwege, Straßen, Städte, Wälder und Küsten: die echten, nach OpenStreetMap. Beim ersten Mal brauchst du Internet, etwa 1–5 MB pro Flughafen. Danach geht es offline.
+Terminals, Vorfelder, Rollwege, Straßen, Städte, Wälder und Küsten: die echten, nach OpenStreetMap. Beim ersten Mal brauchst du Internet, etwa 4–8 MB pro Flughafen. Danach geht es offline.
 Ja
 Nein
 Download stoppen
@@ -2272,3 +2272,44 @@ Schön
 Das Spiel passt sich deinem Handy an.
 Einfacheres Bild: wähle es, wenn es ruckelt.
 Schärfstes Bild: für ein neueres Handy.
+Ton
+Rollen zur Startbahn
+Steigflug
+Reiseflug
+Sinkflug
+Anflug und Landung
+Rollen zum Gate
+Schritt {0} von 7: {1}
+Überspringen
+Hier spricht Ihr Kapitän. Wir haben unsere Reiseflughöhe erreicht. Sie können Ihren Gurt jetzt öffnen.
+Sinkflug nach {0}
+Der Autopilot fliegt den Sinkflug. Fahre Klappen und Fahrwerk aus und lande.
+Wir beginnen den Sinkflug nach {0}. Bitte schnallen Sie sich an.
+Schritt 2 von 7: {0}. Schiebe den Gashebel ganz nach oben.
+Willkommen an Bord von Flug {0} nach {1}. Bitte schnallen Sie sich an.
+Willkommen in {0}. Danke, dass Sie mit {1} geflogen sind.
+Deine Mission
+Mission erfüllt!
+{0} von {1} Zielen
+<b>Flug {0}</b> · {1}<br>Bringe {2} Passagiere von {3} nach {4}, von Gate zu Gate.
+Der Ablauf
+Rolle vom Gate zur Startbahn, immer der grünen Linie nach.
+Start: Vollgas, sanft ziehen, Fahrwerk einfahren.
+Steigflug: Der Autopilot übernimmt.
+Reiseflug: Schau hinaus und beschleunige die Zeit, wenn du willst.
+Sinkflug zu deinem Ziel.
+Anflug und Landung: Klappen, Fahrwerk, aufsetzen.
+Rolle zum Gate.
+Deine Ziele
+An Bord gehen
+Flug ändern
+Ankunft
+Geplante Dauer
+Reiseflughöhe
+Treibstoff, etwa
+Wetter beim Start
+Wetter bei der Ankunft
+Ein Start mit mindestens 60 Punkten
+Mit weniger als 300 Fuß pro Minute aufsetzen
+Nie mehr als 30° Schräglage
+Die Passagiere bis zum Gate bringen

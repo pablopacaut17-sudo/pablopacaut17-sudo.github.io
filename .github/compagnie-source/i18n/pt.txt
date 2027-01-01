@@ -2183,7 +2183,7 @@ Novas rotas abertas: {0}. Elas precisam de três meses para ficar conhecidas.
 Carregando o cenário real…
 Partir sem esperar
 Cenários reais
-Terminais, pátios, pistas de táxi, estradas, cidades, bosques e litorais: os reais, segundo o OpenStreetMap. Precisa de internet na primeira vez, cerca de 1–5 MB por aeroporto. Depois funcionam offline.
+Terminais, pátios, pistas de táxi, estradas, cidades, bosques e litorais: os reais, segundo o OpenStreetMap. Precisa de internet na primeira vez, cerca de 4–8 MB por aeroporto. Depois funcionam offline.
 Sim
 Não
 Parar o download
@@ -2272,3 +2272,44 @@ Bonito
 O jogo se adapta ao seu telefone.
 Imagem mais simples: escolha se estiver travando.
 Imagem mais nítida: para um telefone recente.
+Som
+Táxi até a pista
+Subida
+Cruzeiro
+Descida
+Aproximação e pouso
+Táxi até o portão
+Etapa {0} de 7: {1}
+Pular
+Aqui fala o comandante. Atingimos nossa altitude de cruzeiro. Vocês podem soltar o cinto.
+Descida para {0}
+O piloto automático segue a descida. Baixe os flaps e o trem e pouse.
+Estamos iniciando a descida para {0}. Apertem o cinto.
+Etapa 2 de 7: {0}. Empurre a manete até o topo.
+Bem-vindos a bordo do voo {0} para {1}. Apertem o cinto.
+Bem-vindos a {0}. Obrigado por voar com {1}.
+Sua missão
+Missão cumprida!
+{0} de {1} objetivos
+<b>Voo {0}</b> · {1}<br>Leve {2} passageiros de {3} a {4}, de portão a portão.
+Como acontece
+Taxie do portão até a pista, seguindo a linha verde.
+Decole: potência máxima, puxe com suavidade, recolha o trem.
+Subida: o piloto automático assume.
+Cruzeiro: olhe para fora, acelere o tempo se quiser.
+Descida para o seu destino.
+Aproximação e pouso: flaps, trem e pista.
+Taxie até o portão.
+Seus objetivos
+Embarcar
+Mudar o voo
+Chegada
+Duração prevista
+Altitude de cruzeiro
+Combustível, aprox.
+Tempo na partida
+Tempo na chegada
+Uma decolagem com nota 60 ou mais
+Tocar a pista a menos de 300 pés por minuto
+Nunca inclinar mais de 30°
+Levar os passageiros até o portão

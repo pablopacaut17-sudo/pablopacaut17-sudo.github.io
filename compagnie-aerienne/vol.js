@@ -65,6 +65,7 @@ function socle(b,x,y){ // le sol suit la pente de la piste, puis redevient plat 
 function terrain(ap,x,y,b){return relief0(ap,x,y)+socle(b,x,y)}
 function relief0(ap,x,y){
   let z=0,d=1e9;for(const p of ap.P){const s=Math.sin(p.h*RD),c=Math.cos(p.h*RD),dx=x-p.x,dy=y-p.y;d=Math.min(d,Math.hypot(Math.max(0,Math.abs(dx*s+dy*c)-p.l/2),dx*c-dy*s))}
+  if(ap.HR){const h=ap.HR(x,y);z=h-ap.al;if(h<=.4)return d<140?0:-Math.min(Math.max(1,ap.al),60)*Math.min(1,(d-140)/380)-(ap.al>60?ap.al-60:0)*borne((d-900)/5e3,0,1)-1;const pl=borne((d-260)/2300,0,1);z*=pl*pl*(3-2*pl);for(const p of ap.P){const s=Math.sin(p.h*RD),c=Math.cos(p.h*RD),dx=x-p.x,dy=y-p.y,a=Math.abs(dx*s+dy*c)-p.l/2,t=Math.abs(dx*c-dy*s);if(a>0){const lim=a*.03+Math.max(0,t-450-a*.05)*.8;if(z>lim)z=lim}}return z}
   if(!ap.R){const m=eauEn(ap,x,y);return m?-Math.min(ap.al,40)*Math.min(1,Math.max(0,d-150)/400)-1:0}
   const u=borne(x/2700+11.5,0,22.99),v=borne(y/2700+11.5,0,22.99),i=u|0,j=v|0,f=u-i,g=v-j,R=ap.R;z=(R[j*24+i]*(1-f)+R[j*24+i+1]*f)*(1-g)+(R[j*24+24+i]*(1-f)+R[j*24+25+i]*f)*g-ap.al;
   const pl=borne((d-900)/5200,0,1);z*=pl*pl*(3-2*pl);

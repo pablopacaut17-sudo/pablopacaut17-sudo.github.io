@@ -42,8 +42,8 @@ async function photo(cg,nom,lieu){
 }
 // le vrai décor, ou rien ; affiche l'avancement dans « e »
 async function decorVol(c,te,e){
-  if(!Decor.actif)return null;const ab=new AbortController(),t=setTimeout(()=>ab.abort(),navigator.onLine?25e3:4e3);e.innerHTML=`${TR(2182)} <b class="n"></b><br><button id="v3-pa">${TR(2183)}</button>`;e.querySelector('button').onclick=()=>ab.abort();let D=null;
-  try{D=await Promise.race([Decor.charger(c,aeroport(c),te,p=>{const b=e.querySelector('b');if(b)b.textContent=Math.round(p*100)+' %'},ab.signal),new Promise((_,n)=>ab.signal.addEventListener('abort',()=>n(0)))]);if(!D?.ok)D=null;Decor.caler(aeroport(c),D)}catch{D=null}clearTimeout(t);return D;
+  if(!Decor.actif)return null;const rel=Decor.relief(c,aeroport(c));const ab=new AbortController(),t=setTimeout(()=>ab.abort(),navigator.onLine?25e3:4e3);e.innerHTML=`${TR(2182)} <b class="n"></b><br><button id="v3-pa">${TR(2183)}</button>`;e.querySelector('button').onclick=()=>ab.abort();let D=null;
+  try{D=await Promise.race([Decor.charger(c,aeroport(c),te,p=>{const b=e.querySelector('b');if(b)b.textContent=Math.round(p*100)+' %'},ab.signal),new Promise((_,n)=>ab.signal.addEventListener('abort',()=>n(0)))]);if(!D?.ok)D=null;Decor.caler(aeroport(c),D);const b=e.querySelector('b');if(b)b.textContent='…';await Promise.race([Promise.all([rel,D?.sat]),new Promise(r=>{setTimeout(r,navigator.onLine?12e3:3e3);ab.signal.addEventListener('abort',r)})]);if(D)D.satI=await Promise.race([D.sat,new Promise(r=>setTimeout(()=>r(null),30))])}catch{D=null}clearTimeout(t);return D;
 }
 // ---------- visiter un aéroport, sans piloter
 function visiter(c,S,t,fini){

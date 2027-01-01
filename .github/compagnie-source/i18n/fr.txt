@@ -2183,7 +2183,7 @@ Nouvelles lignes ouvertes : {0}. Il leur faut trois mois pour se faire connaîtr
 Chargement du vrai décor…
 Partir sans attendre
 Vrais décors
-Aérogares, parkings, voies, routes, villes, bois et rivages : les vrais, d’après OpenStreetMap. Il faut du réseau la première fois, environ 1–5 Mo par aéroport. Ensuite, ils marchent hors ligne.
+Aérogares, parkings, voies, routes, villes, bois et rivages : les vrais, d’après OpenStreetMap. Il faut du réseau la première fois, environ 4–8 Mo par aéroport. Ensuite, ils marchent hors ligne.
 Oui
 Non
 Arrêter le téléchargement
@@ -2272,3 +2272,44 @@ Beau
 Le jeu s’adapte à ton téléphone.
 Image plus simple : à choisir si ça saccade.
 Image la plus nette : pour un téléphone récent.
+Sons
+Roulage jusqu’à la piste
+Montée
+Croisière
+Descente
+Approche et atterrissage
+Roulage jusqu’à la porte
+Étape {0} sur 7 : {1}
+Passer
+Ici le commandant de bord. Nous avons atteint notre altitude de croisière. Vous pouvez détacher votre ceinture.
+Descente vers {0}
+Le pilote automatique suit la descente. Sors les volets et le train, puis pose-toi.
+Nous commençons notre descente vers {0}. Attachez votre ceinture.
+Étape 2 sur 7 : {0}. Pousse la manette des gaz tout en haut.
+Bienvenue à bord du vol {0} vers {1}. Attachez votre ceinture.
+Bienvenue à {0}. Merci d’avoir voyagé avec {1}.
+Ta mission
+Mission accomplie !
+{0} objectifs sur {1}
+<b>Vol {0}</b> · {1}<br>Emmène {2} passagers de {3} à {4}, de la porte à la porte.
+Le déroulement
+Roule de la porte à la piste, en suivant la ligne verte.
+Décolle : gaz à fond, tire doucement, rentre le train.
+Montée : le pilote automatique prend la main.
+Croisière : regarde dehors, accélère le temps si tu veux.
+Descente vers ta destination.
+Approche et atterrissage : volets, train, puis pose-toi.
+Roule jusqu’à la porte.
+Tes objectifs
+Monter à bord
+Changer le vol
+Arrivée
+Durée prévue
+Altitude de croisière
+Carburant, environ
+Temps au départ
+Temps à l’arrivée
+Un décollage noté 60 ou plus
+Toucher la piste à moins de 300 pieds par minute
+Ne jamais s’incliner à plus de 30°
+Amener les passagers jusqu’à la porte

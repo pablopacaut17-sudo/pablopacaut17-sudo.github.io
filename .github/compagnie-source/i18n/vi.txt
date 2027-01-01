@@ -2183,7 +2183,7 @@ Hạ cánh hôm nay: {0}, {1}. Cấp Phi công: thêm 10 điểm. Cơ trưởng:
 Đang tải khung cảnh thật…
 Bay luôn không chờ
 Khung cảnh thật
-Nhà ga, sân đỗ, đường lăn, đường sá, thành phố, rừng và bờ biển: đều là thật, theo OpenStreetMap. Lần đầu cần có mạng, khoảng 1–5 MB mỗi sân bay. Sau đó dùng được ngoại tuyến.
+Nhà ga, sân đỗ, đường lăn, đường sá, thành phố, rừng và bờ biển: đều là thật, theo OpenStreetMap. Lần đầu cần có mạng, khoảng 4–8 MB mỗi sân bay. Sau đó dùng được ngoại tuyến.
 Có
 Không
 Dừng tải
@@ -2272,3 +2272,44 @@ Nhanh
 Trò chơi tự thích ứng với điện thoại.
 Hình đơn giản hơn: chọn nếu bị giật.
 Hình sắc nét nhất: cho điện thoại mới.
+Âm thanh
+Lăn ra đường băng
+Bay lên
+Bay bằng
+Hạ độ cao
+Tiếp cận và hạ cánh
+Lăn vào cửa
+Bước {0} trên 7: {1}
+Bỏ qua
+Cơ trưởng xin thông báo. Chúng ta đã đạt độ cao hành trình. Quý khách có thể tháo dây an toàn.
+Hạ độ cao về {0}
+Lái tự động đang hạ độ cao. Thả cánh tà và càng rồi hạ cánh.
+Chúng ta bắt đầu hạ độ cao xuống {0}. Xin thắt dây an toàn.
+Bước 2 trên 7: {0}. Đẩy cần ga lên hết cỡ.
+Chào mừng quý khách lên chuyến bay {0} đến {1}. Xin thắt dây an toàn.
+Chào mừng đến {0}. Cảm ơn quý khách đã bay cùng {1}.
+Nhiệm vụ của bạn
+Hoàn thành nhiệm vụ!
+{0} trên {1} mục tiêu
+<b>Chuyến bay {0}</b> · {1}<br>Đưa {2} hành khách từ {3} đến {4}, từ cửa đến cửa.
+Diễn biến
+Lăn từ cửa ra đường băng theo vạch xanh.
+Cất cánh: ga tối đa, kéo nhẹ, thu càng.
+Bay lên: lái tự động tiếp quản.
+Bay bằng: ngắm bên ngoài, tăng tốc thời gian nếu muốn.
+Hạ độ cao về điểm đến.
+Tiếp cận và hạ cánh: cánh tà, càng, rồi tiếp đất.
+Lăn vào cửa.
+Mục tiêu của bạn
+Lên máy bay
+Đổi chuyến bay
+Điểm đến
+Thời gian dự kiến
+Độ cao hành trình
+Nhiên liệu, khoảng
+Thời tiết lúc đi
+Thời tiết lúc đến
+Cất cánh đạt 60 điểm trở lên
+Chạm đường băng dưới 300 feet mỗi phút
+Không nghiêng quá 30°
+Đưa hành khách đến tận cửa

@@ -2183,7 +2183,7 @@ New routes opened: {0}. They need three months to become known.
 Loading the real scenery…
 Leave without waiting
 Real scenery
-Terminals, aprons, taxiways, roads, towns, woods and shorelines: the real ones, from OpenStreetMap. You need a connection the first time, about 1–5 MB per airport. After that, they work offline.
+Terminals, aprons, taxiways, roads, towns, woods and shorelines: the real ones, from OpenStreetMap. You need a connection the first time, about 4–8 MB per airport. After that, they work offline.
 Yes
 No
 Stop the download
@@ -2272,3 +2272,44 @@ Beautiful
 The game adapts to your phone.
 Simpler picture: choose it if the game stutters.
 Sharpest picture: for a recent phone.
+Sound
+Taxi to the runway
+Climb
+Cruise
+Descent
+Approach and landing
+Taxi to the gate
+Step {0} of 7: {1}
+Skip
+This is your captain speaking. We have reached our cruising altitude. You may unfasten your seat belt.
+Descending towards {0}
+The autopilot is flying the descent. Lower the flaps and gear, then land.
+We are starting our descent towards {0}. Please fasten your seat belt.
+Step 2 of 7: {0}. Push the throttle all the way up.
+Welcome aboard flight {0} to {1}. Please fasten your seat belt.
+Welcome to {0}. Thank you for flying with {1}.
+Your mission
+Mission accomplished!
+{0} of {1} objectives
+<b>Flight {0}</b> · {1}<br>Take {2} passengers from {3} to {4}, gate to gate.
+How it goes
+Taxi from the gate to the runway, following the green line.
+Take off: full throttle, pull gently, raise the gear.
+Climb: the autopilot takes over.
+Cruise: look outside, speed up time if you like.
+Descend towards your destination.
+Approach and landing: flaps, gear, then touch down.
+Taxi to the gate.
+Your objectives
+Board the plane
+Change the flight
+Arrival
+Planned duration
+Cruising altitude
+Fuel, approx.
+Weather at departure
+Weather on arrival
+A take-off rated 60 or more
+Touch down at less than 300 feet per minute
+Never bank more than 30°
+Bring the passengers to the gate

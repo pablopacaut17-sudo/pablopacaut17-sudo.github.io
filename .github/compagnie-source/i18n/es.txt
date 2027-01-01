@@ -2183,7 +2183,7 @@ Nuevas rutas abiertas: {0}. Necesitan tres meses para darse a conocer.
 Cargando el decorado real…
 Salir sin esperar
 Decorados reales
-Terminales, plataformas, calles de rodaje, carreteras, ciudades, bosques y costas: los reales, según OpenStreetMap. Hace falta conexión la primera vez, unos 1–5 MB por aeropuerto. Después funcionan sin conexión.
+Terminales, plataformas, calles de rodaje, carreteras, ciudades, bosques y costas: los reales, según OpenStreetMap. Hace falta conexión la primera vez, unos 4–8 MB por aeropuerto. Después funcionan sin conexión.
 Sí
 No
 Parar la descarga
@@ -2272,3 +2272,44 @@ Bonito
 El juego se adapta a tu teléfono.
 Imagen más sencilla: elígela si va a tirones.
 La imagen más nítida: para un teléfono reciente.
+Sonido
+Rodaje hasta la pista
+Ascenso
+Crucero
+Descenso
+Aproximación y aterrizaje
+Rodaje hasta la puerta
+Etapa {0} de 7: {1}
+Saltar
+Les habla el comandante. Hemos alcanzado nuestra altitud de crucero. Pueden desabrocharse el cinturón.
+Descenso hacia {0}
+El piloto automático sigue el descenso. Saca los flaps y el tren, y aterriza.
+Iniciamos el descenso hacia {0}. Abróchense el cinturón.
+Etapa 2 de 7: {0}. Empuja la palanca de gases hasta arriba.
+Bienvenidos a bordo del vuelo {0} con destino a {1}. Abróchense el cinturón.
+Bienvenidos a {0}. Gracias por volar con {1}.
+Tu misión
+¡Misión cumplida!
+{0} objetivos de {1}
+<b>Vuelo {0}</b> · {1}<br>Lleva a {2} pasajeros de {3} a {4}, de puerta a puerta.
+El desarrollo
+Rueda de la puerta a la pista siguiendo la línea verde.
+Despega: gases a fondo, tira con suavidad, recoge el tren.
+Ascenso: el piloto automático toma el mando.
+Crucero: mira fuera, acelera el tiempo si quieres.
+Descenso hacia tu destino.
+Aproximación y aterrizaje: flaps, tren y a tierra.
+Rueda hasta la puerta.
+Tus objetivos
+Subir a bordo
+Cambiar el vuelo
+Llegada
+Duración prevista
+Altitud de crucero
+Combustible, aprox.
+Tiempo en la salida
+Tiempo en la llegada
+Un despegue con nota de 60 o más
+Tocar la pista a menos de 300 pies por minuto
+No inclinarse nunca más de 30°
+Llevar a los pasajeros hasta la puerta
