@@ -1896,3 +1896,140 @@ Tu peux maintenant <b>piloter tes avions</b> et les poser toi-même, sur de vrai
 Prends les commandes !
 rafales
 brume
+Aéroports dans ton carnet de pilote : {0}
+Avions différents pilotés : {0}
+Le tour du monde aux commandes
+Il sait tout piloter
+Nouvel avion au carnet : {0}
+Nouvel aéroport au carnet : {0}
+Débutant
+Pilote
+Commandant
+Préparation du vol…
+Manette des gaz
+Manche
+Palonnier à gauche
+Palonnier à droite
+Trop vite pour les volets : ralentis d’abord.
+Remise de gaz : tire le manche et monte.
+Pousse la manette des gaz tout en haut.
+Reviens au milieu : manche à gauche.
+Reviens au milieu : manche à droite.
+Garde l’avion au milieu de la piste.
+Tire doucement le manche pour décoller.
+Rentre le train : touche GEAR.
+Tire encore un peu pour monter.
+Baisse un peu le nez.
+Belle montée. Continue.
+Garde l’axe jusqu’à l’arrêt.
+Freine : garde BRK appuyé.
+Inverse la poussée : manette tout en bas.
+Décrochage : pousse le manche et mets les gaz !
+Panne d’un moteur : mets plus de gaz et garde l’axe.
+Gaz au ralenti : manette sur IDLE.
+Tire doucement le manche pour arrondir.
+Sors le train : touche GEAR.
+Sors les volets : touche FLAPS +.
+Prépare-toi : tu reprends le manche dans un instant.
+Le pilote automatique descend vers la piste.
+Le pilote automatique rejoint l’axe de la piste.
+Incline un peu à droite.
+Incline un peu à gauche.
+Tire un peu le manche.
+Pousse un peu le manche.
+Gaz automatiques, conseils à chaque instant, ailes qui se remettent à plat.
+Comme un vrai copilote : gaz automatiques au choix, annonces à bord, sans conseils.
+Tout à la main : gaz, palonnier, volets, train, freins. Le plus proche de la réalité. Plus de points.
+décollage
+approche complète
+Vol libre
+Les {0} avions du jeu et les {1} aéroports, avec leurs vraies pistes, vus du cockpit.
+Avions pilotés
+Aéroports au carnet
+Choisir mon vol
+Ton niveau
+Les plus redoutés du monde, avec leurs vraies pistes.
+Posé hors de la piste
+Garde deux lumières blanches et deux rouges : tu étais trop bas.
+Vise les deux grands rectangles blancs, au début de la piste.
+Tire doucement le manche juste avant de toucher, vers 30 pieds.
+Pose-toi plus tôt et moins vite, freine et inverse la poussée.
+Sorti sur le côté
+Garde l’avion au milieu : vise l’axe bien avant de toucher.
+Une aile a touché le sol
+Remets les ailes à plat avant de toucher.
+Posé sur le ventre
+Sors le train : touche GEAR, avant 1 000 pieds.
+Garde le nez un peu levé quand tu touches.
+Tu as touché le relief
+Reste sur la pente : surveille le losange rose, à droite de l’horizon.
+Trop loin de la piste
+Suis les barres vertes : elles montrent où aller.
+Montée trop faible
+Gaz à fond, puis lève le nez vers 12 à 15 degrés.
+Décollage interrompu
+Arrêté sur la piste : bon réflexe en cas de panne avant V1.
+Toucher : {0} m après le seuil
+Écart à l’axe : {0} m
+Approche stabilisée
+Rotation à {0} nœuds
+Nez levé à {0}°
+Train rentré
+Écart en montée : {0} m
+La queue a touché la piste.
+L’avion n’était pas aligné avec la piste.
+Décollage parfait !
+Beau décollage
+Décollage à améliorer
+Vol vers {0} : {1} km. La croisière est passée, tu arrives en approche.
+Commencer l’approche
+Changer de vol
+<b>Le manche</b>, en bas à droite : tire vers le bas pour monter, pousse vers le haut pour descendre, à gauche et à droite pour tourner. Petits gestes, puis relâche.
+<b>La manette</b>, à gauche : plus haut, plus de gaz. Sur la piste, tout en bas, elle inverse la poussée pour freiner.
+<b>Les barres vertes</b> sur l’horizon montrent où aller : garde-les croisées au centre.
+<b>Les quatre lumières</b> à côté de la piste : deux blanches et deux rouges, tu es sur la bonne pente. Trop de blanches, trop haut. Trop de rouges, trop bas.
+<b>FLAPS</b> sort les volets, <b>GEAR</b> le train, <b>BRK</b> freine, <b>AP</b> est le pilote automatique, <b>A/THR</b> règle les gaz tout seul, <b>SPLR</b> les aérofreins, <b>TOGA</b> met les gaz à fond.
+<b>Vers 30 pieds</b>, tire doucement pour toucher en douceur.
+{0} Piste de {1} m sur {2} m{3}.
+Vol
+Temps
+Vent
+Niveau
+Avion
+Départ
+Décollage de
+Vitesse d’approche publiée : {0} nœuds.
+Vitesse d’approche estimée d’après un avion voisin : {0} nœuds.
+<b>Piste trop courte pour cet avion en vrai. Tu peux essayer.</b>
+Cap de piste non publié pour cet aéroport.
+Atterrissage
+Approche complète
+Décollage
+Vol complet
+Jour
+Soir
+Nuit
+Couvert
+Pluie
+Brouillard
+Neige
+Calme
+Tempête
+Piste
+Au choix du jeu
+Panne
+Aucune
+<b>Trop loin pour cet avion : vol complet impossible.</b>
+Aucun avion trouvé.
+Choisis un avion
+Choisis un aéroport
+Tu pilotes maintenant <b>en vraie vue cockpit</b>, avec les instruments d’un avion de ligne.
+<b>Vol libre :</b> les {0} avions du jeu, sur les {1} aéroports, avec leurs vraies pistes.
+<b>Comme en vrai :</b> décollage, approche, volets, train, vent de travers, pilote automatique, pannes.
+<b>Carnet de pilote :</b> chaque nouvel avion et chaque nouvel aéroport est noté.
+Bienvenue dans le cockpit
+Tu as rebondi.
+Un moteur
+Moyen
+Fort
+Arrivée à

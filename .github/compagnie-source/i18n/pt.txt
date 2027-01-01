@@ -1896,3 +1896,140 @@ Agora você pode <b>pilotar seus aviões</b> e pousá-los você mesmo, em pistas
 Assuma os comandos!
 rajadas
 névoa
+Aeroportos no seu diário de piloto: {0}
+Aviões diferentes pilotados: {0}
+A volta ao mundo nos comandos
+Sabe pilotar tudo
+Novo avião no diário: {0}
+Novo aeroporto no diário: {0}
+Iniciante
+Piloto
+Comandante
+Preparando o voo…
+Manete de potência
+Manche
+Pedal esquerdo
+Pedal direito
+Rápido demais para os flaps: reduza primeiro.
+Arremetida: puxe o manche e suba.
+Empurre a manete de potência até o topo.
+Volte ao centro: manche à esquerda.
+Volte ao centro: manche à direita.
+Mantenha o avião no centro da pista.
+Puxe o manche suavemente para decolar.
+Recolha o trem: toque em GEAR.
+Puxe mais um pouco para subir.
+Baixe um pouco o nariz.
+Bela subida. Continue.
+Mantenha o eixo até parar.
+Freie: segure BRK.
+Inverta o empuxo: manete toda para baixo.
+Estol: empurre o manche e dê potência!
+Pane de um motor: dê potência e mantenha o eixo.
+Potência mínima: manete em IDLE.
+Puxe o manche suavemente para arredondar.
+Baixe o trem: toque em GEAR.
+Baixe os flaps: toque em FLAPS +.
+Prepare-se: você assume o manche em instantes.
+O piloto automático desce para a pista.
+O piloto automático busca o eixo da pista.
+Incline um pouco à direita.
+Incline um pouco à esquerda.
+Puxe um pouco o manche.
+Empurre um pouco o manche.
+Potência automática, conselhos constantes, asas que se nivelam sozinhas.
+Como um copiloto de verdade: potência automática opcional, avisos a bordo, sem conselhos.
+Tudo na mão: potência, pedais, flaps, trem, freios. O mais próximo da realidade. Mais pontos.
+decolagem
+aproximação completa
+Voo livre
+Os {0} aviões do jogo e os {1} aeroportos, com suas pistas reais, vistos da cabine.
+Aviões pilotados
+Aeroportos no diário
+Escolher meu voo
+Seu nível
+Os mais temidos do mundo, com suas pistas reais.
+Pouso fora da pista
+Mantenha duas luzes brancas e duas vermelhas: você estava baixo demais.
+Mire nos dois grandes retângulos brancos, no começo da pista.
+Puxe o manche suavemente pouco antes de tocar, por volta de 30 pés.
+Pouse mais cedo e mais devagar, freie e inverta o empuxo.
+Saiu pela lateral
+Mantenha o avião centrado: alinhe bem antes de tocar.
+Uma asa tocou o chão
+Nivele as asas antes de tocar.
+Pouso de barriga
+Baixe o trem: toque em GEAR antes de 1.000 pés.
+Mantenha o nariz um pouco alto ao tocar.
+Você bateu no relevo
+Fique na rampa: observe o losango rosa, à direita do horizonte.
+Longe demais da pista
+Siga as barras verdes: elas mostram aonde ir.
+Subida fraca demais
+Potência máxima e depois nariz a 12 a 15 graus.
+Decolagem abortada
+Parado na pista: bom reflexo se falhar antes da V1.
+Toque: {0} m após a cabeceira
+Desvio do eixo: {0} m
+Aproximação estabilizada
+Rotação a {0} nós
+Nariz a {0}°
+Trem recolhido
+Desvio na subida: {0} m
+A cauda tocou a pista.
+O avião não estava alinhado com a pista.
+Decolagem perfeita!
+Bela decolagem
+Decolagem a melhorar
+Voo para {0}: {1} km. O cruzeiro já passou, você chega em aproximação.
+Começar a aproximação
+Mudar de voo
+<b>O manche</b>, embaixo à direita: puxe para baixo para subir, empurre para cima para descer, esquerda e direita para virar. Gestos pequenos e solte.
+<b>A manete</b>, à esquerda: mais alto, mais potência. Na pista, toda para baixo, ela inverte o empuxo para frear.
+<b>As barras verdes</b> no horizonte mostram aonde ir: mantenha-as cruzadas no centro.
+<b>As quatro luzes</b> ao lado da pista: duas brancas e duas vermelhas, você está na rampa certa. Brancas demais, alto demais. Vermelhas demais, baixo demais.
+<b>FLAPS</b> baixa os flaps, <b>GEAR</b> o trem, <b>BRK</b> freia, <b>AP</b> é o piloto automático, <b>A/THR</b> ajusta a potência sozinho, <b>SPLR</b> os freios aerodinâmicos, <b>TOGA</b> dá potência máxima.
+<b>Por volta de 30 pés</b>, puxe suavemente para tocar de leve.
+{0} Pista de {1} m por {2} m{3}.
+Voo
+Tempo
+Vento
+Nível
+Avião
+Partida
+Decolagem de
+Velocidade de aproximação publicada: {0} nós.
+Velocidade de aproximação estimada por um avião parecido: {0} nós.
+<b>Na realidade, pista curta demais para este avião. Você pode tentar.</b>
+Rumo da pista não publicado para este aeroporto.
+Pouso
+Aproximação completa
+Decolagem
+Voo completo
+Dia
+Entardecer
+Noite
+Nublado
+Chuva
+Nevoeiro
+Neve
+Calmo
+Tempestade
+Pista
+À escolha do jogo
+Pane
+Nenhuma
+<b>Longe demais para este avião: voo completo impossível.</b>
+Nenhum avião encontrado.
+Escolha um avião
+Escolha um aeroporto
+Agora você pilota <b>com verdadeira visão de cabine</b>, com os instrumentos de um avião comercial.
+<b>Voo livre:</b> os {0} aviões do jogo, nos {1} aeroportos, com suas pistas reais.
+<b>Como de verdade:</b> decolagem, aproximação, flaps, trem, vento cruzado, piloto automático, panes.
+<b>Diário de piloto:</b> cada novo avião e cada novo aeroporto fica anotado.
+Bem-vindo à cabine
+Você quicou.
+Um motor
+Médio
+Forte
+Chegada a

@@ -1,6 +1,6 @@
 // La vie d'une grande compagnie : missions, objectif annuel, crises, filiales, alliances, talents, album et défis.
 // Tout est rangé dans S.x. Les anciennes parties reçoivent un S.x neuf la première fois.
-const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0,dir:[],sou:[],ev:null,ach:0,rech:{},labo:[],tro:{},sem:null,fr:null,vs:null,inf:null,ku:null,co:null,go:null,ah:null,kh:null,er:null,ct:null,gc:null,lg:null,lv:null,rv:null,pv:null,cou:0,cot:0,ec:null,sv:null,pi:null});
+const X0=()=>({mis:[],nm:0,ch:-1,et:0,tal:[],fil:{},al:[],pays:[],mod:[],lieux:[],pal:[],ben:0,an:null,cr:null,dc:0,defi:null,ch2:{},ren:0,car:0,cg:0,aer:{},dp:0,crok:0,dir:[],sou:[],ev:null,ach:0,rech:{},labo:[],tro:{},sem:null,fr:null,vs:null,inf:null,ku:null,co:null,go:null,ah:null,kh:null,er:null,ct:null,gc:null,lg:null,lv:null,rv:null,pv:null,cou:0,cot:0,ec:null,sv:null,pi:null,v3:1});
 const ext=S=>{if(!S.x)S.x=X0();return S.x};
 const nomP=(()=>{const D=new Intl.DisplayNames([LOC],{type:'region'}),M={};return c=>M[c]??=(()=>{try{return D.of(c)}catch{return c}})()})();
 

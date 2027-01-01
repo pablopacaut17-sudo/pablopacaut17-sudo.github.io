@@ -105,7 +105,7 @@ function accueil(){
 const DEB=['Air','Aéro','Ailes','Vols','Ciel'],SUI=['Mirabelle','Cigogne','Mistral bleu','Corail','Papaye','Zinnia','Tournesol','Marmotte','Sirocco','Lagune','Myrtille','Grand Large','Comète','Caramel','Baobab','Jasmin'];
 const hasard=()=>{const r=L=>L[Math.floor(Math.random()*L.length)];let n;do n=r(DEB)+' '+r(SUI);while(n.length>18||nomPris(n));return n};
 let mapHub=null,regHub='EU';
-const niveau=c=>{const a=aisance(c)*(VILLES[c][7].piste<1800?.45:1);return a>12500?[TR(475),0]:a>8500?[TR(476),1]:a>4500?[TR(477),2]:[TR(478),3]};
+const niveau=c=>{const a=aisance(c)*(VILLES[c][7].piste<1800?.45:1);return a>12500?[TR(475),0]:a>8500?[TR(2032),1]:a>4500?[TR(477),2]:[TR(478),3]};
 function creer(){
   neuf={nom:'Air Mirabelle',teinte:0,teinte2:4,motif:1,hub:'LYS',mode:'normal'};$('nom').value=neuf.nom;$('qhub').value='';montrer('creer');
   mapHub??=Carte($('chub'),()=>({hubs:[neuf.hub],lignes:[],teinte:neuf.teinte}),c=>{if(!verrou('hub',c)){neuf.hub=c;majCreer()}});
@@ -167,29 +167,50 @@ if(!c&&S.x.er&&!S.x.er.n&&rang(S)>=RANGE)h+=`<button class="pas" data-a="onglet"
 }
 const barreL=r=>`<div class="jauge"><i class="${r.taux<.7?'bas':''}" style="width:${r.taux*100}%"></i></div>`;
 // Piloter
+const TNIV=[TR(1939),TR(1940),TR(1941)];
 const MEDP=n=>n>=90?'🥇':n>=70?'🥈':n>=50?'🥉':'';
-const cond=V=>[V.gs>3.3?TR(1828,nb(V.gs,1)):'',V.raf>2.6?TR(1829):V.raf>1.2?TR(1896):TR(1830),V.ciel==='nuit'?TR(1831):'',V.mouille?TR(1832):'',V.brume?TR(1897):'',V.panne?TR(1833):'',V.auto?TR(1834):TR(1835)].filter(Boolean).join(', ');
+const cond=V=>[V.gs>3.3?TR(1828,nb(V.gs,1)):'',V.raf>2.6?TR(1829):V.raf>1.2?TR(1896):TR(1830),V.ciel==='nuit'?TR(1831):'',V.mouille?TR(1832):'',V.brume?TR(1897):'',V.panne?TR(1833):'',V.k==='lic'&&V.n>3&&V.n%5===4?TR(1942):V.k==='lic'&&V.n>5&&V.n%3===2?TR(1943):'',(V.k==='lic'?V.n<20:nvPi<2)?TR(1834):TR(1835)].filter(Boolean).join(', ');
 let volP=null;
 function vPil(){
   if(!S.x.pi){S.x.pi=PI0()}const p=S.x.pi,g=grade(p.xp),s=GRADES[g+1],l=volP?.k==='ligne'&&volP.mm===S.mois&&volP.pid===S.pid?volP:(volP=volLigne(S))&&Object.assign(volP,{mm:S.mois,pid:S.pid}),n=p.n,E=n<MAXLIC?volLicence(S,n):null,C=celebres();
   return`<div class="bloc" style="margin-top:0"><div class="rg"><b>${GRADES[g][1]}</b><b class="n">${TR(1836,nb(p.xp))}</div>${jauge(s?p.xp-GRADES[g][0]:1,s?s[0]-GRADES[g][0]:1,'cl')}<p class="s d">${TR(1837,s?`${TR(1844,nb(s[0]),bas(s[1]))} `:'',nb(p.t),nb(p.or))}</p></div>
+  <div class="sec" style="margin-top:14px"><h2>${TR(1944)}</h2><p class="s d">${TR(1945,nb(Object.keys(AVIONS).length),nb(Object.keys(VILLES).length))}</p><div class="bloc"><div class="rg s"><span>${TR(1946)}</span><b class="n">${nb(p.av?.length||0)} / ${nb(Object.keys(AVIONS).length)}</b></div><div class="rg s"><span>${TR(1947)}</span><b class="n">${nb(p.ap?.length||0)} / ${nb(Object.keys(VILLES).length)}</b></div><button class="go" data-a="libre" style="width:100%;margin-top:8px">${TR(1948)}</button></div></div>
+  <h3>${TR(1949)}</h3>${puces('nvPi',String(nvPi),NIVP.map((n,i)=>[String(i),n]))}<p class="s d">${TNIV[nvPi]}</p>
   <h3>${TR(1838)}</h3>${l?`<div class="bloc"><p>${TR(1845,AVIONS[l.t].nom,nomV(l.c))}</p><p class="s d">${TR(1846,nb(piste(l.c).l),cond(l))}</p><button class="go" data-a="piloter" data-v="ligne" style="width:100%;margin-top:8px">${TR(1847)}</button><p class="s d" style="margin-top:6px">${p.m===S.mois?TR(1848):TR(1849)}</p></div>`:`<p class="s d">${TR(1850)}</p>`}
   <div class="sec"><h2>${TR(1839)}</h2><p class="s d">${TR(1840,n,MAXLIC)}</p>${E?`<div class="bloc"><div class="rg">${TR(1851,n+1,nomV(E.c))}<b style="flex:none">${et(3+Math.floor(n/5))}</b></div><p class="s">${TR(1852,AVIONS[E.t].nom,nb(piste(E.c).l))}</p><p class="s d">${cond(E)}</p><button data-a="piloter" data-v="lic" style="width:100%;margin-top:8px;background:var(--bg)">${TR(1853)}</button></div>`:`<p class="plus">${TR(1854)}</p>`}</div>
-  <div class="sec"><h2>${TR(1841)}</h2><p class="s d">${TR(1842)}</p><div class="gr">${C.map((c,i)=>{const P=piste(c[0]),b=p.ex[c[0]]||0,V=volCelebre(i);return`<div><div class="rg"><h3>${nomCel(c[0])}</h3><b class="n" style="flex:none">${b?MEDP(b)+' '+b:''}</b></div><p class="s">${TR(1855,nb(P.l),P.a>1e3?TR(1857,nb(P.a)):'',c[3]>5?TR(1858,nb(c[3],1)):'')}</p><p class="s d">${AVIONS[V.t].nom} · ${cond(V)}</p><button data-a="piloter" data-v="cel:${i}">${TR(1856)}</button></div>`}).join('')}</div></div>
+  <div class="sec"><h2>${TR(1841)}</h2><p class="s d">${TR(1950)}</p><div class="gr">${C.map((c,i)=>{const P=piste(c[0]),b=p.ex[c[0]]||0,V=volCelebre(i);return`<div><div class="rg"><h3>${nomCel(c[0])}</h3><b class="n" style="flex:none">${b?MEDP(b)+' '+b:''}</b></div><p class="s">${TR(1855,nb(P.l),P.a>1e3?TR(1857,nb(P.a)):'',c[3]>5?TR(1858,nb(c[3],1)):'')}</p><p class="s d">${AVIONS[V.t].nom} · ${cond(V)}</p><button data-a="piloter" data-v="cel:${i}">${TR(1856)}</button></div>`}).join('')}</div></div>
   <p class="s d" style="margin-top:14px">${TR(1843)}</p>`;
 }
 const RATES={court:[TR(1859),TR(1860)],long:[TR(1861),TR(1862)],dur:[TR(1863),TR(1864)],bout:[TR(1865),TR(1866)],remise:[TR(1867),TR(1868)]};
-function fBilanP(V,s,r){
-  const G=gagnerP(S,V,r.n),L=(t,v,m)=>`<div class="rg s" style="padding-block:4px"><span>${t}</span><b class="n">${v}/${m}</b></div>`,T=s.td;fini();son(r.n>=70?'fete':r.n?'ding':'bas');
-  ouvrir(`${tete(r.n>=90?TR(1869):r.n>=70?TR(1870):r.n>=50?TR(1871):r.n?TR(1872):RATES[s.fin][0])+(r.n?`<p style="font-size:44px;font-weight:700;line-height:1;margin:0" class="n">${MEDP(r.n)} ${r.n}<span class="s d"> /100</span></p>${L(TR(1873,nb(T.fpm)),r.a,40)}${L(TR(1874,nb(Math.round(T.x))),r.b,30)}${L(TR(1875,Math.round(T.v*1.944)),r.v,15)}${L(TR(1876,nb(Math.max(0,Math.round(s.L-s.x)))),r.r,15)}${r.nez?`<p class="pech">${TR(1877,T.p<1?TR(1878):TR(1879),r.nez)}</p>`:''}`:`<p>${RATES[s.fin][1]}</p>`)
-  +(G.length?`<p class="bon">${TR(1880,G.join(', '))}</p>`:'')+(V.k==='lic'?`<p>${r.n>=60?TR(1881):TR(1882)}</p>`:'')}<button class="go" data-a="piloter" data-v="re">${r.n>=60&&V.k==='lic'?TR(1883):TR(1884)}</button><button data-a="fermer">${TR(958)}</button>`);if(r.n>=90)confettis();
+let dernP=null,lib=null;
+const RATE3={court:[TR(1951),TR(1952)],long:[TR(1861),TR(1953)],dur:[TR(1863),TR(1954)],bout:[TR(1865),TR(1955)],remise:[TR(1867),TR(1868)],sortie:[TR(1956),TR(1957)],aile:[TR(1958),TR(1959)],ventre:[TR(1960),TR(1961)],nez:[TR(1878),TR(1962)],relief:[TR(1963),TR(1964)],perdu:[TR(1965),TR(1966)],bas:[TR(1967),TR(1968)],stop:[TR(1969),TR(1970)]};
+const LIG3={do:v=>TR(1873,nb(v)),en:v=>TR(1971,nb(v)),ce:v=>TR(1972,v),vi:v=>TR(1875,v),st:()=>TR(1973),re:v=>TR(1876,nb(v)),ax:v=>TR(1972,v),ro:v=>TR(1974,v),as:v=>TR(1975,v),tr:()=>TR(1976),de:v=>TR(1977,nb(v))};
+const REM3={bo:TR(2030),qt:TR(1978),de:TR(1979)};
+function fBilan3(V,s,r){
+  const d=V.ph==='dec',G=gagnerP(S,V,r.n),ok=r.n>=50,suite=d&&V.o?.ph==='tout'&&s.fin==='envol';fini();son(r.n>=70?'fete':r.n?'ding':'bas');
+  ouvrir(`${tete(r.n?d?(r.n>=90?TR(1980):r.n>=70?TR(1981):TR(1982)):r.n>=90?TR(1869):r.n>=70?TR(1870):ok?TR(1871):TR(1872):(RATE3[s.fin]||RATE3.perdu)[0])
+  +(r.n?`<p style="font-size:44px;font-weight:700;line-height:1;margin:0" class="n">${MEDP(r.n)} ${r.n}<span class="s d"> /100</span></p>${r.l.map(([k,v,q,m])=>`<div class="rg s" style="padding-block:4px"><span>${LIG3[k](v)}</span><b class="n">${q}/${m}</b></div>`).join('')}${r.q&&REM3[r.q]?`<p class="pech">${REM3[r.q]}</p>`:''}`:`<p>${(RATE3[s.fin]||RATE3.perdu)[1]}</p>`)
+  +(G.length?`<p class="bon">${TR(1880,G.join(', '))}</p>`:'')+(V.k==='lic'?`<p>${r.n>=60?TR(1881):TR(1882)}</p>`:'')
+  +(suite?`<p>${TR(1983,nomV(V.o.c),nb(Math.round(dist(V.c,V.o.c))))}</p><button class="go" data-a="arrivee">${TR(1984)}</button>`:`<button class="go" data-a="piloter" data-v="re">${r.n>=60&&V.k==='lic'?TR(1883):TR(1884)}</button>${V.k==='libre'?`<button data-a="libre">${TR(1985)}</button>`:''}`)}<button data-a="fermer">${TR(958)}</button>`);if(r.n>=90)confettis();
 }
-let dernP=null;
 function lancerPil(V){
-  dernP=V;const go=()=>{dlg.close();piloter(V,S,(s,r)=>{if(s)fBilanP(V,s,r);else jeu()})};lancerPil.go=go;
-  let vu=1;try{vu=localStorage.getItem('compagnie-pilote')}catch{}if(vu)return go();try{localStorage.setItem('compagnie-pilote','1')}catch{}
-  ouvrir(`${tete(TR(1889))}<p>${TR(1885)}</p><p>${TR(1886)}</p><p>${TR(1887)}</p><p>${TR(1888)}</p><button class="go" data-a="pilGo">${TR(1684)}</button>`);
+  const go=async()=>{dlg.close();const A=document.createElement('div');await chargerPistes();A.remove();const W=en3D(V);dernP=V;piloter3D(W,S,(s,r)=>{if(r==='3d')return piloter(V.gs?V:{...V,gs:3,pp:0,raf:1,vent:2,dec:'plaine',auto:true,aide:1},S,(s2,r2)=>{if(s2)fBilan3({...V,ph:'fin'},{...s2,fin:s2.fin},{n:r2.n,l:[]});else jeu()});if(s)fBilan3(W,s,r);else jeu()})};lancerPil.go=go;
+  let vu=1;try{vu=localStorage.getItem('compagnie-pilote3')}catch{}if(vu)return go();try{localStorage.setItem('compagnie-pilote3','1')}catch{}aideVol();
 }
+const aideVol=()=>ouvrir(`${tete(TR(1889))}<p>${TR(1986)}</p><p>${TR(1987)}</p><p>${TR(1988)}</p><p>${TR(1989)}</p><p>${TR(1990)}</p><p>${TR(1991)}</p><button class="go" data-a="pilGo">${TR(1684)}</button>`);
+// Vol libre : tous les avions, tous les aéroports
+function lib0(){if(lib)return lib;try{lib=JSON.parse(localStorage.getItem('compagnie-libre'))}catch{}if(!lib||!AVIONS[lib.t]||!VILLES[lib.c]||!TEMPS[lib.te]||!VENTS[lib.ve])lib={t:S.avions.find(a=>!a.neuf)?.t||'A320',c:S.hubs[0],o:null,r:null,e:0,ph:'fin',te:'jour',ve:'calme',pn:0};if(!VILLES[lib.o])lib.o=null;lib.as=nvPi;return lib}
+function fLibre(){
+  const o=lib0(),F=ficheVol(o.t),A=F.A,ap=aeroport(o.c),dec=o.ph==='dec',L=[];ap.P.forEach((p,r)=>[0,1].forEach(e=>L.push([r,e,p])));const P=o.r!=null&&ap.P[o.r]||ap.P[0],d=o.ph==='tout'?dist(o.o||S.hubs[0],o.c):0;try{localStorage.setItem('compagnie-libre',JSON.stringify({...o,o:o.o}))}catch{}
+  if(o.ph==='tout'&&(o.o||S.hubs[0])===o.c){o.o=S.hubs.find(h=>h!==o.c)||(o.c==='CDG'?'LYS':'CDG');return fLibre()}const ch=(t,v,a)=>`<button class="dest lib-c" data-a="${a}"><span><span class="s d">${t}</span><br><b>${v}</b></span><span class="s d">${TR(806)}</span></button>`;
+  ouvrir(`${tete(TR(1944))+ch(TR(1997),A.nom,'libA')+(o.ph==='tout'?ch(TR(1998),nomV(o.o||S.hubs[0])+' · '+(o.o||S.hubs[0]),'libO'):'')+ch(dec?TR(1999):TR(2034),nomV(o.c)+' · '+o.c,'libV')}<p class="s d">${TR(1992,F.pub?TR(2000,F.vref):TR(2001,F.vref),nb(P.l),nb(P.w),ap.al>300?TR(1857,nb(ap.al)):'')}</p>${pisteCourte(o.t,P.l,dec)?`<p class="pech">${TR(2002)}</p>`:''}${P.inc?`<p class="s d">${TR(2003)}</p>`:''}<h3>${TR(1993)}</h3>${puces('libP',o.ph,[['fin',TR(2004)],['app',TR(2005)],['dec',TR(2006)],['tout',TR(2007)]])}<h3>${TR(1994)}</h3>${puces('libT',o.te,[['jour',TR(2008)],['soir',TR(2009)],['nuit',TR(2010)],['gris',TR(2011)],['pluie',TR(2012)],['brouillard',TR(2013)],['neige',TR(2014)]])}<h3>${TR(1995)}</h3>${puces('libW',o.ve,[['calme',TR(2015)],['moyen',TR(2032)],['fort',TR(2033)],['tempete',TR(2016)]])}${L.length>2||P.n[0]?`<h3>${TR(2017)}</h3>${puces('libR',o.r==null?'':o.r+'.'+o.e,[['',TR(2018)],...L.map(([r,e,p])=>[r+'.'+e,p.n[e]||'?'])])}`:''}${F.nm>1?`<h3>${TR(2019)}</h3>${puces('libN',String(o.pn||0),[['0',TR(2020)],['1',TR(2031)]])}`:''}<h3>${TR(1996)}</h3>${puces('libL',String(nvPi),NIVP.map((n,i)=>[String(i),n]))}${d>A.r?`<p class="pech">${TR(2021)}</p>`:''}<button class="go" data-a="libGo" ${d>A.r?'disabled':''}>${TR(1847)}</button><button data-a="aideV">${TR(1889)}</button>`);
+}
+let libQ='c';
+const listeLib=(i,q)=>{const p=S.x.pi||PI0();$('l-l').innerHTML=i==='l-a'?Object.keys(AVIONS).filter(t=>!q||plat(AVIONS[t].nom).includes(q)).sort((a,b)=>AVIONS[b].s-AVIONS[a].s).slice(0,300).map(t=>`<button class="dest" data-a="libA2" data-v="${t}"><span><b>${AVIONS[t].nom}</b> <span class="s d">${AVIONS[t].y}</span></span><span class="s d">${p.av?.includes(t)?'✓':''}</span></button>`).join('')||`<p>${TR(2022)}</p>`:Object.keys(VILLES).filter(c=>!q||trouve(c,q)).sort(parTaille).slice(0,60).map(c=>`<button class="dest" data-a="libV2" data-v="${c}"><span><b>${nomV(c)}</b> <span class="s d">${pays(c)} · ${c}</span></span><span class="s d">${p.ap?.includes(c)?'✓':nb(VILLES[c][7].piste||0)+' m'}</span></button>`).join('')||`<p>${TR(626)}</p>`};
+const chLib=(t,i,pl)=>{ouvrir(tete(t)+`<input type="search" enterkeyhint="search" id="${i}" placeholder="${pl}" aria-label="${pl}"><div id="l-l"></div>`);listeLib(i,'')};
+const ACTP={libre:async()=>{await chargerPistes();fLibre()},libA:()=>chLib(TR(2023),'l-a',TR(534)),libV:()=>{libQ='c';chLib(TR(2024),'l-v',TR(627))},libO:()=>{libQ='o';chLib(TR(2024),'l-v',TR(627))},libA2:v=>{lib.t=v;fLibre()},libV2:v=>{lib[libQ]=v;if(libQ==='c')lib.r=null;fLibre()},
+  libP:v=>{lib.ph=v;fLibre()},libT:v=>{lib.te=v;fLibre()},libW:v=>{lib.ve=v;fLibre()},libR:v=>{if(v===''){lib.r=null}else[lib.r,lib.e]=v.split('.').map(Number);fLibre()},libN:v=>{lib.pn=+v;fLibre()},libL:v=>{nvPi=+v;lib.as=nvPi;try{localStorage.setItem('compagnie-niveau',v)}catch{}fLibre()},nvPi:v=>{nvPi=+v;try{localStorage.setItem('compagnie-niveau',v)}catch{}jeu()},aideV:()=>{lancerPil.go=()=>fLibre();aideVol()},
+  libGo:()=>{const o={...lib0(),as:nvPi,g:Math.floor(Math.random()*1e6)};if(o.ph==='tout'){const V=volLibre({...o,c:o.o||S.hubs[0],r:null});V.o={...o,ph:'tout'};lancerPil(V)}else lancerPil(volLibre(o))},arrivee:()=>{const o=dernP.o;lancerPil(volLibre({...o,ph:'app'}))}};
 // L'atelier des lignes
 const txtP=(l,p)=>p.t==='reg'?[p.prix!==l.prix?TR(1733,nb(l.prix),nb(p.prix)):'',Math.abs(p.f-l.f)>.01?TR(1734,Math.round(l.f*100),Math.round(p.f*100)):''].filter(Boolean).join(' · '):p.t==='pub'?TR(1735,eur(p.c)):p.t==='plus'?TR(1736,AVIONS[p.m].nom,eur(p.c)):p.t==='swap'?TR(1737,AVIONS[p.m].nom,eur(p.c)):TR(1738);
 const BTP={reg:TR(1739),pub:TR(1740),plus:TR(712),swap:TR(1741),stop:TR(468)};
@@ -494,7 +515,7 @@ function vMonde(){
   const x=S.x;if(!x.inf)return`<h2>${TR(1453)}</h2><p>${TR(1454)}</p><p class="s d">${TR(1352,bas(RANGS[RANGINF][0]))}</p>`;
   const rec=S.der?.rec||0,po=prixOff(S);
   return`<h2>${TR(1453)}</h2><p class="s d">${TR(1455)}</p><p class="rg" style="margin-top:8px"><span>${TR(1456)}</span><b class="n">${eur(coutI(S,rec))}</b></p><div class="gr">${Object.entries(REGIONS).map(([g,n])=>{const i=x.inf[g],c=cibleI(S,g),e=Math.round((effI(S,g)-1)*100);
-    return`<div><div class="rg"><h3>${n}</h3><b class="n ${i.v>=50?'plus':'moins'}">${Math.round(i.v)}${i.v>=80?' 👑':''}</b></div>${jauge(i.v,100,i.v<50?'cl ko':'cl')}<p class="s">${TR(1458,e>=0?'+':'−',Math.abs(e),Math.round(c))}</p><p class="s d">${TR(1459,paysServis(S,g),PAYSR[g].size)}</p><div class="fx">${[0,1,2,3].map(b=>`<button data-a="budgetI" data-v="${g}:${b}" aria-pressed="${i.b===b}" style="flex:1;padding-inline:4px">${[TR(1460),TR(1461),TR(1462),TR(1463)][b]}</button>`).join('')}</div><button data-a="offensive" data-v="${g}" ${i.o||S.caisse<po?'disabled':''}>${i.o?TR(1464):TR(1465,eur0(po))}</button></div>`}).join('')}</div><p class="s d" style="margin-top:10px">${TR(1457,iso(nb(PRIXI*100,1)+'\u00a0%'))}</p>`;
+    return`<div><div class="rg"><h3>${n}</h3><b class="n ${i.v>=50?'plus':'moins'}">${Math.round(i.v)}${i.v>=80?' 👑':''}</b></div>${jauge(i.v,100,i.v<50?'cl ko':'cl')}<p class="s">${TR(1458,e>=0?'+':'−',Math.abs(e),Math.round(c))}</p><p class="s d">${TR(1459,paysServis(S,g),PAYSR[g].size)}</p><div class="fx">${[0,1,2,3].map(b=>`<button data-a="budgetI" data-v="${g}:${b}" aria-pressed="${i.b===b}" style="flex:1;padding-inline:4px">${[TR(1460),TR(1461),TR(2033),TR(1463)][b]}</button>`).join('')}</div><button data-a="offensive" data-v="${g}" ${i.o||S.caisse<po?'disabled':''}>${i.o?TR(1464):TR(1465,eur0(po))}</button></div>`}).join('')}</div><p class="s d" style="margin-top:10px">${TR(1457,iso(nb(PRIXI*100,1)+'\u00a0%'))}</p>`;
 }
 const jaugeE=(t,v,b,eu)=>`<div style="padding-block:5px"><div class="rg s"><span>${v>=b?'<b class="plus">✓</b> ':''}${t}</span><b class="n" style="flex:none">${eu?eur(v):nb(Math.max(0,Math.floor(v)))}</b></div>${jauge(v,b,'cl')}</div>`;
 const libE=([k,n])=>BUTSX[k][0].replace('{0}',BUTSX[k][1]?eur0(n):nb(n)),regle=(L,court)=>L.map(k=>`<p class="s">${ERES[k].ico} ${court?'':`<b>${ERES[k].nom}</b><br>`}${ERES[k].txt}</p>`).join('');
@@ -574,7 +595,7 @@ function vChap(){
 function fCadeau(o){
   vueF=null;ouvrir(`${tete(TR(1055))}<div class="cad">${CADEAUX.map(([t,q],i)=>`<div class="${i<o.i?'pris':i===o.i?'la':''}"><span class="s">${TR(1081,i+1)}</span><b>${t!=='m'?et(t==='e'?q:5):''}${t==='me'?' · ':''}${t!=='e'?`<span class="n">${eur(montantC(S,q))}</span>`:''}</b></div>`).join('')}</div><p class="bon">${TR(1122,o.m?`<b>${eur(o.m)}</b>`:'',o.e?' '+et(o.e):'')}</p><p class="s d">${TR(1124)}</p><button class="go" data-a="fermer">${TR(787)}</button>`);
 }
-const fNouv=()=>ouvrir(`${tete(TR(1895))}<p>${TR(1890)}</p><p>${TR(1891)}</p><p>${TR(1892)}</p><p>${TR(1893,celebres().length)}</p><p>${TR(1894)}</p><button class="go" data-a="onglet" data-v="pil">${TR(1796)}</button>`);
+const fNouv=()=>ouvrir(`${tete(TR(2029))}<p>${TR(2025)}</p><p>${TR(2026,nb(Object.keys(AVIONS).length),nb(Object.keys(VILLES).length))}</p><p>${TR(2027)}</p><p>${TR(2028)}</p><button class="go" data-a="onglet" data-v="pil">${TR(1796)}</button>`);
 function vDev(){
   const x=S.x,ce=enCours(S),r=rang(S),peutAl=x.al.length<maxAl(S);
   return `<div style="margin-top:14px"><h2>${TR(828)}</h2><div class="gr">${Object.entries(AMELIOS).map(([k,x])=>{const o=S.amel.includes(k);return`<div><div class="rg"><h3>${x.nom}</h3>${o?`<b class="plus s">${TR(838)}`:''}</div><p class="s">${x.txt}</p>${o?'':`<button data-a="amel" data-v="${k}" ${S.caisse<x.prix?'disabled':''}>${TR(839,eur0(x.prix))}</button>`}</div>`}).join('')}</div></div>
@@ -712,6 +733,7 @@ const ACT={
   finEre:()=>ouvrir(`${tete(TR(1689))}<p>${TR(1687)}</p><button class="go" data-a="finEreOk">${TR(1688)}</button>`), finEreOk:()=>{if(!S.x.er?.c)return;S.x.er.c=null;offresE(S);dlg.close();fini()},
   pouvoir:k=>{if(acheterP(S,k)){noter(S,TR(1690,POUVOIRS[k].nom,nivP(S,k)));fini();son('ding')}},
   ctl:v=>{const[n,j]=v.split(':').map(Number),i=S.x.ct?.L[n];if(!i)return;const w=i.w.reduce((a,b)=>a+b,0),t=i.q.reduce((a,b)=>a+b,0);if(libreC(S)[j]>0&&t<w+1&&(i.q[j]<i.w[j]||!i.w[j]&&i.q[j]<2))i.q[j]++;else i.q[j]=0;fini()}, ctlAuto:()=>{repartirC(S);fini()}, ctlVide:()=>{for(const i of S.x.ct.L)i.q=[0,0,0];fini()},
+  ...ACTP,
   piloter:v=>{if(v==='re'){if(!dernP)return;return lancerPil(dernP.k==='lic'?volLicence(S,Math.min(MAXLIC-1,S.x.pi.n)):dernP)}if(v==='ligne')return volP&&lancerPil(volP);if(v==='lic')return lancerPil(volLicence(S,S.x.pi.n));lancerPil(volCelebre(+v.split(':')[1]))}, pilGo:()=>lancerPil.go(),
   atelier:()=>fAtelier(), atTout:()=>{const a=calculMois(S).net;let n=0;for(const p of plansV)if(p.reg&&ligne(S,p.k)){appliquerP(S,p.reg?{...p.reg,k:p.k}:p);n++}const g=calculMois(S).net-a;fini();son('ding');fAtelier(TR(1779,pl(n,TXT[518]),sg(g)))},
   atUn:k=>{const p=plansV.find(y=>y.k===k),a=calculMois(S).net;if(p?.t==='stop'&&!confirmeAt[k]){confirmeAt[k]=1;const b=[...dlg.querySelectorAll('[data-a=atUn]')].find(y=>y.dataset.v===k);if(b)b.textContent=TR(1780);return}if(!p||!appliquerP(S,p))return;const g=calculMois(S).net-a;fini();son('ding');fAtelier(TR(1781,sg(g)))},
@@ -735,6 +757,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('input',e=>{const t=e.target,i=t.id;
   if(i==='nom'){neuf.nom=t.value;$('nomsg').textContent='';$('apercu').innerHTML=avionSVG('A21N',neuf,neuf.nom);$('lancer').textContent=TR(484,t.value.trim()||TR(485),nomV(neuf.hub))}
   else if(i==='qhub')listeHub();
+  else if(i==='l-a'||i==='l-v')listeLib(i,plat(t.value.trim()));
   else if(i==='h-q')listeHub2(plat(t.value.trim()));
   else if(i==='m-q'){marc.q=t.value;marc.n=12;listeMarche()} else if(i==='m-m'||i==='m-t'){marc[i.slice(2)]=t.value;marc.n=12;listeMarche()}
   else if(i==='prix'){ligne(S,vueF).prix=+t.value;estime()} else if(i==='vols'){ligne(S,vueF).f=t.value/100;estime()}
@@ -751,7 +774,7 @@ window.retourAppli=()=>{if(enVol)return true;if(dlg.open){dlg.close();return tru
 // ================= mise à jour toute seule (site et site installé ; dans l'application, le Play Store s'en charge)
 // La nouvelle version se télécharge en arrière-plan. Elle s'installe quand on quitte l'écran, ou tout de suite avec le bouton,
 // puis la compagnie ouverte est reprise. VERSION est remplie par build.js avec le numéro de sw.js.
-const VERSION=34;let versionPrete=false;window.versionJeu=()=>VERSION;
+const VERSION=35;let versionPrete=false;window.versionJeu=()=>VERSION;
 const calme1=()=>!enVol&&$('creer').hidden&&!($('accueil').hidden?false:[...document.querySelectorAll('#accueil input')].some(i=>i.value&&i.type!=='checkbox'));
 function installer(){if(!calme1())return;if(S)garder();try{sessionStorage.setItem('suite',S?S.pid+' '+Date.now():'')}catch{}location.reload()}
 async function verifierVersion(){

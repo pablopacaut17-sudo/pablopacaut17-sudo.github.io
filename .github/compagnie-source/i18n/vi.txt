@@ -1896,3 +1896,140 @@ Giờ bạn có thể <b>lái máy bay của mình</b> và tự hạ cánh trên
 Hãy cầm lái!
 gió giật
 sương mù
+Sân bay trong nhật ký bay: {0}
+Số loại máy bay đã lái: {0}
+Vòng quanh thế giới trên buồng lái
+Cái gì cũng lái được
+Máy bay mới trong nhật ký: {0}
+Sân bay mới trong nhật ký: {0}
+Người mới
+Phi công
+Cơ trưởng
+Đang chuẩn bị chuyến bay…
+Cần ga
+Cần lái
+Bàn đạp trái
+Bàn đạp phải
+Quá nhanh để thả cánh tà: giảm tốc trước.
+Bay lại vòng: kéo cần và lên cao.
+Đẩy cần ga lên hết cỡ.
+Về giữa: cần sang trái.
+Về giữa: cần sang phải.
+Giữ máy bay ở giữa đường băng.
+Kéo cần nhẹ nhàng để cất cánh.
+Thu càng: chạm GEAR.
+Kéo thêm chút nữa để lên cao.
+Hạ mũi một chút.
+Lên đẹp lắm. Tiếp tục.
+Giữ tim đường băng đến khi dừng.
+Phanh: giữ BRK.
+Đảo lực đẩy: kéo cần xuống hết cỡ.
+Thất tốc: đẩy cần và thêm ga!
+Hỏng một động cơ: thêm ga và giữ tim đường băng.
+Ga nhỏ nhất: cần về IDLE.
+Kéo cần nhẹ nhàng để kéo bằng.
+Thả càng: chạm GEAR.
+Thả cánh tà: chạm FLAPS +.
+Chuẩn bị: sắp đến lượt bạn cầm lái.
+Lái tự động đang hạ xuống đường băng.
+Lái tự động đang vào tim đường băng.
+Nghiêng nhẹ sang phải.
+Nghiêng nhẹ sang trái.
+Kéo cần một chút.
+Đẩy cần một chút.
+Ga tự động, nhắc nhở liên tục, cánh tự cân bằng.
+Như cơ phó thật: ga tự động tùy chọn, có hô trong buồng lái, không nhắc.
+Tất cả bằng tay: ga, bàn đạp, cánh tà, càng, phanh. Sát thực tế nhất. Nhiều điểm hơn.
+cất cánh
+tiếp cận đầy đủ
+Bay tự do
+{0} máy bay trong trò chơi và {1} sân bay, với đường băng thật, nhìn từ buồng lái.
+Máy bay đã lái
+Sân bay trong nhật ký
+Chọn chuyến bay
+Cấp độ của bạn
+Những nơi đáng sợ nhất thế giới, với đường băng thật.
+Hạ cánh ngoài đường băng
+Giữ hai đèn trắng và hai đèn đỏ: bạn đã quá thấp.
+Nhắm vào hai hình chữ nhật trắng lớn ở đầu đường băng.
+Kéo cần nhẹ nhàng ngay trước khi chạm, khoảng 30 feet.
+Hạ cánh sớm hơn, chậm hơn, phanh và đảo lực đẩy.
+Lao ra bên cạnh
+Giữ máy bay ở giữa: căn thẳng thật sớm trước khi chạm.
+Một cánh đã chạm đất
+Giữ cánh cân bằng trước khi chạm.
+Hạ cánh bằng bụng
+Thả càng: chạm GEAR trước 1.000 feet.
+Giữ mũi hơi cao khi chạm đất.
+Bạn đã va vào địa hình
+Giữ đường trượt: nhìn hình thoi hồng bên phải chân trời.
+Quá xa đường băng
+Theo các thanh xanh: chúng chỉ hướng đi.
+Lên quá yếu
+Ga tối đa, rồi nâng mũi lên 12 đến 15 độ.
+Hủy cất cánh
+Đã dừng trên đường băng: phản xạ tốt nếu hỏng trước V1.
+Điểm chạm: {0} m sau ngưỡng
+Lệch tim: {0} m
+Tiếp cận ổn định
+Nâng mũi ở {0} hải lý/giờ
+Mũi nâng {0}°
+Đã thu càng
+Lệch khi lên: {0} m
+Đuôi đã chạm đường băng.
+Máy bay chưa thẳng hàng với đường băng.
+Cất cánh hoàn hảo!
+Cất cánh đẹp
+Cất cánh cần cải thiện
+Chuyến bay đến {0}: {1} km. Đã qua chặng hành trình, bạn đang vào tiếp cận.
+Bắt đầu tiếp cận
+Đổi chuyến bay
+<b>Cần lái</b>, góc dưới bên phải: kéo xuống để lên cao, đẩy lên để hạ thấp, trái và phải để rẽ. Động tác nhỏ rồi thả tay.
+<b>Cần ga</b>, bên trái: càng cao càng nhiều ga. Trên đường băng, kéo xuống hết cỡ để đảo lực đẩy và giảm tốc.
+<b>Các thanh xanh</b> trên chân trời chỉ hướng đi: giữ chúng giao nhau ở giữa.
+<b>Bốn đèn</b> cạnh đường băng: hai trắng hai đỏ là đúng đường trượt. Nhiều trắng quá là cao, nhiều đỏ quá là thấp.
+<b>FLAPS</b> thả cánh tà, <b>GEAR</b> càng, <b>BRK</b> phanh, <b>AP</b> là lái tự động, <b>A/THR</b> tự chỉnh ga, <b>SPLR</b> tấm cản, <b>TOGA</b> cho ga tối đa.
+<b>Khoảng 30 feet</b>, kéo nhẹ để chạm đất thật êm.
+{0} Đường băng {1} m x {2} m{3}.
+Chuyến bay
+Thời tiết
+Gió
+Cấp độ
+Máy bay
+Điểm đi
+Cất cánh từ
+Tốc độ tiếp cận công bố: {0} hải lý/giờ.
+Tốc độ tiếp cận ước tính theo máy bay tương tự: {0} hải lý/giờ.
+<b>Ngoài đời đường băng này quá ngắn cho máy bay này. Bạn vẫn có thể thử.</b>
+Sân bay này không công bố hướng đường băng.
+Hạ cánh
+Tiếp cận đầy đủ
+Cất cánh
+Chuyến bay đầy đủ
+Ban ngày
+Chiều tối
+Đêm
+Nhiều mây
+Mưa
+Sương mù
+Tuyết
+Lặng
+Bão
+Đường băng
+Để trò chơi chọn
+Hỏng hóc
+Không có
+<b>Quá xa cho máy bay này: không thể bay trọn chuyến.</b>
+Không tìm thấy máy bay.
+Chọn máy bay
+Chọn sân bay
+Giờ bạn lái <b>với góc nhìn buồng lái thật</b>, cùng các đồng hồ của máy bay chở khách.
+<b>Bay tự do:</b> {0} máy bay trong trò chơi, tại {1} sân bay, với đường băng thật.
+<b>Như thật:</b> cất cánh, tiếp cận, cánh tà, càng, gió ngang, lái tự động, hỏng hóc.
+<b>Nhật ký bay:</b> mỗi máy bay mới và sân bay mới đều được ghi lại.
+Chào mừng vào buồng lái
+Bạn đã nảy lên.
+Một động cơ
+Vừa
+Mạnh
+Đến

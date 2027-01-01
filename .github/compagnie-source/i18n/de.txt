@@ -1896,3 +1896,140 @@ Du kannst jetzt <b>deine Flugzeuge selbst fliegen</b> und auf echten Pisten land
 Übernimm das Steuer!
 Böen
 Nebel
+Flughäfen in deinem Flugbuch: {0}
+Verschiedene geflogene Flugzeuge: {0}
+Am Steuer um die Welt
+Kann alles fliegen
+Neues Flugzeug im Flugbuch: {0}
+Neuer Flughafen im Flugbuch: {0}
+Anfänger
+Pilot
+Kapitän
+Flug wird vorbereitet…
+Schubhebel
+Steuerknüppel
+Linkes Seitenruderpedal
+Rechtes Seitenruderpedal
+Zu schnell für die Klappen: erst langsamer werden.
+Durchstarten: Knüppel ziehen und steigen.
+Schiebe den Schubhebel ganz nach oben.
+Zurück zur Mitte: Knüppel nach links.
+Zurück zur Mitte: Knüppel nach rechts.
+Halte das Flugzeug in der Mitte der Piste.
+Ziehe sanft am Knüppel, um abzuheben.
+Fahrwerk einfahren: GEAR antippen.
+Ziehe noch etwas, um zu steigen.
+Senke die Nase etwas.
+Schöner Steigflug. Weiter so.
+Halte die Mittellinie bis zum Stillstand.
+Bremsen: BRK gedrückt halten.
+Schubumkehr: Hebel ganz nach unten.
+Strömungsabriss: Knüppel drücken und Schub geben!
+Triebwerksausfall: mehr Schub und Mittellinie halten.
+Leerlauf: Hebel auf IDLE.
+Ziehe sanft am Knüppel zum Abfangen.
+Fahrwerk ausfahren: GEAR antippen.
+Klappen ausfahren: FLAPS + antippen.
+Mach dich bereit: Gleich übernimmst du den Knüppel.
+Der Autopilot sinkt zur Piste.
+Der Autopilot fliegt die Mittellinie an.
+Neige dich etwas nach rechts.
+Neige dich etwas nach links.
+Ziehe etwas am Knüppel.
+Drücke den Knüppel etwas.
+Automatischer Schub, ständige Tipps, Flügel, die sich selbst ausrichten.
+Wie ein echter Copilot: automatischer Schub nach Wahl, Ansagen an Bord, keine Tipps.
+Alles von Hand: Schub, Pedale, Klappen, Fahrwerk, Bremsen. Am nächsten an der Realität. Mehr Punkte.
+Start
+kompletter Anflug
+Freier Flug
+Die {0} Flugzeuge des Spiels und {1} Flughäfen mit ihren echten Pisten, aus dem Cockpit gesehen.
+Geflogene Flugzeuge
+Flughäfen im Flugbuch
+Flug auswählen
+Dein Niveau
+Die gefürchtetsten der Welt, mit ihren echten Pisten.
+Neben der Piste gelandet
+Halte zwei weiße und zwei rote Lichter: Du warst zu tief.
+Ziele auf die zwei großen weißen Rechtecke am Anfang der Piste.
+Ziehe kurz vor dem Aufsetzen sanft am Knüppel, bei etwa 30 Fuß.
+Lande früher und langsamer, bremse und kehre den Schub um.
+Seitlich abgekommen
+Bleib in der Mitte: richte dich lange vor dem Aufsetzen aus.
+Ein Flügel hat den Boden berührt
+Richte die Flügel vor dem Aufsetzen aus.
+Bauchlandung
+Fahrwerk ausfahren: GEAR antippen, vor 1.000 Fuß.
+Halte die Nase beim Aufsetzen leicht oben.
+Du hast das Gelände berührt
+Bleib auf dem Gleitweg: achte auf die rosa Raute rechts vom Horizont.
+Zu weit von der Piste
+Folge den grünen Balken: Sie zeigen, wohin es geht.
+Zu schwacher Steigflug
+Voller Schub, dann Nase auf 12 bis 15 Grad.
+Startabbruch
+Auf der Piste gestoppt: guter Reflex bei einem Ausfall vor V1.
+Aufsetzen: {0} m hinter der Schwelle
+Abstand zur Mittellinie: {0} m
+Stabilisierter Anflug
+Rotation bei {0} Knoten
+Nase auf {0}°
+Fahrwerk eingefahren
+Abweichung im Steigflug: {0} m
+Das Heck hat die Piste berührt.
+Das Flugzeug war nicht zur Piste ausgerichtet.
+Perfekter Start!
+Schöner Start
+Ausbaufähiger Start
+Flug nach {0}: {1} km. Der Reiseflug ist vorbei, du kommst im Anflug an.
+Anflug beginnen
+Flug ändern
+<b>Der Knüppel</b> unten rechts: nach unten ziehen zum Steigen, nach oben drücken zum Sinken, links und rechts zum Kurven. Kleine Bewegungen, dann loslassen.
+<b>Der Hebel</b> links: höher heißt mehr Schub. Auf der Piste, ganz unten, kehrt er den Schub zum Bremsen um.
+<b>Die grünen Balken</b> am Horizont zeigen, wohin es geht: Halte sie in der Mitte gekreuzt.
+<b>Die vier Lichter</b> neben der Piste: zwei weiße und zwei rote, du bist auf dem richtigen Gleitweg. Zu viele weiße: zu hoch. Zu viele rote: zu tief.
+<b>FLAPS</b> fährt die Klappen aus, <b>GEAR</b> das Fahrwerk, <b>BRK</b> bremst, <b>AP</b> ist der Autopilot, <b>A/THR</b> regelt den Schub allein, <b>SPLR</b> die Bremsklappen, <b>TOGA</b> gibt vollen Schub.
+<b>Bei etwa 30 Fuß</b> sanft ziehen, um weich aufzusetzen.
+{0} Piste von {1} m mal {2} m{3}.
+Flug
+Wetter
+Wind
+Niveau
+Flugzeug
+Abflug
+Start in
+Veröffentlichte Anfluggeschwindigkeit: {0} Knoten.
+Anfluggeschwindigkeit nach einem ähnlichen Flugzeug geschätzt: {0} Knoten.
+<b>In Wirklichkeit ist die Piste für dieses Flugzeug zu kurz. Du kannst es versuchen.</b>
+Pistenrichtung für diesen Flughafen nicht veröffentlicht.
+Landung
+Kompletter Anflug
+Start
+Kompletter Flug
+Tag
+Abend
+Nacht
+Bedeckt
+Regen
+Nebel
+Schnee
+Ruhig
+Sturm
+Piste
+Das Spiel wählt
+Ausfall
+Keiner
+<b>Zu weit für dieses Flugzeug: kompletter Flug unmöglich.</b>
+Kein Flugzeug gefunden.
+Wähle ein Flugzeug
+Wähle einen Flughafen
+Du fliegst jetzt <b>in echter Cockpitsicht</b>, mit den Instrumenten eines Verkehrsflugzeugs.
+<b>Freier Flug:</b> die {0} Flugzeuge des Spiels auf {1} Flughäfen mit ihren echten Pisten.
+<b>Wie in echt:</b> Start, Anflug, Klappen, Fahrwerk, Seitenwind, Autopilot, Ausfälle.
+<b>Flugbuch:</b> Jedes neue Flugzeug und jeder neue Flughafen wird eingetragen.
+Willkommen im Cockpit
+Du bist gesprungen.
+Ein Triebwerk
+Mittel
+Stark
+Ankunft in

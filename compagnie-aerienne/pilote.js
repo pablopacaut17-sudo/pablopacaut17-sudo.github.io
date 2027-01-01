@@ -1,7 +1,7 @@
 // Piloter : un simulateur d'atterrissage vu de côté, avec les avions du jeu. Modèle de vol simplifié mais calculé : portance, traînée, poussée, vent, densité de l'air.
 // Longueurs, pentes et altitudes de pistes réelles (OurAirports). Vitesses d'approche rangées selon les catégories officielles A à E, donc approchées.
 // Rangé dans S.x.pi : xp, n (licences obtenues), ex (meilleurs scores aux aéroports célèbres), m (mois du dernier vol de ligne), or (atterrissages parfaits), t (atterrissages).
-const PI0=()=>({xp:0,n:0,ex:{},m:-1,or:0,t:0}),GRADES=[[0,TR(1790)],[300,TR(1791)],[1200,TR(1792)],[3500,TR(1793)],[8000,TR(1794)],[16000,TR(1795)]];
+const PI0=()=>({xp:0,n:0,ex:{},m:-1,or:0,t:0,ap:[],av:[]}),GRADES=[[0,TR(1790)],[300,TR(1791)],[1200,TR(1792)],[3500,TR(1793)],[8000,TR(1794)],[16000,TR(1795)]];
 const grade=x=>GRADES.filter(g=>x>=g[0]).length-1;
 const vref=t=>{const A=AVIONS[t],he='hHmn'.includes(A.k);return A.k==='c'?83:A.s<25&&he?37:he?44+Math.min(14,A.s/6):A.s>480?71:60+Math.min(15,A.s/20)}; // m/s
 const CIEL={jour:['#3f86c9','#bfe0f5'],soir:['#3b3f78','#f4a368'],nuit:['#050b1c','#1b2c50'],gris:['#7f8d99','#c9d1d7'],aube:['#5a6fae','#f8cfa4']};
@@ -64,7 +64,7 @@ function noteP(s){ // sur 100 : douceur 40, endroit 30, vitesse 15, distance res
 }
 function gagnerP(S,V,n){ // ce que le vol rapporte ; rien n'est jamais perdu
   const x=S.x,p=x.pi??=PI0(),G=[];const et=e=>{if(e){x.et+=e;x.nm+=e;G.push(plur(e,TXT[353]))}};const g0=grade(p.xp);
-  if(n>0)p.t++;p.xp+=n;if(n>=90)p.or++;
+  p.ap??=[];p.av??=[];const dec=V.ph==='dec';n>0&&!dec&&p.t++;p.xp+=Math.round(n*(V.as===2?1.6:V.as===1?1.25:1));if(n>=90&&!dec)p.or++;if(n>=50){if(!p.av.includes(V.t)){p.av.push(V.t);G.push(TR(1902,AVIONS[V.t].nom));if(p.av.length%10===0)et(2)}if(!p.ap.includes(V.c)){p.ap.push(V.c);G.push(TR(1903,nomV(V.c)));if(p.ap.length%10===0)et(2)}}
   if(V.k==='ligne'&&p.m!==S.mois&&n>=50){p.m=S.mois;et(n>=90?3:n>=70?2:1);if(n>=90)rep(S,1)}
   if(V.k==='lic'&&n>=60&&V.n===p.n){p.n++;et(3+Math.floor(V.n/5))}
   if(V.k==='cel'){const a=p.ex[V.c]||0,q=v=>v>=90?3:v>=70?2:v>=50?1:0;if(n>a)p.ex[V.c]=n;et((q(n)-q(a))*2>0?(q(n)-q(a))*2:0)}
@@ -72,9 +72,26 @@ function gagnerP(S,V,n){ // ce que le vol rapporte ; rien n'est jamais perdu
   return G;
 }
 const medC=S=>Object.values(S.x.pi?.ex||{}).filter(n=>n>=50).length;
-function validerPilote(p){const q=p.x.pi,e=v=>Number.isInteger(v);if(!q)return;if(typeof q!=='object'||!['xp','n','m','or','t'].every(k=>e(q[k]))||!q.ex||typeof q.ex!=='object'||!Object.values(q.ex).every(e)||q.n>MAXLIC)p.x.pi=null}
+function validerPilote(p){const q=p.x.pi,e=v=>Number.isInteger(v);if(!q)return;if(typeof q!=='object'||!['xp','n','m','or','t'].every(k=>e(q[k]))||!q.ex||typeof q.ex!=='object'||!Object.values(q.ex).every(e)||q.n>MAXLIC){p.x.pi=null;return}for(const[k,D]of[['ap',VILLES],['av',AVIONS]])q[k]=Array.isArray(q[k])?[...new Set(q[k])].filter(c=>typeof c==='string'&&D[c]):[]}
 
-// ---------- affichage plein écran
+// ---------- les mêmes vols, vus du cockpit
+const NIVP=[TR(1904),TR(1905),TR(1906)];let nvPi=0;try{nvPi=+(localStorage.getItem('compagnie-niveau')||0)%3||0}catch{}
+const BOUTC={SXM:'10',GIB:'27',LYR:'28',INN:'26',ZQN:'23',FNC:'05',LPB:'10',PBH:'15',TGU:'02',JSI:'01',LCY:'27',BRR:'',SBH:'10',LUA:'06',SAB:'12'};
+function en3D(V){ // les données des pistes doivent être chargées
+  if(V.r!=null)return V;const W={...V},ap=aeroport(V.c),n=V.n||0,h=i=>{const v=Math.sin((n+1)*7.13+i*31.7+V.c.charCodeAt(1))*9871.3;return v-Math.floor(v)},kt=V.k==='lic'?Math.min(24,2+n*.8):V.k==='cel'?6+V.raf*3.2:3+V.raf*4;
+  let d=Math.floor(h(1)*360),f=faceVent(ap,d,ficheVol(V.t).A.p*.6);const num=V.k==='cel'&&BOUTC[V.c];if(num)ap.P.forEach((q,r)=>q.n.forEach((x,e)=>{if(x.replace(/\D/g,'')===num)f=[r,e]}));
+  const cap=ap.P[f[0]].h+(f[1]?180:0);d=(cap+(h(2)-.5)*(V.k==='lic'?20+n*4:90)+360)%360;
+  Object.assign(W,{r:f[0],e:f[1],vent:[Math.round(d),Math.round(kt)],as:V.k==='lic'?(n<7?0:n<20?1:2):nvPi,ph:V.k==='lic'?(n>3&&n%5===4?'dec':n>5&&n%3===2?'app':'fin'):'fin',m:.9,raf:Math.min(3,V.raf*.62),pp:V.pp||null});if(V.brume){W.base=110;W.vis=2600}return W;
+}
+const TEMPS={jour:{ciel:'jour'},soir:{ciel:'soir'},nuit:{ciel:'nuit'},gris:{ciel:'gris'},pluie:{ciel:'gris',mouille:1,vis:9e3,base:420},brouillard:{ciel:'gris',vis:1500,base:85},neige:{ciel:'gris',mouille:1,glace:1,vis:3200,base:260}},VENTS={calme:[3,.1],moyen:[12,.9],fort:[24,2],tempete:[36,3]};
+function volLibre(o){ // o : t, c, r, e, ph, te, ve, as, pn
+  const ap=aeroport(o.c),F=ficheVol(o.t),[kt,raf]=VENTS[o.ve],g=i=>{const v=Math.sin((o.g||1)*3.7+i*17.1)*9871.3;return v-Math.floor(v)};let r=o.r,e=o.e,d;if(r==null||!ap.P[r]){const p=ap.P.reduce((a,p,i)=>p.l>ap.P[a].l?i:a,0);r=p;e=g(1)<.5?0:1}
+  d=(ap.P[r].h+(e?180:0)+(g(2)-.5)*(o.ve==='calme'?120:90)+360)%360;const pente=CELEBRES.find(c=>c[0]===o.c);
+  return{k:'libre',c:o.c,t:o.t,r,e,ph:o.ph==='tout'?'dec':o.ph,as:o.as,vent:[Math.round(d),kt],raf,...TEMPS[o.te],panne:o.pn,gs:pente?pente[2]:3,pp:pente&&pente[3]?(ap.P[r].n[e].startsWith(BOUTC[o.c])?1:-1)*pente[3]:null,m:o.ph==='dec'||o.ph==='tout'?1.08:.92,o};
+}
+const pisteCourte=(t,l,dec)=>l<AVIONS[t].p*(dec?.8:.62);
+
+// ---------- affichage de côté : secours pour les téléphones sans 3D
 function piloter(V,S,fini){
   const s=departP(V),el=document.createElement('div'),A=AVIONS[V.t],C={},R=Math.PI/180,nuit=V.ciel==='nuit',kt=v=>Math.round(v*1.944);let raf=0,prec=0,pause=false,act=true,fume=[],dit='',ditT=0,z=1,res=null;
   el.id='vol';el.setAttribute('role','dialog');el.setAttribute('aria-label',TR(1796));

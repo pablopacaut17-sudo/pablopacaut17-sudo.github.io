@@ -1896,3 +1896,140 @@ Sekarang kamu bisa <b>menerbangkan pesawatmu</b> dan mendaratkannya sendiri di l
 Ambil kemudi!
 angin bertiup
 kabut
+Bandara di buku catatan pilotmu: {0}
+Pesawat berbeda yang diterbangkan: {0}
+Keliling dunia di balik kemudi
+Bisa menerbangkan semuanya
+Pesawat baru di buku catatan: {0}
+Bandara baru di buku catatan: {0}
+Pemula
+Pilot
+Kapten
+Menyiapkan penerbangan…
+Tuas gas
+Tuas kemudi
+Pedal kiri
+Pedal kanan
+Terlalu cepat untuk flap: pelankan dulu.
+Naik lagi: tarik kemudi dan menanjak.
+Dorong tuas gas sampai paling atas.
+Kembali ke tengah: kemudi ke kiri.
+Kembali ke tengah: kemudi ke kanan.
+Jaga pesawat di tengah landasan.
+Tarik kemudi perlahan untuk lepas landas.
+Lipat roda: ketuk GEAR.
+Tarik sedikit lagi untuk menanjak.
+Turunkan hidung sedikit.
+Tanjakan bagus. Teruskan.
+Jaga garis tengah sampai berhenti.
+Rem: tahan BRK.
+Balikkan daya dorong: tuas ke paling bawah.
+Stall: dorong kemudi dan tambah gas!
+Satu mesin mati: tambah gas dan jaga garis tengah.
+Gas minimum: tuas ke IDLE.
+Tarik kemudi perlahan untuk flare.
+Turunkan roda: ketuk GEAR.
+Keluarkan flap: ketuk FLAPS +.
+Bersiaplah: sebentar lagi kamu memegang kemudi.
+Autopilot turun menuju landasan.
+Autopilot menuju garis tengah landasan.
+Miring sedikit ke kanan.
+Miring sedikit ke kiri.
+Tarik kemudi sedikit.
+Dorong kemudi sedikit.
+Gas otomatis, saran terus-menerus, sayap yang rata sendiri.
+Seperti kopilot sungguhan: gas otomatis opsional, panggilan kokpit, tanpa saran.
+Semua manual: gas, pedal, flap, roda, rem. Paling dekat dengan kenyataan. Poin lebih banyak.
+lepas landas
+pendekatan lengkap
+Terbang bebas
+{0} pesawat dalam permainan dan {1} bandara, dengan landasan aslinya, dilihat dari kokpit.
+Pesawat diterbangkan
+Bandara di buku catatan
+Pilih penerbanganku
+Levelmu
+Yang paling ditakuti di dunia, dengan landasan aslinya.
+Mendarat di luar landasan
+Jaga dua lampu putih dan dua merah: kamu terlalu rendah.
+Bidik dua persegi panjang putih besar di awal landasan.
+Tarik kemudi perlahan tepat sebelum menyentuh, sekitar 30 kaki.
+Mendarat lebih awal dan lebih pelan, rem dan balikkan daya dorong.
+Keluar ke samping
+Jaga pesawat di tengah: luruskan jauh sebelum menyentuh.
+Satu sayap menyentuh tanah
+Ratakan sayap sebelum menyentuh.
+Mendarat tanpa roda
+Turunkan roda: ketuk GEAR sebelum 1.000 kaki.
+Jaga hidung sedikit terangkat saat menyentuh.
+Kamu menabrak medan
+Tetap di jalur: perhatikan belah ketupat merah muda di kanan horizon.
+Terlalu jauh dari landasan
+Ikuti batang hijau: batang itu menunjukkan arah.
+Tanjakan terlalu lemah
+Gas penuh, lalu angkat hidung ke 12 sampai 15 derajat.
+Lepas landas dibatalkan
+Berhenti di landasan: refleks bagus jika rusak sebelum V1.
+Sentuhan: {0} m setelah ambang
+Jarak dari garis tengah: {0} m
+Pendekatan stabil
+Rotasi pada {0} knot
+Hidung terangkat {0}°
+Roda terlipat
+Simpangan saat menanjak: {0} m
+Ekor menyentuh landasan.
+Pesawat tidak sejajar dengan landasan.
+Lepas landas sempurna!
+Lepas landas bagus
+Lepas landas perlu diperbaiki
+Penerbangan ke {0}: {1} km. Jelajah selesai, kamu tiba di pendekatan.
+Mulai pendekatan
+Ganti penerbangan
+<b>Kemudi</b>, di kanan bawah: tarik ke bawah untuk naik, dorong ke atas untuk turun, kiri dan kanan untuk berbelok. Gerakan kecil, lalu lepaskan.
+<b>Tuas</b>, di kiri: makin tinggi, makin besar gas. Di landasan, paling bawah, tuas membalikkan daya dorong untuk mengerem.
+<b>Batang hijau</b> di horizon menunjukkan arah: jaga tetap bersilang di tengah.
+<b>Empat lampu</b> di samping landasan: dua putih dan dua merah berarti jalurmu benar. Terlalu banyak putih, terlalu tinggi. Terlalu banyak merah, terlalu rendah.
+<b>FLAPS</b> mengeluarkan flap, <b>GEAR</b> roda, <b>BRK</b> mengerem, <b>AP</b> adalah autopilot, <b>A/THR</b> mengatur gas sendiri, <b>SPLR</b> rem udara, <b>TOGA</b> memberi gas penuh.
+<b>Sekitar 30 kaki</b>, tarik perlahan agar mendarat lembut.
+{0} Landasan {1} m kali {2} m{3}.
+Penerbangan
+Cuaca
+Angin
+Level
+Pesawat
+Keberangkatan
+Lepas landas dari
+Kecepatan pendekatan resmi: {0} knot.
+Kecepatan pendekatan diperkirakan dari pesawat serupa: {0} knot.
+<b>Pada kenyataannya landasan ini terlalu pendek untuk pesawat ini. Kamu boleh mencoba.</b>
+Arah landasan tidak dipublikasikan untuk bandara ini.
+Pendaratan
+Pendekatan lengkap
+Lepas landas
+Penerbangan lengkap
+Siang
+Senja
+Malam
+Mendung
+Hujan
+Kabut
+Salju
+Tenang
+Badai
+Landasan
+Dipilih permainan
+Kerusakan
+Tidak ada
+<b>Terlalu jauh untuk pesawat ini: penerbangan lengkap tidak mungkin.</b>
+Pesawat tidak ditemukan.
+Pilih pesawat
+Pilih bandara
+Kini kamu terbang <b>dengan pandangan kokpit sungguhan</b>, lengkap dengan instrumen pesawat penumpang.
+<b>Terbang bebas:</b> {0} pesawat dalam permainan, di {1} bandara, dengan landasan aslinya.
+<b>Seperti sungguhan:</b> lepas landas, pendekatan, flap, roda, angin samping, autopilot, kerusakan.
+<b>Buku catatan pilot:</b> setiap pesawat baru dan bandara baru dicatat.
+Selamat datang di kokpit
+Kamu memantul.
+Satu mesin
+Sedang
+Kencang
+Tiba di

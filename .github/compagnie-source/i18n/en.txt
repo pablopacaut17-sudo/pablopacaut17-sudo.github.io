@@ -1896,3 +1896,140 @@ You can now <b>fly your aircraft</b> and land them yourself, on real runways.
 Take the controls!
 gusts
 mist
+Airports in your pilot logbook: {0}
+Different aircraft flown: {0}
+Around the world at the controls
+Can fly anything
+New aircraft in the logbook: {0}
+New airport in the logbook: {0}
+Beginner
+Pilot
+Captain
+Preparing the flight…
+Thrust lever
+Stick
+Left rudder pedal
+Right rudder pedal
+Too fast for the flaps: slow down first.
+Go-around: pull the stick and climb.
+Push the thrust lever all the way up.
+Back to the middle: stick left.
+Back to the middle: stick right.
+Keep the aircraft in the middle of the runway.
+Pull the stick gently to take off.
+Retract the gear: tap GEAR.
+Pull a little more to climb.
+Lower the nose a little.
+Nice climb. Keep going.
+Hold the centerline until you stop.
+Brake: hold BRK down.
+Reverse thrust: lever all the way down.
+Stall: push the stick and add thrust!
+Engine failure: add thrust and stay on the centerline.
+Thrust to idle: lever to IDLE.
+Pull the stick gently to flare.
+Lower the gear: tap GEAR.
+Extend the flaps: tap FLAPS +.
+Get ready: you take the stick in a moment.
+The autopilot is descending toward the runway.
+The autopilot is joining the runway centerline.
+Bank a little to the right.
+Bank a little to the left.
+Pull the stick a little.
+Push the stick a little.
+Automatic thrust, constant advice, wings that level themselves.
+Like a real first officer: optional automatic thrust, cockpit callouts, no advice.
+All by hand: thrust, rudder, flaps, gear, brakes. The closest to reality. More points.
+takeoff
+full approach
+Free flight
+The game's {0} aircraft and {1} airports, with their real runways, seen from the cockpit.
+Aircraft flown
+Airports in the logbook
+Choose my flight
+Your level
+The most feared in the world, with their real runways.
+Landed off the runway
+Keep two white lights and two red ones: you were too low.
+Aim for the two big white rectangles at the start of the runway.
+Pull the stick gently just before touching down, at about 30 feet.
+Land earlier and slower, brake and reverse thrust.
+Ran off the side
+Keep the aircraft centered: line up well before touching down.
+A wing touched the ground
+Level the wings before touching down.
+Landed on the belly
+Lower the gear: tap GEAR before 1,000 feet.
+Keep the nose slightly up when you touch down.
+You hit the terrain
+Stay on the slope: watch the pink diamond to the right of the horizon.
+Too far from the runway
+Follow the green bars: they show where to go.
+Climb too weak
+Full thrust, then raise the nose to 12 to 15 degrees.
+Rejected takeoff
+Stopped on the runway: good reflex for a failure before V1.
+Touchdown: {0} m past the threshold
+Off the centerline: {0} m
+Stabilized approach
+Rotation at {0} knots
+Nose raised to {0}°
+Gear retracted
+Drift in the climb: {0} m
+The tail touched the runway.
+The aircraft was not aligned with the runway.
+Perfect takeoff!
+Nice takeoff
+Takeoff to improve
+Flight to {0}: {1} km. The cruise is done, you arrive on approach.
+Start the approach
+Change flight
+<b>The stick</b>, bottom right: pull down to climb, push up to descend, left and right to turn. Small movements, then let go.
+<b>The lever</b>, on the left: higher means more thrust. On the runway, all the way down, it reverses thrust to slow you down.
+<b>The green bars</b> on the horizon show where to go: keep them crossed in the center.
+<b>The four lights</b> beside the runway: two white and two red, you are on the right slope. Too many white, too high. Too many red, too low.
+<b>FLAPS</b> extends the flaps, <b>GEAR</b> the landing gear, <b>BRK</b> brakes, <b>AP</b> is the autopilot, <b>A/THR</b> sets thrust by itself, <b>SPLR</b> the spoilers, <b>TOGA</b> gives full thrust.
+<b>At about 30 feet</b>, pull gently to touch down softly.
+{0} Runway of {1} m by {2} m{3}.
+Flight
+Weather
+Wind
+Level
+Aircraft
+Departure
+Takeoff from
+Published approach speed: {0} knots.
+Approach speed estimated from a similar aircraft: {0} knots.
+<b>In real life this runway is too short for this aircraft. You can try.</b>
+Runway heading not published for this airport.
+Landing
+Full approach
+Takeoff
+Full flight
+Day
+Evening
+Night
+Overcast
+Rain
+Fog
+Snow
+Calm
+Storm
+Runway
+Game's choice
+Failure
+None
+<b>Too far for this aircraft: full flight impossible.</b>
+No aircraft found.
+Choose an aircraft
+Choose an airport
+You now fly <b>in a true cockpit view</b>, with the instruments of an airliner.
+<b>Free flight:</b> the game's {0} aircraft, at {1} airports, with their real runways.
+<b>Like the real thing:</b> takeoff, approach, flaps, gear, crosswind, autopilot, failures.
+<b>Pilot logbook:</b> every new aircraft and every new airport is recorded.
+Welcome to the cockpit
+You bounced.
+One engine
+Medium
+Strong
+Arrival at

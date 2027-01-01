@@ -1896,3 +1896,140 @@ Ahora puedes <b>pilotar tus aviones</b> y aterrizarlos tú mismo en pistas reale
 ¡Toma los mandos!
 rachas
 neblina
+Aeropuertos en tu cuaderno de piloto: {0}
+Aviones distintos pilotados: {0}
+La vuelta al mundo a los mandos
+Sabe pilotarlo todo
+Nuevo avión en el cuaderno: {0}
+Nuevo aeropuerto en el cuaderno: {0}
+Principiante
+Piloto
+Comandante
+Preparando el vuelo…
+Palanca de gases
+Mando
+Pedal izquierdo
+Pedal derecho
+Demasiado rápido para los flaps: frena primero.
+Motor y al aire: tira del mando y sube.
+Empuja la palanca de gases hasta arriba.
+Vuelve al centro: mando a la izquierda.
+Vuelve al centro: mando a la derecha.
+Mantén el avión en el centro de la pista.
+Tira suavemente del mando para despegar.
+Recoge el tren: toca GEAR.
+Tira un poco más para subir.
+Baja un poco el morro.
+Buena subida. Sigue.
+Mantén el eje hasta parar.
+Frena: mantén pulsado BRK.
+Invierte el empuje: palanca abajo del todo.
+Pérdida: ¡empuja el mando y mete gases!
+Fallo de un motor: mete gases y mantén el eje.
+Gases al ralentí: palanca en IDLE.
+Tira suavemente del mando para recoger.
+Saca el tren: toca GEAR.
+Saca los flaps: toca FLAPS +.
+Prepárate: enseguida tomas el mando.
+El piloto automático baja hacia la pista.
+El piloto automático busca el eje de la pista.
+Inclina un poco a la derecha.
+Inclina un poco a la izquierda.
+Tira un poco del mando.
+Empuja un poco el mando.
+Gases automáticos, consejos constantes, alas que se nivelan solas.
+Como un copiloto real: gases automáticos opcionales, avisos a bordo, sin consejos.
+Todo a mano: gases, pedales, flaps, tren, frenos. Lo más cercano a la realidad. Más puntos.
+despegue
+aproximación completa
+Vuelo libre
+Los {0} aviones del juego y los {1} aeropuertos, con sus pistas reales, vistos desde la cabina.
+Aviones pilotados
+Aeropuertos en el cuaderno
+Elegir mi vuelo
+Tu nivel
+Los más temidos del mundo, con sus pistas reales.
+Aterrizaje fuera de la pista
+Mantén dos luces blancas y dos rojas: ibas demasiado bajo.
+Apunta a los dos grandes rectángulos blancos, al principio de la pista.
+Tira suavemente del mando justo antes de tocar, hacia los 30 pies.
+Aterriza antes y más despacio, frena e invierte el empuje.
+Salida por un lado
+Mantén el avión centrado: alinéate mucho antes de tocar.
+Un ala tocó el suelo
+Nivela las alas antes de tocar.
+Aterrizaje sin tren
+Saca el tren: toca GEAR antes de los 1.000 pies.
+Mantén el morro un poco alto al tocar.
+Chocaste con el relieve
+Sigue la senda: vigila el rombo rosa, a la derecha del horizonte.
+Demasiado lejos de la pista
+Sigue las barras verdes: muestran adónde ir.
+Subida demasiado débil
+Gases a fondo y luego morro a 12-15 grados.
+Despegue abortado
+Parado en la pista: buen reflejo si falla antes de V1.
+Toma: {0} m tras el umbral
+Desvío del eje: {0} m
+Aproximación estabilizada
+Rotación a {0} nudos
+Morro a {0}°
+Tren recogido
+Desvío en la subida: {0} m
+La cola tocó la pista.
+El avión no estaba alineado con la pista.
+¡Despegue perfecto!
+Buen despegue
+Despegue mejorable
+Vuelo a {0}: {1} km. El crucero ya pasó, llegas en aproximación.
+Empezar la aproximación
+Cambiar de vuelo
+<b>El mando</b>, abajo a la derecha: tira hacia abajo para subir, empuja hacia arriba para bajar, izquierda y derecha para girar. Gestos pequeños y suelta.
+<b>La palanca</b>, a la izquierda: más arriba, más gases. En la pista, abajo del todo, invierte el empuje para frenar.
+<b>Las barras verdes</b> del horizonte muestran adónde ir: mantenlas cruzadas en el centro.
+<b>Las cuatro luces</b> junto a la pista: dos blancas y dos rojas, vas en la senda correcta. Muchas blancas, muy alto. Muchas rojas, muy bajo.
+<b>FLAPS</b> saca los flaps, <b>GEAR</b> el tren, <b>BRK</b> frena, <b>AP</b> es el piloto automático, <b>A/THR</b> ajusta los gases solo, <b>SPLR</b> los aerofrenos, <b>TOGA</b> da gases a fondo.
+<b>Hacia los 30 pies</b>, tira suavemente para tocar con suavidad.
+{0} Pista de {1} m por {2} m{3}.
+Vuelo
+Tiempo
+Viento
+Nivel
+Avión
+Salida
+Despegue de
+Velocidad de aproximación publicada: {0} nudos.
+Velocidad de aproximación estimada según un avión parecido: {0} nudos.
+<b>En la realidad, pista demasiado corta para este avión. Puedes intentarlo.</b>
+Rumbo de pista no publicado para este aeropuerto.
+Aterrizaje
+Aproximación completa
+Despegue
+Vuelo completo
+Día
+Atardecer
+Noche
+Nublado
+Lluvia
+Niebla
+Nieve
+Calma
+Tormenta
+Pista
+A elección del juego
+Avería
+Ninguna
+<b>Demasiado lejos para este avión: vuelo completo imposible.</b>
+Ningún avión encontrado.
+Elige un avión
+Elige un aeropuerto
+Ahora pilotas <b>con auténtica vista de cabina</b>, con los instrumentos de un avión de línea.
+<b>Vuelo libre:</b> los {0} aviones del juego, en los {1} aeropuertos, con sus pistas reales.
+<b>Como de verdad:</b> despegue, aproximación, flaps, tren, viento cruzado, piloto automático, averías.
+<b>Cuaderno de piloto:</b> se anota cada avión y cada aeropuerto nuevo.
+Bienvenido a la cabina
+Has rebotado.
+Un motor
+Medio
+Fuerte
+Llegada a
