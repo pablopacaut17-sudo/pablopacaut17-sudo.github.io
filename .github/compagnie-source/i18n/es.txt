@@ -1693,3 +1693,91 @@ Gran contrato firmado.
 Contraataque lanzado.
 Incidentes resueltos: {0}
 Tripulaciones
+Medallas en desafíos relámpago: {0}
+Niveles de dominio en tus rutas: {0}
+Rutas salvadas: {0}
+El arte de la rentabilidad
+La coleccionista de medallas
+La que salva las rutas
+Mil incidentes, ningún pánico
+La aerolínea perfecta
+Más allá de las leyendas
+Excelente
+Buena
+En pérdidas
+Cuentas ajustadas
+Parte de las ventas que conservar como beneficio en los 3 meses:
+La gran avalancha
+Pasajeros que transportar en 3 meses:
+Ni una plaza libre
+Ocupación media en los 3 meses:
+Ninguna ruta en rojo
+Parte de rutas rentables el último mes:
+La ruta de oro
+Beneficio de una sola ruta en un mes:
+Rumbo a una región
+Pasajeros hacia esta región en 3 meses:
+Los pioneros
+Rutas nuevas que abrir en 3 meses:
+Operación seducción
+Puntos de reputación que ganar:
+Guerra al derroche
+Bajada del coste por pasajero:
+Desafío relámpago logrado
+Desafío relámpago fallido
+{0}. No pierdes nada. Te esperan otros desafíos.
+Ruta salvada
+Ruta no salvada
+{0} – {1}. Pronto llegará otra.
+Dominio de las rutas
+Rutas que subieron de nivel: {0}. {1}.
+Precio: {0} → {1} €
+Vuelos: {0} → {1} %
+Una publicidad para relanzarla, {0}
+Añadir un {0}, depósito {1}
+Cambiar por un {0}, depósito {1}
+Ningún avión la hace rentable: eliminarla
+Ajustar
+Lanzar
+Cambiar
+<b>Mejorar mis rutas</b>
+El juego revisa cada ruta y te dice qué cambiar.
+Analizar mis rutas
+Puedes ganar más cada mes en {0}.
+Ver qué cambiar
+<b>Tus rutas están bien ajustadas</b>
+Nada que cambiar este mes.
+Analizando tus rutas…
+Mejorar mis rutas
+<b>Hecho.</b> {0}
+Ajustar precios y vuelos en todas: {0} al mes
+Gratis. {0} por ajustar.
+Tus rutas están bien ajustadas. Vuelve en unos meses o abre una ruta nueva.
+<b>Dominio: {0} de 5</b>{1}
++{0} % de clientes aquí.
+Faltan {0} meses con beneficios y al 80 % de ocupación.
+Estos desafíos están cerrados durante el desafío del día.
+Tus primeros desafíos llegan tras cuatro meses de juego.
+Desafío relámpago
+Tres meses para buscar bronce, plata u oro. Cada medalla de oro endurece los siguientes. Medallas: {0}, de ellas {1} de oro.
+Ruta por salvar
+Una ruta real y difícil. Encuentra el avión, el precio y el número de vuelos adecuados. Rutas salvadas: {0}.
+quedan {0} meses</b>
+Ahora mismo:
+Ver otros desafíos
+{0} km. Gana dinero en ella durante {1} meses. Quedan {2} meses.
+Abrir esta ruta
+La próxima llega pronto.
+Las menos rentables
+Ocupación: {0}{1}
+· Dominio {0}
+Mejorar: {0} al mes<br>
+<b>Mejorar mis rutas:</b> el juego revisa cada ruta, te dice qué cambiar y lo hace con un toque. Está en la pestaña Rutas.
+<b>Dominio:</b> una ruta rentable y llena durante mucho tiempo atrae cada vez más clientes.
+<b>Desafíos relámpago:</b> tres meses para buscar bronce, plata u oro.
+<b>Ruta por salvar:</b> una ruta real y difícil que debes hacer rentable.
+<b>Y además:</b> 6 capítulos y 15 trofeos más.
+{0}: {1} al mes.
+Confirmar
+{0} al mes.
+Desafío relámpago empezado.

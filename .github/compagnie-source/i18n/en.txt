@@ -1693,3 +1693,91 @@ Major contract signed.
 Counterattack launched.
 Incidents solved: {0}
 Crews
+Medals in flash challenges: {0}
+Mastery levels on your routes: {0}
+Routes saved: {0}
+The art of profitability
+The medal collector
+The one who saves routes
+A thousand incidents, no panic
+The perfect airline
+Beyond the legends
+Excellent
+Good
+Losing money
+Tight accounts
+Share of sales to keep as profit over the 3 months:
+The big rush
+Passengers to carry in 3 months:
+Not a seat to spare
+Average load over the 3 months:
+No route in the red
+Share of profitable routes in the last month:
+The golden route
+Profit from a single route in one month:
+Heading for one region
+Passengers to this region in 3 months:
+The pioneers
+New routes to open in 3 months:
+Operation charm
+Reputation points to gain:
+The war on waste
+Cut in cost per passenger:
+Flash challenge completed
+Flash challenge missed
+{0}. You lose nothing. More challenges are waiting.
+Route saved
+Route not saved
+{0} – {1}. Another one is coming soon.
+Route mastery
+Routes that gained a level: {0}. {1}.
+Fare: €{0} → €{1}
+Flights: {0} → {1}%
+An ad campaign to revive it, {0}
+Add one {0}, deposit {1}
+Replace with one {0}, deposit {1}
+No aircraft makes it profitable: close it
+Adjust
+Launch
+Replace
+<b>Improve my routes</b>
+The game checks every route and tells you what to change.
+Analyze my routes
+You can earn more every month on {0}.
+See what to change
+<b>Your routes are well set</b>
+Nothing to change this month.
+Analyzing your routes…
+Improve my routes
+<b>Done.</b> {0}
+Adjust fares and flights everywhere: {0} per month
+Free. {0} to adjust.
+Your routes are well set. Come back in a few months, or open a new route.
+<b>Mastery: {0} out of 5</b>{1}
++{0}% customers here.
+{0} more months in profit and 80% full.
+These challenges are closed during the daily challenge.
+Your first challenges arrive after four months of play.
+Flash challenge
+Three months to go for bronze, silver or gold. Each gold medal makes the next ones harder. Medals: {0}, including {1} gold.
+Route to save
+A real but difficult route. Find the right aircraft, the right fare and the right number of flights. Routes saved: {0}.
+{0} months left</b>
+Right now:
+See other challenges
+{0} km. Make money on it for {1} months. {2} months left.
+Open this route
+The next one is coming soon.
+Least profitable
+{0} full{1}
+· Mastery {0}
+Improve: {0} per month<br>
+<b>Improve my routes:</b> the game checks every route, tells you what to change and does it in one tap. It is in the Routes tab.
+<b>Mastery:</b> a route that stays profitable and full for a long time attracts more and more customers.
+<b>Flash challenges:</b> three months to go for bronze, silver or gold.
+<b>Route to save:</b> a real but difficult route, and it is up to you to make it profitable.
+<b>And more:</b> 6 more chapters and 15 more trophies.
+{0}: {1} per month.
+Confirm
+{0} per month.
+Flash challenge started.

@@ -18,7 +18,7 @@ const ere=S=>S.x?.er?.c||null,thE=(S,k)=>!!S.x?.er?.c?.L.includes(k),nivE=S=>(S.
 const REGK=Object.keys(REGIONS),regE=S=>{const c=ere(S);return REGK[(c.g+Math.floor((DUREEE-c.m)/6))%REGK.length]};
 const EE={ // effets de l'ère et des pouvoirs sur les règles de base ; e(S) = niveau de l'ère en cours, 0 hors d'une ère
   n:S=>S.x?.er?.c?Math.min(25,S.x.er.c.n):0,
-  dem:(S,l)=>(1+.02*nivP(S,'marque'))*(1-.012*EE.n(S))*(thE(S,'ferme')&&VILLES[l.c][5]===regE(S)?.45:1)*(fini(S,'ville')?1.08:1)*(fini(S,'train')&&l.o===S.hub?1.08:1),
+  dem:(S,l)=>bonusL(l)*(1+.02*nivP(S,'marque'))*(1-.012*EE.n(S))*(thE(S,'ferme')&&VILLES[l.c][5]===regE(S)?.45:1)*(fini(S,'ville')?1.08:1)*(fini(S,'train')&&l.o===S.hub?1.08:1),
   carb:(S,t)=>(1-.02*nivP(S,'kero'))*(fini(S,'hydro')?.92:1)*(thE(S,'climat')?AVIONS[t].neuf?1.25:1.6:1),
   vol:S=>(1-.02*nivP(S,'couts'))*(1+.01*EE.n(S))*(thE(S,'pilotes')?1.2:1)*(fini(S,'campus')?.92:1),
   rot:S=>(thE(S,'pilotes')?.85:1)*(thE(S,'orages')&&S.x.er.c.o?.8:1),
@@ -186,7 +186,7 @@ function dividendes(S,r){
 
 // ---------- chaque mois
 function empireMois(S,r,rnd){
-  const x=S.x;x.cou??=0;x.cot??=0;const p0=x.ct?.p||0;controleMois(S,r,rnd);contratsMois(S,r,rnd,(x.ct?.p||0)>p0);legMois(S,r,rnd);rivalesMois(S,r,rnd);dividendes(S,r);
+  const x=S.x;x.cou??=0;x.cot??=0;const p0=x.ct?.p||0;controleMois(S,r,rnd);contratsMois(S,r,rnd,(x.ct?.p||0)>p0);legMois(S,r,rnd);rivalesMois(S,r,rnd);dividendes(S,r);atelierMois(S,r,rnd);
   if(!horsE(S)&&rang(S)>=RANGE&&!x.er)offresE(S,rnd);ereMois(S,r,rnd);
 }
 function validerEmpire(p){ // une donnée abîmée est retirée, la compagnie reste

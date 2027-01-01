@@ -1693,3 +1693,91 @@ Grande contrato assinado.
 Contra-ataque lançado.
 Incidentes resolvidos: {0}
 Tripulações
+Medalhas em desafios relâmpago: {0}
+Níveis de domínio nas suas rotas: {0}
+Rotas salvas: {0}
+A arte da rentabilidade
+A colecionadora de medalhas
+Aquela que salva as rotas
+Mil incidentes, nenhum pânico
+A companhia perfeita
+Além das lendas
+Excelente
+Boa
+Com prejuízo
+Contas apertadas
+Parte das vendas a manter como lucro nos 3 meses:
+A grande corrida
+Passageiros a transportar em 3 meses:
+Nem um lugar livre
+Ocupação média nos 3 meses:
+Nenhuma rota no vermelho
+Parte de rotas lucrativas no último mês:
+A rota de ouro
+Lucro de uma única rota em um mês:
+Rumo a uma região
+Passageiros para esta região em 3 meses:
+Os pioneiros
+Rotas novas a abrir em 3 meses:
+Operação sedução
+Pontos de reputação a ganhar:
+Caça ao desperdício
+Queda do custo por passageiro:
+Desafio relâmpago vencido
+Desafio relâmpago perdido
+{0}. Você não perde nada. Outros desafios esperam por você.
+Rota salva
+Rota não salva
+{0} – {1}. Outra chega em breve.
+Domínio das rotas
+Rotas que subiram de nível: {0}. {1}.
+Preço: {0} → {1} €
+Voos: {0} → {1} %
+Uma publicidade para relançá-la, {0}
+Adicionar um {0}, depósito {1}
+Trocar por um {0}, depósito {1}
+Nenhum avião a torna lucrativa: fechar
+Ajustar
+Lançar
+Trocar
+<b>Melhorar minhas rotas</b>
+O jogo verifica cada rota e diz o que mudar.
+Analisar minhas rotas
+Você pode ganhar mais todo mês em {0}.
+Ver o que mudar
+<b>Suas rotas estão bem ajustadas</b>
+Nada a mudar este mês.
+Analisando suas rotas…
+Melhorar minhas rotas
+<b>Pronto.</b> {0}
+Ajustar preços e voos em todas: {0} por mês
+Grátis. {0} a ajustar.
+Suas rotas estão bem ajustadas. Volte em alguns meses ou abra uma nova rota.
+<b>Domínio: {0} de 5</b>{1}
++{0} % de clientes aqui.
+Faltam {0} meses com lucro e 80 % de ocupação.
+Estes desafios ficam fechados durante o desafio do dia.
+Seus primeiros desafios chegam após quatro meses de jogo.
+Desafio relâmpago
+Três meses para buscar bronze, prata ou ouro. Cada medalha de ouro torna os próximos mais difíceis. Medalhas: {0}, sendo {1} de ouro.
+Rota a salvar
+Uma rota real e difícil. Encontre o avião, o preço e o número de voos certos. Rotas salvas: {0}.
+faltam {0} meses</b>
+Neste momento:
+Ver outros desafios
+{0} km. Ganhe dinheiro nela durante {1} meses. Faltam {2} meses.
+Abrir esta rota
+A próxima chega em breve.
+As menos lucrativas
+Ocupação: {0}{1}
+· Domínio {0}
+Melhorar: {0} por mês<br>
+<b>Melhorar minhas rotas:</b> o jogo verifica cada rota, diz o que mudar e faz tudo com um toque. Fica na aba Rotas.
+<b>Domínio:</b> uma rota lucrativa e cheia por muito tempo atrai cada vez mais clientes.
+<b>Desafios relâmpago:</b> três meses para buscar bronze, prata ou ouro.
+<b>Rota a salvar:</b> uma rota real e difícil que você deve tornar lucrativa.
+<b>E mais:</b> 6 capítulos e 15 troféus a mais.
+{0}: {1} por mês.
+Confirmar
+{0} por mês.
+Desafio relâmpago iniciado.

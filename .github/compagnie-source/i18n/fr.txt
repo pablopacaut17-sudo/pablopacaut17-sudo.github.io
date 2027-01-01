@@ -1693,3 +1693,91 @@ Grand contrat signé.
 Contre-attaque lancée.
 Incidents réglés : {0}
 Équipages
+Médailles aux défis éclair : {0}
+Niveaux de maîtrise sur tes lignes : {0}
+Lignes sauvées : {0}
+L’art de la rentabilité
+La collectionneuse de médailles
+Celle qui sauve les lignes
+Mille incidents, zéro panique
+La compagnie parfaite
+Au-delà des légendes
+Excellente
+Bonne
+En perte
+Les comptes serrés
+Garder en bénéfices, sur les 3 mois, cette part des ventes :
+Le grand rush
+Passagers à transporter en 3 mois :
+Plus une place libre
+Remplissage moyen sur les 3 mois :
+Zéro ligne rouge
+Part de lignes bénéficiaires au dernier mois :
+La ligne en or
+Bénéfice d’une seule ligne en un mois :
+Cap sur une région
+Passagers vers cette région en 3 mois :
+Les pionniers
+Nouvelles lignes à ouvrir en 3 mois :
+L’opération séduction
+Points de réputation à gagner :
+La chasse au gaspi
+Baisse du coût par passager :
+Défi éclair réussi
+Défi éclair manqué
+{0}. Tu ne perds rien. D’autres défis t’attendent.
+Ligne sauvée
+Ligne non sauvée
+{0} – {1}. Une autre arrive bientôt.
+Maîtrise des lignes
+Lignes montées de niveau : {0}. {1}.
+Prix : {0} → {1} €
+Vols : {0} → {1} %
+Une publicité pour la relancer, {0}
+Ajouter un {0}, dépôt {1}
+Remplacer par un {0}, dépôt {1}
+Aucun avion ne la rend rentable : la supprimer
+Régler
+Lancer
+Remplacer
+<b>Améliorer mes lignes</b>
+Le jeu vérifie chaque ligne et te dit quoi changer.
+Analyser mes lignes
+Tu peux gagner plus chaque mois sur {0}.
+Voir quoi changer
+<b>Tes lignes sont bien réglées</b>
+Rien à changer ce mois-ci.
+Analyse de tes lignes…
+Améliorer mes lignes
+<b>C’est fait.</b> {0}
+Régler prix et vols partout : {0} par mois
+Gratuit. {0} à régler.
+Tes lignes sont bien réglées. Reviens après quelques mois, ou ouvre une nouvelle ligne.
+<b>Maîtrise : {0} sur 5</b>{1}
++{0} % de clients ici.
+Encore {0} mois en bénéfice et remplis à 80 %.
+Ces défis sont fermés pendant le défi du jour.
+Tes premiers défis arrivent après quatre mois de jeu.
+Défi éclair
+Trois mois pour viser bronze, argent ou or. Chaque médaille d’or rend les suivants plus durs. Médailles : {0}, dont {1} en or.
+Ligne à sauver
+Une vraie liaison difficile. Trouve le bon avion, le bon prix et le bon nombre de vols. Lignes sauvées : {0}.
+encore {0} mois</b>
+En ce moment :
+Voir d’autres défis
+{0} km. Gagne de l’argent dessus pendant {1} mois. Encore {2} mois.
+Ouvrir cette ligne
+La prochaine arrive bientôt.
+Les moins rentables
+Rempli à {0}{1}
+· Maîtrise {0}
+Améliorer : {0} par mois<br>
+<b>Améliorer mes lignes :</b> le jeu vérifie chaque ligne, te dit quoi changer et le fait en une touche. C’est dans l’onglet Lignes.
+<b>Maîtrise :</b> une ligne longtemps rentable et bien remplie attire de plus en plus de clients.
+<b>Défis éclair :</b> trois mois pour viser bronze, argent ou or.
+<b>Ligne à sauver :</b> une vraie liaison difficile, à toi de la rendre rentable.
+<b>Et aussi :</b> 6 chapitres et 15 trophées de plus.
+{0} : {1} par mois.
+Confirmer
+{0} par mois.
+Défi éclair commencé.

@@ -166,13 +166,40 @@ if(!c&&S.x.er&&!S.x.er.n&&rang(S)>=RANGE)h+=`<button class="pas" data-a="onglet"
   $('dessus').innerHTML=h;
 }
 const barreL=r=>`<div class="jauge"><i class="${r.taux<.7?'bas':''}" style="width:${r.taux*100}%"></i></div>`;
+// L'atelier des lignes
+const txtP=(l,p)=>p.t==='reg'?[p.prix!==l.prix?`Prix : ${nb(l.prix)} → ${nb(p.prix)} €`:'',Math.abs(p.f-l.f)>.01?`Vols : ${Math.round(l.f*100)} → ${Math.round(p.f*100)} %`:''].filter(Boolean).join(' · '):p.t==='pub'?`Une publicité pour la relancer, ${eur(p.c)}`:p.t==='plus'?`Ajouter un ${AVIONS[p.m].nom}, dépôt ${eur(p.c)}`:p.t==='swap'?`Remplacer par un ${AVIONS[p.m].nom}, dépôt ${eur(p.c)}`:'Aucun avion ne la rend rentable : la supprimer';
+const BTP={reg:'Régler',pub:'Lancer',plus:'Ajouter',swap:'Remplacer',stop:'Supprimer'};
+let plansV=[];const confirmeAt={};
+function blocAt(){
+  const L=actives(S);if(!L.length||L.every(l=>l.age<2))return'';
+  if(L.length>60)return`<div class="bloc"><b>Améliorer mes lignes</b><p class="s">Le jeu vérifie chaque ligne et te dit quoi changer.</p><button class="go" data-a="atelier" style="width:100%;margin-top:8px">Analyser mes lignes</button></div>`;
+  const P=plansL(S),g=P.reduce((a,p)=>a+p.g,0);
+  return P.length?`<div class="bloc"><div class="rg"><b>Améliorer mes lignes</b><b class="n plus">${sg(g)}</b></div><p class="s">Tu peux gagner plus chaque mois sur ${pl(P.length,'ligne')}.</p><button class="go" data-a="atelier" style="width:100%;margin-top:8px">Voir quoi changer</button></div>`:'<div class="bloc"><b>Tes lignes sont bien réglées</b><p class="s">Rien à changer ce mois-ci.</p></div>';
+}
+function fAtelier(av){
+  vueF=null;ouvrir(tete('Améliorer mes lignes')+'<p>Analyse de tes lignes…</p>');
+  setTimeout(()=>{if(!dlg.open)return;const P=plansV=plansL(S),R=P.filter(p=>p.reg),g=R.reduce((a,p)=>a+p.reg.g,0),X=P.filter(p=>p.t!=='reg').concat(P.filter(p=>p.t==='reg')).slice(0,40);
+    ouvrir(tete('Améliorer mes lignes')+(av?`<p class="bon"><b>C’est fait.</b> ${av}</p>`:'')+(P.length?`${R.length?`<button class="go" data-a="atTout">Régler prix et vols partout : ${sg(g)} par mois</button><p class="s d">Gratuit. ${pl(R.length,'ligne')} à régler.</p>`:''}${X.map(p=>{const l=ligne(S,p.k),d=p.t!=='reg'&&p.t!=='stop'&&S.caisse<p.c;return`<div class="li"><div class="rg"><div><b>${nomL(l)}</b><p class="s">${txtP(l,p)}</p><p class="s n ${p.g>0?'plus':''}">${sg(p.g)} par mois</p></div><button data-a="atUn" data-v="${p.k}" style="flex:none" ${d?'disabled':''}>${BTP[p.t]}</button></div></div>`}).join('')}${P.length>40?`<p class="s d">Et ${pl(P.length-40,'autre')}.</p>`:''}`:'<p>Tes lignes sont bien réglées. Reviens après quelques mois, ou ouvre une nouvelle ligne.</p>'),false)},60);
+}
+const maitrise=l=>{const n=nivL(l),m=l.mx||0;return`<div><b>Maîtrise : ${n} sur 5</b>${jauge(n>4?1:m,n>4?1:PALM[n],'cl')}<p class="s d">${n?`+${nb(n*1.5,1)} % de clients ici. `:''}${n<5?`Encore ${PALM[n]-m} mois en bénéfice et remplis à 80 %.`:''}</p></div>`};
+// Les défis éclair et la ligne à sauver
+const valC_=(t,v)=>ECLAIRS[t].u==='€'?eur(v):nb(v,ECLAIRS[t].u?1:0)+(ECLAIRS[t].u?' %':''),regC=o=>o.p?` <b>${REGIONS[o.p]}</b>`:'';
+const palC=(o,f)=>`<div class="ctl3">${[2,1,0].map(i=>{const k=2-i;return`<div class="${f!==undefined&&f>=o.b[k]?'ok':''}"><span class="s">${MEDAILLES[i]}</span><b class="n">${valC_(o.t,o.b[k])}</b><span class="s">${et(MEDE[k][0])}</span></div>`}).join('')}</div>`;
+function vDef(){
+  if(horsE(S))return'<p>Ces défis sont fermés pendant le défi du jour.</p>';
+  const x=S.x;if(S.hist.length<4)return'<p>Tes premiers défis arrivent après quatre mois de jeu.</p>';if(!x.ec){offresC(S);garder()}if(!x.sv&&S.lignes.length>3){offreS(S);garder()}const E=x.ec,c=E.c,v=x.sv;
+  return`<h3>Défi éclair</h3><p class="s d">Trois mois pour viser bronze, argent ou or. Chaque médaille d’or rend les suivants plus durs. Médailles : ${E.md}, dont ${E.or} en or.</p>`
+  +(c?`<div class="bloc evt"><div class="rg"><h3>${ECLAIRS[c.t].ico} ${ECLAIRS[c.t].nom}</h3><b class="s" style="flex:none">encore ${c.m} mois</b></div><p class="s">${ECLAIRS[c.t].txt}${regC(c)}</p>${palC(c,c.f)}<p>En ce moment : <b class="n">${valC_(c.t,c.f)}</b></p>${jauge(c.f,c.b[2],'cl')}</div>`
+  :`<div class="gr">${E.o.map((o,i)=>`<div><h3>${ECLAIRS[o.t].ico} ${ECLAIRS[o.t].nom}</h3><p class="s">${ECLAIRS[o.t].txt}${regC(o)}</p>${palC(o)}<button data-a="eclair" data-v="${i}">Relever ce défi</button></div>`).join('')}</div>${E.j===S.mois?'':'<button data-a="eclairX" style="width:100%;margin-top:10px">Voir d’autres défis</button>'}`)
+  +`<div class="sec"><h2>Ligne à sauver</h2><p class="s d">Une vraie liaison difficile. Trouve le bon avion, le bon prix et le bon nombre de vols. Lignes sauvées : ${v?.ok||0}.</p>${v?.c?`<div class="bloc"><div class="rg"><h3>${nomV(v.o)} – ${nomV(v.c)}</h3><b style="flex:none">${et(5)}</b></div><p class="s">${nb(dist(v.o,v.c))} km. Gagne de l’argent dessus pendant ${BUTS_S} mois. Encore ${v.n} mois.</p>${jauge(v.f,BUTS_S,'cl')}${ligne(S,cle(v.o,v.c))?`<button class="go" data-a="ligne" data-v="${cle(v.o,v.c)}">Régler la ligne</button>`:`<button class="go" data-a="ville" data-v="${v.o}:${v.c}">Ouvrir cette ligne</button>`}</div>`:'<p>La prochaine arrive bientôt.</p>'}</div>`;
+}
 function vLignes(p){
-  const C=conseils(S),R=S.lignes.map((l,i)=>({l,r:p.lignes[i],n:avionsDe(S,l.k).length}));
-  R.sort({net:(a,b)=>b.r.net-a.r.net,taux:(a,b)=>a.r.taux-b.r.taux,dist:(a,b)=>a.r.d-b.r.d}[tri]);
+  const C=conseils(S).filter(c=>VERS(c[1])==='onglet'),R=S.lignes.map((l,i)=>({l,r:p.lignes[i],n:avionsDe(S,l.k).length}));
+  R.sort({net:(a,b)=>b.r.net-a.r.net,taux:(a,b)=>a.r.taux-b.r.taux,perte:(a,b)=>a.r.net-b.r.net,dist:(a,b)=>a.r.d-b.r.d}[tri]);
   return `<div class="rg"><h2>${S.lignes.length?pl(S.lignes.length,'ligne'):'Tes lignes'}</h2><button class="go" data-a="dest">Ouvrir une ligne</button></div>`
-  +(C.length?`<div class="bloc"><b>Conseils</b>${C.slice(0,4).map(c=>`<button class="lg s" data-a="${VERS(c[1])}" data-v="${c[1]}">${c[0]}</button>`).join('')}</div>`:'')
+  +blocAt()+(C.length?`<div class="bloc"><b>Conseils</b>${C.slice(0,4).map(c=>`<button class="lg s" data-a="${VERS(c[1])}" data-v="${c[1]}">${c[0]}</button>`).join('')}</div>`:'')
   +(S.contrat?`<div class="bloc"><b>Contrat vers ${nomV(S.contrat.c)}</b>${suivi(S.contrat)}</div>`:'')
-  +(R.length?`${R.length>2?`<div class="puces">${[['net','Bénéfice'],['taux','Les moins remplies'],['dist','Distance']].map(([k,n])=>`<button data-a="tri" data-v="${k}" aria-pressed="${tri===k}">${n}</button>`).join('')}</div>`:''}<div style="margin-top:8px">${R.map(({l,r,n})=>`<div class="li"><button class="lg" data-a="ligne" data-v="${l.k}"><span class="rg"><h3>${S.hubs.length>1?nomL(l):nomV(l.c)}</h3><b class="n ${n?cl(r.net):'d'}">${n?sg(r.net):'Sans avion'}</b></span><span class="rg s d"><span>${nb(r.d)} km · ${pl(n,'avion')}${S.conc[l.k]?' · concurrence':''}${l.pub?' · publicité':''}</span><span class="n">${nb(l.prix)} €</span></span>${n?barreL(r)+`<span class="s d">Rempli à ${pct(r.taux)}</span>`:''}</button></div>`).join('')}</div>`
+  +(R.length?`${R.length>2?`<div class="puces">${[['net','Bénéfice'],['perte','Les moins rentables'],['taux','Les moins remplies'],['dist','Distance']].map(([k,n])=>`<button data-a="tri" data-v="${k}" aria-pressed="${tri===k}">${n}</button>`).join('')}</div>`:''}<div style="margin-top:8px">${R.map(({l,r,n})=>`<div class="li"><button class="lg" data-a="ligne" data-v="${l.k}"><span class="rg"><h3>${S.hubs.length>1?nomL(l):nomV(l.c)}</h3><b class="n ${n?cl(r.net):'d'}">${n?sg(r.net):'Sans avion'}</b></span><span class="rg s d"><span>${nb(r.d)} km · ${pl(n,'avion')}${S.conc[l.k]?' · concurrence':''}${l.pub?' · publicité':''}</span><span class="n">${nb(l.prix)} €</span></span>${n?barreL(r)+`<span class="rg s d"><span>Rempli à ${pct(r.taux)}${nivL(l)?' · Maîtrise '+nivL(l):''}</span><b class="${['plus','plus','','moins'][noteL(r)]}">${NOTES[noteL(r)]}</b></span>`:''}</button></div>`).join('')}</div>`
   :`<div class="bloc"><p>Aucune ligne pour l’instant. ${pl(Object.keys(VILLES).length-1,'destination')} t’attendent.</p></div>`);
 }
 const VERS=k=>NOMT[k]||k==='dev'?'onglet':'ligne';
@@ -318,9 +345,9 @@ let repere={};
 function fLigne(k,haut=true){
   const l=ligne(S,k);if(!l)return dlg.open&&dlg.close();if(!dlg.open||repere.k!==k){const r=calculLigne(S,l);repere={k,net:r.places?r.net:null}}vueF=k;const d=dist(l.o,l.c),ref=prixRef(d),av=avionsDe(S,k),li=libres().filter(x=>peut(x.t,l.o,l.c)),loin=libres().length-li.length,c=S.conc[k];
   ouvrir(tete(nomL(l))+(c?`<p class="pech"><b>${COMPAGNIES[c.r][0]}</b> renforce ses vols ici dans ta partie (concurrence simulée), autour de ${nb(Math.round(ref*c.p))} €. Passe sous son prix pour garder tes clients.</p>`:'')
-  +`<div id="est"></div>${av.length&&calculLigne(S,l).net<0?`<p class="pech" id="aide">${causeL(S,l)}</p>`:''}${surLigne(l.o,l.c)}<div><label for="prix" class="rg"><b>Prix du billet</b><span class="n" id="pv" style="font-size:24px;font-weight:700"></span></label><input type="range" id="prix" min="${Math.round(ref*.5)}" max="${ref*2}" value="${l.prix}"><div class="rg"><p class="s d">Prix du marché : ${ref} €</p>${a(S,'tarif')&&av.length?'<button data-a="conseil">Meilleur prix</button>':''}</div></div>
+  +`<div id="est"></div>${av.length&&calculLigne(S,l).net<0?`<p class="pech" id="aide">${causeL(S,l)}</p>`:''}${(p=>p?`<button class="go" data-a="atLigne">Améliorer : ${sg(p.g)} par mois<br><span class="s" style="font-weight:400">${txtP(l,p)}</span></button>`:'')(planL(S,l))}${surLigne(l.o,l.c)}<div><label for="prix" class="rg"><b>Prix du billet</b><span class="n" id="pv" style="font-size:24px;font-weight:700"></span></label><input type="range" id="prix" min="${Math.round(ref*.5)}" max="${ref*2}" value="${l.prix}"><div class="rg"><p class="s d">Prix du marché : ${ref} €</p>${a(S,'tarif')&&av.length?'<button data-a="conseil">Meilleur prix</button>':''}</div></div>
   <div><label for="vols" class="rg"><b>Nombre de vols</b><span class="n" id="vv"></span></label><input type="range" id="vols" min="20" max="100" step="5" value="${Math.round(l.f*100)}"></div>
-  <div id="det"></div>
+  ${av.length?maitrise(l):''}<div id="det"></div>
   <div><b>Avions sur la ligne</b>${av.map(x=>`<div class="rg" style="padding-top:8px"><span>${nomA(x)}<br><span class="s d">${sieges(x)} sièges · ${heures(duree(d,x.t))} de vol</span></span><button data-a="retirer" data-v="${x.id}">Retirer</button></div>`).join('')||'<p class="s d">Aucun pour l’instant.</p>'}</div>
   ${li.length?`<div><b>Disponibles au sol</b>${li.map(x=>`<div class="rg" style="padding-top:8px"><span>${nomA(x)}<br><span class="s d">${sieges(x)} sièges</span></span><button class="go" data-a="mettre" data-v="${x.id}">Ajouter</button></div>`).join('')}</div>`:`<div><p class="s d">${loin?'Tes avions au sol ne peuvent pas faire cette ligne : autonomie ou piste trop courte.':'Aucun avion libre.'}</p><button data-a="onglet" data-v="flotte" style="margin-top:6px">Voir le marché</button></div>`}
   <div><b>Les plus rentables à louer ici</b>${meilleurs(S,l,6).map(m=>({t:m.t,net:apports(S,{t:m.t,cab:'S',age:0,u:0},[l])[0]})).sort((x,y)=>y.net-x.net).slice(0,4).filter(m=>m.net>0||!av.length).map(m=>`<div class="rg" style="padding-top:8px"><span>${AVIONS[m.t].nom}<br><span class="s d">${AVIONS[m.t].s} sièges · <span class="${cl(m.net)}">${sg(m.net)}/mois</span> à plein régime</span></span><button data-a="louerici" data-v="${m.t}" ${verrou('avion',m.t)?'disabled':''}>Louer<br><span class="s n">${eur(AVIONS[m.t].l*B.depot(S))}</span></button></div>`).join('')||`<p class="s d">${av.length?'Un avion de plus ne rapporterait rien ici pour l’instant.':'Ta caisse ne permet aucun dépôt pour cette distance.'}</p>`}</div>
@@ -406,9 +433,9 @@ const et=n=>`<span class="n">${ET}${n}<span class="sr"> ★${''}</span></span>`;
 const aDepenser=()=>chapFini(S)||S.x.et>=Math.min(prixRen(S),...Object.keys(TALENTS).filter(k=>!tal(S,k)).map(k=>TALENTS[k].e));
 const jauge=(v,b,c='')=>`<div class="jauge ${c}"><i style="width:${Math.max(0,Math.min(100,v/b*100))}%"></i></div>`;
 function vMissions(){
-  const x=S.x,P=puces('voletM',sousM,[['mis','En cours'],['ere','Ères'],['ctl','Contrôle'],['vs','Vols et contrats'],['tal','Talents'],['alb','Album'],['tro','Trophées'],['obj','Objectifs']]);
-  const T=`<div class="rg" style="margin-bottom:12px"><h2>${{mis:'Missions',ere:'Ères',ctl:'Centre de contrôle',vs:'Vols et contrats',tal:'Talents',alb:'Album du monde',tro:'Trophées',obj:'Objectifs'}[sousM]}</h2><b style="font-size:20px">${et(x.et)}</b></div>`;
-  return P+T+({mis:vMis,ere:vEre,ctl:vCtl,vs:vVols,tal:vTal,alb:vAlb,tro:vTro,obj:vObj})[sousM]();
+  const x=S.x,P=puces('voletM',sousM,[['mis','En cours'],['ere','Ères'],['def','Défis'],['ctl','Contrôle'],['vs','Vols et contrats'],['tal','Talents'],['alb','Album'],['tro','Trophées'],['obj','Objectifs']]);
+  const T=`<div class="rg" style="margin-bottom:12px"><h2>${{mis:'Missions',ere:'Ères',def:'Défis',ctl:'Centre de contrôle',vs:'Vols et contrats',tal:'Talents',alb:'Album du monde',tro:'Trophées',obj:'Objectifs'}[sousM]}</h2><b style="font-size:20px">${et(x.et)}</b></div>`;
+  return P+T+({mis:vMis,ere:vEre,def:vDef,ctl:vCtl,vs:vVols,tal:vTal,alb:vAlb,tro:vTro,obj:vObj})[sousM]();
 }
 function vMis(){
   const x=S.x,d=x.defi,D=d&&d.id!=='jour'&&DEFIS[d.id],cr=x.cr&&CRISES[x.cr.id],an=x.an;let h='';
@@ -541,7 +568,7 @@ function vChap(){
 function fCadeau(o){
   vueF=null;ouvrir(tete('Cadeau du jour')+`<div class="cad">${CADEAUX.map(([t,q],i)=>`<div class="${i<o.i?'pris':i===o.i?'la':''}"><span class="s">Jour ${i+1}</span><b>${t!=='m'?et(t==='e'?q:5):''}${t==='me'?' · ':''}${t!=='e'?`<span class="n">${eur(montantC(S,q))}</span>`:''}</b></div>`).join('')}</div><p class="bon">Tu reçois ${o.m?`<b>${eur(o.m)}</b>`:''}${o.e?' '+et(o.e):''}</p><p class="s d">Un cadeau par jour où tu joues. Si tu sautes un jour, tu ne perds rien.</p><button class="go" data-a="fermer">Merci !</button>`);
 }
-const fNouv=()=>ouvrir(tete('Du nouveau dans le jeu')+`<p><b>Les ères :</b> 18 mois aux règles plus dures, des couronnes à gagner, et un niveau de plus à chaque victoire. Sans fin.</p><p><b>Le centre de contrôle :</b> chaque mois, des incidents à régler avec tes équipes.</p><p><b>Les grands contrats :</b> de grosses primes, mais une pénalité si tu échoues.</p><p><b>Les routes de légende :</b> de vraies liaisons célèbres à voler, du Concorde à l’Aéropostale.</p><p><b>Le titre mondial :</b> une fois première, tes rivales grandissent. Défends ta place.</p><p><b>Et aussi :</b> 12 chapitres, 6 talents, 4 chantiers géants et 35 trophées de plus.</p><button class="go" data-a="onglet" data-v="ere">Voir les ères</button>`);
+const fNouv=()=>ouvrir(tete('Du nouveau dans le jeu')+`<p><b>Améliorer mes lignes :</b> le jeu vérifie chaque ligne, te dit quoi changer et le fait en une touche. C’est dans l’onglet Lignes.</p><p><b>Maîtrise :</b> une ligne longtemps rentable et bien remplie attire de plus en plus de clients.</p><p><b>Défis éclair :</b> trois mois pour viser bronze, argent ou or.</p><p><b>Ligne à sauver :</b> une vraie liaison difficile, à toi de la rendre rentable.</p><p><b>Et aussi :</b> 6 chapitres et 15 trophées de plus.</p><button class="go" data-a="onglet" data-v="lignes">Améliorer mes lignes</button>`);
 function vDev(){
   const x=S.x,ce=enCours(S),r=rang(S),peutAl=x.al.length<maxAl(S);
   return `<div style="margin-top:14px"><h2>Améliorations</h2><div class="gr">${Object.entries(AMELIOS).map(([k,x])=>{const o=S.amel.includes(k);return`<div><div class="rg"><h3>${x.nom}</h3>${o?'<b class="plus s">Acquise</b>':''}</div><p class="s">${x.txt}</p>${o?'':`<button data-a="amel" data-v="${k}" ${S.caisse<x.prix?'disabled':''}>Acheter · ${eur0(x.prix)}</button>`}</div>`}).join('')}</div></div>
@@ -679,6 +706,10 @@ const ACT={
   finEre:()=>ouvrir(tete('Abandonner cette ère ?')+`<p>Tu ne gagnes aucune couronne, et tu gardes ton niveau.</p><button class="go" data-a="finEreOk">Abandonner</button>`), finEreOk:()=>{if(!S.x.er?.c)return;S.x.er.c=null;offresE(S);dlg.close();fini()},
   pouvoir:k=>{if(acheterP(S,k)){noter(S,'Pouvoir : '+POUVOIRS[k].nom+', niveau '+nivP(S,k)+'.');fini();son('ding')}},
   ctl:v=>{const[n,j]=v.split(':').map(Number),i=S.x.ct?.L[n];if(!i)return;const w=i.w.reduce((a,b)=>a+b,0),t=i.q.reduce((a,b)=>a+b,0);if(libreC(S)[j]>0&&t<w+1&&(i.q[j]<i.w[j]||!i.w[j]&&i.q[j]<2))i.q[j]++;else i.q[j]=0;fini()}, ctlAuto:()=>{repartirC(S);fini()}, ctlVide:()=>{for(const i of S.x.ct.L)i.q=[0,0,0];fini()},
+  atelier:()=>fAtelier(), atTout:()=>{const a=calculMois(S).net;let n=0;for(const p of plansV)if(p.reg&&ligne(S,p.k)){appliquerP(S,p.reg?{...p.reg,k:p.k}:p);n++}const g=calculMois(S).net-a;fini();son('ding');fAtelier(`${pl(n,'ligne')} : ${sg(g)} par mois.`)},
+  atUn:k=>{const p=plansV.find(y=>y.k===k),a=calculMois(S).net;if(p?.t==='stop'&&!confirmeAt[k]){confirmeAt[k]=1;const b=[...dlg.querySelectorAll('[data-a=atUn]')].find(y=>y.dataset.v===k);if(b)b.textContent='Confirmer';return}if(!p||!appliquerP(S,p))return;const g=calculMois(S).net-a;fini();son('ding');fAtelier(`${sg(g)} par mois.`)},
+  atLigne:()=>{const l=ligne(S,vueF),p=l&&planL(S,l);if(!p)return;if(p.t==='stop')return ACT.fermerL();if(appliquerP(S,p)){fini();son('ding');fLigne(l.k)}},
+  eclair:i=>{if(lancerC(S,+i)){noter(S,'Défi éclair commencé.');fini();son('ding')}}, eclairX:()=>{offresC(S);S.x.ec.j=S.mois;fini()},
   signerG:id=>{if(signerG(S,+id)){noter(S,'Grand contrat signé.');fini();son('ding')}}, contreA:()=>{if(contreAttaque(S)){noter(S,'Contre-attaque lancée.');fini();son('ding')}},
   vsp:id=>fVs(id), vspOk:v=>{const[i,a]=v.split(':');if(lancerVs(S,+i,+a)){dlg.close();fini();son('ding')}},
   recherche:k=>{if(lancerR(S,k)){noter(S,'Recherche lancée : '+RECH[k].nom+'.');fini();son('ding')}},

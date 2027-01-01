@@ -166,10 +166,35 @@ if(!c&&S.x.er&&!S.x.er.n&&rang(S)>=RANGE)h+=`<button class="pas" data-a="onglet"
   $('dessus').innerHTML=h;
 }
 const barreL=r=>`<div class="jauge"><i class="${r.taux<.7?'bas':''}" style="width:${r.taux*100}%"></i></div>`;
+// L'atelier des lignes
+const txtP=(l,p)=>p.t==='reg'?[p.prix!==l.prix?TR(1733,nb(l.prix),nb(p.prix)):'',Math.abs(p.f-l.f)>.01?TR(1734,Math.round(l.f*100),Math.round(p.f*100)):''].filter(Boolean).join(' · '):p.t==='pub'?TR(1735,eur(p.c)):p.t==='plus'?TR(1736,AVIONS[p.m].nom,eur(p.c)):p.t==='swap'?TR(1737,AVIONS[p.m].nom,eur(p.c)):TR(1738);
+const BTP={reg:TR(1739),pub:TR(1740),plus:TR(712),swap:TR(1741),stop:TR(468)};
+let plansV=[];const confirmeAt={};
+function blocAt(){
+  const L=actives(S);if(!L.length||L.every(l=>l.age<2))return'';
+  if(L.length>60)return`<div class="bloc">${TR(1742)}<p class="s">${TR(1743)}</p><button class="go" data-a="atelier" style="width:100%;margin-top:8px">${TR(1744)}</button></div>`;
+  const P=plansL(S),g=P.reduce((a,p)=>a+p.g,0);
+  return P.length?`<div class="bloc"><div class="rg">${TR(1742)}<b class="n plus">${sg(g)}</b></div><p class="s">${TR(1745,pl(P.length,TXT[518]))}</p><button class="go" data-a="atelier" style="width:100%;margin-top:8px">${TR(1746)}</button></div>`:`<div class="bloc">${TR(1747)}<p class="s">${TR(1748)}</p></div>`;
+}
+function fAtelier(av){
+  vueF=null;ouvrir(`${tete(TR(1750))}<p>${TR(1749)}</p>`);
+  setTimeout(()=>{if(!dlg.open)return;const P=plansV=plansL(S),R=P.filter(p=>p.reg),g=R.reduce((a,p)=>a+p.reg.g,0),X=P.filter(p=>p.t!=='reg').concat(P.filter(p=>p.t==='reg')).slice(0,40);
+    ouvrir(tete(TR(1750))+(av?`<p class="bon">${TR(1751,av)}</p>`:'')+(P.length?`${R.length?`<button class="go" data-a="atTout">${TR(1752,sg(g))}</button><p class="s d">${TR(1753,pl(R.length,TXT[518]))}</p>`:''}${X.map(p=>{const l=ligne(S,p.k),d=p.t!=='reg'&&p.t!=='stop'&&S.caisse<p.c;return`<div class="li"><div class="rg"><div><b>${nomL(l)}</b><p class="s">${txtP(l,p)}</p><p class="s n ${p.g>0?'plus':''}">${TR(695,sg(p.g))}</p></div><button data-a="atUn" data-v="${p.k}" style="flex:none" ${d?'disabled':''}>${BTP[p.t]}</button></div></div>`}).join('')}${P.length>40?`<p class="s d">Et ${pl(P.length-40,TXT[767])}.</p>`:''}`:`<p>${TR(1754)}</p>`),false)},60);
+}
+const maitrise=l=>{const n=nivL(l),m=l.mx||0;return`<div>${TR(1755,n,jauge(n>4?1:m,n>4?1:PALM[n],'cl'))}<p class="s d">${n?`${TR(1756,nb(n*1.5,1))} `:''}${n<5?TR(1757,PALM[n]-m):''}</p></div>`};
+// Les défis éclair et la ligne à sauver
+const valC_=(t,v)=>ECLAIRS[t].u==='€'?eur(v):nb(v,ECLAIRS[t].u?1:0)+(ECLAIRS[t].u?' %':''),regC=o=>o.p?` <b>${REGIONS[o.p]}</b>`:'';
+const palC=(o,f)=>`<div class="ctl3">${[2,1,0].map(i=>{const k=2-i;return`<div class="${f!==undefined&&f>=o.b[k]?'ok':''}"><span class="s">${MEDAILLES[i]}</span><b class="n">${valC_(o.t,o.b[k])}</b><span class="s">${et(MEDE[k][0])}</span></div>`}).join('')}</div>`;
+function vDef(){
+  if(horsE(S))return`<p>${TR(1758)}</p>`;
+  const x=S.x;if(S.hist.length<4)return`<p>${TR(1759)}</p>`;if(!x.ec){offresC(S);garder()}if(!x.sv&&S.lignes.length>3){offreS(S);garder()}const E=x.ec,c=E.c,v=x.sv;
+  return`<h3>${TR(1760)}</h3><p class="s d">${TR(1761,E.md,E.or)}</p>${c?`<div class="bloc evt"><div class="rg"><h3>${ECLAIRS[c.t].ico} ${ECLAIRS[c.t].nom}</h3><b class="s" style="flex:none">${TR(1764,c.m)}</div><p class="s">${ECLAIRS[c.t].txt}${regC(c)}</p>${palC(c,c.f)}<p>${TR(1765)} <b class="n">${valC_(c.t,c.f)}</b></p>${jauge(c.f,c.b[2],'cl')}</div>`
+  :`<div class="gr">${E.o.map((o,i)=>`<div><h3>${ECLAIRS[o.t].ico} ${ECLAIRS[o.t].nom}</h3><p class="s">${ECLAIRS[o.t].txt}${regC(o)}</p>${palC(o)}<button data-a="eclair" data-v="${i}">${TR(877)}</button></div>`).join('')}</div>${E.j===S.mois?'':`<button data-a="eclairX" style="width:100%;margin-top:10px">${TR(1766)}</button>`}`}<div class="sec"><h2>${TR(1762)}</h2><p class="s d">${TR(1763,v?.ok||0)}</p>${v?.c?`<div class="bloc"><div class="rg"><h3>${nomV(v.o)} – ${nomV(v.c)}</h3><b style="flex:none">${et(5)}</b></div><p class="s">${TR(1767,nb(dist(v.o,v.c)),BUTS_S,v.n)}</p>${jauge(v.f,BUTS_S,'cl')}${ligne(S,cle(v.o,v.c))?`<button class="go" data-a="ligne" data-v="${cle(v.o,v.c)}">${TR(512)}</button>`:`<button class="go" data-a="ville" data-v="${v.o}:${v.c}">${TR(1768)}</button>`}</div>`:`<p>${TR(1769)}</p>`}</div>`;
+}
 function vLignes(p){
-  const C=conseils(S),R=S.lignes.map((l,i)=>({l,r:p.lignes[i],n:avionsDe(S,l.k).length}));
-  R.sort({net:(a,b)=>b.r.net-a.r.net,taux:(a,b)=>a.r.taux-b.r.taux,dist:(a,b)=>a.r.d-b.r.d}[tri]);
-  return `<div class="rg"><h2>${S.lignes.length?pl(S.lignes.length,TXT[518]):TR(519)}</h2><button class="go" data-a="dest">${TR(517)}</button></div>${C.length?`<div class="bloc">${TR(520,C.slice(0,4).map(c=>`<button class="lg s" data-a="${VERS(c[1])}" data-v="${c[1]}">${c[0]}</button>`).join(''))}</div>`:''}${S.contrat?`<div class="bloc">${TR(521,nomV(S.contrat.c),suivi(S.contrat))}</div>`:''}${R.length?`${R.length>2?`<div class="puces">${[['net',TR(522)],['taux',TR(523)],['dist',TR(524)]].map(([k,n])=>`<button data-a="tri" data-v="${k}" aria-pressed="${tri===k}">${n}</button>`).join('')}</div>`:''}<div style="margin-top:8px">${R.map(({l,r,n})=>`<div class="li"><button class="lg" data-a="ligne" data-v="${l.k}"><span class="rg"><h3>${S.hubs.length>1?nomL(l):nomV(l.c)}</h3><b class="n ${n?cl(r.net):'d'}">${n?sg(r.net):TR(525)}</b></span><span class="rg s d"><span>${nb(r.d)} km · ${pl(n,TXT[526])}${S.conc[l.k]?` ${TR(527)}`:''}${l.pub?` ${TR(528)}`:''}</span><span class="n">${nb(l.prix)} €</span></span>${n?`${barreL(r)}<span class="s d">${TR(529,pct(r.taux))}</span>`:''}</button></div>`).join('')}</div>`
+  const C=conseils(S).filter(c=>VERS(c[1])==='onglet'),R=S.lignes.map((l,i)=>({l,r:p.lignes[i],n:avionsDe(S,l.k).length}));
+  R.sort({net:(a,b)=>b.r.net-a.r.net,taux:(a,b)=>a.r.taux-b.r.taux,perte:(a,b)=>a.r.net-b.r.net,dist:(a,b)=>a.r.d-b.r.d}[tri]);
+  return `<div class="rg"><h2>${S.lignes.length?pl(S.lignes.length,TXT[518]):TR(519)}</h2><button class="go" data-a="dest">${TR(517)}</button></div>${blocAt()}${C.length?`<div class="bloc">${TR(520,C.slice(0,4).map(c=>`<button class="lg s" data-a="${VERS(c[1])}" data-v="${c[1]}">${c[0]}</button>`).join(''))}</div>`:''}${S.contrat?`<div class="bloc">${TR(521,nomV(S.contrat.c),suivi(S.contrat))}</div>`:''}${R.length?`${R.length>2?`<div class="puces">${[['net',TR(522)],['perte',TR(1770)],['taux',TR(523)],['dist',TR(524)]].map(([k,n])=>`<button data-a="tri" data-v="${k}" aria-pressed="${tri===k}">${n}</button>`).join('')}</div>`:''}<div style="margin-top:8px">${R.map(({l,r,n})=>`<div class="li"><button class="lg" data-a="ligne" data-v="${l.k}"><span class="rg"><h3>${S.hubs.length>1?nomL(l):nomV(l.c)}</h3><b class="n ${n?cl(r.net):'d'}">${n?sg(r.net):TR(525)}</b></span><span class="rg s d"><span>${nb(r.d)} km · ${pl(n,TXT[526])}${S.conc[l.k]?` ${TR(527)}`:''}${l.pub?` ${TR(528)}`:''}</span><span class="n">${nb(l.prix)} €</span></span>${n?`${barreL(r)}<span class="rg s d"><span>${TR(1771,pct(r.taux),nivL(l)?` ${TR(1772,nivL(l))}`:'')}</span><b class="${['plus','plus','','moins'][noteL(r)]}">${NOTES[noteL(r)]}</b></span>`:''}</button></div>`).join('')}</div>`
   :`<div class="bloc"><p>${TR(530,pl(Object.keys(VILLES).length-1,TXT[480]))}</p></div>`}`;
 }
 const VERS=k=>NOMT[k]||k==='dev'?'onglet':'ligne';
@@ -311,9 +336,9 @@ function fModele(t){
 let repere={};
 function fLigne(k,haut=true){
   const l=ligne(S,k);if(!l)return dlg.open&&dlg.close();if(!dlg.open||repere.k!==k){const r=calculLigne(S,l);repere={k,net:r.places?r.net:null}}vueF=k;const d=dist(l.o,l.c),ref=prixRef(d),av=avionsDe(S,k),li=libres().filter(x=>peut(x.t,l.o,l.c)),loin=libres().length-li.length,c=S.conc[k];
-  ouvrir(`${tete(nomL(l))+(c?`<p class="pech">${TR(705,COMPAGNIES[c.r][0],nb(Math.round(ref*c.p)))}</p>`:'')}<div id="est"></div>${av.length&&calculLigne(S,l).net<0?`<p class="pech" id="aide">${causeL(S,l)}</p>`:''}${surLigne(l.o,l.c)}<div><label for="prix" class="rg">${TR(699)}<span class="n" id="pv" style="font-size:24px;font-weight:700"></span></label><input type="range" id="prix" min="${Math.round(ref*.5)}" max="${ref*2}" value="${l.prix}"><div class="rg"><p class="s d">${TR(700,ref)}</p>${a(S,'tarif')&&av.length?`<button data-a="conseil">${TR(706)}</button>`:''}</div></div>
+  ouvrir(`${tete(nomL(l))+(c?`<p class="pech">${TR(705,COMPAGNIES[c.r][0],nb(Math.round(ref*c.p)))}</p>`:'')}<div id="est"></div>${av.length&&calculLigne(S,l).net<0?`<p class="pech" id="aide">${causeL(S,l)}</p>`:''}${(p=>p?`<button class="go" data-a="atLigne">${TR(1773,sg(p.g))}<span class="s" style="font-weight:400">${txtP(l,p)}</span></button>`:'')(planL(S,l))}${surLigne(l.o,l.c)}<div><label for="prix" class="rg">${TR(699)}<span class="n" id="pv" style="font-size:24px;font-weight:700"></span></label><input type="range" id="prix" min="${Math.round(ref*.5)}" max="${ref*2}" value="${l.prix}"><div class="rg"><p class="s d">${TR(700,ref)}</p>${a(S,'tarif')&&av.length?`<button data-a="conseil">${TR(706)}</button>`:''}</div></div>
   <div><label for="vols" class="rg">${TR(701)}<span class="n" id="vv"></span></label><input type="range" id="vols" min="20" max="100" step="5" value="${Math.round(l.f*100)}"></div>
-  <div id="det"></div>
+  ${av.length?maitrise(l):''}<div id="det"></div>
   <div>${TR(702,av.map(x=>`<div class="rg" style="padding-top:8px"><span>${nomA(x)}<br><span class="s d">${TR(707,sieges(x),heures(duree(d,x.t)))}</span></span><button data-a="retirer" data-v="${x.id}">${TR(708)}</button></div>`).join('')||`<p class="s d">${TR(709)}</p>`)}</div>
   ${li.length?`<div>${TR(710,li.map(x=>`<div class="rg" style="padding-top:8px"><span>${nomA(x)}<br><span class="s d">${TR(711,sieges(x))}</span></span><button class="go" data-a="mettre" data-v="${x.id}">${TR(712)}</button></div>`).join(''))}</div>`:`<div><p class="s d">${loin?TR(714):TR(715)}</p><button data-a="onglet" data-v="flotte" style="margin-top:6px">${TR(713)}</button></div>`}
   <div>${TR(703,meilleurs(S,l,6).map(m=>({t:m.t,net:apports(S,{t:m.t,cab:'S',age:0,u:0},[l])[0]})).sort((x,y)=>y.net-x.net).slice(0,4).filter(m=>m.net>0||!av.length).map(m=>`<div class="rg" style="padding-top:8px"><span>${AVIONS[m.t].nom}<br><span class="s d">${TR(716,AVIONS[m.t].s)} <span class="${cl(m.net)}">${TR(717,sg(m.net))}</span> ${TR(718)}</span></span><button data-a="louerici" data-v="${m.t}" ${verrou('avion',m.t)?'disabled':''}>${TR(719)}<span class="s n">${eur(AVIONS[m.t].l*B.depot(S))}</span></button></div>`).join('')||`<p class="s d">${av.length?TR(1185):TR(720)}</p>`)}</div>
@@ -391,9 +416,9 @@ const et=n=>`<span class="n">${ET}${n}<span class="sr"> ★${''}</span></span>`;
 const aDepenser=()=>chapFini(S)||S.x.et>=Math.min(prixRen(S),...Object.keys(TALENTS).filter(k=>!tal(S,k)).map(k=>TALENTS[k].e));
 const jauge=(v,b,c='')=>`<div class="jauge ${c}"><i style="width:${Math.max(0,Math.min(100,v/b*100))}%"></i></div>`;
 function vMissions(){
-  const x=S.x,P=puces('voletM',sousM,[['mis',TR(788)],['ere',TR(1631)],['ctl',TR(1632)],['vs',TR(1633)],['tal',TR(789)],['alb',TR(354)],['tro',TR(1340)],['obj',TR(790)]]);
-  const T=`<div class="rg" style="margin-bottom:12px"><h2>${{mis:TR(492),ere:TR(1631),ctl:TR(1586),vs:TR(1633),tal:TR(789),alb:TR(791),tro:TR(1340),obj:TR(790)}[sousM]}</h2><b style="font-size:20px">${et(x.et)}</b></div>`;
-  return P+T+({mis:vMis,ere:vEre,ctl:vCtl,vs:vVols,tal:vTal,alb:vAlb,tro:vTro,obj:vObj})[sousM]();
+  const x=S.x,P=puces('voletM',sousM,[['mis',TR(788)],['ere',TR(1631)],['def',TR(875)],['ctl',TR(1632)],['vs',TR(1633)],['tal',TR(789)],['alb',TR(354)],['tro',TR(1340)],['obj',TR(790)]]);
+  const T=`<div class="rg" style="margin-bottom:12px"><h2>${{mis:TR(492),ere:TR(1631),def:TR(875),ctl:TR(1586),vs:TR(1633),tal:TR(789),alb:TR(791),tro:TR(1340),obj:TR(790)}[sousM]}</h2><b style="font-size:20px">${et(x.et)}</b></div>`;
+  return P+T+({mis:vMis,ere:vEre,def:vDef,ctl:vCtl,vs:vVols,tal:vTal,alb:vAlb,tro:vTro,obj:vObj})[sousM]();
 }
 function vMis(){
   const x=S.x,d=x.defi,D=d&&d.id!=='jour'&&DEFIS[d.id],cr=x.cr&&CRISES[x.cr.id],an=x.an;let h='';
@@ -525,7 +550,7 @@ function vChap(){
 function fCadeau(o){
   vueF=null;ouvrir(`${tete(TR(1055))}<div class="cad">${CADEAUX.map(([t,q],i)=>`<div class="${i<o.i?'pris':i===o.i?'la':''}"><span class="s">${TR(1081,i+1)}</span><b>${t!=='m'?et(t==='e'?q:5):''}${t==='me'?' · ':''}${t!=='e'?`<span class="n">${eur(montantC(S,q))}</span>`:''}</b></div>`).join('')}</div><p class="bon">${TR(1122,o.m?`<b>${eur(o.m)}</b>`:'',o.e?' '+et(o.e):'')}</p><p class="s d">${TR(1124)}</p><button class="go" data-a="fermer">${TR(787)}</button>`);
 }
-const fNouv=()=>ouvrir(`${tete(TR(501))}<p>${TR(1676)}</p><p>${TR(1677)}</p><p>${TR(1678)}</p><p>${TR(1679)}</p><p>${TR(1680)}</p><p>${TR(1681)}</p><button class="go" data-a="onglet" data-v="ere">${TR(1682)}</button>`);
+const fNouv=()=>ouvrir(`${tete(TR(501))}<p>${TR(1774)}</p><p>${TR(1775)}</p><p>${TR(1776)}</p><p>${TR(1777)}</p><p>${TR(1778)}</p><button class="go" data-a="onglet" data-v="lignes">${TR(1750)}</button>`);
 function vDev(){
   const x=S.x,ce=enCours(S),r=rang(S),peutAl=x.al.length<maxAl(S);
   return `<div style="margin-top:14px"><h2>${TR(828)}</h2><div class="gr">${Object.entries(AMELIOS).map(([k,x])=>{const o=S.amel.includes(k);return`<div><div class="rg"><h3>${x.nom}</h3>${o?`<b class="plus s">${TR(838)}`:''}</div><p class="s">${x.txt}</p>${o?'':`<button data-a="amel" data-v="${k}" ${S.caisse<x.prix?'disabled':''}>${TR(839,eur0(x.prix))}</button>`}</div>`}).join('')}</div></div>
@@ -663,6 +688,10 @@ const ACT={
   finEre:()=>ouvrir(`${tete(TR(1689))}<p>${TR(1687)}</p><button class="go" data-a="finEreOk">${TR(1688)}</button>`), finEreOk:()=>{if(!S.x.er?.c)return;S.x.er.c=null;offresE(S);dlg.close();fini()},
   pouvoir:k=>{if(acheterP(S,k)){noter(S,TR(1690,POUVOIRS[k].nom,nivP(S,k)));fini();son('ding')}},
   ctl:v=>{const[n,j]=v.split(':').map(Number),i=S.x.ct?.L[n];if(!i)return;const w=i.w.reduce((a,b)=>a+b,0),t=i.q.reduce((a,b)=>a+b,0);if(libreC(S)[j]>0&&t<w+1&&(i.q[j]<i.w[j]||!i.w[j]&&i.q[j]<2))i.q[j]++;else i.q[j]=0;fini()}, ctlAuto:()=>{repartirC(S);fini()}, ctlVide:()=>{for(const i of S.x.ct.L)i.q=[0,0,0];fini()},
+  atelier:()=>fAtelier(), atTout:()=>{const a=calculMois(S).net;let n=0;for(const p of plansV)if(p.reg&&ligne(S,p.k)){appliquerP(S,p.reg?{...p.reg,k:p.k}:p);n++}const g=calculMois(S).net-a;fini();son('ding');fAtelier(TR(1779,pl(n,TXT[518]),sg(g)))},
+  atUn:k=>{const p=plansV.find(y=>y.k===k),a=calculMois(S).net;if(p?.t==='stop'&&!confirmeAt[k]){confirmeAt[k]=1;const b=[...dlg.querySelectorAll('[data-a=atUn]')].find(y=>y.dataset.v===k);if(b)b.textContent=TR(1780);return}if(!p||!appliquerP(S,p))return;const g=calculMois(S).net-a;fini();son('ding');fAtelier(TR(1781,sg(g)))},
+  atLigne:()=>{const l=ligne(S,vueF),p=l&&planL(S,l);if(!p)return;if(p.t==='stop')return ACT.fermerL();if(appliquerP(S,p)){fini();son('ding');fLigne(l.k)}},
+  eclair:i=>{if(lancerC(S,+i)){noter(S,TR(1782));fini();son('ding')}}, eclairX:()=>{offresC(S);S.x.ec.j=S.mois;fini()},
   signerG:id=>{if(signerG(S,+id)){noter(S,TR(1691));fini();son('ding')}}, contreA:()=>{if(contreAttaque(S)){noter(S,TR(1692));fini();son('ding')}},
   vsp:id=>fVs(id), vspOk:v=>{const[i,a]=v.split(':');if(lancerVs(S,+i,+a)){dlg.close();fini();son('ding')}},
   recherche:k=>{if(lancerR(S,k)){noter(S,TR(1355,RECH[k].nom));fini();son('ding')}},
@@ -697,7 +726,7 @@ window.retourAppli=()=>{if(enVol)return true;if(dlg.open){dlg.close();return tru
 // ================= mise à jour toute seule (site et site installé ; dans l'application, le Play Store s'en charge)
 // La nouvelle version se télécharge en arrière-plan. Elle s'installe quand on quitte l'écran, ou tout de suite avec le bouton,
 // puis la compagnie ouverte est reprise. VERSION est remplie par build.js avec le numéro de sw.js.
-const VERSION=32;let versionPrete=false;window.versionJeu=()=>VERSION;
+const VERSION=33;let versionPrete=false;window.versionJeu=()=>VERSION;
 const calme1=()=>!enVol&&$('creer').hidden&&!($('accueil').hidden?false:[...document.querySelectorAll('#accueil input')].some(i=>i.value&&i.type!=='checkbox'));
 function installer(){if(!calme1())return;if(S)garder();try{sessionStorage.setItem('suite',S?S.pid+' '+Date.now():'')}catch{}location.reload()}
 async function verifierVersion(){

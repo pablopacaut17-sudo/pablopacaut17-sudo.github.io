@@ -1693,3 +1693,91 @@ Großauftrag unterschrieben.
 Gegenangriff gestartet.
 Gelöste Zwischenfälle: {0}
 Crews
+Medaillen in Blitzaufgaben: {0}
+Meisterschaftsstufen deiner Strecken: {0}
+Gerettete Strecken: {0}
+Die Kunst der Rentabilität
+Die Medaillensammlerin
+Die Streckenretterin
+Tausend Zwischenfälle, keine Panik
+Die perfekte Fluggesellschaft
+Jenseits der Legenden
+Ausgezeichnet
+Gut
+Im Minus
+Knapp kalkuliert
+Anteil der Einnahmen, der in 3 Monaten als Gewinn bleibt:
+Der große Ansturm
+Zu befördernde Passagiere in 3 Monaten:
+Kein Platz mehr frei
+Durchschnittliche Auslastung in 3 Monaten:
+Keine Strecke im Minus
+Anteil rentabler Strecken im letzten Monat:
+Die goldene Strecke
+Gewinn einer einzigen Strecke in einem Monat:
+Kurs auf eine Region
+Passagiere in diese Region in 3 Monaten:
+Die Pioniere
+Neue Strecken in 3 Monaten:
+Charmeoffensive
+Zu gewinnende Rufpunkte:
+Der Verschwendung auf der Spur
+Senkung der Kosten pro Passagier:
+Blitzaufgabe geschafft
+Blitzaufgabe verpasst
+{0}. Du verlierst nichts. Weitere Aufgaben warten.
+Strecke gerettet
+Strecke nicht gerettet
+{0} – {1}. Bald kommt eine neue.
+Streckenmeisterschaft
+Aufgestiegene Strecken: {0}. {1}.
+Preis: {0} → {1} €
+Flüge: {0} → {1} %
+Werbung zur Belebung, {0}
+Flugzeug hinzufügen: {0}, Anzahlung {1}
+Ersetzen durch {0}, Anzahlung {1}
+Kein Flugzeug macht sie rentabel: streichen
+Einstellen
+Starten
+Ersetzen
+<b>Meine Strecken verbessern</b>
+Das Spiel prüft jede Strecke und sagt dir, was zu ändern ist.
+Meine Strecken prüfen
+Du kannst jeden Monat mehr verdienen: {0}.
+Änderungen ansehen
+<b>Deine Strecken sind gut eingestellt</b>
+Diesen Monat nichts zu ändern.
+Deine Strecken werden geprüft…
+Meine Strecken verbessern
+<b>Erledigt.</b> {0}
+Preise und Flüge überall einstellen: {0} pro Monat
+Kostenlos. {0} einzustellen.
+Deine Strecken sind gut eingestellt. Komm in ein paar Monaten wieder oder eröffne eine neue Strecke.
+<b>Meisterschaft: {0} von 5</b>{1}
++{0} % Kunden hier.
+Noch {0} Monate mit Gewinn und 80 % Auslastung.
+Diese Aufgaben sind während der Tagesaufgabe geschlossen.
+Deine ersten Aufgaben kommen nach vier Spielmonaten.
+Blitzaufgabe
+Drei Monate für Bronze, Silber oder Gold. Jede Goldmedaille macht die nächsten schwerer. Medaillen: {0}, davon {1} in Gold.
+Strecke in Not
+Eine echte, schwierige Strecke. Finde das richtige Flugzeug, den richtigen Preis und die richtige Zahl an Flügen. Gerettete Strecken: {0}.
+noch {0} Monate</b>
+Im Moment:
+Andere Aufgaben ansehen
+{0} km. Verdiene {1} Monate lang Geld damit. Noch {2} Monate.
+Diese Strecke eröffnen
+Die nächste kommt bald.
+Am wenigsten rentabel
+Auslastung: {0}{1}
+· Meisterschaft {0}
+Verbessern: {0} pro Monat<br>
+<b>Meine Strecken verbessern:</b> Das Spiel prüft jede Strecke, sagt dir, was zu ändern ist, und erledigt es mit einem Tipp. Im Tab Strecken.
+<b>Meisterschaft:</b> Eine lange rentable und volle Strecke zieht immer mehr Kunden an.
+<b>Blitzaufgaben:</b> drei Monate für Bronze, Silber oder Gold.
+<b>Strecke in Not:</b> eine echte, schwierige Strecke, die du rentabel machen musst.
+<b>Und außerdem:</b> 6 weitere Kapitel und 15 weitere Trophäen.
+{0}: {1} pro Monat.
+Bestätigen
+{0} pro Monat.
+Blitzaufgabe begonnen.

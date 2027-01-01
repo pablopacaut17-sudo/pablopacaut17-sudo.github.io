@@ -1693,3 +1693,91 @@ Kontrak besar ditandatangani.
 Serangan balik dilancarkan.
 Insiden beres: {0}
 Awak
+Medali tantangan kilat: {0}
+Tingkat penguasaan rutemu: {0}
+Rute diselamatkan: {0}
+Seni meraih untung
+Kolektor medali
+Penyelamat rute
+Seribu insiden, tanpa panik
+Maskapai sempurna
+Melampaui legenda
+Luar biasa
+Bagus
+Merugi
+Hitungan ketat
+Bagian penjualan yang jadi laba selama 3 bulan:
+Serbuan besar
+Penumpang yang harus diangkut dalam 3 bulan:
+Tak ada kursi tersisa
+Keterisian rata-rata selama 3 bulan:
+Tanpa rute merah
+Bagian rute yang untung di bulan terakhir:
+Rute emas
+Laba satu rute saja dalam sebulan:
+Menuju satu wilayah
+Penumpang ke wilayah ini dalam 3 bulan:
+Para perintis
+Rute baru yang harus dibuka dalam 3 bulan:
+Operasi pesona
+Poin reputasi yang harus diraih:
+Berburu pemborosan
+Penurunan biaya per penumpang:
+Tantangan kilat berhasil
+Tantangan kilat gagal
+{0}. Kamu tidak rugi apa pun. Tantangan lain menanti.
+Rute diselamatkan
+Rute tak terselamatkan
+{0} – {1}. Yang lain segera datang.
+Penguasaan rute
+Rute naik tingkat: {0}. {1}.
+Harga: {0} → {1} €
+Penerbangan: {0} → {1}%
+Iklan untuk menghidupkannya lagi, {0}
+Tambah satu {0}, deposit {1}
+Ganti dengan {0}, deposit {1}
+Tak ada pesawat yang membuatnya untung: tutup saja
+Atur
+Luncurkan
+Ganti
+<b>Tingkatkan ruteku</b>
+Permainan memeriksa tiap rute dan memberi tahu apa yang perlu diubah.
+Analisis ruteku
+Kamu bisa untung lebih tiap bulan di {0}.
+Lihat yang perlu diubah
+<b>Rutemu sudah diatur dengan baik</b>
+Tak ada yang perlu diubah bulan ini.
+Menganalisis rutemu…
+Tingkatkan ruteku
+<b>Selesai.</b> {0}
+Atur harga dan penerbangan semuanya: {0} per bulan
+Gratis. {0} perlu diatur.
+Rutemu sudah diatur dengan baik. Kembali beberapa bulan lagi, atau buka rute baru.
+<b>Penguasaan: {0} dari 5</b>{1}
++{0}% pelanggan di sini.
+{0} bulan lagi dengan laba dan terisi 80%.
+Tantangan ini tutup selama tantangan harian.
+Tantangan pertamamu datang setelah empat bulan bermain.
+Tantangan kilat
+Tiga bulan untuk mengejar perunggu, perak, atau emas. Tiap medali emas membuat berikutnya lebih berat. Medali: {0}, emas {1}.
+Rute yang harus diselamatkan
+Rute nyata yang sulit. Temukan pesawat, harga, dan jumlah penerbangan yang tepat. Rute diselamatkan: {0}.
+{0} bulan lagi</b>
+Saat ini:
+Lihat tantangan lain
+{0} km. Raih untung di rute ini selama {1} bulan. Sisa {2} bulan.
+Buka rute ini
+Yang berikutnya segera datang.
+Paling tidak untung
+Terisi {0}{1}
+· Penguasaan {0}
+Tingkatkan: {0} per bulan<br>
+<b>Tingkatkan ruteku:</b> permainan memeriksa tiap rute, memberi tahu apa yang perlu diubah, dan melakukannya dengan satu ketukan. Ada di tab Rute.
+<b>Penguasaan:</b> rute yang lama untung dan penuh menarik makin banyak pelanggan.
+<b>Tantangan kilat:</b> tiga bulan untuk mengejar perunggu, perak, atau emas.
+<b>Rute yang harus diselamatkan:</b> rute nyata yang sulit, buatlah untung.
+<b>Dan lagi:</b> 6 bab dan 15 trofi tambahan.
+{0}: {1} per bulan.
+Konfirmasi
+{0} per bulan.
+Tantangan kilat dimulai.
