@@ -18,3 +18,6 @@ Version 10 : résumé « En bref » sur chaque fiche pays, dépendances (`dep.py
 
 ## Version 11
 Recherche qui répond (`repondre`, mots dans `SYN`/`VID`), lecture des cartes année par année (`LEC` dans `anq`), pages `bloc-…` (groupes et régions, membres actuels appliqués à toutes les années) et `duel-aaa-bbb` (deux pays sur tous les indicateurs). Essai : `test_v11.py`.
+
+## Version 12
+Pages `crises` et `avant-AAAA-AAAA[-iso]` (deux années du commerce, textes dans `CRI`), `change-iso` (depuis 2000, indicateurs dans `CHI`), `annee-AAAA` (1960 à 2025), questions avec une année dans la recherche. Essai : `test_v12.py`.
