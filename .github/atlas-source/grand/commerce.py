@@ -1,6 +1,6 @@
-# BACI (CEPII) via mirror-flows -> app/chiffres1/b-*.dat ; montants en millions de dollars
+# BACI (CEPII) via mirror-flows -> app/chiffres2/b-*.dat ; montants en millions de dollars
 import duckdb,json,gzip,os,glob,collections
-B='../../raw/big/GeorgiyKvatsbaya_mirror-flows/web/public/data/';OUT='../../app/chiffres1/';q=duckdb.sql
+B='../../raw/big/GeorgiyKvatsbaya_mirror-flows/web/public/data/';OUT='../../app/chiffres2/';q=duckdb.sql
 C=set(json.load(open('../pays.json'))['C'])
 def s3(v):
     if v is None:return None
@@ -55,12 +55,5 @@ for f in sorted(glob.glob(B+'products/*.json')):
     for y,c,val,sh in j['exporters']['rows']:x.setdefault(c,{})[y]=s3(val)
     H[h]=[ser(v),{c:ser(d) for c,d in x.items()}];n+=len(v)+sum(len(d) for d in x.values())
 w('b-hs.dat',H);tot['hs']=n
-# 7. 10 premiers produits de chaque paire, 2024
-R={};n=0
-for f in sorted(glob.glob(B+'routes/exporter/*.parquet')):
-    a=os.path.basename(f)[:3]
-    for p,h,v in q(f"select importer,hs4,value from '{f}' where year=2024 qualify row_number() over(partition by importer order by value desc)<=10 order by importer,value desc").fetchall():
-        R.setdefault(a,{}).setdefault(p,[]).extend([int(h),s3(v)]);n+=1
-w('b-duo.dat',R);tot['duo']=n
 json.dump(tot,open('commerce.json','w'));print(tot,sum(tot.values()))
 print('hors atlas',sorted(set(F)-C))

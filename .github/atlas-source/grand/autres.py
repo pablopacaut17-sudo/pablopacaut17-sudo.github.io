@@ -1,6 +1,6 @@
-# Récoltes (FAO), centrales électriques (WRI), lignes aériennes (OpenFlights, juin 2014) -> app/chiffres1/
+# Récoltes (FAO), centrales électriques (WRI), lignes aériennes (OpenFlights, juin 2014) -> app/chiffres2/
 import csv,json,gzip,os,re,collections,math
-B='../../raw/big/';OUT='../../app/chiffres1/';N=json.load(open('../pays.json'));C=set(N['C'])
+B='../../raw/big/';OUT='../../app/chiffres2/';N=json.load(open('../pays.json'));C=set(N['C'])
 def w(n,o):
     b=gzip.compress(json.dumps(o,separators=(',',':'),ensure_ascii=False).replace('null','').encode(),9,mtime=0);open(OUT+n,'wb').write(b);print(n,len(b)//1024,'Ko')
 IT='''Abaca|Agave|Amandes|Anis, coriandre, cumin, fenouil|Pommes|Abricots|Noix d'arec|Artichauts|Asperges|Avocats|Pois bambara|Bananes|Orge|Haricots secs|Myrtilles|Fèves sèches|Fèves fraîches|Sarrasin|Choux|Alpiste|Melons|Carottes et navets|Noix de cajou|Pommes de cajou|Manioc|Ricin|Choux-fleurs et brocolis|Autres céréales|Cerises|Châtaignes|Pois chiches|Racines de chicorée|Piments et poivrons secs|Piments et poivrons frais|Cannelle|Clous de girofle|Cacao|Noix de coco|Café|Niébé|Canneberges|Concombres et cornichons|Groseilles et cassis|Dattes|Autres racines et tubercules|Aubergines|Figues|Lin (fibre)|Fonio|Gingembre|Groseilles à maquereau|Raisin|Maïs doux|Ail|Arachides|Noisettes|Graines de chanvre|Houblon|Jojoba|Jute|Kapok|Karité|Kénaf et fibres similaires|Kiwis|Noix de kola|Poireaux|Citrons|Lentilles|Laitue et chicorée|Graines de lin|Caroubes|Lupins|Maïs|Mangues, goyaves, mangoustans|Maté|Graines de melon|Millet|Céréales mélangées|Moutarde|Caoutchouc naturel|Muscade et cardamome|Avoine|Fruits du palmier à huile|Gombo|Olives|Oignons secs|Oignons verts|Oranges|Autres haricots verts|Autres baies|Autres agrumes|Autres fibres|Autres fruits|Autres noix|Autres oléagineux|Autres fruits à pépins|Autres légumes secs|Autres épices et stimulants|Autres fruits à noyau|Autres plantes sucrières|Autres fruits tropicaux|Autres légumes|Papayes|Pêches et nectarines|Poires|Pois secs|Petits pois|Poivre|Menthe|Kakis|Pois d'Angole|Ananas|Pistaches|Bananes plantains|Prunes|Pamplemousses|Graines de pavot|Pommes de terre|Citrouilles et courges|Pyrèthre|Coings|Quinoa|Ramie|Colza|Framboises|Riz|Seigle|Carthame|Coton (graines et fibres)|Sésame|Sisal|Sorgho|Griottes|Soja|Épinards|Fraises|Haricots à écosser|Betterave à sucre|Canne à sucre|Tournesol|Patates douces|Arbre à suif|Mandarines et clémentines|Taro|Thé|Tomates|Triticale|Chanvre|Noix de tung|Tabac|Vanille|Vesces|Noix|Pastèques|Blé|Ignames|Yautia'''.split('|')
@@ -35,22 +35,14 @@ for r in csv.DictReader(open(B+'wri_global-power-plant-database/output_database/
     E.setdefault(c,[]).append(x);m+=1
 for c in E:E[c].sort(key=lambda x:-x[2])
 w('p-centrales.dat',E);print(m,'centrales',[c for c in E if c not in C])
-# lignes aériennes
-A={}
-for r in csv.reader(open(B+'jpatokal_openflights/data/airports.dat',encoding='utf8')):
-    if r[4]!='\\N':A[r[4]]=[r[2] or r[1],r[3],round(float(r[7]),2),round(float(r[6]),2)]
-L={};al={};AL={}
-for r in csv.reader(open(B+'jpatokal_openflights/data/airlines.dat',encoding='utf8')):
-    if r[3] not in('','-','\\N') and (r[7]=='Y' or r[3] not in AL):AL[r[3]]=r[1]
-    al[r[0]]=r[1]
-R=collections.defaultdict(set)
-for r in csv.reader(open(B+'jpatokal_openflights/data/routes.dat',encoding='utf8')):
-    if r[2] in A and r[4] in A and r[7]=='0':R[(r[2],r[4])].add(al.get(r[1]) or AL.get(r[0]) or r[0])
-us=sorted({a for k in R for a in k});ai=sorted({a for v in R.values() for a in v});ax={a:i for i,a in enumerate(ai)};ux={a:i for i,a in enumerate(us)}
-ct=sorted({A[u][1] for u in us});mi=[c for c in ct if c.lower() not in en];print('pays openflights à relier',mi)
-X={'Bolivia':'BOL','Burma':'MMR','Brunei':'BRN','Cape Verde':'CPV','Congo (Brazzaville)':'COG','Congo (Kinshasa)':'COD','Cote d\'Ivoire':'CIV','Czech Republic':'CZE','East Timor':'TLS','Falkland Islands':'FLK','Hong Kong':'HKG','Iran':'IRN','Laos':'LAO','Macau':'MAC','Macedonia':'MKD','Micronesia':'FSM','Moldova':'MDA','North Korea':'PRK','Reunion':'REU','Russia':'RUS','South Korea':'KOR','Swaziland':'SWZ','Syria':'SYR','Taiwan':'TWN','Tanzania':'TZA','Turkey':'TUR','United Kingdom':'GBR','United States':'USA','Venezuela':'VEN','Vietnam':'VNM','Virgin Islands':'VIR','British Virgin Islands':'VGB','Saint Helena':'SHN','Saint Pierre and Miquelon':'SPM','Netherlands Antilles':'CUW','Palestine':'PSE','Cocos (Keeling) Islands':'CCK','Christmas Island':'CXR','Faroe Islands':'FRO','Curacao':'CUW','Sao Tome and Principe':'STP','Saint Kitts and Nevis':'KNA','Kosovo':'XKX','Cook Islands':'COK','Netherlands':'NLD'}
-V={}
-for (a,b),s in R.items():V.setdefault(ux[a],[]).append([ux[b],*sorted(ax[x] for x in s)])
-print('sans pays',[c for c in ct if not(X.get(c) or en.get(c.lower()))])
-w('l-lignes.dat',{'c':ai,'a':[[u,A[u][0],X.get(A[u][1]) or en.get(A[u][1].lower(),''),A[u][2],A[u][3]] for u in us],'r':[V.get(i,[]) for i in range(len(us))]})
-json.dump({'recoltes':n,'centrales':m*4,'lignes':len(R),'aero':len(us),'cies':len(ai),'items':IT},open('autres.json','w'),ensure_ascii=False);print(len(R),len(us),len(ai))
+# flotte marchande par pavillon (CNUCED), 2011-2026 : tonnes de port en lourd, navires, jauge, âge moyen
+num={r[h.index('M49')].zfill(3):r[h.index('ISO3166-1-Alpha-3')] for r in W[1:]};TY=['All ships','Container ships','Bulk carriers','Oil tankers','General cargo ships','Other ships'];FL={};nf=0;NF={};an=set()
+for r in csv.DictReader(open(B+'datasets_merchant-fleet-by-flag/data/merchant-fleet.csv')):
+    c=num.get(r['code']) or {'China, Taiwan Province of':'TWN'}.get(r['flag'])
+    if not c:NF[r['flag']]=NF.get(r['flag'],0)+1;c='_'+r['flag']
+    y=int(r['year']);an.add(y);e=FL.setdefault(c,{}).setdefault(TY.index(r['ship_type']),[{},{},{},{}])
+    for k,f in enumerate(('deadweight_tonnes','ships','gross_tonnage','average_age_years')):
+        if r[f]!='':v=float(r[f]);e[k][y]=int(v) if v==int(v) else v;nf+=1
+ser=lambda d:[min(d)]+[d.get(y) for y in range(min(d),max(d)+1)] if d else []
+w('m-flotte.dat',{c:{k:[ser(d) for d in x] for k,x in o.items()} for c,o in FL.items() if c[0]!='_'});print(nf,'flotte',sorted(an)[:2],max(an),NF)
+json.dump({'recoltes':n,'centrales':m*4,'flotte':nf,'items':IT},open('autres.json','w'),ensure_ascii=False)
