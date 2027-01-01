@@ -549,7 +549,7 @@ const vol=(a,b)=>{const r=Math.PI/180,v=([x,y])=>[Math.cos(y*r)*Math.cos(x*r),Ma
 const pi=n=>RES.p.findIndex(p=>p[0]===n);let tA=pi('Shanghai'),tB=pi('Le Havre'),tv=16;const tF=new Set();
 const duree=h=>h<48?nf(h)+' h':nf(h/24,h<240?1:0)+' jours';
 function fTraj(k){const m=k.match(/^(\d+)-(\d+)$/);if(!m||!RES.p[m[1]]||!RES.p[m[2]])return;tA=+m[1];tB=+m[2];return PG['transports-trajet']()}
-PG['transports-trajet']=()=>{const a=RES.p[tA],b=RES.p[tB],or=RES.p.map((p,i)=>[p,i]).sort((x,y)=>x[0][0].localeCompare(y[0][0],'fr')),sel=(id,v)=>`<select class="champ" id="${id}">${or.map(([p,i])=>`<option value="${i}"${i===v?' selected':''}>${esc(p[0])}, ${esc(nom(p[1]))}</option>`).join('')}</select>`;
+PG['transports-trajet']=()=>{const a=RES.p[tA],b=RES.p[tB],or=RES.p.map((p,i)=>[p,i]).sort((x,y)=>x[0][0].localeCompare(y[0][0],'fr')),sel=(id,v)=>`<select class="champ" id="${id}">${or.map(([p,i])=>`<option value="${i}"${i===v?' selected':''}>${esc(p[0])}${nom(p[1])===p[0]?'':', '+esc(nom(p[1]))}</option>`).join('')}</select>`;
  const maj=()=>{history.replaceState(history.state,'','#trajet-'+tA+'-'+tB);rendre(1)};
  quand(()=>{$('#ta').onchange=e=>{tA=+e.target.value;maj()};$('#tb').onchange=e=>{tB=+e.target.value;maj()};$('#ti').onclick=()=>{[tA,tB]=[tB,tA];maj()};$$('[data-fq]').forEach(x=>x.onclick=()=>{const q=x.dataset.fq;tF.has(q)?tF.delete(q):tF.add(q);rendre(1)})});
  const T=tete('Calculer un trajet','Choisis deux ports. L\'atlas cherche le chemin le plus court par la mer, même sans connexion.',OT,'transports-trajet')+`<div class="choix un in"><label>Départ${sel('ta',tA)}</label><label>Arrivée${sel('tb',tB)}</label><button class="plus" id="ti">Inverser</button></div>`;
