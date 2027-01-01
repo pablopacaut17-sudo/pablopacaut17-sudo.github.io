@@ -1,7 +1,7 @@
 // node build.js [liste|build]  : textes français du jeu -> T(numéro). Source jeu3/, sortie dist/, traductions i18n/xx.txt
 const {acorn,decoupe}=require('./lib.js'),fs=require('fs'),path=require('path');
 const J='/home/claude/jeu3/',D='/home/claude/dist/',I=__dirname+'/',mode=process.argv[2]||'build';
-const F=['avions.js','calendrier.js','moteur.js','suite.js','carriere.js','monde.js','empire.js','atelier.js','pilote.js','vol.js','cockpit.js','boutique.js','dessins.js','comptes.js','page.js'];
+const F=['avions.js','calendrier.js','moteur.js','suite.js','carriere.js','monde.js','empire.js','atelier.js','pilote.js','vol.js','maquette.js','cockpit.js','boutique.js','dessins.js','comptes.js','page.js'];
 const SAUTE=new Set(['DEB','SUI','PRE','WIKI','MOTS_','CLE','ICO','LOC','marque']);
 const cles=fs.existsSync(I+'fr.txt')?fs.readFileSync(I+'fr.txt','utf8').replace(/\n$/,'').split('\n'):[];const num=new Map(cles.map((k,i)=>[k,i]));
 if(mode==='liste'){num.has=()=>true}

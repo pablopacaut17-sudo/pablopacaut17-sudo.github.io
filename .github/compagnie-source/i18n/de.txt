@@ -2033,3 +2033,13 @@ Ein Triebwerk
 Mittel
 Stark
 Ankunft in
+Ansicht wechseln
+Pistenrand
+Rundherum
+Dahinter
+Start noch einmal ansehen
+Landung noch einmal ansehen
+Sanft
+Normal
+Direkt
+Empfindlichkeit des Knüppels

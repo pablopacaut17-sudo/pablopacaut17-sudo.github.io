@@ -2033,3 +2033,13 @@ One engine
 Medium
 Strong
 Arrival at
+Change view
+Runway side
+Around
+Behind
+Watch the takeoff again
+Watch the landing again
+Soft
+Normal
+Sharp
+Stick sensitivity

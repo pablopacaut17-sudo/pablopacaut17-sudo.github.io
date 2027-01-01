@@ -2033,3 +2033,13 @@ Um motor
 Médio
 Forte
 Chegada a
+Mudar a visão
+Beira da pista
+Ao redor
+Atrás
+Rever a decolagem
+Rever o pouso
+Suave
+Normal
+Rápida
+Sensibilidade do manche

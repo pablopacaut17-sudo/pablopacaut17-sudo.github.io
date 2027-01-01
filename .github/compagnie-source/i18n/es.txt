@@ -2033,3 +2033,13 @@ Un motor
 Medio
 Fuerte
 Llegada a
+Cambiar de vista
+Borde de pista
+Alrededor
+Detrás
+Volver a ver el despegue
+Volver a ver el aterrizaje
+Suave
+Normal
+Rápida
+Sensibilidad del mando

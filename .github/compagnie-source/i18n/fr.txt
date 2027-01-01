@@ -2033,3 +2033,13 @@ Un moteur
 Moyen
 Fort
 Arrivée à
+Changer de vue
+Bord de piste
+Autour
+Derrière
+Revoir le décollage
+Revoir l’atterrissage
+Douce
+Normale
+Vive
+Sensibilité du manche

@@ -2033,3 +2033,13 @@ Satu mesin
 Sedang
 Kencang
 Tiba di
+Ganti pandangan
+Tepi landasan
+Berkeliling
+Belakang
+Tonton ulang lepas landas
+Tonton ulang pendaratan
+Lembut
+Normal
+Tajam
+Kepekaan kemudi
