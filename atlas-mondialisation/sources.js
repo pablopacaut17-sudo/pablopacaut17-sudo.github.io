@@ -179,7 +179,7 @@ fleurh:["The Flower Delivery Company","Royal FloraHolland et CO₂ du transport"
 megav:["ONU","Perspectives d'urbanisation 2025 : les 33 mégapoles, relevées sur World Population","https://worldpopulationlive.org/cities","r"],
 gawc:["GaWC, université de Loughborough","Villes mondiales, classement 2024","https://gawc.lboro.ac.uk/gawc-worlds/the-world-according-to-gawc/world-cities-2024/","o"],
 gawc26:["Wikipédia","Ville mondiale : premiers rangs GaWC 2026","https://en.wikipedia.org/wiki/World_class_cities","r"],
-gfci:["Z/Yen","Places financières, septembre 2026, relevé sur BusinessStats","https://businesstats.com/top-financial-centers-on-the-global-financial-centres-index/","r"],
+gfci:["Z/Yen","Global Financial Centres Index 40, septembre 2026","https://www.longfinance.net/media/documents/GFCI_40_Report_2026.09.16_v1.2.pdf","o"],
 plastg:["Basel Action Network et The Guardian","Déchets plastiques exportés en 2025, via Euronews","https://euronews.com/my-europe/2026/05/15/which-european-countries-are-the-largest-exporters-of-plastic-waste","r"],
 plastb:["Basel Action Network","Exportations de déchets plastiques 2025 vers les pays hors OCDE, la Turquie et le Mexique","https://www.ban.org/plastic-waste-project-hub/trade-data/global-export-data-annual-summary","o"],
 plastuk:["Asatu News","Allemagne et Royaume-Uni, premiers exportateurs de déchets plastiques en 2025","https://www.asatunews.co.id/en/germany-uk-lead-plastic-exports","r"],
