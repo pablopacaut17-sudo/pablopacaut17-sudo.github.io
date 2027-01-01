@@ -36,3 +36,6 @@ Grands textes (chiffres clés et axes ne débordent plus), cartes décrites par 
 
 ## Version 17
 Accueil réorganisé (`GRP`), `plan`, « Mon pays » (`mpl()`, stockage local), fiches pays avec clients et produits CEPII 2024 (`avecH`), langues par pays (`grand/langues.mjs`, à lancer après `plus13.py`). Essais : `test_v17.py`, `test_liens.py` (liens morts).
+
+## Version 19
+`grand/plus19.py` (à lancer après `langues.mjs`) écrit `g-liens.dat` : gaz de l'UE (Eurostat), vetos (ONU), sanctions (OFAC), satellites (GCAT), migrants disparus par zone (OIM), terres (Land Matrix). Pages `lien-aaa-bbb`, `gaz`, `gaz-iso`, `terres`, `terre-iso`, `sanctions`, `vetos`, `satellites`, `disparus`. La recherche ignore les petits mots. Essais : `test_v19.py`, `verif_v19.js`.
