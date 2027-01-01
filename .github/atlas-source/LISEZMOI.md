@@ -8,3 +8,5 @@ Règles : chaque chiffre a une source et une année ; « non trouvé » plutôt 
 `obj.mjs` : rubrique « Voyage d'un objet ».
 `rubriques.js` (dans l'application, éditable directement) : multinationales, tourisme et migrations, câbles, histoire, débats, « En ce moment ».
 `extra.mjs` : tracés des câbles et des routes de la soie. `migrants.txt` : migrants par pays (ONU 2024). `energy.csv` et `co2.csv` (Our World in Data) dans `../raw`.
+Version 4 : `mer.js` (bateaux, avions-cargos, accords, monnaies) s'édite directement. `produits.js` et `lieux.js` sont produits par `prod.py` puis `map.mjs`. `obj2.mjs` : neuf objets de plus. `mer.mjs` : ports en tonnes.
+Dépôts publics attendus dans `../raw/mc` : crop-production-prediction (FAO), usgs-mineral-commodity-summaries, metals-production-by-country, owid-datasets, ports.

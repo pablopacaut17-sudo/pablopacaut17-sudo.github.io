@@ -22,9 +22,10 @@ with sync_playwright() as p:
   g.goto('http://127.0.0.1:8124/#commerce');g.wait_for_timeout(200);g.evaluate("document.querySelectorAll('.gr')[2].scrollIntoView({block:'center'})");bb=g.query_selector_all('.gr')[2].bounding_box();g.touchscreen.tap(bb['x']+150,bb['y']+80);g.wait_for_timeout(200);g.screenshot(path='../raw/t4.png')
   g.goto('http://127.0.0.1:8124/#pays');g.select_option('#mes','ch');g.wait_for_timeout(200);print(g.inner_text('#lp')[:80])
   g.goto('http://127.0.0.1:8124/#comparer');g.select_option('#cb','IND');g.wait_for_timeout(200);print(g.url,g.inner_text('.cmp')[:60]);g.click('#inv');print(g.url)
-  for h,q in(('multinationales-classements','[data-em=bo]'),('gens','[data-to=r]'),('gens-migrations','[data-mi=o]'),('reseaux-energie','[data-fo=gaz]'),('histoire','[data-hi=repli]')):
+  for h,q in(('multinationales-classements','[data-em=bo]'),('gens','[data-to=r]'),('gens-migrations','[data-mi=o]'),('reseaux-energie','[data-fo=gaz]'),('histoire','[data-hi=repli]'),('produits','[data-cp=mine]'),('produits','[data-cp=autre]'),('accords','[data-ac=zlecaf]'),('accords','[data-ac=opep]'),('transports-compagnies','[data-co=c]'),('transports-carte','[data-lt=a]')):
     g.goto('http://127.0.0.1:8124/#'+h);g.click(q);g.wait_for_timeout(200);print(h,[x for x in('undefined','NaN') if x in g.inner_text('main')],g.evaluate('document.documentElement.scrollWidth'));g.screenshot(path='../raw/u-'+h+'.png')
+  g.goto('http://127.0.0.1:8124/#pays-fra');g.click('[data-lc=p]');g.wait_for_timeout(400);print(g.inner_text('h2'));g.screenshot(path='../raw/u-carte-fra.png')
   g.goto('http://127.0.0.1:8124/#recherche')
-  for q in('toyota','refugies','climat','1492','co2'):g.fill('#q',q);print(q,'|',g.inner_text('#res')[:110].replace('\n',' '))
+  for q in('antonov','msc','marseille','cdg','cobalt','chocolat','mercosur','methanier','incoterms','toyota','refugies','climat','1492','co2'):g.fill('#q',q);print(q,'|',g.inner_text('#res')[:110].replace('\n',' '))
   c2=b.new_context(viewport={'width':1200,'height':850},color_scheme='dark',service_workers='block');g=c2.new_page();g.goto('http://127.0.0.1:8124/#commerce-pays');g.wait_for_timeout(500);g.screenshot(path='../raw/t5.png');g.goto('http://127.0.0.1:8124/#accueil');g.wait_for_timeout(500);g.screenshot(path='../raw/t6.png')
   b.close()
