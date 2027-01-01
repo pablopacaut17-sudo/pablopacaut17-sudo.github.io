@@ -1,6 +1,6 @@
 // Le vol complet : montée, croisière et descente, conduites par le pilote automatique, avec le temps accéléré. Le décollage, l'approche et le roulage restent à toi.
 const VCRO=(F,A)=>F.c?560:A.v/3.6; // vitesse de croisière, en m/s
-const FLC=(F,km)=>Math.round(Math.min(F.c?560:F.petit?120:F.he?230:370,Math.max(60,km*.55+40))/10)*10; // niveau de vol, selon la distance
+const FLC=(F,km)=>Math.round(Math.min(F.c?560:F.piston?100:F.petit?120:F.he?230:370,Math.max(60,km*.55+40))/10)*10; // niveau de vol, selon la distance
 const dureeC=(F,A,km)=>km*1e3/VCRO(F,A)/60+(F.he?16:24)+12; // minutes, de porte à porte
 const hm=m=>{m=Math.max(0,Math.round(m));return m<60?nbF(m)+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
 const capVers=(a,b)=>{const[,la,lo]=VILLES[a],[,lb,mo]=VILLES[b],d=(mo-lo)*RD,y=Math.sin(d)*Math.cos(lb*RD),x=Math.cos(la*RD)*Math.sin(lb*RD)-Math.sin(la*RD)*Math.cos(lb*RD)*Math.cos(d);return(Math.atan2(y,x)/RD+360)%360};
