@@ -59,7 +59,7 @@ function scene3D(cv,s,teinte,S0_){
   const SURF={a:[.27,.28,.3],c:[.52,.52,.5],g:[.56,.5,.4],d:[.38,.5,.25],s:[.8,.73,.55],n:[.88,.91,.95]};
   const[dc,dg]=can(512);dg.clearRect(0,0,512,512);dg.fillStyle='#fff';dg.textAlign='center';dg.textBaseline='middle';const GL={};{let k=0;for(const t of'0123456789LRC'){const x=(k%4)*128+64,y=(k>>2)*128+64;dg.font='700 118px Figtree,Arial,sans-serif';dg.fillText(t,x,y+6,104);GL[t]=[(x-58)/512,(y-60)/512,116/512,120/512];k++}}const tD=tex(dc);
   const ppZ=p=>p===b.p?(a=>{const q=b.e?-a:a;return(q+p.l/2)*b.pp/100}):(()=>0);
-  if(DE)Decor.volume(DE,{ap,b,O,B,LU,ST,te:teinte,nuit:A.n,L:b.p.l>2600?62:b.p.l>1700?40:28,sol:(x,y)=>terrain(ap,x,y,b),max:(navigator.deviceMemory||4)<4?2400:4600});
+  if(DE)Decor.volume(DE,{ap,b,O,B,LU,ST,te:teinte,nuit:A.n,L:b.p.l>1700?42:28,sol:(x,y)=>terrain(ap,x,y,b),max:5200,tri:(navigator.deviceMemory||4)<4?55e3:125e3});
   ap.P.forEach((p,ri)=>{
     const E=enr(p),z=ppZ(p),w=p.w/2,l=p.l/2,q=(L,a0,a1,t0,t1,c,k,uv)=>quad(L,[E(a0,t0,z(a0)),E(a0,t1,z(a0)),E(a1,t1,z(a1)),E(a1,t0,z(a1))],c,uv||[[t0/30,a0/30],[t1/30,a0/30],[t1/30,a1/30],[t0/30,a1/30]],k);
     const su=SURF[p.s]||SURF.a,dur=p.s==='a'||p.s==='c',hb=dur?[teinte.r*.95,teinte.v*1.02,teinte.b*.9,1]:[teinte.r,teinte.v,teinte.b,1];
@@ -105,8 +105,8 @@ function scene3D(cv,s,teinte,S0_){
   const at=(p,n,k,sz,of,st)=>{const l=p.a[n];if(l>=0){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,k,gl.FLOAT,false,st,of)}};
   const des=p=>{for(const k in p.a)gl.disableVertexAttribArray(p.a[k])};
   // avions : le tien, et ceux qui sont garés ou qui attendent
-  const moi=maquette(gl,V.t,S0_?.nom?S0_:{teinte:0,teinte2:0,liv:0,motif:0},S0_?.nom||''),peins=peintre(gl,pr,A,So),gros=Object.keys(AVIONS).filter(t=>AVIONS[t].y>=1988&&AVIONS[t].neuf),pr_=gros.filter(t=>{const a=AVIONS[t];return b.p.l>2600?a.s>140:a.s>30&&a.s<200&&a.p<b.p.l}),AU=ST.length&&pr_.length?[0,1].map(i=>maquette(gl,pr_[Math.floor(h1(i*9.7+3)*pr_.length)],{teinte:Math.floor(h1(i*5+8)*11),teinte2:11,liv:0,motif:i?2:1},'')):[];
-  for(const q of ST){const a=q.h*RD;q.f=[Math.sin(a),Math.cos(a),0];q.r=[Math.cos(a),-Math.sin(a),0];q.u=[0,0,1];q.m=q.i%2||q.att?AU[q.i%3%2]:moi;if(q.m===moi&&(AVIONS[V.t].E>62||b.p.l<AVIONS[V.t].p*.8))q.m=AU[0];q.tr=1;q.n1=0;if(q.gate&&q.m){q.x+=q.f[0]*(q.L-q.m.A.L)/2;q.y+=q.f[1]*(q.L-q.m.A.L)/2}else if(!q.att&&q.m){q.x+=q.f[0]*-(q.m.A.L*.1);q.y+=q.f[1]*-(q.m.A.L*.1)}}
+  const moi=maquette(gl,V.t,S0_?.nom?S0_:{teinte:0,teinte2:0,liv:0,motif:0},S0_?.nom||''),peins=peintre(gl,pr,A,So),gros=Object.keys(AVIONS).filter(t=>AVIONS[t].y>=1988&&AVIONS[t].neuf),pr_=gros.filter(t=>{const a=AVIONS[t];return b.p.l>2600?a.s>140:a.s>30&&a.s<200&&a.p<b.p.l}),pr1=pr_.filter(t=>AVIONS[t].L<48),AU=ST.length&&pr_.length?[0,1].map(i=>maquette(gl,(L=>L[Math.floor(h1(i*9.7+3)*L.length)])(!i&&pr1.length?pr1:pr_),{teinte:Math.floor(h1(i*5+8)*11),teinte2:11,liv:0,motif:i?2:1},'')):[];
+  for(const q of ST){const a=q.h*RD;q.f=[Math.sin(a),Math.cos(a),0];q.r=[Math.cos(a),-Math.sin(a),0];q.u=[0,0,1];q.m=q.i%2||q.att?AU[q.i%3%2]:moi;if(q.m===moi&&(AVIONS[V.t].E>62||b.p.l<AVIONS[V.t].p*.8)||q.gate&&q.m?.A.L>q.L*1.2)q.m=AU[0];q.tr=1;q.n1=0;if(q.gate&&q.m){q.x+=q.f[0]*(q.L-q.m.A.L)/2;q.y+=q.f[1]*(q.L-q.m.A.L)/2}else if(!q.att&&q.m){q.x+=q.f[0]*-(q.m.A.L*.1);q.y+=q.f[1]*-(q.m.A.L*.1)}}
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(...A.h,1);
   return{gl,PA,hm,moi,rendu(o,f,r,u,W,H,t,centre,fov,av){
     gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -137,7 +137,7 @@ const MOTS={100:'one hundred',50:'fifty',40:'forty',30:'thirty',20:'twenty',10:'
 function piloter3D(V,S,fini){
   const el=document.createElement('div'),T={fin:0};el.id='vol3';el.setAttribute('role','dialog');el.setAttribute('aria-label',TR(1796));el.innerHTML=`<p class="v3-att">${TR(1907)}</p>`;document.body.append(el);
   (async()=>{await chargerPistes();const te=await teinteSol(V.c);if(T.fin)return;
-    let D=null;if(Decor.actif){const ab=new AbortController(),t=setTimeout(()=>ab.abort(),navigator.onLine?25e3:4e3),e=el.querySelector('.v3-att');e.innerHTML='Chargement du vrai décor… <b class="n"></b><br><button id="v3-pa">Partir sans attendre</button>';e.querySelector('button').onclick=()=>ab.abort();
+    let D=null;if(Decor.actif){const ab=new AbortController(),t=setTimeout(()=>ab.abort(),navigator.onLine?25e3:4e3),e=el.querySelector('.v3-att');e.innerHTML=`${TR(2182)} <b class="n"></b><br><button id="v3-pa">${TR(2183)}</button>`;e.querySelector('button').onclick=()=>ab.abort();
       try{D=await Promise.race([Decor.charger(V.c,aeroport(V.c),te,p=>{const b=e.querySelector('b');if(b)b.textContent=Math.round(p*100)+' %'},ab.signal),new Promise((_,n)=>ab.signal.addEventListener('abort',()=>n(0)))]);if(!D?.ok)D=null;Decor.caler(aeroport(V.c),D)}catch(x){D=null}clearTimeout(t)}if(!el.isConnected)return;
     let s,sc;const cg=document.createElement('canvas');try{s=departC(V);s.decor=D;cg.className='v3-gl';el.append(cg);sc=scene3D(cg,s,te,S)}catch(e){console.warn(e);sc=null}
     if(!sc){el.remove();return fini(null,'3d')}poste(el,cg,s,sc,V,S,fini)})();
