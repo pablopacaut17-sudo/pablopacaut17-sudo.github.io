@@ -51,3 +51,6 @@ Accueil réorganisé (`GRP`), `plan`, « Mon pays » (`mpl()`, stockage local), 
 
 ## Version 23
 Relecture : nombre de débats calculé, titres des dépendances entre deux pays, six records de plus.
+
+## Version 24
+Vitesse : `grand/fiches.py`, à lancer en tout dernier après chaque changement de données, écrit `e-fiches-XXXX.dat` (résumé, clients et produits de chaque pays ; le nom change avec le contenu, `GD.fi`). Sans ce fichier, la fiche se calcule comme avant. Essais : `verif_v24.py` (fiches identiques avec et sans), `mesure_vitesse.py`.
