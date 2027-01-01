@@ -61,3 +61,6 @@ Vitesse : `grand/fiches.py`, à lancer en tout dernier après chaque changement 
 ## Version 26
 Heure, visas, frontières, indépendances, religions, drogues, football, population 1950-2100, carte d identité des pays.
 Ordre : `grand/plus26.py` (g-pays, g-foot, i22), `grand/plus27.py` (g-avenir), `grand/pop_manquante.mjs`, puis `fiches.py` si le résumé change. `fbk.py` lit le Factbook. Visas : base libre arrêtée au 12 janvier 2025 (la suite ne donne pas de droits sur ses données).
+
+## Version 28
+Accueil court (Mes rubriques au choix, rubriques repliées), pages `actualite`, `mes-rubriques`, `manques` (recherches sans réponse, gardées sur l appareil). Actualités : tableau `actu` de rubriques.js, complété dans plus.js.
