@@ -57,3 +57,7 @@ Vitesse : `grand/fiches.py`, à lancer en tout dernier après chaque changement 
 
 ## Version 25
 `grand/maj_fiches.mjs` (après `map.mjs` et les données de `grand/`, avant `fiches.py`) remplace dans donnees.js les valeurs du Factbook par les plus récentes de la Banque mondiale et de l ONU. La page Comparer utilise le commerce de 2024.
+
+## Version 26
+Heure, visas, frontières, indépendances, religions, drogues, football, population 1950-2100, carte d identité des pays.
+Ordre : `grand/plus26.py` (g-pays, g-foot, i22), `grand/plus27.py` (g-avenir), `grand/pop_manquante.mjs`, puis `fiches.py` si le résumé change. `fbk.py` lit le Factbook. Visas : base libre arrêtée au 12 janvier 2025 (la suite ne donne pas de droits sur ses données).
