@@ -101,3 +101,7 @@ Douze thèmes au lieu de dix (`THM`) : La nourriture et L'Europe en plus. Pages 
 ## Version 40
 
 Pages OTAN, Brexit, impôts, milliardaires, piraterie, homosexualité, jeunes ; questions « Combien de pays ? » et « Où vit-on le mieux ? » ; « Au quotidien » dans la comparaison de deux pays ; nouvelles d'Ormuz au 2 janvier 2027 ; une vingtaine de recherches corrigées ; équipes de football des territoires (Martinique, Guadeloupe…) ouvertes. Les données (ONS, ministère de l'Intérieur britannique, OCDE via DataHub ; OTAN via Visual Capitalist) sont écrites directement dans app.js : IR40, CF40, UE40, MI40, OT40, MD40.
+
+## Version 41
+
+17 pages : continents (et une page par continent), Airbnb, géants du numérique, enseignes, faillites, cyberattaques, OGM, Jeux olympiques, épidémies, murs, Lune, ponts et tours, quatre tableaux sur l'Europe, fruits et poisson. Données : plus41.py crée g-villes.dat, i30.dat et i31.dat (thèmes 30 et 31). Route ajoutée : continent-<nom>.
