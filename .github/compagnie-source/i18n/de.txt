@@ -2477,3 +2477,5 @@ Lande den ersten Flug nach {0} selbst.
 Du brauchst 50 Punkte, um die Strecke zu eröffnen. Versuch es jederzeit noch einmal.
 Lande in {0}: Dein Ruf steigt, und die Werbung ist gratis, wenn es gut klappt.
 <b>Alle Tasten</b>
+Kino
+Räder

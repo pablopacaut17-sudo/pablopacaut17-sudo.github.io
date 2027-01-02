@@ -2477,3 +2477,5 @@ Land the first flight to {0} yourself.
 You need 50 points to open the route. Try again whenever you like.
 Land in {0}: your reputation rises, and advertising is free if you do well.
 <b>All the buttons</b>
+Cinema
+Wheels

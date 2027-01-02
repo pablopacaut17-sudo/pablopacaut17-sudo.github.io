@@ -2477,3 +2477,5 @@ Pousa tu mesmo o primeiro voo para {0}.
 São precisos 50 pontos para inaugurar a rota. Recomeça quando quiseres.
 Pousa em {0}: a tua reputação sobe e a publicidade é oferecida se correr bem.
 <b>Todos os botões</b>
+Cinema
+Rodas

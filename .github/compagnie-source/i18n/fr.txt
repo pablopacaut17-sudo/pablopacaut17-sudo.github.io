@@ -2477,3 +2477,5 @@ Pose toi-même le premier vol vers {0}.
 Il faut 50 points pour inaugurer la ligne. Recommence quand tu veux.
 Pose-toi à {0} : ta réputation monte, et la publicité est offerte si tu réussis bien.
 <b>Tous les boutons</b>
+Cinéma
+Roues

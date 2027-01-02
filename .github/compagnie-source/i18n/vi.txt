@@ -2477,3 +2477,5 @@ Tự hạ cánh chuyến bay đầu tiên đến {0}.
 Cần 50 điểm để khai trương đường bay. Thử lại khi nào bạn muốn.
 Hạ cánh ở {0}: danh tiếng tăng, và được quảng cáo miễn phí nếu bạn làm tốt.
 <b>Tất cả các nút</b>
+Điện ảnh
+Bánh xe

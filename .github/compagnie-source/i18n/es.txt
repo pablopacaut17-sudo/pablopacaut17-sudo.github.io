@@ -2477,3 +2477,5 @@ Aterriza tú mismo el primer vuelo a {0}.
 Hacen falta 50 puntos para inaugurar la ruta. Repite cuando quieras.
 Aterriza en {0}: tu reputación sube y la publicidad es gratis si lo haces bien.
 <b>Todos los botones</b>
+Cine
+Ruedas
