@@ -79,3 +79,6 @@ Pages convertisseur (BCE), inflation, revenus, limites, amazonie, elnino ; table
 
 ## Version 33
 Fiche pays en onglets (`onglets33`), recherche qui montre d'abord la bonne page (`VED`, à compléter pour chaque nouveau sujet), page `definition`.
+
+## Version 34
+Unité écrite au-dessus de chaque courbe (`courbe`, options `u` et `t`), sources repliées quand il y en a plusieurs (`src`), questions et débats rangés par sujet (`GQ34`, `GD34` : y ajouter les nouveaux), comparaison avec « En bref », recherches récentes, même PIB partout (`corr34`).
