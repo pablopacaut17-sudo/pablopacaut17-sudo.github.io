@@ -67,3 +67,6 @@ Accueil court (Mes rubriques au choix, rubriques repliées), pages `actualite`, 
 
 ## Version 29
 Pauvreté, IDH, PIB, inégalités, santé, école, libertés, armées, hard power, soft power, bilan par pays. `grand/plus29.py` (après tous les autres plusNN.py) écrit g-niveau.dat : dernier chiffre connu depuis 2012.
+
+## Version 30
+Toutes les pages rangées en dix thèmes (`THM`), pages `themes`, `menu-…` et `az`, lien vers le thème en haut de chaque page et pages voisines en bas (`situer`). Milliards au lieu de billions, drapeaux, page `nobel` (base CC0, `plus30.py`). Toute nouvelle page doit être ajoutée dans `THM`.
