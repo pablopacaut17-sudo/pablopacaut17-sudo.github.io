@@ -2335,3 +2335,4 @@ Es warnt die Leute am Boden.
 Triebwerksstart
 Eins nach dem anderen: Hör, wie sie hochlaufen.
 Starte das Flugzeug: Batterien, Pumpen, Triebwerke, dann schiebt dich der Schlepper zurück.
+Schau auf die Anzeige: Folge dem roten Pfeil und halte an, wenn alles rot ist.

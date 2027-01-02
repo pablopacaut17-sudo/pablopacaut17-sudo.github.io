@@ -2335,3 +2335,4 @@ Memberi peringatan kepada orang di darat.
 Menyalakan mesin
 Satu per satu: dengarkan putarannya naik.
 Nyalakan pesawat: baterai, pompa, mesin, lalu traktor mendorongmu mundur.
+Lihat papan: ikuti panah merah, dan berhenti saat semuanya merah.

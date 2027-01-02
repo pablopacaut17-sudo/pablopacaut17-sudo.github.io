@@ -2335,3 +2335,4 @@ Nó báo cho những người dưới mặt đất.
 Khởi động động cơ
 Từng cái một: nghe vòng quay tăng dần.
 Khởi động máy bay: ắc quy, bơm, động cơ, rồi xe kéo đẩy bạn lùi lại.
+Nhìn bảng: đi theo mũi tên đỏ và dừng khi tất cả chuyển đỏ.

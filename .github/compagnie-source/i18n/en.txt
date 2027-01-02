@@ -2335,3 +2335,4 @@ It warns people on the ground.
 Engine start
 One at a time: listen to the engines spool up.
 Start up the aircraft: batteries, pumps, engines, then the tug pushes you back.
+Watch the sign: follow the red arrow, and stop when it is all red.

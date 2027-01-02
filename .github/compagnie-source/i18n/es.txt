@@ -2335,3 +2335,4 @@ Avisa a la gente en tierra.
 Arranque de los motores
 Uno a uno: escucha cómo suben de régimen.
 Pon en marcha el avión: baterías, bombas, motores, y luego el tractor te empuja hacia atrás.
+Mira el panel: sigue la flecha roja y detente cuando todo esté rojo.

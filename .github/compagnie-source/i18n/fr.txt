@@ -2335,3 +2335,4 @@ Il prévient les gens au sol.
 Démarrage des moteurs
 Un par un : écoute le régime monter.
 Mets l’avion en route : batteries, pompes, moteurs, puis le tracteur te recule.
+Regarde le panneau : suis la flèche rouge, et arrête-toi quand tout est rouge.

@@ -2335,3 +2335,4 @@ Ela avisa as pessoas no solo.
 Partida dos motores
 Um de cada vez: ouça a rotação subir.
 Ligue o avião: baterias, bombas, motores, e depois o trator empurra você para trás.
+Olhe o painel: siga a seta vermelha e pare quando tudo ficar vermelho.
