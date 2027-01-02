@@ -20,4 +20,11 @@ if(quoi==='partie'){
 }
 if(quoi==='retour'){let v=true;for(let i=0;i<20&&v;i++){v=await js('document.querySelector("dialog").open');if(v)await dors(500)}ok('la touche retour ferme la feuille',!v)}
 if(quoi==='horsligne'){ok('internet vraiment coupé',await js('fetch("https://firestore.googleapis.com/",{mode:"no-cors"}).then(()=>false,()=>true)'));ok('sans connexion : la compagnie est retrouvée',!!(await js('document.querySelector("[data-a=reprendre]")!==null')));ok('page de confidentialité incluse',await js('fetch("confidentialite.html").then(r=>r.ok)'))}
+if(quoi==='vol'){
+  const r=await js(`(async()=>{const E=[];addEventListener('error',e=>E.push(String(e.message)));await chargerPistes();piloter3D(volLibre({t:typeN('Airbus A320neo'),c:'NCE',r:0,e:0,ph:'fin',te:'jour',ve:'calme',as:0,g:7}),{nom:'Air Essai',teinte:3,teinte2:4,liv:0,motif:1},()=>{});
+    const t0=performance.now();let c;while(!(c=document.querySelector('#v3-aide'))&&performance.now()-t0<9e4)await new Promise(r=>setTimeout(r,500));const ouv=Math.round(performance.now()-t0);if(!c)return{ouv,E,echec:'le vol ne s’ouvre pas',ecran:document.body.innerText.slice(0,200)};
+    await new Promise(r=>setTimeout(r,4e3));let n=0,go=1;const b=()=>{n++;if(go)requestAnimationFrame(b)};requestAnimationFrame(b);await new Promise(r=>setTimeout(r,8e3));go=0;
+    const cg=[...document.querySelectorAll('canvas')].map(x=>x.getContext('webgl')&&x).find(Boolean),gl=cg?.getContext('webgl');const px=gl&&await new Promise(r=>requestAnimationFrame(()=>{const u=new Uint8Array(4),K=new Set;for(let i=0;i<400;i++){gl.readPixels((i%20+.5)*cg.width/20|0,((i/20|0)+.5)*cg.height/20|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,u);K.add(u[0]>>3<<10|u[1]>>3<<5|u[2]>>3)}r(K.size)}));
+    return{ouv,images8s:n,webgl:!!gl,couleurs:px,taille:cg&&cg.width+'x'+cg.height,erreurGL:gl&&gl.getError(),aide:c.textContent,E}})()`);
+  console.log('ESSAI vol 3D',JSON.stringify(r));ok('le vol 3D s’ouvre et dessine',r.webgl&&r.couleurs>25&&!r.erreurGL&&!r.E.length)}
 process.exit(0);

@@ -18,6 +18,7 @@ adb shell iptables -I OUTPUT -m owner --uid-owner $U -j REJECT && adb shell ip6t
 adb shell am start -W -n $A/.MainActivity; relie; P1=$P; sleep 4; relie
 [ "$P1" = "$P" ] || rate "l'application s'est fermée toute seule ($P1 puis $P)"
 node $E horsligne || rate horsligne; photo 3-hors-ligne
+node $E vol || echo "ESSAI vol 3D à regarder"; photo 4-vol
 adb logcat -d > /tmp/essai/journal.txt
 grep -A12 "FATAL EXCEPTION" /tmp/essai/journal.txt | grep "$A" && rate plantage
 echo "ESSAI terminé"
