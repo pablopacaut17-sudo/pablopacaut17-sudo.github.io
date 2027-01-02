@@ -2377,3 +2377,7 @@ Kenyamanan penumpang: {0}%
 Jelajah: lihat ke luar, percepat waktu. Hati-hati, hal tak terduga bisa terjadi.
 Mengambil keputusan tepat saat ada kejadian tak terduga
 Menjaga kenyamanan penumpang 80% atau lebih
+Penerbangan terakhirmu: <b>{0} gambar per detik</b>, ketajaman {1}%. {2}
+Lancar.
+Cukup baik.
+Lambat: coba Cepat.

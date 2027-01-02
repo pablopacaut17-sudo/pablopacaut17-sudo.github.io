@@ -2377,3 +2377,7 @@ Sự thoải mái của hành khách: {0}%
 Bay bằng: nhìn ra ngoài, tăng tốc thời gian. Chú ý, có thể có tình huống bất ngờ.
 Quyết định đúng khi có tình huống bất ngờ
 Giữ sự thoải mái của hành khách từ 80% trở lên
+Chuyến bay gần nhất: <b>{0} khung hình mỗi giây</b>, độ nét {1}%. {2}
+Rất mượt.
+Chấp nhận được.
+Hơi chậm: thử Nhanh.

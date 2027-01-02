@@ -2377,3 +2377,7 @@ Passenger comfort: {0}%
 Cruise: look outside, speed up time. Careful, something unexpected may happen.
 Make the right decisions when something unexpected happens
 Keep passenger comfort at 80% or more
+Your last flight: <b>{0} frames per second</b>, sharpness {1}%. {2}
+It’s smooth.
+It’s acceptable.
+It’s slow: try Fast.

@@ -2377,3 +2377,7 @@ Comodidad de los pasajeros: {0} %
 Crucero: mira fuera, acelera el tiempo. Cuidado, puede surgir un imprevisto.
 Tomar las decisiones correctas ante un imprevisto
 Mantener la comodidad de los pasajeros al 80 % o más
+Tu último vuelo: <b>{0} imágenes por segundo</b>, nitidez {1} %. {2}
+Va fluido.
+Es aceptable.
+Va lento: prueba Rápido.

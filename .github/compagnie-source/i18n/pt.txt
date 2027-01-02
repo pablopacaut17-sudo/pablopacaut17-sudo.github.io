@@ -2377,3 +2377,7 @@ Conforto dos passageiros: {0}%
 Cruzeiro: olhe lá fora, acelere o tempo. Atenção, pode acontecer um imprevisto.
 Tomar as decisões certas em caso de imprevisto
 Manter o conforto dos passageiros em 80% ou mais
+Seu último voo: <b>{0} imagens por segundo</b>, nitidez {1}%. {2}
+Está fluido.
+Está aceitável.
+Está lento: tente Rápido.

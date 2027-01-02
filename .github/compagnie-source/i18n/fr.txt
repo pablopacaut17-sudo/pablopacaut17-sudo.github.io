@@ -2377,3 +2377,7 @@ Confort des passagers : {0} %
 Croisière : regarde dehors, accélère le temps. Attention, un imprévu peut arriver.
 Prendre les bonnes décisions en cas d’imprévu
 Garder le confort des passagers à 80 % ou plus
+Ton dernier vol : <b>{0} images par seconde</b>, netteté {1} %. {2}
+C’est fluide.
+C’est correct.
+C’est lent : essaie Rapide.

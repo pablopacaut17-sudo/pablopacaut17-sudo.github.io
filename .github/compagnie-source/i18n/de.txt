@@ -2377,3 +2377,7 @@ Komfort der Passagiere: {0} %
 Reiseflug: Schau hinaus, beschleunige die Zeit. Achtung, es kann etwas Unerwartetes passieren.
 Bei unerwarteten Ereignissen richtig entscheiden
 Den Komfort der Passagiere bei mindestens 80 % halten
+Dein letzter Flug: <b>{0} Bilder pro Sekunde</b>, Schärfe {1} %. {2}
+Es läuft flüssig.
+Es ist in Ordnung.
+Es ist langsam: Probiere Schnell.

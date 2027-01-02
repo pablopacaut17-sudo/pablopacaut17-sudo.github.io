@@ -216,7 +216,7 @@ function vPil(){
   ${(p.ec|0)<6?blocEcole(p):''}${blocJour(p)}
   <div class="sec" style="margin-top:14px"><h2>${TR(1944)}</h2><p class="s d">${TR(1945,nb(Object.keys(AVIONS).length),nb(Object.keys(VILLES).length))}</p><div class="bloc"><div class="rg s"><span>${TR(1946)}</span><b class="n">${nb(p.av?.length||0)} / ${nb(Object.keys(AVIONS).length)}</b></div><div class="rg s"><span>${TR(1947)}</span><b class="n">${nb(p.ap?.length||0)} / ${nb(Object.keys(VILLES).length)}</b></div><button class="go" data-a="libre" style="width:100%;margin-top:8px">${TR(1948)}</button></div></div>
   ${blocDecor()}
-  <h3>${TR(2267)}</h3>${puces('gfx',String(GFX),[['0',TR(2268)],['1',TR(2269)],['2',TR(2270)]])}<p class="s d">${[TR(2271),TR(2272),TR(2273)][GFX]}</p>
+  <h3>${TR(2267)}</h3>${puces('gfx',String(GFX),[['0',TR(2268)],['1',TR(2269)],['2',TR(2270)]])}<p class="s d">${[TR(2271),TR(2272),TR(2273)][GFX]}</p>${(()=>{try{const[f,n]=(localStorage.getItem('compagnie-fps')||'').split(',').map(Number);return f?`<p class="s">${TR(2379,nb(f),nb(n),f>=40?TR(2380):f>=25?TR(2381):TR(2382))}</p>`:''}catch{return''}})()}
   <h3>${TR(1949)}</h3>${puces('nvPi',String(nvPi),NIVP.map((n,i)=>[String(i),n]))}<p class="s d">${TNIV[nvPi]}</p>${chSens()}
   <h3>${TR(1838)}</h3>${l?`<div class="bloc"><p>${TR(1845,AVIONS[l.t].nom,nomV(l.c))}</p><p class="s d">${TR(1846,nb(piste(l.c).l),cond(l))}</p><button class="go" data-a="piloter" data-v="ligne" style="width:100%;margin-top:8px">${TR(1847)}</button><p class="s d" style="margin-top:6px">${p.m===S.mois?TR(1848):TR(1849)}</p></div>`:`<p class="s d">${TR(1850)}</p>`}
   <div class="sec"><h2>${TR(1839)}</h2><p class="s d">${TR(1840,n,MAXLIC)}</p>${E?`<div class="bloc"><div class="rg">${TR(1851,n+1,nomV(E.c))}<b style="flex:none">${et(3+Math.floor(n/5))}</b></div><p class="s">${TR(1852,AVIONS[E.t].nom,nb(piste(E.c).l))}</p><p class="s d">${cond(E)}</p><button data-a="piloter" data-v="lic" style="width:100%;margin-top:8px;background:var(--bg)">${TR(1853)}</button></div>`:`<p class="plus">${TR(1854)}</p>`}</div>
@@ -878,7 +878,7 @@ window.retourAppli=()=>{if(enVol)return true;{const v=document.getElementById('v
 // ================= mise à jour toute seule (site et site installé ; dans l'application, le Play Store s'en charge)
 // La nouvelle version se télécharge en arrière-plan. Elle s'installe quand on quitte l'écran, ou tout de suite avec le bouton,
 // puis la compagnie ouverte est reprise. VERSION est remplie par build.js avec le numéro de sw.js.
-const VERSION=50;let versionPrete=false;window.versionJeu=()=>VERSION;
+const VERSION=51;let versionPrete=false;window.versionJeu=()=>VERSION;
 const calme1=()=>!enVol&&$('creer').hidden&&!($('accueil').hidden?false:[...document.querySelectorAll('#accueil input')].some(i=>i.value&&i.type!=='checkbox'));
 function installer(){if(!calme1())return;if(S)garder();try{sessionStorage.setItem('suite',S?S.pid+' '+Date.now():'')}catch{}location.reload()}
 async function verifierVersion(){
