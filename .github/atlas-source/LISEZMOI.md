@@ -97,3 +97,7 @@ Pages : prets-chine, defauts, dette-usa, budget-ue, taxes-usa, logistique, petro
 
 ## Version 39
 Douze thèmes au lieu de dix (`THM`) : La nourriture et L'Europe en plus. Pages : progres, electrique, morts-europe, regions, courses, trains, poubelles, nuits, inventeurs, acceleration, nouveautes. Accueil : bloc « Nouveau » (`NV39`, à compléter en tête à chaque version). Fiche pays : « Au quotidien » (`quoti39`). Données : `plus39.py` -> g-europe.dat, g-mieux.dat, i29.dat.
+
+## Version 40
+
+Pages OTAN, Brexit, impôts, milliardaires, piraterie, homosexualité, jeunes ; questions « Combien de pays ? » et « Où vit-on le mieux ? » ; « Au quotidien » dans la comparaison de deux pays ; nouvelles d'Ormuz au 2 janvier 2027 ; une vingtaine de recherches corrigées ; équipes de football des territoires (Martinique, Guadeloupe…) ouvertes. Les données (ONS, ministère de l'Intérieur britannique, OCDE via DataHub ; OTAN via Visual Capitalist) sont écrites directement dans app.js : IR40, CF40, UE40, MI40, OT40, MD40.
