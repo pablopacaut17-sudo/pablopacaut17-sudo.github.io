@@ -1,0 +1,3 @@
+const fs=require('fs');const files=['sources.js','rubriques.js','plus.js','monde.js','grand.js','donnees.js','app.js'].filter(f=>fs.existsSync(f));const D={};
+for(const f of fs.readdirSync('.').filter(x=>x.endsWith('.js'))){const a=fs.readFileSync(f,'utf8');const re=/(?<![\w$])([a-z][a-z0-9]{1,9}):\[("[^"\n]*"|'(?:[^'\\\n]|\\.)*'),("[^"\n]*"|'(?:[^'\\\n]|\\.)*'),["'](https?:[^"']+)["'],["'][a-z]["']/g;let m;while(m=re.exec(a))(D[m[1]]??=[]).push([f,m.index,m[2],m[3].slice(0,80)]);const r2=/(?<![\w$])S\.([a-z0-9]+)=\[("[^"\n]*"|'(?:[^'\\\n]|\\.)*'),("[^"\n]*"|'(?:[^'\\\n]|\\.)*')/g;while(m=r2.exec(a))(D[m[1]]??=[]).push([f,m.index,m[2],m[3].slice(0,80)])}
+console.log(Object.keys(D).length);for(const k in D)if(D[k].length>1)console.log(k,JSON.stringify(D[k]));

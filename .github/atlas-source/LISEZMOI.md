@@ -85,3 +85,6 @@ Unité écrite au-dessus de chaque courbe (`courbe`, options `u` et `t`), source
 
 ## Version 35
 Mots du lexique à toucher dans les pages (`MT35` relie un mot écrit à une entrée de `LX`), bouton « Écouter cette page » (voix du téléphone, `ecoute35`), pays du jour (`pdj35`).
+
+## Version 36
+Trois sources écrasées par des homonymes corrigées (`wri`, `cofer`, `onuv`). À chaque version, lancer `node verifier-sources.js` dans le dossier de l'application : il doit n'afficher qu'un nombre. Année commune écrite une seule fois sous les classements (`rang`), filtre automatique au-dessus des listes de 30 lignes et plus (`filtre37`), récoltes avec tonnage et premier producteur.
