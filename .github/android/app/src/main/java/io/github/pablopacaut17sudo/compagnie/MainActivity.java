@@ -26,6 +26,7 @@ public class MainActivity extends ComponentActivity {
     private static final String HOTE = WebViewAssetLoader.DEFAULT_DOMAIN;
     private static final String ACCUEIL = "https://" + HOTE + "/assets/index.html";
     private WebView page;
+    private Pont pont;
 
     @Override
     protected void onCreate(Bundle etat) {
@@ -54,7 +55,10 @@ public class MainActivity extends ComponentActivity {
         r.setAllowFileAccess(false);
         r.setAllowContentAccess(false);
         r.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        r.setMediaPlaybackRequiresUserGesture(false);
         page.setWebChromeClient(new WebChromeClient());
+        pont = new Pont(this);
+        page.addJavascriptInterface(pont, "Tel");
 
         final WebViewAssetLoader fichiers = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
@@ -103,6 +107,7 @@ public class MainActivity extends ComponentActivity {
     @Override
     protected void onPause() {
         super.onPause();
+        pont.taire();
         page.onPause();
     }
 
@@ -114,6 +119,7 @@ public class MainActivity extends ComponentActivity {
 
     @Override
     protected void onDestroy() {
+        pont.fin();
         page.destroy();
         super.onDestroy();
     }

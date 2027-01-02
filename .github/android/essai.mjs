@@ -8,6 +8,8 @@ const ok=(t,v)=>{console.log('ESSAI',v?'OK':'ÉCHEC',t);if(!v)process.exit(1)};
 if(quoi==='partie'){
   ok('page '+p.url,p.url.endsWith('/assets/index.html'));
   console.log('ESSAI écran',await js('innerWidth+"x"+innerHeight+" page "+document.documentElement.scrollWidth+" "+navigator.userAgent.match(/Chrome.[0-9]+/)'));
+  ok('voix et plein écran du téléphone',await js('typeof Tel.parler+typeof Tel.vol+typeof Tel.photo+speechSynthesis.tel')==='functionfunctionfunctiontrue');
+  await js('Tel.vol(true)');await dors(900);const hv=await js('innerHeight');await js('Tel.vol(false)');await dors(900);console.log('ESSAI plein écran',hv,await js('innerHeight'));
   ok('image d’accueil',await js('document.getElementById("heros").naturalWidth===1500'));
   ok('aucune marque sur l’accueil',!(await js('document.body.innerText')).includes('Turkish'));
   await clic('#neuve');await clic('#lancer');ok('partie créée',!(await js('document.getElementById("jeu").hidden')));

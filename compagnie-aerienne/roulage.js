@@ -38,7 +38,7 @@ const Roulage={
 const photoOK=()=>location.hostname!=='appassets.androidplatform.net';
 async function photo(cg,nom,lieu){
   const c=document.createElement('canvas'),W=cg.width,H=cg.height,k=Math.max(1,W/400);c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(cg,0,0);const d=g.createLinearGradient(0,H-90*k,0,H);d.addColorStop(0,'#0b162200');d.addColorStop(1,'#0b1622d0');g.fillStyle=d;g.fillRect(0,H-90*k,W,90*k);g.fillStyle='#fff';g.font=`700 ${21*k}px "Josefin Sans",sans-serif`;g.fillText(nom,12*k,H-31*k);g.font=`400 ${12.5*k}px Figtree,sans-serif`;g.fillText(lieu,12*k,H-13*k);g.textAlign='right';g.font=`400 ${8*k}px Figtree,sans-serif`;g.fillStyle='#ffffffb0';g.fillText('© OpenStreetMap, EOX',W-8*k,H-8*k);
-  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)),f=new File([b],'mon-avion.jpg',{type:'image/jpeg'});try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mon-avion.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)),f=new File([b],'mon-avion.jpg',{type:'image/jpeg'});if(window.Tel?.photo){const u=await new Promise(r=>{const l=new FileReader();l.onload=()=>r(l.result);l.readAsDataURL(b)});Tel.photo(u.split(',')[1]);return}try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mon-avion.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
 }
 // le vrai décor, ou rien ; affiche l'avancement dans « e »
 async function decorVol(c,te,e){
