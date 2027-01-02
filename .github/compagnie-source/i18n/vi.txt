@@ -2404,3 +2404,14 @@ Hoàn thành chặng.
 Cần 50 điểm để hoàn thành chặng này.
 Xem hành trình
 Chặng tiếp theo
+Sổ bay của tôi
+Những sân bay bạn đã hạ cánh
+Số lần hạ cánh
+Trong đó hoàn hảo
+Quốc gia
+Quãng đường bay trọn chuyến
+Chạm đất êm nhất
+{0} feet mỗi phút
+Sân bay gần đây
+Hạ cánh một lần để điền bản đồ.
+Sổ bay và bản đồ của tôi

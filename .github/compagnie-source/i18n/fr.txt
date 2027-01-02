@@ -2404,3 +2404,14 @@ Faire le vol complet
 Il faut 50 points pour valider cette étape.
 Voir le tour
 Étape suivante
+Mon carnet de pilote
+Aéroports où tu t’es posé
+Atterrissages
+Dont parfaits
+Pays
+Distance en vols complets
+Toucher le plus doux
+{0} pieds par minute
+Derniers aéroports
+Pose-toi une fois pour remplir ta carte.
+Mon carnet et ma carte

@@ -2404,3 +2404,14 @@ Tahap berhasil.
 Perlu 50 poin untuk menyelesaikan tahap ini.
 Lihat tur
 Tahap berikutnya
+Buku catatan pilotku
+Bandara tempat kamu mendarat
+Pendaratan
+Yang sempurna
+Negara
+Jarak dalam penerbangan lengkap
+Sentuhan paling halus
+{0} kaki per menit
+Bandara terakhir
+Mendaratlah sekali untuk mengisi petamu.
+Buku catatan dan petaku

@@ -2404,3 +2404,14 @@ Etapa superada.
 Necesitas 50 puntos para validar esta etapa.
 Ver la vuelta
 Etapa siguiente
+Mi libro de vuelo
+Aeropuertos donde has aterrizado
+Aterrizajes
+De ellos perfectos
+Países
+Distancia en vuelos completos
+Toma más suave
+{0} pies por minuto
+Últimos aeropuertos
+Aterriza una vez para llenar tu mapa.
+Mi libro y mi mapa

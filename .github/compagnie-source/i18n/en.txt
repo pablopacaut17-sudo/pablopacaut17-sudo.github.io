@@ -2404,3 +2404,14 @@ Leg completed.
 You need 50 points to complete this leg.
 See the tour
 Next leg
+My pilot logbook
+Airports where you have landed
+Landings
+Of which perfect
+Countries
+Distance in full flights
+Softest touchdown
+{0} feet per minute
+Latest airports
+Land once to fill your map.
+My logbook and map

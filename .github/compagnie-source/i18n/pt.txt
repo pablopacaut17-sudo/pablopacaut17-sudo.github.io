@@ -2404,3 +2404,14 @@ Etapa concluída.
 São necessários 50 pontos para validar esta etapa.
 Ver a volta
 Próxima etapa
+Meu diário de piloto
+Aeroportos onde você pousou
+Pousos
+Dos quais perfeitos
+Países
+Distância em voos completos
+Toque mais suave
+{0} pés por minuto
+Últimos aeroportos
+Pouse uma vez para preencher seu mapa.
+Meu diário e meu mapa

@@ -2404,3 +2404,14 @@ Etappe geschafft.
 Du brauchst 50 Punkte, um diese Etappe zu schaffen.
 Tour ansehen
 Nächste Etappe
+Mein Flugbuch
+Flughäfen, auf denen du gelandet bist
+Landungen
+Davon perfekt
+Länder
+Strecke in kompletten Flügen
+Sanftestes Aufsetzen
+{0} Fuß pro Minute
+Letzte Flughäfen
+Lande einmal, um deine Karte zu füllen.
+Mein Flugbuch und meine Karte
