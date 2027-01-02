@@ -103,7 +103,7 @@ function Carte(boite,donnees,toucher){
       i.setAttribute('href','https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_ShadedRelief_Bathymetry/default/500m/'+k+'.jpeg');tu.append(i)}
   }
   function trace(){
-    att=0;const [W,H]=taille(),h=w*H/W,e=w/W;cx=Math.max(-178,Math.min(180,cx));cy=Math.max(-100,Math.min(75,cy));
+    att=0;const [W,H]=taille();if(W>H)w=Math.min(w,360,225*W/H);const h=w*H/W,e=w/W;if(w<=360)cx=Math.max(-180+w/2,Math.min(180-w/2,cx));cy=h<=225?Math.max(-112.5+h/2,Math.min(112.5-h/2,cy)):Math.max(-100,Math.min(75,cy));
     const bx=cx-w/2,by=cy-h/2,D=der0=donnees(),pris=[],su=seuil();el.setAttribute('viewBox',`${bx} ${by} ${w} ${h}`);clearTimeout(mt);mt=setTimeout(tuiles,160);
     const vu=c=>{const[x,y]=xy(c);return x>bx-e*20&&x<bx+w+e*20&&y>by-e*20&&y<by+h+e*20};
     const etiq=(c,fort)=>{if(!vu(c))return'';const[x,y]=xy(c),t=nomV(c),f=fort?14.5:13,L=(t.length*f*.56+4)*e,ht=f*1.15*e;

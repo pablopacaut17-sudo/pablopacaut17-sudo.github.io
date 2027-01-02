@@ -873,7 +873,7 @@ Dein bestes Ergebnis: <b>{0}</b>.
 Besser machen
 Tagesherausforderung spielen
 Ein vorgegebener Start, ein Ziel und eine Medaille je nach Tempo. Jede Herausforderung gründet eine neue Airline: deine bleiben unberührt.
-Herausforderungen
+Challenges
 Start: {0}. Gold in {1} Monaten, Silber in {2}, Bronze in {3}.
 Annehmen
 Geschafft

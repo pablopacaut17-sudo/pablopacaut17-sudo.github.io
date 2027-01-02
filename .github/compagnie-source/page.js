@@ -117,7 +117,7 @@ function majCreer(){
   $('mot').innerHTML=MOTIFS.map((m,i)=>i>=MOTIFS_LIBRES&&!Droits.a('directeur')?'':`<button id="mo${i}" data-a="peindre" data-v="motif:${i}" aria-label="${m}" aria-pressed="${v.motif===i}"><svg viewBox="-20 -18 40 36" width="46" height="42"><path d="M-18 17L-2-17H16L10 17Z" fill="${TEINTES[v.teinte][1]}"/>${motif(i,v.teinte===v.teinte2?'#fff':TEINTES[v.teinte2][1])}</svg></button>`).join('');
   const H=hubInfo(v.hub),V=VILLES[v.hub],j=(n,x)=>`<span class="s">${n}</span><i style="width:${Math.round(x*100)}%"></i>`;
   const pr=Object.keys(VILLES).filter(c=>c!==v.hub&&dist(v.hub,c)<4000).length;
-  $('fiche').innerHTML=`<div class="rg"><h3>${V[0]}</h3><b>${niveau(v.hub)[0]}</b></div><p class="s">${esc(V[7].nom)}, ${pays(v.hub)} · piste de ${nb(V[7].piste)} m · altitude ${nb(V[7].alt)} m · ${pl(pr,'destination')} à moins de 4 000 km${v.hub==='LYS'?' · conseillé pour débuter':''}</p><div class="jl">${j('Clients',H.dem/9.4)}${j('Taxes',H.taxe/1.27)}${j('Frais de siège',H.siege/1.25)}</div>`;
+  $('fiche').innerHTML=`<div class="rg"><h3>${nomV(v.hub)}</h3><b>${niveau(v.hub)[0]}</b></div><p class="s">${esc(V[7].nom)}, ${pays(v.hub)} · piste de ${nb(V[7].piste)} m · altitude ${nb(V[7].alt)} m · ${pl(pr,'destination')} à moins de 4 000 km${v.hub==='LYS'?' · conseillé pour débuter':''}</p><div class="jl">${j('Clients',H.dem/9.4)}${j('Taxes',H.taxe/1.27)}${j('Frais de siège',H.siege/1.25)}</div>`;
   $('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button id="md${k}" data-a="mode" data-v="${k}" aria-pressed="${v.mode===k}"><b>${m.nom}</b><br><span class="s">${m.txt}</span></button>`).join('');
   $('lancer').textContent=`Fonder ${v.nom.trim()||'ma compagnie'} à ${V[0]}`;listeHub();mapHub.trace();
 }

@@ -117,7 +117,7 @@ function majCreer(){
   $('mot').innerHTML=MOTIFS.map((m,i)=>i>=MOTIFS_LIBRES&&!Droits.a('directeur')?'':`<button id="mo${i}" data-a="peindre" data-v="motif:${i}" aria-label="${m}" aria-pressed="${v.motif===i}"><svg viewBox="-20 -18 40 36" width="46" height="42"><path d="M-18 17L-2-17H16L10 17Z" fill="${TEINTES[v.teinte][1]}"/>${motif(i,v.teinte===v.teinte2?'#fff':TEINTES[v.teinte2][1])}</svg></button>`).join('');
   const H=hubInfo(v.hub),V=VILLES[v.hub],j=(n,x)=>`<span class="s">${n}</span><i style="width:${Math.round(x*100)}%"></i>`;
   const pr=Object.keys(VILLES).filter(c=>c!==v.hub&&dist(v.hub,c)<4000).length;
-  $('fiche').innerHTML=`<div class="rg"><h3>${V[0]}</h3><b>${niveau(v.hub)[0]}</b></div><p class="s">${TR(479,esc(V[7].nom),pays(v.hub),nb(V[7].piste),nb(V[7].alt),pl(pr,TXT[480]),v.hub==='LYS'?` ${TR(481)}`:'')}</p><div class="jl">${j(TR(379),H.dem/9.4)}${j(TR(482),H.taxe/1.27)}${j(TR(483),H.siege/1.25)}</div>`;
+  $('fiche').innerHTML=`<div class="rg"><h3>${nomV(v.hub)}</h3><b>${niveau(v.hub)[0]}</b></div><p class="s">${TR(479,esc(V[7].nom),pays(v.hub),nb(V[7].piste),nb(V[7].alt),pl(pr,TXT[480]),v.hub==='LYS'?` ${TR(481)}`:'')}</p><div class="jl">${j(TR(379),H.dem/9.4)}${j(TR(482),H.taxe/1.27)}${j(TR(483),H.siege/1.25)}</div>`;
   $('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button id="md${k}" data-a="mode" data-v="${k}" aria-pressed="${v.mode===k}"><b>${m.nom}</b><br><span class="s">${m.txt}</span></button>`).join('');
   $('lancer').textContent=TR(484,v.nom.trim()||TR(485),V[0]);listeHub();mapHub.trace();
 }
@@ -890,7 +890,7 @@ window.retourAppli=()=>{if(enVol)return true;{const v=document.getElementById('v
 // ================= mise à jour toute seule (site et site installé ; dans l'application, le Play Store s'en charge)
 // La nouvelle version se télécharge en arrière-plan. Elle s'installe quand on quitte l'écran, ou tout de suite avec le bouton,
 // puis la compagnie ouverte est reprise. VERSION est remplie par build.js avec le numéro de sw.js.
-const VERSION=58;let versionPrete=false;window.versionJeu=()=>VERSION;
+const VERSION=59;let versionPrete=false;window.versionJeu=()=>VERSION;
 const calme1=()=>!enVol&&$('creer').hidden&&!($('accueil').hidden?false:[...document.querySelectorAll('#accueil input')].some(i=>i.value&&i.type!=='checkbox'));
 function installer(){if(!calme1())return;if(S)garder();try{sessionStorage.setItem('suite',S?S.pid+' '+Date.now():'')}catch{}location.reload()}
 async function verifierVersion(){

@@ -1014,7 +1014,7 @@ HSG|Saga|33.15|130.302|0.35|a|AS|JP|RJFS|2|2000|1|1|Kyushu Saga International Ai
 YZV|Sept-Îles|50.223|-66.266|0.7|a|AM|CA|CYZV|55|1997|2|1|Sept-Îles Airport|
 BOY|Bobo Dioulasso|11.16|-4.331|0.35|h|AF|BF|DFOO|461|3299|1|1|Bobo Dioulasso Airport|
 ABB|Asaba|6.204|6.665|0.5|h|AF|NG|DNAS|93|3400|1|1|Asaba International Airport|
-KSF|Calden|51.418|9.392|0.35|a|EU|DE|EDVK|250|2499|1|1|Kassel Airport|
+KSF|Cassel|51.418|9.392|0.35|a|EU|DE|EDVK|250|2499|1|1|Kassel Airport|
 KTT|Kittilä|67.701|24.847|0.9|a|EU|FI|EFKT|196|2499|1|1|Kittilä International Airport|
 RVN|Rovaniemi|66.563|25.83|1|a|EU|FI|EFRO|196|3001|1|1|Rovaniemi Airport|
 LPI|Linköping|58.405|15.684|0.35|a|EU|SE|ESSL|52|2134|1|1|Linköping City Airport|
@@ -1039,7 +1039,7 @@ AAN|Al Ain|24.262|55.609|0.35|a|AS|AE|OMAL|265|3999|1|1|Al Ain International Air
 LYP|Faisalabad|31.365|72.995|0.5|a|AS|PK|OPFA|180|2841|2|1|Faisalabad International Airport|
 KTN|Ketchikan|55.356|-131.714|0.5|a|AM|US|PAKT|27|2286|1|1|Ketchikan International Airport|
 ROP|Rota Island|14.173|145.241|0.35|h|OC|MP|PGRO|185|2133|1|1|Rota International Airport|
-TKK|Weno Island|7.462|151.843|0.35|h|OC|FM|PTKK|3|1830|1|1|Chuuk International Airport|
+TKK|Chuuk|7.462|151.843|0.35|h|OC|FM|PTKK|3|1830|1|1|Chuuk International Airport|
 KSA|Okat|5.357|162.958|0.35|h|OC|FM|PTSA|3|1752|1|1|Kosrae International Airport|
 YAP|Yap Island|9.499|138.083|0.35|h|OC|FM|PTYA|28|1828|1|1|Yap International Airport|
 TKS|Tokushima|34.133|134.608|0.5|a|AS|JP|RJOS|8|2499|1|1|Tokushima Awaodori Airport / JMSDF Tokushima Air Base|
@@ -1053,8 +1053,8 @@ DZN|Zhezkazgan|47.709|67.738|0.35|a|AS|KZ|UAKD|381|2599|1|1|Zhezkazgan National 
 MQF|Magnitogorsk|53.392|58.755|0.5|a|AS|RU|USCM|436|3250|1|1|Magnitogorsk International Airport|
 SKX|Saransk|54.125|45.212|0.5|a|EU|RU|UWPS|206|2799|1|1|Saransk International Airport|
 TIR|Tirupati|13.632|79.54|0.5|h|AS|IN|VOTP|107|3810|1|1|Tirupati International Airport|
-HAQ|Haa Dhaalu Atoll|6.743|73.167|0.35|h|AS|MV|VRMH|1|2464|1|1|Hanimaadhoo International Airport|
-UTP|Rayong|12.68|101.005|0.35|h|AS|TH|VTBU|13|3505|1|1|U-Tapao–Rayong–Pattaya International Airport|
+HAQ|Hanimaadhoo|6.743|73.167|0.35|h|AS|MV|VRMH|1|2464|1|1|Hanimaadhoo International Airport|
+UTP|Pattaya U-Tapao|12.68|101.005|0.35|h|AS|TH|VTBU|13|3505|1|1|U-Tapao–Rayong–Pattaya International Airport|
 NYT|Naypyitaw|19.624|96.201|0.5|h|AS|MM|VYNT|92|3657|1|1|Nay Pyi Taw International Airport|
 IPH|Ipoh|4.567|101.092|0.35|h|AS|MY|WMKI|40|1919|1|1|Sultan Azlan Shah Airport|
 DJG|Djanet|24.285|9.464|0.5|a|AF|DZ|DAAJ|968|3000|2|1|Tiska Djanet Airport|
@@ -1083,7 +1083,7 @@ PPG|Pago Pago|-14.331|-170.71|0.5|h|OC|AS|NSTU|10|3048|2|1|Pago Pago Internation
 FJR|Fujairah|25.108|56.328|0.35|a|AS|AE|OMFJ|46|3050|1|1|Fujairah International Airport|
 KDU|Skardu|35.339|75.539|0.5|a|AS|PK|OPSD|2230|3656|2|1|Skardu International Airport|
 TNN|Tainan|22.95|120.206|0.5|h|AS|TW|RCNN|19|3050|2|1|Tainan International Airport / Tainan Air Base|
-YNY|Gonghang-ro|38.06|128.67|0.35|a|AS|KR|RKNY|73|2499|1|1|Yangyang International Airport|
+YNY|Yangyang|38.06|128.67|0.35|a|AS|KR|RKNY|73|2499|1|1|Yangyang International Airport|
 RES|Resistencia|-27.45|-59.056|0.35|h|AM|AR|SARE|53|2770|1|1|Resistencia International Airport|
 UYU|Quijarro|-20.441|-66.858|0.35|h|AM|BO|SLUY|3394|3999|1|1|Joya Andina International Airport|
 CIX|Chiclayo|-6.789|-79.828|0.5|h|AM|PE|SPHI|30|2519|1|1|Capitán FAP José A. Quiñones González International Airport|
@@ -1091,41 +1091,41 @@ TRU|Trujillo|-8.082|-79.109|0.35|h|AM|PE|SPRU|32|3023|1|1|Capitán FAP Carlos Ma
 NAJ|Nakhchivan|39.189|45.458|0.35|a|AS|AZ|UBBN|873|3299|2|1|Nakhchivan International Airport|
 LWN|Gyumri|40.75|43.859|0.35|a|AS|AM|UDSG|1524|3219|1|1|Shirak International Airport|
 GRV|Grozny|43.388|45.7|0.7|a|AS|RU|URMG|167|2499|1|1|Akhmat Kadyrov Grozny International Airport|
-IAR|Tunoshna|57.561|40.157|0.5|a|EU|RU|UUDL|87|3008|1|1|Golden Ring Yaroslavl International Airport|
+IAR|Iaroslavl|57.561|40.157|0.5|a|EU|RU|UUDL|87|3008|1|1|Golden Ring Yaroslavl International Airport|
 KOS|Preah Sihanouk|10.571|103.632|0.5|h|AS|KH|VDSV|10|2499|1|1|Sihanouk International Airport|
-BWA|Siddharthanagar|27.505|83.41|0.5|a|AS|NP|VNBW|109|3000|1|1|Gautam Buddha International Airport|
+BWA|Lumbini|27.505|83.41|0.5|a|AS|NP|VNBW|109|3000|1|1|Gautam Buddha International Airport|
 BDO|Bandung|-6.901|107.576|0.5|h|AS|ID|WICC|742|2249|1|1|Husein Sastranegara International Airport|
-AVV|Geelong|-38.04|144.467|0.5|a|OC|AU|YMAV|11|3048|1|1|Melbourne Avalon International Airport|
+AVV|Melbourne Avalon|-38.04|144.467|0.5|a|OC|AU|YMAV|11|3048|1|1|Melbourne Avalon International Airport|
 CCK|Îles Cocos|-12.192|96.834|0.35|h|AS|CC|YPCC|3|2438|1|1|Cocos (Keeling) Islands Airport|
 WSI|Western Sydney|-33.883|150.713|0.5|a|OC|AU|YSWS|80|3699|1|1|Western Sydney International (Nancy-Bird Walton) Airport|
-GJL|Tahir|36.794|5.874|0.35|a|AF|DZ|DAAV|11|2399|1|1|Jijel Ferhat Abbas Airport|
+GJL|Jijel|36.794|5.874|0.35|a|AF|DZ|DAAV|11|2399|1|1|Jijel Ferhat Abbas Airport|
 BCU|Bauchi|10.483|9.744|0.35|h|AF|NG|DNBC|599|3399|1|1|Sir Abubakar Tafawa Balewa Bauchi State International Airport|
 MIU|Maiduguri|11.854|13.081|0.35|h|AF|NG|DNMA|335|3001|1|1|Maiduguri International Airport|
 ODE|Odense|55.475|10.327|0.25|a|EU|DK|EKOD|17|2000|2|1|Odense Hans Christian Andersen Airport|
 LCJ|Łódź|51.722|19.398|0.5|a|EU|PL|EPLL|184|2499|1|1|Łódź Władysław Reymont Airport|
-SCR|Malung-Sälen|61.165|12.834|0.5|a|EU|SE|ESKS|490|2499|1|1|Scandinavian Mountains Airport|
-SHO|Mpaka|-26.359|31.717|0.5|h|AF|SZ|FDSK|333|3599|1|1|King Mswati III International Airport|
+SCR|Sälen|61.165|12.834|0.5|a|EU|SE|ESKS|490|2499|1|1|Scandinavian Mountains Airport|
+SHO|Eswatini|-26.359|31.717|0.5|h|AF|SZ|FDSK|333|3599|1|1|King Mswati III International Airport|
 NBJ|Luanda|-9.051|13.499|1|h|AF|AO|FNBJ|168|3999|2|1|Dr. Antonio Agostinho Neto International Airport|
 TOM|Timbuktu|16.73|-3.008|0.25|h|AF|ML|GATB|263|2110|1|1|Tombouktou Airport|
 XXX|North Pole|90.0|0.0|0.25|a|AM|GL|XXXX|0|0|0|0|North Pole Santa Airport|
 OZG|Zagora|30.266|-5.861|0.35|a|AF|MA|GMAZ|736|3000|1|1|Zagora Airport|
-BEM|Oulad Yaich|32.402|-6.316|0.35|a|AF|MA|GMMD|516|2489|1|1|Beni Mellal Airport|
+BEM|Beni Mellal|32.402|-6.316|0.35|a|AF|MA|GMMD|516|2489|1|1|Beni Mellal Airport|
 AWA|Hawassa|7.101|38.396|0.35|h|AF|ET|HALA|1661|3000|1|1|Hawassa International Airport|
 DBB|El Alamein|30.924|28.462|0.5|a|AF|EG|HEAL|47|3498|1|1|El Alamein International Airport|
 AAC|El Arish|31.055|33.828|0.25|a|AS|EG|HEAR|36|3019|2|1|El Arish International Airport|
 MUH|Marsa Matruh|31.324|27.222|0.5|a|AF|EG|HEMM|23|3000|2|1|Mersa Matruh International Airport|
 PSD|Port Said|31.279|32.241|0.25|a|AF|EG|HEPS|3|2349|1|1|Port Said International Airport|
-SPX|Al Jiza|30.108|30.896|0.9|a|AF|EG|HESX|155|3649|1|1|Sphinx International Airport|
+SPX|Le Caire Sphinx|30.108|30.896|0.9|a|AF|EG|HESX|155|3649|1|1|Sphinx International Airport|
 MJI|Tripoli|32.892|13.288|1|a|AF|LY|HLLM|11|3400|1|1|Mitiga International Airport|
 NMI|Navi Mumbai|18.985|73.065|1|h|AS|IN|VANM|56|3699|2|1|Navi Mumbai International Airport|
-DXN|Gautam Buddha Nagar|28.18|77.612|0.7|a|AS|IN|VIND|196|3954|1|1|Noida International Airport|
+DXN|Delhi Noida|28.18|77.612|0.7|a|AS|IN|VIND|196|3954|1|1|Noida International Airport|
 DSY|Ta Noun|10.914|103.227|0.35|h|AS|KH|VDDS|18|3199|1|1|Dara Sakor International Airport|
 ICT|Wichita|37.65|-97.429|0.7|a|AM|US|KICT|406|3140|3|1|Wichita Dwight D. Eisenhower National Airport|
 LEX|Lexington|38.035|-84.607|0.9|a|AM|US|KLEX|298|2134|2|1|Blue Grass Airport|
-MHT|Manchester|42.933|-71.436|0.7|a|AM|US|KMHT|81|2819|2|1|Manchester-Boston Regional Airport|
+MHT|Manchester (New Hampshire)|42.933|-71.436|0.7|a|AM|US|KMHT|81|2819|2|1|Manchester-Boston Regional Airport|
 DJT|West Palm Beach|26.683|-80.096|1|a|AM|US|KDJT|6|3048|3|1|President Donald J. Trump International Airport|
 SBD|San Bernardino|34.097|-117.237|0.35|a|AM|US|KSBD|353|3048|1|1|San Bernardino International Airport|
-RMU|Corvera|37.803|-1.125|0.9|a|EU|ES|LEMI|196|2999|1|1|Region of Murcia International Airport|
+RMU|Murcie|37.803|-1.125|0.9|a|EU|ES|LEMI|196|2999|1|1|Region of Murcia International Airport|
 CLY|Calvi|42.53|8.793|0.7|a|EU|FR|LFKC|64|2310|1|1|Calvi Sainte Catherine Airport|
 PEV|Pécs|45.989|18.242|0.25|a|EU|HU|LHPP|198|1500|1|1|Pécs-Pogány International Airport|
 JCL|České Budějovice|48.948|14.428|0.25|a|EU|CZ|LKCS|432|2499|1|1|České Budějovice South Bohemian Airport|
@@ -1134,10 +1134,10 @@ BCM|Bacău|46.522|26.91|0.7|a|EU|RO|LRBC|185|2500|1|1|Bacău George Enescu Inter
 BBU|Bucharest|44.503|26.103|0.7|a|EU|RO|LRBS|91|3200|1|1|Bucharest Băneasa Aurel Vlaicu International Airport|
 GHV|Brașov|45.706|25.523|0.7|a|EU|RO|LRBV|530|2820|1|1|Brașov-Ghimbav International Airport|
 SCV|Suceava|47.688|26.354|0.7|a|EU|RO|LRSV|419|2459|1|1|Suceava Ștefan cel Mare International Airport|
-COV|Tarsus|36.891|35.071|0.9|a|AS|TR|LTDB|11|3499|2|1|Çukurova International Airport|
+COV|Adana|36.891|35.071|0.9|a|AS|TR|LTDB|11|3499|2|1|Çukurova International Airport|
 INI|Niš|43.337|21.856|0.7|a|EU|RS|LYNI|198|2499|1|1|Niš Constantine the Great Airport|
 XPL|Palmerola|14.382|-87.621|0.5|h|AM|HN|MHPR|628|2457|1|1|Palmerola International Airport|
-NLU|Mexico City|19.744|-99.015|2|h|AM|MX|MMSM|2246|4500|3|1|Felipe Ángeles International Airport|
+NLU|Mexico Felipe Ángeles|19.744|-99.015|2|h|AM|MX|MMSM|2246|4500|3|1|Felipe Ángeles International Airport|
 TQO|Tulum|20.172|-87.66|0.7|h|AM|MX|MMTL|20|3699|1|1|Felipe Carrillo Puerto International Airport Tulum|
 VAV|Vava'u Island|-18.585|-173.962|0.35|h|OC|TO|NFTV|72|1704|1|1|Vava'u International Airport|
 PHH|Pokhara|28.184|84.015|0.5|a|AS|NP|VNPR|791|2499|1|1|Pokhara International Airport|
@@ -1151,35 +1151,35 @@ KIK|Kirkuk|35.47|44.349|0.5|a|AS|IQ|ORKK|323|2989|2|1|Kirkuk International Airpo
 ALP|Aleppo|36.181|37.227|0.7|a|AS|SY|OSAP|389|2909|1|1|Aleppo International Airport|
 DAM|Damascus|33.411|36.516|0.9|a|AS|SY|OSDI|616|3599|1|1|Damascus International Airport|
 JNU|Juneau|58.355|-134.574|0.7|a|AM|US|PAJN|6|2699|2|1|Juneau International Airport|
-SFS|Olongapo|14.795|120.272|0.25|h|AS|PH|RPLB|20|2744|1|1|Subic Bay International Airport / Naval Air Station Cubi Point|
+SFS|Subic Bay|14.795|120.272|0.25|h|AS|PH|RPLB|20|2744|1|1|Subic Bay International Airport / Naval Air Station Cubi Point|
 DRP|Legazpi|13.112|123.677|0.35|h|AS|PH|RPLK|97|2499|1|1|Bicol International Airport|
-RSI|Hanak|25.628|37.089|0.7|a|AS|SA|OERS|43|3699|1|1|Red Sea International Airport|
-SNC|Salinas|-2.21|-80.985|0.25|h|AM|EC|SESA|5|2630|2|1|General Ulpiano Paez International Airport|
+RSI|Mer Rouge|25.628|37.089|0.7|a|AS|SA|OERS|43|3699|1|1|Red Sea International Airport|
+SNC|Salinas (Équateur)|-2.21|-80.985|0.25|h|AM|EC|SESA|5|2630|2|1|General Ulpiano Paez International Airport|
 ENO|Encarnación|-27.228|-55.838|0.25|h|AM|PY|SGEN|201|2200|1|1|Teniente Ramon A. Ayub Gonzalez International Airport|
-MNI|Gerald's Park|16.792|-62.193|0.35|h|AM|MS|TRPG|168|599|1|1|John A. Osborne Airport|
+MNI|Montserrat|16.792|-62.193|0.35|h|AM|MS|TRPG|168|599|1|1|John A. Osborne Airport|
 BSZ|Bishkek|43.061|74.478|1|a|AS|KG|UCFM|627|4200|1|1|Manas International Airport|
 HSA|Turkıstan|43.311|68.55|0.5|a|AS|KZ|UAIT|290|3300|1|1|Hazrat Sultan International Airport|
 BXY|Baikonur|45.622|63.211|0.25|a|AS|KZ|UAOL|97|3200|1|1|Baikonur Krayniy International Airport|
 GNJ|Ganja|40.739|46.32|0.35|a|AS|AZ|UBBG|330|3300|1|1|Ganja International Airport|
 IKU|Tamchy|42.586|76.701|0.35|a|AS|KG|UCFL|1654|3799|1|1|Issyk-Kul International Airport|
 SUI|Sukhumi|42.858|41.128|0.7|a|AS|GE|UGSS|16|3661|1|1|Vladislav Ardzinba Sukhum International Airport|
-BQT|Brest|52.108|23.897|0.35|a|EU|BY|UMBB|143|2620|1|1|Brest International Airport|
+BQT|Brest (Biélorussie)|52.108|23.897|0.35|a|EU|BY|UMBB|143|2620|1|1|Brest International Airport|
 TAZ|Daşoguz|41.76|59.836|0.35|a|AS|TM|UTAT|83|3799|1|1|Dashoguz International Airport|
 CRZ|Türkmenabat|38.931|63.564|0.35|a|AS|TM|UTAV|198|3799|1|1|Türkmenabat International Airport|
-ZIA|Moscow|55.553|38.15|0.9|a|EU|RU|UUBW|115|4600|1|1|Zhukovsky International Airport|
+ZIA|Moscou Joukovski|55.553|38.15|0.9|a|EU|RU|UUBW|115|4600|1|1|Zhukovsky International Airport|
 GSV|Saratov|51.713|46.171|0.7|a|EU|RU|UWSG|31|3000|1|1|Gagarin International Airport|
 HSR|Rajkot|22.379|71.039|0.5|h|AS|IN|VAHS|197|3040|1|1|Rajkot International Airport|
 ISK|Nashik|20.119|73.913|0.5|h|AS|IN|VAOZ|579|3000|1|1|Nashik International Airport|
-SAG|Kakadi|19.689|74.374|0.35|h|AS|IN|VASD|587|2499|1|0|Shirdi International Airport|
+SAG|Shirdi|19.689|74.374|0.35|h|AS|IN|VASD|587|2499|1|0|Shirdi International Airport|
 RML|Colombo Ratmalana|6.822|79.886|0.25|h|AS|LK|VCCC|7|1832|1|1|Colombo Ratmalana International Airport|
 JAF|Jaffna|9.792|80.07|0.35|h|AS|LK|VCCJ|10|1399|1|1|Jaffna International Airport|
 HSS|Hisar|29.186|75.741|0.35|a|AS|IN|VIHR|213|3119|1|1|Maharaja Agrasen International Airport|
 HWR|Halwara|30.749|75.63|0.25|a|AS|IN|VIHX|241|3050|1|1|Halwara International Airport|
-GOX|Mopa|15.744|73.861|0.9|h|AS|IN|VOGA|168|3500|1|1|Manohar International Airport|
+GOX|Goa Mopa|15.744|73.861|0.9|h|AS|IN|VOGA|168|3500|1|1|Manohar International Airport|
 CNN|Kannur|11.916|75.545|0.7|h|AS|IN|VOKN|101|3050|1|1|Kannur International Airport|
-YIA|Yogyakarta|-7.905|110.057|0.9|h|AS|ID|WAHI|7|3250|1|1|Yogyakarta International Airport|
+YIA|Yogyakarta Kulon Progo|-7.905|110.057|0.9|h|AS|ID|WAHI|7|3250|1|1|Yogyakarta International Airport|
 HLP|Jakarta Halim Perdanakusuma|-6.267|106.89|0.7|h|AS|ID|WIHH|26|3000|1|1|Halim Perdanakusuma International Airport|
-KNO|Beringin|3.638|98.871|0.9|h|AS|ID|WIMM|7|3749|1|1|Kualanamu International Airport|
+KNO|Medan|3.638|98.871|0.9|h|AS|ID|WIMM|7|3749|1|1|Kualanamu International Airport|
 OEC|Oecussi-Ambeno|-9.198|124.338|0.25|h|AS|TL|WPOC|0|2200|1|1|Oecusse Route of the Sandalwood International Airport|
 WTB|Toowoomba|-27.558|151.793|0.35|h|OC|AU|YBWW|460|2869|1|1|Toowoomba Wellcamp Airport|
 BHY|Beihai|21.539|109.294|1|h|AS|CN|ZGBH|23|3200|1|1|Beihai Fucheng Airport|
@@ -1191,7 +1191,7 @@ SDR|Santander|43.427|-3.82|0.9|a|EU|ES|LEXJ|5|2320|1|1|Seve Ballesteros-Santande
 RAO|Ribeirão Preto|-21.134|-47.774|0.7|h|AM|BR|SBRP|550|2100|1|1|Leite Lopes Airport|
 WIL|Nairobi Wilson|-1.322|36.815|0.7|h|AF|KE|HKNW|1687|1539|2|1|Nairobi Wilson Airport|
 YFB|Iqaluit|63.756|-68.556|0.7|a|AM|CA|CYFB|34|2622|1|1|Iqaluit Airport|
-GCI|Saint Peter Port|49.435|-2.602|0.7|a|EU|GG|EGJB|102|1583|1|1|Guernsey Airport|
+GCI|Guernesey|49.435|-2.602|0.7|a|EU|GG|EGJB|102|1583|1|1|Guernsey Airport|
 HSV|Huntsville|34.636|-86.774|0.7|a|AM|US|KHSV|192|3840|2|1|Huntsville International Airport|
 JAN|Jackson|32.311|-90.076|0.5|a|AM|US|KJAN|105|2590|2|1|Jackson-Medgar Wiley Evers International Airport|
 LEI|Almería|36.844|-2.37|0.9|a|EU|ES|LEAM|21|3200|1|1|Almería Airport|
@@ -1202,21 +1202,21 @@ NTG|Nantong|32.074|120.98|1|a|AS|CN|ZSNT|5|3400|1|1|Nantong Xingdong Internation
 YTY|Yangzhou|32.563|119.72|2|a|AS|CN|ZSYA|2|3200|1|1|Yangzhou Taizhou Airport|
 CID|Cedar Rapids|41.885|-91.711|0.7|a|AM|US|KCID|265|2621|2|0|The Eastern Iowa Airport|
 PGD|Punta Gorda|26.92|-81.991|1|a|AM|US|KPGD|8|2192|3|1|Punta Gorda Airport|
-DOM|Marigot|15.547|-61.301|0.7|h|AM|DM|TDPD|22|1936|1|1|Douglas-Charles Airport|
+DOM|La Dominique|15.547|-61.301|0.7|h|AM|DM|TDPD|22|1936|1|1|Douglas-Charles Airport|
 YXL|Sioux Lookout|50.114|-91.905|0.7|a|AM|CA|CYXL|383|1615|1|1|Sioux Lookout Airport|
 CAE|Columbia|33.938|-81.123|0.7|a|AM|US|KCAE|72|2621|2|1|Columbia Metropolitan Airport|
 MSN|Madison|43.14|-89.338|0.9|a|AM|US|KMSN|270|2745|3|1|Dane County Regional Truax Field|
 CGR|Campo Grande|-20.47|-54.674|0.5|h|AM|BR|SBCG|559|2599|2|1|Campo Grande Airport|
 YQR|Regina|50.432|-104.661|0.7|a|AM|CA|CYQR|577|2407|2|1|Regina International Airport|
 EYW|Key West|24.556|-81.76|0.9|a|AM|US|KEYW|1|1547|1|1|Key West International Airport|
-ISP|Islip|40.796|-73.102|0.9|a|AM|US|KISP|30|2135|3|1|Long Island MacArthur Airport|
+ISP|New York Islip|40.796|-73.102|0.9|a|AM|US|KISP|30|2135|3|1|Long Island MacArthur Airport|
 CHA|Chattanooga|35.035|-85.204|0.7|a|AM|US|KCHA|208|2255|2|1|Chattanooga Metropolitan Airport (Lovell Field)|
 FWA|Fort Wayne|40.979|-85.194|0.7|a|AM|US|KFWA|248|3651|3|1|Fort Wayne International Airport|
 NUX|Novy Urengoy|66.069|76.52|0.9|a|AS|RU|USMU|64|2549|1|1|Novy Urengoy Airport|
 TSV|Townsville|-19.253|146.767|0.7|h|OC|AU|YBTL|5|2438|2|1|Townsville Airport / RAAF Base Townsville|
 CIH|Changzhi|36.248|113.126|0.7|a|AS|CN|ZBCZ|0|2599|1|1|Changzhi Wangcun Airport|
 JDZ|Jingdezhen|29.339|117.176|0.5|a|AS|CN|ZSJD|34|2399|1|1|Jingdezhen Luojia Airport|
-JZH|Ngawa|32.853|103.682|0.35|a|AS|CN|ZUJZ|3452|3200|1|1|Jiuzhai Huanglong Airport|
+JZH|Jiuzhaigou|32.853|103.682|0.35|a|AS|CN|ZUJZ|3452|3200|1|1|Jiuzhai Huanglong Airport|
 YWK|Wabush|52.922|-66.864|0.5|a|AM|CA|CYWK|551|1829|1|1|Wabush Airport|
 MIR|Monastir|35.758|10.755|1|a|AF|TN|DTMB|3|2949|1|1|Monastir Habib Bourguiba International Airport|
 YYR|Goose Bay|53.319|-60.426|0.5|a|AM|CA|CYYR|49|3366|2|1|Goose Bay Airport|
@@ -1233,7 +1233,7 @@ YTZ|Billy Bishop Toronto City|43.628|-79.396|0.7|a|AM|CA|CYTZ|77|1215|2|1|Billy 
 SEN|Southend-on-Sea|51.571|0.694|0.9|a|EU|GB|EGMC|15|1855|1|1|London Southend Airport|
 FAR|Fargo|46.921|-96.816|0.7|a|AM|US|KFAR|275|2743|3|1|Hector International Airport|
 SGF|Springfield|37.245|-93.389|0.7|a|AM|US|KSGF|386|2438|2|1|Springfield Branson National Airport|
-TTN|Ewing Township|40.277|-74.813|0.5|a|AM|US|KTTN|65|1830|2|1|Trenton Mercer Airport|
+TTN|Trenton|40.277|-74.813|0.5|a|AM|US|KTTN|65|1830|2|1|Trenton Mercer Airport|
 BIQ|Biarritz|43.468|-1.523|0.9|a|EU|FR|LFBZ|75|2250|1|1|Biarritz Pays Basque airport|
 MHH|Marsh Harbour|26.511|-77.084|0.5|a|AM|BS|MYAM|2|1859|1|1|Leonard M. Thompson International Airport|
 ISG|Ishigaki|24.396|124.245|0.7|a|AS|JP|ROIG|31|2000|1|1|New Ishigaki Airport|
@@ -1251,7 +1251,7 @@ CHO|Charlottesville|38.139|-78.453|0.5|a|AM|US|KCHO|195|2072|1|1|Charlottesville
 FNT|Flint|42.969|-83.743|0.7|a|AM|US|KFNT|238|2393|2|1|Bishop International Airport|
 FSD|Sioux Falls|43.585|-96.741|0.7|a|AM|US|KFSD|436|2743|3|1|Sioux Falls Regional Airport|
 ILM|Wilmington|34.272|-77.905|0.9|a|AM|US|KILM|10|2443|2|1|Wilmington International Airport|
-RNS|Saint-Jacques-de-la-Lande|48.069|-1.735|0.7|a|EU|FR|LFRN|38|2100|3|1|Rennes-Saint-Jacques Airport|
+RNS|Rennes|48.069|-1.735|0.7|a|EU|FR|LFRN|38|2100|3|1|Rennes-Saint-Jacques Airport|
 JMK|Mykonos|37.435|25.348|1|a|EU|GR|LGMK|123|1901|1|1|Mykonos Island National Airport|
 AJU|Aracaju|-10.984|-37.073|0.5|h|AM|BR|SBAR|7|2200|1|1|Aracaju - Santa Maria Airport|
 ISA|Mount Isa|-20.666|139.488|0.5|h|OC|AU|YBMA|342|2560|1|1|Mount Isa Airport|
@@ -1260,7 +1260,7 @@ TGO|Tongliao|43.557|122.2|0.9|a|AS|CN|ZBTL|730|2300|1|1|Tongliao Airport|
 XFN|Xiangyang|32.152|112.292|0.7|a|AS|CN|ZHXF|71|2599|1|1|Xiangyang Liuji Airport|
 KOW|Ganzhou|25.853|114.779|0.9|a|AS|CN|ZSGZ|118|2599|1|0|Ganzhou Huangjin Airport|
 LZO|Luzhou|29.03|105.468|1|a|AS|CN|ZULZ|325|2699|1|0|Luzhou Yunlong Airport|
-RAB|Kokopo|-4.34|152.38|0.5|h|OC|PG|AYTK|15|1719|1|1|Tokua Airport|
+RAB|Rabaul|-4.34|152.38|0.5|h|OC|PG|AYTK|15|1719|1|1|Tokua Airport|
 YMM|Fort McMurray|56.653|-111.222|0.35|a|AM|CA|CYMM|369|2286|1|1|Fort McMurray International Airport|
 ANI|Aniak|61.582|-159.543|0.7|a|AM|US|PANI|27|1889|1|1|Aniak Airport|
 PAT|Patna|25.591|85.088|0.9|a|AS|IN|VEPT|52|1953|1|1|Jay Prakash Narayan Airport|
@@ -1270,7 +1270,7 @@ AVL|Asheville|35.435|-82.542|0.9|a|AM|US|KAVL|660|2439|1|1|Asheville Regional Ai
 BIL|Billings|45.809|-108.541|0.7|a|AM|US|KBIL|1113|3205|3|1|Billings Logan International Airport|
 BMI|Bloomington|40.477|-88.916|0.5|a|AM|US|KBMI|265|2438|2|1|Central Illinois Regional Airport at Bloomington-Normal|
 GNV|Gainesville|29.69|-82.272|0.5|a|AM|US|KGNV|46|2287|2|1|Gainesville Regional Airport|
-LCG|Culleredo|43.302|-8.377|0.5|a|EU|ES|LECO|99|2187|1|1|A Coruña Airport|
+LCG|La Corogne|43.302|-8.377|0.5|a|EU|ES|LECO|99|2187|1|1|A Coruña Airport|
 BRN|Bern|46.913|7.499|0.5|a|EU|CH|LSZB|509|1730|5|1|Bern Airport|
 NMA|Namangan|40.985|71.558|0.7|a|AS|UZ|UZFN|474|3275|1|1|Namangan International Airport|
 IXJ|Jammu|32.689|74.838|0.7|a|AS|IN|VIJU|304|2042|1|1|Jammu Airport|
@@ -1279,27 +1279,27 @@ UYN|Yulin|38.36|109.591|1|a|AS|CN|ZLYL|1186|2799|1|1|Yulin Yuyang Airport|
 WXN|Wanzhou|30.802|108.433|0.7|a|AS|CN|ZUWX|0|2399|1|0|Wanzhou Wuqiao Airport|
 LDB|Londrina|-23.334|-51.128|0.5|h|AM|BR|SBLO|569|2100|1|1|Governor José Richa Airport|
 HGU|Mount Hagen|-5.828|144.299|0.5|h|OC|PG|AYMH|1642|2189|2|1|Mount Hagen Kagamuga Airport|
-SPR|San Pedro|17.914|-87.971|0.5|h|AM|BZ|MZSP|1|0|0|0|John Greif II Airport|
+SPR|San Pedro (Belize)|17.914|-87.971|0.5|h|AM|BZ|MZSP|1|0|0|0|John Greif II Airport|
 KOI|Kirkwall|58.958|-2.905|0.5|a|EU|GB|EGPA|15|1429|2|1|Kirkwall Airport|
 SBN|South Bend|41.708|-86.317|0.9|a|AM|US|KSBN|244|2563|3|1|South Bend International Airport|
 VGO|Vigo|42.232|-8.627|0.5|a|EU|ES|LEVX|261|2399|1|1|Vigo Airport|
 EGC|Bergerac|44.825|0.519|0.7|a|EU|FR|LFBE|52|2204|2|1|Bergerac Dordogne-Périgord airport|
 LIG|Limoges|45.863|1.179|0.7|a|EU|FR|LFBL|396|2499|2|1|Limoges Airport|
 PVK|Preveza|38.925|20.765|1|a|EU|GR|LGPZ|3|2870|1|1|Aktion National Airport|
-TER|Praia da Vitória|38.762|-27.091|0.7|a|EU|PT|LPLA|55|3313|1|1|Lajes Airport|
+TER|Terceira|38.762|-27.091|0.7|a|EU|PT|LPLA|55|3313|1|1|Lajes Airport|
 TIV|Tivat|42.405|18.723|1|a|EU|ME|LYTV|6|2501|1|1|Tivat Airport|
-SON|Luganville|-15.505|167.22|0.5|h|OC|VU|NVSS|56|1988|1|1|Santo Pekoa International Airport|
+SON|Espiritu Santo|-15.505|167.22|0.5|h|OC|VU|NVSS|56|1988|1|1|Santo Pekoa International Airport|
 MAB|Marabá|-5.369|-49.138|0.35|h|AM|BR|SBMA|109|2000|1|1|João Correa da Rocha Airport|
 THE|Teresina|-5.06|-42.824|0.5|h|AM|BR|SBTE|67|2200|1|1|Senador Petrônio Portela Airport|
-EOH|Medellín EOH|6.22|-75.591|0.9|h|AM|CO|SKMD|1508|2499|1|1|Enrique Olaya Herrera Airport|
+EOH|Medellín Olaya Herrera|6.22|-75.591|0.9|h|AM|CO|SKMD|1508|2499|1|1|Enrique Olaya Herrera Airport|
 RPR|Raipur|21.18|81.739|0.7|h|AS|IN|VERP|317|1954|1|1|Swami Vivekananda Airport|
 NZH|Manzhouli|49.567|117.33|0.5|a|AS|CN|ZBMZ|680|2799|1|1|Manzhouli Xijiao Airport|
-FUG|Yingzhou|32.882|115.734|0.7|a|AS|CN|ZSFY|32|2399|1|1|Fuyang Xiguan Airport|
+FUG|Fuyang|32.882|115.734|0.7|a|AS|CN|ZSFY|32|2399|1|1|Fuyang Xiguan Airport|
 INV|Inverness|57.542|-4.048|0.7|a|EU|GB|EGPE|9|1887|2|1|Inverness Airport|
 CRW|Charleston Yeager|38.373|-81.593|0.5|a|AM|US|KCRW|299|2046|1|1|Yeager Airport|
 VPS|Valparaiso|30.481|-86.516|1|a|AM|US|KVPS|27|3658|2|1|Destin-Fort Walton Beach Airport|
-SBH|Gustavia|17.904|-62.843|0.5|h|AM|BL|TFFJ|15|645|1|1|St. Jean Airport|
-SLU|Castries|14.02|-60.993|0.7|h|AM|LC|TLPC|7|1748|1|1|George F. L. Charles Airport|
+SBH|Saint-Barthélemy|17.904|-62.843|0.5|h|AM|BL|TFFJ|15|645|1|1|St. Jean Airport|
+SLU|Sainte-Lucie Castries|14.02|-60.993|0.7|h|AM|LC|TLPC|7|1748|1|1|George F. L. Charles Airport|
 IXR|Ranchi|23.314|85.322|0.7|h|AS|IN|VERC|655|2699|1|1|Birsa Munda Airport|
 KOE|Kupang|-10.172|123.671|0.7|h|AS|ID|WATT|102|2499|2|1|El Tari Airport|
 YQM|Moncton|46.113|-64.677|0.7|a|AM|CA|CYQM|71|3048|2|1|Greater Moncton Roméo LeBlanc International Airport|
@@ -1315,14 +1315,14 @@ LRH|La Rochelle|46.179|-1.195|0.7|a|EU|FR|LFBH|23|2254|1|1|La Rochelle Île de R
 CCF|Carcassonne|43.216|2.306|0.5|a|EU|FR|LFMK|132|2050|2|1|Carcassonne Salvaza Airport|
 KLX|Kalamata|37.068|22.025|0.9|a|EU|GR|LGKL|8|3000|2|1|Kalamata Airport|
 MJT|Mytilene|39.057|26.599|0.7|a|EU|GR|LGMT|18|2406|1|1|Mytilene International Airport|
-AOI|Falconara Marittima|43.616|13.362|0.7|a|EU|IT|LIPY|15|2962|1|1|Marche Airport|
+AOI|Ancône|43.616|13.362|0.7|a|EU|IT|LIPY|15|2962|1|1|Marche Airport|
 TZX|Trabzon|40.995|39.79|1|a|AS|TR|LTCG|32|2639|1|1|Trabzon International Airport|
-LAP|La Paz|24.072|-110.363|0.7|a|AM|MX|MMLP|21|2499|1|1|Manuel Márquez de León International Airport|
+LAP|La Paz (Mexique)|24.072|-110.363|0.7|a|AM|MX|MMLP|21|2499|1|1|Manuel Márquez de León International Airport|
 TRC|Torreón|25.562|-103.405|0.5|a|AM|MX|MMTC|1124|2755|2|1|Francisco Sarabia Tinoco International Airport|
 RAS|Rasht|37.323|49.618|0.5|a|AS|IR|OIGG|-12|2917|1|1|Sardar-e-Jangal Airport|
 ISU|Sulaymaniyah|35.56|45.315|0.5|a|AS|IQ|ORSJ|760|3499|1|1|Jalal Talabani International Airport|
 UNK|Unalakleet|63.888|-160.799|0.5|a|AM|US|PAUN|8|1798|2|1|Unalakleet Airport|
-SPN|I Fadang|15.119|145.729|0.5|h|OC|MP|PGSN|66|2651|2|1|Saipan International Airport|
+SPN|Saipan|15.119|145.729|0.5|h|OC|MP|PGSN|66|2651|2|1|Saipan International Airport|
 MGF|Maringá|-23.476|-52.016|0.5|h|AM|BR|SBMG|549|2372|1|1|Regional de Maringá - Sílvio Name Júnior Airport|
 JNG|Jining|35.647|116.743|0.9|a|AS|CN|ZSJG|52|2799|1|1|Jining Da'an Airport|
 YBP|Yibin|28.858|104.526|0.9|a|AS|CN|ZUYB|420|2599|1|0|Yibin Wuliangye Airport|
@@ -1347,22 +1347,22 @@ GRX|Granada|37.189|-3.777|0.7|a|EU|ES|LEGR|567|2899|1|1|F.G.L. Airport Granada-J
 BZR|Béziers|43.324|3.354|0.5|a|EU|FR|LFMU|17|2000|1|1|Béziers Vias airport|
 SMI|Samos Island|37.69|26.912|0.7|a|EU|GR|LGSM|6|2043|1|1|Samos Airport|
 HTY|Antakya|36.361|36.286|0.5|a|AS|TR|LTDA|82|2081|1|1|Hatay Airport|
-PAC|Albrook|8.973|-79.556|0.35|h|AM|PA|MPMG|9|1800|1|1|Marcos A. Gelabert International Airport|
+PAC|Panama Albrook|8.973|-79.556|0.35|h|AM|PA|MPMG|9|1800|1|1|Marcos A. Gelabert International Airport|
 GGT|Moss Town|23.563|-75.878|0.5|h|AM|BS|MYEF|3|2149|1|1|Exuma International Airport|
 OIT|Oita|33.479|131.737|0.5|a|AS|JP|RJFO|6|2999|1|1|Oita Airport|
 TOY|Toyama|36.648|137.187|0.35|a|AS|JP|RJNT|29|2000|1|1|Toyama Kitokito Airport|
 IOS|Ilhéus|-14.816|-39.033|0.5|h|AM|BR|SBIL|5|1577|1|1|Bahia - Jorge Amado Airport|
-STX|Christiansted|17.701|-64.803|0.5|h|AM|VI|TISX|23|3048|1|1|Henry E. Rohlsen Airport|
+STX|Sainte-Croix|17.701|-64.803|0.5|h|AM|VI|TISX|23|3048|1|1|Henry E. Rohlsen Airport|
 ARH|Archangelsk|64.6|40.717|0.5|a|EU|RU|ULAA|19|2499|1|1|Talagi Airport|
 SCW|Syktyvkar|61.647|50.845|0.5|a|EU|RU|UUYY|104|2500|1|1|Syktyvkar Airport|
 SBW|Sibu|2.262|111.985|0.5|h|AS|MY|WBGS|37|2754|1|1|Sibu Airport|
 DAX|Dazhou|31.13|107.43|0.25|a|AS|CN|ZUDX|0|2000|1|0|Dachuan Airport|
-TZA|Belize City|17.517|-88.196|0.5|h|AM|BZ|MZBE|2|0|0|0|Sir Barry Bowen Municipal Airport|
-LGG|Grâce-Hollogne|50.639|5.444|0.35|a|EU|BE|EBLG|201|3689|2|1|Liège Airport|
+TZA|Belize City Municipal|17.517|-88.196|0.5|h|AM|BZ|MZBE|2|0|0|0|Sir Barry Bowen Municipal Airport|
+LGG|Liège|50.639|5.444|0.35|a|EU|BE|EBLG|201|3689|2|1|Liège Airport|
 MAF|Midland|31.942|-102.202|0.5|a|AM|US|KMAF|875|2895|4|1|Midland International Air and Space Port|
 GEA|Nouméa Magenta|-22.258|166.473|0.25|h|OC|NC|NWWM|3|1249|1|1|Nouméa Magenta Airport|
 ADQ|Kodiak|57.75|-152.494|0.5|a|AM|US|PADQ|24|2296|3|1|Kodiak Airport|
-NEV|Charlestown|17.206|-62.59|0.5|h|AM|KN|TKPN|4|1217|1|1|Vance W. Amory International Airport|
+NEV|Nevis|17.206|-62.59|0.5|h|AM|KN|TKPN|4|1217|1|1|Vance W. Amory International Airport|
 MJZ|Mirny|62.535|114.039|0.5|a|AS|RU|UERR|352|2800|1|1|Mirny Airport|
 MAG|Madang|-5.207|145.789|0.5|h|OC|PG|AYMD|6|1577|1|1|Madang Airport|
 SFJ|Kangerlussuaq|67.01|-50.715|0.5|a|AM|GL|BGSF|50|2809|1|1|Kangerlussuaq International Airport|
@@ -1373,12 +1373,12 @@ YYY|Mont-Joli|48.609|-68.208|0.35|a|AM|CA|CYYY|52|1828|2|1|Mont Joli Airport|
 QSF|Sétif|36.178|5.33|0.5|a|AF|DZ|DAAS|1024|2894|1|1|Ain Arnat Airport|
 GWT|Sylt|54.913|8.34|0.5|a|EU|DE|EDXW|16|2119|2|1|Westerland Sylt Airport|
 HFT|Hammerfest|70.68|23.669|0.5|a|EU|NO|ENHF|81|932|1|1|Hammerfest Airport|
-POL|Pemba|-12.993|40.525|0.35|h|AF|MZ|FQPB|101|1799|1|1|Pemba Airport|
+POL|Pemba (Mozambique)|-12.993|40.525|0.35|h|AF|MZ|FQPB|101|1799|1|1|Pemba Airport|
 SPC|Sta Cruz de la Palma|28.626|-17.756|0.9|a|AF|ES|GCLA|33|2200|1|1|La Palma Airport|
 BGR|Bangor|44.806|-68.827|0.7|a|AM|US|KBGR|59|3486|1|1|Bangor International Airport|
 BTR|Baton Rouge|30.533|-91.15|0.7|a|AM|US|KBTR|21|2286|2|1|Baton Rouge Metropolitan Airport|
 BZN|Bozeman|45.779|-111.154|1|a|AM|US|KBZN|1363|2741|4|1|Bozeman Yellowstone International Airport|
-FAY|Fayetteville|34.991|-78.88|0.35|a|AM|US|KFAY|58|2349|2|1|Fayetteville Regional Airport - Grannis Field|
+FAY|Fayetteville (Caroline du Nord)|34.991|-78.88|0.35|a|AM|US|KFAY|58|2349|2|1|Fayetteville Regional Airport - Grannis Field|
 GJT|Grand Junction|39.127|-108.529|0.5|a|AM|US|KGJT|1481|2846|2|1|Grand Junction Regional Airport|
 GRB|Green Bay|44.483|-88.131|0.5|a|AM|US|KGRB|212|2651|2|1|Austin Straubel International Airport|
 LAN|Lansing|42.778|-84.586|0.5|a|AM|US|KLAN|262|2592|3|1|Capital Region International Airport|
@@ -1398,7 +1398,7 @@ AXT|Akita|39.616|140.219|0.5|a|AS|JP|RJSK|95|2499|1|1|Akita Airport|
 SJP|São José do Rio Preto|-20.817|-49.407|0.7|h|AM|BR|SBSR|544|1640|1|1|Prof. Eribelto Manoel Reino State Airport|
 VVC|Villavicencio|4.168|-73.614|0.5|h|AM|CO|SKVV|425|1711|1|1|Vanguardia Airport|
 TJA|Tarija|-21.556|-64.701|0.35|h|AM|BO|SLTJ|1853|3050|1|1|Capitan Oriel Lea Plaza Airport|
-TDD|Trinidad|-14.819|-64.918|0.35|h|AM|BO|SLTR|155|2399|1|1|Teniente Av. Jorge Henrich Arauz Airport|
+TDD|Trinidad (Bolivie)|-14.819|-64.918|0.35|h|AM|BO|SLTR|155|2399|1|1|Teniente Av. Jorge Henrich Arauz Airport|
 SLY|Salekhard|66.591|66.611|0.7|a|AS|RU|USDD|66|2717|1|1|Salekhard Airport|
 HMA|Khanty-Mansiysk|61.029|69.086|0.7|a|AS|RU|USHH|23|2798|1|1|Khanty Mansiysk Airport|
 NYM|Nadym|65.481|72.699|0.5|a|AS|RU|USMM|15|2548|1|1|Nadym Airport|
@@ -1429,7 +1429,7 @@ YEK|Arviat|61.094|-94.071|0.35|a|AM|CA|CYEK|10|1219|1|0|Arviat Airport|
 YGW|Kuujjuarapik|55.282|-77.765|0.5|a|AM|CA|CYGW|10|1539|1|0|Kuujjuarapik Airport|
 YQQ|Comox|49.711|-124.887|0.5|a|AM|CA|CYQQ|26|3048|2|1|Comox Valley International Airport / CFB Comox|
 YVO|Val-d'Or|48.053|-77.783|0.5|a|AM|CA|CYVO|337|3048|1|1|Val-d'Or Airport|
-MOL|Årø|62.745|7.263|0.35|a|EU|NO|ENML|3|2109|1|1|Molde Airport, Årø|
+MOL|Molde|62.745|7.263|0.35|a|EU|NO|ENML|3|2109|1|1|Molde Airport, Årø|
 VDS|Vadsø|70.065|29.845|0.5|a|EU|NO|ENVD|39|999|1|1|Vadsø Airport|
 JJU|Qaqortoq|60.764|-46.065|0.5|a|AM|GL|BGQO|154|1500|1|1|Qaqortoq Airport|
 JUH|Chizhou|30.74|117.686|0.5|a|AS|CN|ZSJH|18|2399|1|1|Chizhou Jiuhuashan Airport|
@@ -1438,12 +1438,12 @@ ECP|Panama City Beach|30.357|-85.795|0.7|a|AM|US|KECP|21|3048|1|1|Northwest Flor
 GTF|Great Falls|47.482|-111.371|0.5|a|AM|US|KGTF|1122|3201|3|1|Great Falls International Airport|
 MGM|Montgomery|32.301|-86.394|0.5|a|AM|US|KMGM|67|2749|2|1|Montgomery Regional (Dannelly Field) Airport|
 MSO|Missoula|46.916|-114.091|0.7|a|AM|US|KMSO|977|2895|1|1|Missoula Montana Airport|
-OAJ|Richlands|34.829|-77.612|0.35|a|AM|US|KOAJ|29|2164|1|1|Albert J Ellis Airport|
+OAJ|Jacksonville (Caroline du Nord)|34.829|-77.612|0.35|a|AM|US|KOAJ|29|2164|1|1|Albert J Ellis Airport|
 PBG|Plattsburgh|44.651|-73.468|0.5|a|AM|US|KPBG|71|3584|1|1|Plattsburgh International Airport|
-TRI|Blountville|36.475|-82.407|0.5|a|AM|US|KTRI|463|2438|2|1|Tri-Cities Regional TN/VA Airport|
+TRI|Tri-Cities|36.475|-82.407|0.5|a|AM|US|KTRI|463|2438|2|1|Tri-Cities Regional TN/VA Airport|
 PIS|Poitiers|46.588|0.307|0.35|a|EU|FR|LFBI|129|2350|2|1|Poitiers-Biard Airport|
 DIY|Diyarbakır|37.894|40.201|0.7|a|AS|TR|LTCC|686|3549|2|1|Diyarbakır Airport|
-TAM|Ciudad Madero|22.293|-97.867|0.5|h|AM|MX|MMTM|24|2549|3|1|General Francisco Javier Mina International Airport|
+TAM|Tampico|22.293|-97.867|0.5|h|AM|MX|MMTM|24|2549|3|1|General Francisco Javier Mina International Airport|
 ZCL|Zacatecas|22.895|-102.687|0.5|h|AM|MX|MMZC|2177|3000|1|1|General Leobardo C. Ruiz International Airport|
 ZLO|Manzanillo|19.145|-104.559|0.5|h|AM|MX|MMZO|9|2200|1|1|Playa de Oro International Airport|
 CCC|Cayo Coco|22.461|-78.328|0.35|h|AM|CU|MUCC|4|2999|1|1|Jardines Del Rey Airport|
@@ -1451,7 +1451,7 @@ AZD|Yazd|31.905|54.277|0.25|a|AS|IR|OIYY|1236|4098|1|1|Shahid Sadooghi Airport|
 TAI|Taiz|13.686|44.139|0.25|h|AS|YE|OYTZ|1475|3060|1|1|Taiz International Airport|
 GAL|Galena|64.736|-156.937|0.35|a|AM|US|PAGA|47|1828|2|1|Edward G. Pitka Sr Airport|
 AKN|King Salmon|58.678|-156.652|0.35|a|AM|US|PAKN|22|2713|3|1|King Salmon Airport|
-AKJ|Higashikagura|43.671|142.447|0.5|a|AS|JP|RJEC|220|2499|1|1|Asahikawa Airport|
+AKJ|Asahikawa|43.671|142.447|0.5|a|AS|JP|RJEC|220|2499|1|1|Asahikawa Airport|
 IMP|Imperatriz|-5.531|-47.46|0.35|h|AM|BR|SBIZ|131|1798|1|1|Prefeito Renato Moreira Airport|
 PMW|Palmas|-10.291|-48.357|0.5|h|AM|BR|SBPJ|236|2499|1|1|Brigadeiro Lysias Rodrigues Airport|
 LSC|La Serena-Coquimbo|-29.916|-71.2|0.7|a|AM|CL|SCSE|147|1937|1|1|La Florida Airport|
@@ -1488,12 +1488,12 @@ BRW|Utqiaġvik|71.285|-156.766|0.35|a|AM|US|PABR|13|2164|1|1|Wiley Post Will Rog
 FYU|Fort Yukon|66.572|-145.25|0.35|a|AM|US|PFYU|132|1524|1|0|Fort Yukon Airport|
 CJC|Calama|-22.498|-68.904|0.5|h|AM|CL|SCCF|2299|3040|1|1|El Loa Airport|
 HRI|Mattala|6.284|81.124|0.35|h|AS|LK|VCRI|48|3500|1|1|Mattala Rajapaksa International Airport|
-NYU|Nyaung U|21.179|94.93|0.35|h|AS|MM|VYBG|95|2590|1|1|Bagan Airport|
-HKN|Kimbe|-5.464|150.407|0.35|h|OC|PG|AYHK|20|2025|1|1|Hoskins Airport|
+NYU|Bagan|21.179|94.93|0.35|h|AS|MM|VYBG|95|2590|1|1|Bagan Airport|
+HKN|Hoskins|-5.464|150.407|0.35|h|OC|PG|AYHK|20|2025|1|1|Hoskins Airport|
 WWK|Wewak|-3.584|143.669|0.5|h|OC|PG|AYWK|6|1595|1|1|Wewak International Airport|
 VDC|Vitória da Conquista|-14.908|-40.915|0.35|h|AM|BR|SBVC|896|2100|1|1|Glauber de Andrade Rocha Airport|
 CUK|Caye Caulker|17.735|-88.033|0.5|h|AM|BZ|MZCK|1|0|0|0|Caye Caulker Airport|
-ZGS|Le Golfe-du-Saint-Laurent|50.26|-60.674|0.5|a|AM|CA|CTT5|27|1200|1|1|La Romaine Airport|
+ZGS|La Romaine|50.26|-60.674|0.5|a|AM|CA|CTT5|27|1200|1|1|La Romaine Airport|
 YBC|Baie-Comeau|49.133|-68.204|0.35|a|AM|CA|CYBC|22|1828|1|1|Baie-Comeau Airport|
 YBK|Baker Lake|64.299|-96.078|0.35|a|AM|CA|CYBK|18|1280|1|0|Baker Lake Airport|
 YBL|Campbell River|49.951|-125.271|0.35|a|AM|CA|CYBL|105|1980|1|1|Campbell River Airport|
@@ -1506,7 +1506,7 @@ YXJ|Fort Saint John|56.238|-120.74|0.35|a|AM|CA|CYXJ|695|2105|2|1|Fort St John /
 YXU|London|43.033|-81.149|0.5|a|AM|CA|CYXU|278|2682|2|1|London International Airport|
 HME|Hassi Messaoud|31.673|6.14|0.35|a|AF|DZ|DAUH|141|3000|1|1|Hassi Messaoud-Oued Irara Krim Belkacem Airport|
 NQY|Newquay|50.441|-4.995|0.7|a|EU|GB|EGHQ|119|2744|1|1|Cornwall Airport Newquay|
-KIR|Farranfore|52.181|-9.524|0.5|a|EU|IE|EIKY|34|2000|1|1|Kerry Airport|
+KIR|Kerry|52.181|-9.524|0.5|a|EU|IE|EIKY|34|2000|1|1|Kerry Airport|
 GEV|Gällivare|67.132|20.815|0.35|a|EU|SE|ESNG|313|1713|1|1|Gällivare Airport|
 VPE|Ngiva|-17.044|15.684|0.35|h|AF|AO|FNGI|1087|3243|1|1|Ngjiva Pereira Airport|
 WJR|Wajir|1.733|40.092|0.35|h|AF|KE|HKWJ|235|2802|1|1|Wajir Airport|
@@ -1519,7 +1519,7 @@ BIS|Bismarck|46.773|-100.747|0.5|a|AM|US|KBIS|506|2680|2|1|Bismarck Municipal Ai
 CYS|Cheyenne|41.156|-104.812|0.35|a|AM|US|KCYS|1877|2825|2|1|Cheyenne Regional Jerry Olson Field|
 ELM|Elmira|42.16|-76.892|0.5|a|AM|US|KELM|291|2438|3|1|Elmira Corning Regional Airport|
 GRK|Fort Cavazos|31.067|-97.829|0.35|a|AM|US|KGRK|309|3047|1|1|Killeen Regional Airport / Robert Gray Army Airfield|
-ILG|Wilmington|39.679|-75.606|0.5|a|AM|US|KILG|24|2217|3|1|Wilmington Airport|
+ILG|Wilmington (Delaware)|39.679|-75.606|0.5|a|AM|US|KILG|24|2217|3|1|Wilmington Airport|
 LFT|Lafayette|30.205|-91.988|0.35|a|AM|US|KLFT|13|2438|3|1|Lafayette Regional Airport|
 MFE|McAllen|26.176|-98.238|0.5|a|AM|US|KMFE|33|2170|2|1|McAllen Miller International Airport|
 MLU|Monroe|32.511|-92.038|0.35|a|AM|US|KMLU|24|2287|2|1|Monroe Regional Airport|
@@ -1527,7 +1527,7 @@ PGA|Page|36.924|-111.448|0.35|a|AM|US|KPGA|1316|1813|2|1|Page Municipal Airport|
 SAF|Santa Fe|35.617|-106.089|0.5|a|AM|US|KSAF|1935|2549|3|1|Santa Fe Municipal Airport|
 SOW|Show Low|34.264|-110.007|0.35|a|AM|US|KSOW|1955|2195|2|1|Show Low Regional Airport|
 STS|Santa Rosa|38.509|-122.813|0.7|a|AM|US|KSTS|39|1828|2|1|Charles M. Schulz Sonoma County Airport|
-SWF|Newburgh|41.504|-74.109|0.5|a|AM|US|KSWF|150|3601|2|1|New York Stewart International Airport|
+SWF|New York Stewart|41.504|-74.109|0.5|a|AM|US|KSWF|150|3601|2|1|New York Stewart International Airport|
 JKH|Chios Island|38.343|26.141|0.5|a|EU|GR|LGHI|5|1510|1|1|Chios Island National Airport|
 JKL|Kalymnos Island|36.963|26.941|0.35|a|EU|GR|LGKY|235|1014|1|1|Kalymnos Airport|
 LRS|Leros Island|37.185|26.8|0.35|a|EU|GR|LGLE|12|1011|1|1|Leros Airport|
@@ -1537,22 +1537,22 @@ EZS|Elazığ|38.598|39.283|0.7|a|AS|TR|LTCA|892|3000|1|1|Elazığ Airport|
 GZP|Gazipaşa|36.299|32.297|0.7|a|AS|TR|LTFG|28|2350|1|1|Gazipaşa-Alanya Airport|
 AZS|Samana|19.269|-69.737|0.5|h|AM|DO|MDCY|9|3000|1|1|Samaná El Catey International Airport|
 PAZ|Poza Rica|20.603|-97.461|0.25|h|AM|MX|MMPA|151|1800|1|1|El Tajín National Airport|
-BOB|Motu Mute|-16.444|-151.751|0.5|h|OC|PF|NTTB|3|1499|1|1|Bora Bora Airport|
+BOB|Bora-Bora|-16.444|-151.751|0.5|h|OC|PF|NTTB|3|1499|1|1|Bora Bora Airport|
 GIZ|Jizan|16.901|42.586|0.7|h|AS|SA|OEGN|6|3049|1|1|Jizan Regional Airport / King Abdullah bin Abdulaziz Airport|
 KSH|Kermanshah|34.346|47.158|0.35|a|AS|IR|OICC|1313|3417|2|1|Shahid Ashrafi Esfahani Airport|
 SRY|Sari|36.644|53.189|0.25|a|AS|IR|OINZ|11|2648|1|1|Sari Dasht-e Naz International Airport|
 LRR|Lar|27.675|54.383|0.25|a|AS|IR|OISL|805|3169|1|1|Lar Airport|
 ZBR|Konarak|25.443|60.382|0.5|a|AS|IR|OIZC|4|3814|2|1|Chabahar Konarak International Airport|
 MCG|McGrath|62.953|-155.606|0.25|a|AM|US|PAMC|104|1809|2|1|McGrath Airport|
-MMB|Ōzora|43.881|144.164|0.5|a|AS|JP|RJCM|41|2499|1|1|Memanbetsu Airport|
-NKM|Nagoya|35.256|136.924|0.5|a|AS|JP|RJNA|16|2740|1|1|Nagoya Airport / JASDF Komaki Air Base|
+MMB|Memanbetsu|43.881|144.164|0.5|a|AS|JP|RJCM|41|2499|1|1|Memanbetsu Airport|
+NKM|Nagoya Komaki|35.256|136.924|0.5|a|AS|JP|RJNA|16|2740|1|1|Nagoya Airport / JASDF Komaki Air Base|
 LET|Leticia|-4.191|-69.942|0.5|h|AM|CO|SKLT|84|1880|1|1|Alfredo Vásquez Cobo International Airport|
 PEI|Pereira|4.813|-75.74|0.7|h|AM|CO|SKPE|1346|2019|1|1|Matecaña International Airport|
 UIB|Quibdó|5.691|-76.641|0.5|h|AM|CO|SKUI|62|1399|1|1|El Caraño Airport|
 BRA|Barreiras|-12.079|-45.009|0.35|h|AM|BR|SNBR|747|1599|1|1|Dom Ricardo Weberberger Airport|
 TPP|Tarapoto|-6.509|-76.373|0.5|h|AM|PE|SPST|265|2599|1|1|Cadete FAP Guillermo Del Castillo Paredes Airport|
 VQS|Vieques|18.135|-65.494|0.35|h|AM|PR|TJVQ|15|1310|1|1|Antonio Rivera Rodriguez Airport|
-AXA|The Valley|18.205|-63.054|0.7|h|AM|AI|TQPF|39|1664|1|1|Clayton J. Lloyd International Airport|
+AXA|Anguilla|18.205|-63.054|0.7|h|AM|AI|TQPF|39|1664|1|1|Clayton J. Lloyd International Airport|
 ULK|Lensk|60.724|114.825|0.35|a|AS|RU|UERL|244|2000|1|0|Lensk Airport|
 GDX|Magadan|59.911|150.72|0.7|a|AS|RU|UHMM|175|3452|1|1|Sokol Airport|
 NVI|Navoi|40.118|65.173|0.35|a|AS|UZ|UZSA|347|3999|1|1|Navoi International Airport|
@@ -1612,10 +1612,10 @@ YUY|Rouyn-Noranda|48.206|-78.836|0.5|a|AM|CA|CYUY|301|2281|1|1|Rouyn Noranda Air
 YWL|Williams Lake|52.183|-122.054|0.35|a|AM|CA|CYWL|940|2133|1|1|Williams Lake Airport|
 YXT|Terrace|54.468|-128.576|0.5|a|AM|CA|CYXT|217|2285|2|1|Northwest Regional Airport Terrace-Kitimat|
 YXY|Whitehorse|60.709|-135.066|0.5|a|AM|CA|CYXY|706|2894|2|1|Whitehorse / Erik Nielsen International Airport|
-HDF|Zirchow|53.879|14.152|0.35|a|EU|DE|EDAH|29|2304|3|1|Heringsdorf Airport|
+HDF|Heringsdorf|53.879|14.152|0.35|a|EU|DE|EDAH|29|2304|3|1|Heringsdorf Airport|
 LDY|Derry|55.043|-7.161|0.5|a|EU|GB|EGAE|7|1969|1|1|City of Derry Airport|
-HUY|Grimsby|53.576|-0.35|0.35|a|EU|GB|EGNJ|37|2200|2|1|Humberside Airport|
-LSI|Lerwick|59.879|-1.296|0.5|a|EU|GB|EGPB|6|1498|3|1|Sumburgh Airport|
+HUY|Humberside|53.576|-0.35|0.35|a|EU|GB|EGNJ|37|2200|2|1|Humberside Airport|
+LSI|Shetland|59.879|-1.296|0.5|a|EU|GB|EGPB|6|1498|3|1|Sumburgh Airport|
 SYY|Stornoway|58.216|-6.331|0.35|a|EU|GB|EGPO|8|2200|2|1|Stornoway Airport|
 BNN|Brønnøy|65.461|12.217|0.35|a|EU|NO|ENBN|8|1199|1|1|Brønnøysund Airport, Brønnøy|
 MEH|Mehamn|71.03|27.827|0.35|a|EU|NO|ENMH|12|879|1|1|Mehamn Airport|
@@ -1626,7 +1626,7 @@ DIE|Antisiranana|-12.349|49.292|0.5|h|AF|MG|FMNA|114|1499|1|1|Arrachart Airport|
 MLN|Melilla|35.28|-2.956|0.5|a|AF|ES|GEML|48|1432|1|1|Melilla Airport|
 MYD|Malindi|-3.229|40.102|0.5|h|AF|KE|HKML|24|1402|2|0|Malindi International Airport|
 CRP|Corpus Christi|27.77|-97.501|0.35|a|AM|US|KCRP|13|2289|2|1|Corpus Christi International Airport|
-CWA|Mosinee|44.777|-89.67|0.35|a|AM|US|KCWA|389|2353|2|1|Central Wisconsin Airport|
+CWA|Wausau|44.777|-89.67|0.35|a|AM|US|KCWA|389|2353|2|1|Central Wisconsin Airport|
 DAB|Daytona Beach|29.183|-81.059|0.5|a|AM|US|KDAB|10|3200|3|1|Daytona Beach International Airport|
 DDC|Dodge City|37.763|-99.966|0.35|a|AM|US|KDDC|791|2102|2|1|Dodge City Regional Airport|
 DRO|Durango|37.152|-107.754|0.35|a|AM|US|KDRO|2038|2804|1|1|Durango La Plata County Airport|
@@ -1637,8 +1637,8 @@ FCA|Kalispell|48.311|-114.256|0.7|a|AM|US|KGPI|907|2745|2|1|Glacier Park Interna
 HTS|Huntington|38.367|-82.558|0.35|a|AM|US|KHTS|252|2138|1|1|Tri-State Airport / Milton J. Ferguson Field|
 IAG|Niagara Falls|43.107|-78.946|0.35|a|AM|US|KIAG|180|2994|2|1|Niagara Falls International Airport|
 LBL|Liberal|37.044|-100.96|0.35|a|AM|US|KLBL|879|2165|2|1|Liberal Mid-America Regional Airport|
-MBS|Freeland|43.533|-84.083|0.35|a|AM|US|KMBS|204|2439|2|1|MBS International Airport|
-MLB|Melbourne|28.102|-80.641|0.5|a|AM|US|KMLB|10|3103|3|1|Melbourne Orlando International Airport|
+MBS|Saginaw|43.533|-84.083|0.35|a|AM|US|KMBS|204|2439|2|1|MBS International Airport|
+MLB|Melbourne (Floride)|28.102|-80.641|0.5|a|AM|US|KMLB|10|3103|3|1|Melbourne Orlando International Airport|
 MOT|Minot|48.258|-101.279|0.35|a|AM|US|KMOT|523|2346|2|1|Minot International Airport|
 RFD|Chicago Rockford|42.195|-89.097|0.5|a|AM|US|KRFD|226|3048|2|1|Chicago Rockford International Airport|
 TOL|Toledo|41.587|-83.808|0.35|a|AM|US|KTOL|208|3230|2|1|Eugene F. Kranz Toledo Express Airport|
@@ -1646,20 +1646,20 @@ TVC|Traverse City|44.741|-85.582|0.7|a|AM|US|KTVC|190|2138|2|1|Cherry Capital Ai
 SCE|State College|40.849|-77.849|0.5|a|AM|US|KUNV|378|2042|1|1|State College Regional Airport|
 PUF|Pau|43.38|-0.419|0.35|a|EU|FR|LFBP|188|2499|1|1|Pau Pyrénées Airport|
 LDE|Tarbes|43.179|-0.006|0.7|a|EU|FR|LFBT|384|3000|1|1|Tarbes-Lourdes-Pyrénées Airport|
-ETZ|Goin|48.982|6.251|0.5|a|EU|FR|LFJL|265|3050|1|1|Metz-Nancy-Lorraine Airport|
+ETZ|Metz-Nancy|48.982|6.251|0.5|a|EU|FR|LFJL|265|3050|1|1|Metz-Nancy-Lorraine Airport|
 PGF|Perpignan|42.74|2.871|0.7|a|EU|FR|LFMP|44|2499|2|1|Perpignan-Rivesaltes (Llabanère) Airport|
 TUF|Tours|47.432|0.728|0.5|a|EU|FR|LFOT|109|2403|1|1|Tours Val de Loire Airport|
 VOL|Nea Anchialos|39.22|22.794|0.35|a|EU|GR|LGBL|25|2759|1|1|Nea Anchialos National Airport|
 LXS|Limnos Island|39.917|25.236|0.5|a|EU|GR|LGLM|4|3015|1|1|Limnos Airport|
-JSH|Crete Island|35.216|26.101|0.35|a|EU|GR|LGST|115|2073|1|1|Sitia Airport|
-CUF|Levaldigi|44.547|7.623|0.35|a|EU|IT|LIMZ|386|2104|1|1|Cuneo International Airport|
+JSH|Sitia|35.216|26.101|0.35|a|EU|GR|LGST|115|2073|1|1|Sitia Airport|
+CUF|Cuneo|44.547|7.623|0.35|a|EU|IT|LIMZ|386|2104|1|1|Cuneo International Airport|
 EBA|Campo nell'Elba|42.761|10.24|0.35|a|EU|IT|LIRJ|9|949|1|1|Marina di Campo Airport|
 KLV|Karlovy Vary|50.203|12.915|0.25|a|EU|CZ|LKKV|606|2150|1|1|Karlovy Vary Airport|
 ERZ|Erzurum|39.957|41.17|0.5|a|AS|TR|LTCE|1757|3810|2|1|Erzurum International Airport|
 VAN|Van|38.468|43.332|0.5|a|AS|TR|LTCI|1670|2749|1|1|Van Ferit Melen Airport|
 MQM|Mardin|37.223|40.632|0.5|a|AS|TR|LTCR|527|2500|1|1|Mardin Airport|
 CEN|Ciudad Obregón|27.393|-109.833|0.5|a|AM|MX|MMCN|74|2300|1|1|Ciudad Obregón International Airport|
-DGO|Durango|24.125|-104.528|0.5|a|AM|MX|MMDO|1860|2899|1|1|General Guadalupe Victoria International Airport|
+DGO|Durango (Mexique)|24.125|-104.528|0.5|a|AM|MX|MMDO|1860|2899|1|1|General Guadalupe Victoria International Airport|
 LMM|Los Mochis|25.686|-109.081|0.5|a|AM|MX|MMLM|5|2000|1|1|Valle del Fuerte International Airport|
 GHB|Governor's Harbour|25.285|-76.331|0.35|a|AM|BS|MYEM|8|2445|1|1|Governor's Harbour Airport|
 NUS|Norsup|-16.08|167.401|0.35|h|OC|VU|NVSP|7|905|1|1|Norsup Airport|
@@ -1671,7 +1671,7 @@ PGU|Khiyaroo|27.38|52.738|0.35|a|AS|IR|OIBP|8|3997|1|1|Persian Gulf Internationa
 CDB|Cold Bay|55.208|-162.725|0.5|a|AM|US|PACD|29|3102|2|1|Cold Bay Airport|
 KKA|Koyuk|64.939|-161.154|0.35|a|AM|US|PAKK|47|915|1|0|Koyuk Alfred Adams Airport|
 KSM|St Mary's|62.061|-163.302|0.35|a|AM|US|PASM|95|1827|2|0|St Mary's Airport|
-KNH|Shang-I|24.428|118.359|0.5|a|AS|TW|RCBS|28|3000|1|1|Kinmen Airport|
+KNH|Kinmen|24.428|118.359|0.5|a|AS|TW|RCBS|28|3000|1|1|Kinmen Airport|
 KUH|Kushiro|43.041|144.193|0.5|a|AS|JP|RJCK|100|2499|1|1|Kushiro Airport|
 MMY|Miyakojima|24.783|125.295|0.5|a|AS|JP|ROMY|46|1999|1|1|Miyako Airport|
 TAC|Tacloban City|11.228|125.028|0.5|h|AS|PH|RPVA|3|2137|1|1|Daniel Z. Romualdez Airport|
@@ -1684,7 +1684,7 @@ PNZ|Petrolina|-9.362|-40.569|0.5|h|AM|BR|SBPL|385|2759|1|1|Senador Nilo Coelho A
 TFF|Tefé|-3.383|-64.724|0.35|h|AM|BR|SBTF|57|2200|1|1|Tefé Airport|
 BGA|Bucaramanga|7.127|-73.185|0.7|h|AM|CO|SKBG|1188|2249|1|1|Palonegro Airport|
 NER|Neryungri|56.914|124.914|0.5|a|AS|RU|UELL|857|3599|1|1|Chulman Airport|
-PYJ|Yakutia|66.4|112.03|0.5|a|AS|RU|UERP|506|3099|1|1|Polyarny Airport|
+PYJ|Poliarny|66.4|112.03|0.5|a|AS|RU|UERP|506|3099|1|1|Polyarny Airport|
 BQS|Blagoveschensk|50.427|127.416|0.7|a|AS|RU|UHBB|194|2821|1|1|Ignatyevo Airport|
 OVS|Sovetskiy|61.327|63.602|0.35|a|AS|RU|USHS|107|2499|1|1|Sovetskiy Airport|
 NOJ|Noyabrsk|63.183|75.27|0.7|a|AS|RU|USRO|136|2499|1|1|Noyabrsk Airport|
@@ -1698,15 +1698,15 @@ KUA|Kuantan|3.775|103.209|0.35|h|AS|MY|WMKD|18|2804|1|1|Kuantan Airport|
 BNK|Ballina|-28.833|153.561|0.35|a|OC|AU|YBNA|2|1900|1|1|Ballina Byron Gateway Airport|
 ROK|Rockhampton|-23.38|150.475|0.5|h|OC|AU|YBRK|10|2627|2|1|Rockhampton Airport|
 CNJ|Cloncurry|-20.669|140.504|0.35|h|OC|AU|YCCY|188|2000|2|1|Cloncurry Airport|
-GOV|Nhulunbuy|-12.269|136.818|0.35|h|OC|AU|YPGV|59|2207|1|1|Gove Airport|
+GOV|Gove|-12.269|136.818|0.35|h|OC|AU|YPGV|59|2207|1|1|Gove Airport|
 KGI|Broadwood|-30.792|121.465|0.35|a|OC|AU|YPKG|367|2000|2|1|Kalgoorlie Boulder Airport|
 RLK|Bayannur|40.926|107.741|0.5|a|AS|CN|ZBYZ|1036|2599|1|1|Bayannur Tianjitai Airport|
 MXZ|Meizhou|24.263|116.098|0.5|a|AS|CN|ZGMX|95|2399|1|1|Meizhou Meixian Changgangji International Airport|
 LZY|Nyingchi|29.303|94.335|0.7|a|AS|CN|ZUNZ|2949|3000|1|0|Nyingchi Mainling Airport|
-TCZ|Baoshan|24.938|98.486|0.7|a|AS|CN|ZPTC|1905|2350|1|0|Tengchong Tuofeng Airport|
+TCZ|Tengchong|24.938|98.486|0.7|a|AS|CN|ZPTC|1905|2350|1|0|Tengchong Tuofeng Airport|
 TEN|Tongren|27.883|109.309|0.7|a|AS|CN|ZUTR|0|2749|1|1|Tongren Fenghuang Airport|
-XIC|Liangshan|27.989|102.184|0.7|a|AS|CN|ZUXC|1558|3599|1|1|Xichang Qingshan Airport|
-NBS|Baishan|42.067|127.602|0.5|a|AS|CN|ZYBS|876|2599|1|0|Changbaishan Airport|
+XIC|Xichang|27.989|102.184|0.7|a|AS|CN|ZUXC|1558|3599|1|1|Xichang Qingshan Airport|
+NBS|Changbaishan|42.067|127.602|0.5|a|AS|CN|ZYBS|876|2599|1|0|Changbaishan Airport|
 DDG|Dandong|40.025|124.287|0.5|a|AS|CN|ZYDD|9|2599|1|1|Dandong Langtou International Airport|
 DQA|Daqing|46.751|125.139|0.7|a|AS|CN|ZYDQ|151|2599|1|1|Daqing Sartu Airport|
 JNZ|Jinzhou|40.936|121.277|0.5|a|AS|CN|ZYJZ|0|2499|1|0|Jinzhou Bay Airport|
@@ -1718,10 +1718,10 @@ YTL|Big Trout Lake|53.818|-89.897|0.5|a|AM|CA|CYTL|222|1188|1|0|Big Trout Lake A
 FRO|Florø|61.584|5.025|0.35|a|EU|NO|ENFL|11|1263|1|1|Florø Airport|
 MJF|Mosjøen|65.784|13.215|0.35|a|EU|NO|ENMS|72|918|1|1|Mosjøen Airport, Kjærstad|
 MQN|Mo i Rana|66.364|14.301|0.35|a|EU|NO|ENRA|70|840|1|1|Mo i Rana Airport, Røssvoll|
-SSJ|Alstahaug|65.957|12.469|0.35|a|EU|NO|ENST|17|1407|1|1|Sandnessjøen Airport, Stokka|
+SSJ|Sandnessjøen|65.957|12.469|0.35|a|EU|NO|ENST|17|1407|1|1|Sandnessjøen Airport, Stokka|
 HLN|Helena|46.607|-111.983|0.35|a|AM|US|KHLN|1182|2743|4|1|Helena Regional Airport|
 XQP|Quepos|9.443|-84.13|0.35|h|AM|CR|MRQP|26|1100|1|1|Quepos Managua Airport|
-RFP|Uturoa|-16.723|-151.466|0.5|h|OC|PF|NTTR|1|1399|1|1|Raiatea Airport|
+RFP|Raiatea|-16.723|-151.466|0.5|h|OC|PF|NTTR|1|1399|1|1|Raiatea Airport|
 BTT|Bettles|66.914|-151.529|0.25|a|AM|US|PABT|197|1581|2|0|Bettles Airport|
 WAA|Wales|65.623|-168.095|0.35|a|AM|US|PAIW|7|1216|1|0|Wales Airport|
 KWN|Quinhagak|59.755|-161.845|0.25|a|AM|US|PAQH|13|1219|1|0|Quinhagak Airport|
@@ -1748,13 +1748,13 @@ YFC|Fredericton|45.869|-66.53|0.5|a|AM|CA|CYFC|21|2439|2|1|Fredericton Internati
 YMN|Makkovik|55.077|-59.188|0.35|a|AM|CA|CYFT|71|762|1|0|Makkovik Airport|
 YHO|Hopedale|55.449|-60.228|0.35|a|AM|CA|CYHO|12|762|1|0|Hopedale Airport|
 YHR|Chevery|50.468|-59.638|0.5|a|AM|CA|CYHR|12|1371|1|1|Chevery Airport|
-YHU|Montréal YHU|45.518|-73.417|0.7|a|AM|CA|CYHU|27|2389|3|1|Montréal / Saint-Hubert Metropolitan Airport|
+YHU|Montréal Saint-Hubert|45.518|-73.417|0.7|a|AM|CA|CYHU|27|2389|3|1|Montréal / Saint-Hubert Metropolitan Airport|
 YIF|St-Augustin|51.212|-58.658|0.5|a|AM|CA|CYIF|6|1399|1|1|St Augustin Airport|
 YPX|Puvirnituq|60.051|-77.287|0.5|a|AM|CA|CYPX|23|1919|1|0|Puvirnituq Airport|
 YQU|Grande Prairie|55.18|-118.885|0.35|a|AM|CA|CYQU|669|2591|2|1|Grande Prairie Airport|
 YQZ|Quesnel|53.026|-122.51|0.35|a|AM|CA|CYQZ|545|1676|1|1|Quesnel Airport|
-YSM|Fort Smith|60.02|-111.962|0.35|a|AM|CA|CYSM|205|1828|2|1|Fort Smith Airport|
-YUT|Repulse Bay|66.521|-86.225|0.35|a|AM|CA|CYUT|24|1036|1|0|Naujaat Airport|
+YSM|Fort Smith (Canada)|60.02|-111.962|0.35|a|AM|CA|CYSM|205|1828|2|1|Fort Smith Airport|
+YUT|Naujaat|66.521|-86.225|0.35|a|AM|CA|CYUT|24|1036|1|0|Naujaat Airport|
 YUX|Sanirajak|68.776|-81.243|0.35|a|AM|CA|CYUX|9|1648|1|0|Hall Beach Airport|
 YXC|Cranbrook|49.611|-115.782|0.35|a|AM|CA|CYXC|939|1828|1|1|Cranbrook/Canadian Rockies International Airport|
 YXP|Pangnirtung|66.145|-65.714|0.35|a|AM|CA|CYXP|23|890|1|0|Pangnirtung Airport|
@@ -1762,27 +1762,27 @@ YYD|Smithers|54.825|-127.183|0.35|a|AM|CA|CYYD|522|1524|1|1|Smithers Airport|
 YYG|Charlottetown|46.289|-63.125|0.5|a|AM|CA|CYYG|49|2134|2|1|Charlottetown Airport|
 YYH|Taloyoak|69.547|-93.577|0.35|a|AM|CA|CYYH|28|1225|1|0|Taloyoak Airport|
 MSA|Muskrat Dam|53.441|-91.763|0.35|a|AM|CA|CZMD|278|1066|1|0|Muskrat Dam Airport|
-GHA|El Atteuf|32.384|3.794|0.5|a|AF|DZ|DAUG|461|3100|2|1|Noumérat - Moufdi Zakaria Airport|
+GHA|Ghardaïa|32.384|3.794|0.5|a|AF|DZ|DAUG|461|3100|2|1|Noumérat - Moufdi Zakaria Airport|
 LBC|Lübeck|53.805|10.719|0.35|a|EU|DE|EDHL|16|2101|1|1|Lübeck Blankensee Airport|
 MHQ|Mariehamn|60.122|19.898|0.35|a|EU|FI|EFMA|5|1902|1|1|Mariehamn Airport|
 BJF|Båtsfjord|70.6|29.693|0.35|a|EU|NO|ENBS|149|1000|1|1|Båtsfjord Airport|
 BVG|Berlevåg|70.872|29.034|0.35|a|EU|NO|ENBV|13|1027|1|1|Berlevåg Airport|
 HOV|Ørsta|62.18|6.074|0.35|a|EU|NO|ENOV|74|1069|1|1|Ørsta-Volda Airport, Hovden|
 SOG|Sogndal|61.156|7.138|0.35|a|EU|NO|ENSG|498|960|1|1|Sogndal Airport, Haukåsen|
-KRF|Nyland|63.049|17.769|0.35|a|EU|SE|ESNK|10|2001|1|1|Kramfors-Sollefteå Höga Kusten Airport|
+KRF|Kramfors|63.049|17.769|0.35|a|EU|SE|ESNK|10|2001|1|1|Kramfors-Sollefteå Höga Kusten Airport|
 LYC|Lycksele|64.548|18.716|0.35|a|EU|SE|ESNL|215|2000|1|1|Lycksele Airport|
 VHM|Vilhelmina|64.579|16.834|0.35|a|EU|SE|ESNV|347|1502|1|1|Vilhelmina South Lapland Airport|
 WMN|Maroantsetra|-15.438|49.689|0.35|h|AF|MG|FMNR|3|1299|1|1|Maroantsetra Airport|
 VNX|Vilanculo|-22.018|35.313|0.35|h|AF|MZ|FQVL|14|1470|2|1|Vilankulo Airport|
 GLK|Galcaio|6.781|47.455|0.35|h|AF|SO|HCMR|297|3005|2|1|Galcaio Airport|
 LAU|Lamu|-2.252|40.913|0.35|h|AF|KE|HKLU|6|1999|2|1|Manda Airport|
-NYK|Gathiuru|-0.062|37.041|0.35|h|AF|KE|HKNL|1905|1188|1|1|Nanyuki Civil Airport|
+NYK|Nanyuki|-0.062|37.041|0.35|h|AF|KE|HKNL|1905|1188|1|1|Nanyuki Civil Airport|
 ABY|Albany Southwest Georgia|31.533|-84.196|0.35|a|AM|US|KABY|60|2011|2|1|Southwest Georgia Regional Airport|
 ART|Watertown|43.992|-76.022|0.35|a|AM|US|KART|99|2133|2|1|Watertown International Airport|
 BKG|Branson|36.532|-93.201|0.25|a|AM|US|KBBG|397|2176|1|1|Branson Airport|
 BGM|Binghamton|42.209|-75.98|0.35|a|AM|US|KBGM|499|2226|2|1|Greater Binghamton/Edwin A Link field|
-CMI|Savoy|40.04|-88.276|0.35|a|AM|US|KCMI|230|2469|3|1|University of Illinois Willard Airport|
-COU|Columbia|38.818|-92.22|0.5|a|AM|US|KCOU|271|2255|2|1|Columbia Regional Airport|
+CMI|Champaign|40.04|-88.276|0.35|a|AM|US|KCMI|230|2469|3|1|University of Illinois Willard Airport|
+COU|Columbia (Missouri)|38.818|-92.22|0.5|a|AM|US|KCOU|271|2255|2|1|Columbia Regional Airport|
 DLH|Duluth|46.842|-92.199|0.35|a|AM|US|KDLH|435|3228|2|1|Duluth International Airport|
 ERI|Erie|42.083|-80.174|0.35|a|AM|US|KERI|223|2566|2|1|Erie International Tom Ridge Field|
 GRI|Grand Island|40.967|-98.31|0.35|a|AM|US|KGRI|563|2134|2|1|Central Nebraska Regional Airport|
@@ -1793,7 +1793,7 @@ LRD|Laredo|27.544|-99.462|0.35|a|AM|US|KLRD|155|2664|3|1|Laredo International Ai
 LWS|Lewiston|46.375|-117.015|0.35|a|AM|US|KLWS|440|1984|2|1|Lewiston Nez Perce County Airport|
 MHK|Manhattan|39.141|-96.671|0.35|a|AM|US|KMHK|322|2255|2|1|Manhattan Regional Airport|
 MVY|Martha's Vineyard|41.393|-70.614|0.7|a|AM|US|KMVY|20|1677|2|1|Martha's Vineyard Airport|
-RST|Rochester|43.908|-92.5|0.35|a|AM|US|KRST|401|2753|2|1|Rochester International Airport|
+RST|Rochester (Minnesota)|43.908|-92.5|0.35|a|AM|US|KRST|401|2753|2|1|Rochester International Airport|
 SBP|San Luis Obispo|35.237|-120.642|0.5|a|AM|US|KSBP|65|1859|2|1|San Luis County Regional Airport|
 SBY|Salisbury|38.34|-75.51|0.35|a|AM|US|KSBY|16|2316|2|1|Salisbury Ocean City Wicomico Regional Airport|
 OSI|Osijek|45.462|18.811|0.5|a|EU|HR|LDOS|88|2499|1|1|Osijek Airport|
@@ -1808,13 +1808,13 @@ FLW|Santa Cruz das Flores|39.455|-31.131|0.35|a|EU|PT|LPFL|34|1399|1|1|Flores Ai
 PIX|Pico Island|38.554|-28.441|0.35|a|EU|PT|LPPI|33|1744|1|1|Pico Airport|
 VAS|Sivas|39.814|36.904|0.35|a|AS|TR|LTAR|1597|3810|1|1|Sivas Nuri Demirağ Airport|
 MLX|Malatya|38.435|38.091|0.5|a|AS|TR|LTAT|862|3349|1|1|Malatya Erhaç Airport|
-GDT|Cockburn Town|21.445|-71.142|0.5|h|AM|TC|MBGT|4|1939|1|1|JAGS McCartney International Airport|
+GDT|Grand Turk|21.445|-71.142|0.5|h|AM|TC|MBGT|4|1939|1|1|JAGS McCartney International Airport|
 MXL|Mexicali|32.631|-115.243|0.5|a|AM|MX|MMML|23|2599|1|1|General Rodolfo Sánchez Taboada International Airport|
 PJM|Puerto Jimenez|8.533|-83.3|0.35|h|AM|CR|MRPJ|2|825|1|0|Puerto Jimenez Airport|
 NHV|Nuku Hiva|-8.796|-140.229|0.5|h|OC|PF|NTMD|67|1700|1|1|Nuku Hiva Airport|
 AUQ|Hiva Oa Island|-9.766|-139.01|0.35|h|OC|PF|NTMN|451|1214|1|1|Hiva Oa-Atuona Airport|
 HUH|Fare|-16.687|-151.022|0.5|h|OC|PF|NTTH|2|1499|1|1|Huahine-Fare Airport|
-HLZ|Hamilton|-37.867|175.332|0.5|a|OC|NZ|NZHN|52|2058|4|1|Hamilton International Airport|
+HLZ|Hamilton (Nouvelle-Zélande)|-37.867|175.332|0.5|a|OC|NZ|NZHN|52|2058|4|1|Hamilton International Airport|
 NSN|Nelson|-41.297|173.224|0.5|a|OC|NZ|NZNS|5|1347|4|1|Nelson Airport|
 BKC|Buckland|65.982|-161.149|0.35|a|AM|US|PABL|9|975|1|0|Buckland Airport|
 DRG|Deering|66.069|-162.767|0.35|a|AM|US|PADE|6|1011|2|0|Deering Airport|
@@ -1833,23 +1833,23 @@ KTS|Brevig Mission|65.332|-166.468|0.35|a|AM|US|PFKT|12|911|2|0|Brevig Mission A
 ORV|Noorvik|66.818|-161.019|0.35|a|AM|US|PFNO|17|1219|1|0|Robert (Bob) Curtis Memorial Airport|
 ITO|Hilo|19.721|-155.045|0.35|h|OC|US|PHTO|12|2987|2|1|Hilo International Airport|
 FUJ|Goto|32.666|128.833|0.35|a|AS|JP|RJFE|83|1999|1|1|Fukue Airport|
-FKS|Sukagawa|37.227|140.431|0.35|a|AS|JP|RJSF|372|2499|1|1|Fukushima Airport|
+FKS|Fukushima|37.227|140.431|0.35|a|AS|JP|RJSF|372|2499|1|1|Fukushima Airport|
 HNA|Hanamaki|39.429|141.135|0.5|a|AS|JP|RJSI|91|2499|1|1|Iwate Hanamaki Airport|
 KWJ|Gwangju|35.123|126.805|0.5|a|AS|KR|RKJJ|12|2834|2|1|Gwangju Airport|
 BXU|Butuan|8.951|125.479|0.35|h|AS|PH|RPME|43|2096|1|1|Bancasi Airport|
 DPL|Dipolog|8.602|123.342|0.35|h|AS|PH|RPMG|4|1912|1|1|Dipolog Airport|
 OZC|Ozamiz|8.179|123.842|0.35|h|AS|PH|RPMO|23|1743|1|1|Labo Airport|
 DGT|Dumaguete City|9.334|123.302|0.35|h|AS|PH|RPVD|5|1895|1|1|Sibulan Airport|
-MPH|Caticlan|11.925|121.954|0.5|h|AS|PH|RPVE|2|1799|1|1|Godofredo P. Ramos Airport|
+MPH|Boracay Caticlan|11.925|121.954|0.5|h|AS|PH|RPVE|2|1799|1|1|Godofredo P. Ramos Airport|
 IGR|Puerto Iguazu|-25.737|-54.473|0.5|h|AM|AR|SARI|279|3300|1|1|Cataratas Del Iguazú International Airport|
 FTE|El Calafate|-50.28|-72.053|0.5|a|AM|AR|SAWC|204|2549|1|1|El Calafate - Commander Armando Tola International Airport|
 BHI|Bahía Blanca|-38.725|-62.169|0.35|a|AM|AR|SAZB|75|2410|3|1|Comandante Espora Airport|
 CKS|Parauapebas|-6.118|-50.003|0.35|h|AM|BR|SBCJ|629|2000|1|1|Carajás Airport|
-RIA|Santa Maria|-29.711|-53.688|0.35|a|AM|BR|SBSM|87|2694|2|1|Santa Maria Airport|
+RIA|Santa Maria (Brésil)|-29.711|-53.688|0.35|a|AM|BR|SBSM|87|2694|2|1|Santa Maria Airport|
 UBA|Uberaba|-19.765|-47.965|0.35|h|AM|BR|SBUR|809|1759|1|1|Mário de Almeida Franco Airport|
 CPO|Copiapo|-27.261|-70.779|0.35|h|AM|CL|SCAT|204|2200|1|1|Desierto de Atacama Airport|
 BBA|Balmaceda|-45.916|-71.689|0.5|a|AM|CL|SCBA|525|2500|1|1|Balmaceda Airport|
-SCY|Puerto Baquerizo Moreno|-0.91|-89.617|0.35|h|AM|EC|SEST|19|1894|1|1|San Cristóbal Airport|
+SCY|San Cristóbal (Galápagos)|-0.91|-89.617|0.35|h|AM|EC|SEST|19|1894|1|1|San Cristóbal Airport|
 PUU|Puerto Asís|0.505|-76.501|0.5|h|AM|CO|SKAS|248|1624|1|1|Tres De Mayo Airport|
 CUC|Cúcuta|7.928|-72.511|0.5|h|AM|CO|SKCC|334|2346|2|1|Camilo Daza International Airport|
 APO|Carepa|7.812|-76.716|0.35|h|AM|CO|SKLC|14|2180|1|1|Antonio Roldán Betancur Airport|
@@ -1860,7 +1860,7 @@ STD|Santo Domingo|7.565|-72.035|0.5|h|AM|VE|SVSO|330|3044|1|1|Mayor Buenaventura
 AUX|Araguaína|-7.228|-48.241|0.35|h|AM|BR|SWGN|235|1804|1|1|Araguaína Airport|
 SFG|Grand Case|18.1|-63.047|0.35|h|AM|MF|TFFG|2|1199|1|1|Grand Case-l'Espérance Airport|
 BQN|Aguadilla|18.495|-67.129|0.5|h|AM|PR|TJBQ|72|3566|1|1|Rafael Hernández International Airport|
-VIJ|Spanish Town|18.447|-64.428|0.35|h|AM|VG|TUPW|3|944|1|0|Virgin Gorda Airport|
+VIJ|Virgin Gorda|18.447|-64.428|0.35|h|AM|VG|TUPW|3|944|1|0|Virgin Gorda Airport|
 BTK|Bratsk|56.37|101.702|0.35|a|AS|RU|UIBB|491|3160|1|1|Bratsk Airport|
 NNM|Naryan Mar|67.64|53.122|0.7|a|EU|RU|ULAM|11|2499|1|1|Naryan Mar Airport|
 STW|Stavropol|45.109|42.113|0.35|a|EU|RU|URMT|453|2599|1|1|Stavropol Shpakovskoye Airport|
@@ -1879,7 +1879,7 @@ LBJ|Labuan Bajo|-8.481|119.888|0.7|h|AS|ID|WATO|20|2249|1|1|Komodo Airport|
 KDI|Kendari|-4.082|122.418|0.5|h|AS|ID|WAWW|164|2100|1|1|Haluoleo Airport|
 LBU|Labuan|5.302|115.248|0.35|h|AS|MY|WBKL|31|2745|1|1|Labuan Airport|
 TJQ|Tanjung Pandan|-2.744|107.755|0.35|h|AS|ID|WIKT|50|2499|1|1|H A S Hanandjoeddin International Airport|
-AYQ|Yulara|-25.186|130.977|0.5|h|OC|AU|YAYE|496|2599|1|1|Ayers Rock Connellan Airport|
+AYQ|Uluru|-25.186|130.977|0.5|h|OC|AU|YAYE|496|2599|1|1|Ayers Rock Connellan Airport|
 CTL|Charleville|-26.413|146.262|0.35|h|OC|AU|YBCV|306|1524|2|1|Charleville Airport|
 BHQ|Broken Hill|-32.001|141.472|0.35|a|OC|AU|YBHI|292|2514|2|1|Broken Hill Airport|
 CFS|Coffs Harbour|-30.321|153.116|0.5|a|OC|AU|YCFS|5|2079|2|1|Coffs Harbour Airport|
@@ -1897,11 +1897,11 @@ YPH|Inukjuak|58.472|-78.077|0.35|a|AM|CA|CYPH|25|1066|1|0|Inukjuak Airport|
 YPM|Pikangikum|51.82|-93.973|0.35|a|AM|CA|CYPM|340|1066|1|0|Pikangikum Airport|
 YVB|Bonaventure|48.071|-65.46|0.35|a|AM|CA|CYVB|37|1824|1|1|Bonaventure Airport|
 ANX|Andenes|69.295|16.139|0.5|a|EU|NO|ENAN|13|2467|2|1|Andøya Airport, Andenes|
-SKN|Hadsel|68.579|15.033|0.35|a|EU|NO|ENSK|3|923|1|1|Stokmarknes Airport, Skagen|
+SKN|Stokmarknes|68.579|15.033|0.35|a|EU|NO|ENSK|3|923|1|1|Stokmarknes Airport, Skagen|
 MRE|Serena|-1.405|35.008|0.5|h|AF|KE|HKMS|1585|1051|1|0|Mara Serena Lodge Airstrip|
 VLL|Valladolid|41.706|-4.852|0.5|a|EU|ES|LEVD|846|3000|2|1|Valladolid Airport|
 JIK|Ikaria Island|37.683|26.347|0.35|a|EU|GR|LGIK|24|1387|1|1|Ikaria Airport|
-TGM|Recea|46.468|24.413|0.7|a|EU|RO|LRTM|294|2000|1|1|Târgu Mureş Transilvania International Airport|
+TGM|Târgu Mureș|46.468|24.413|0.7|a|EU|RO|LRTM|294|2000|1|1|Târgu Mureş Transilvania International Airport|
 GLF|Golfito|8.654|-83.182|0.35|h|AM|CR|MRGF|15|1399|1|1|Golfito Airport|
 MOZ|Moorea-Maiao|-17.49|-149.762|0.5|h|OC|PF|NTTM|3|1229|1|1|Moorea Temae Airport|
 CCV|Craig Cove|-16.265|167.924|0.35|h|OC|VU|NVSF|21|815|1|1|Craig Cove Airport|
@@ -1911,7 +1911,7 @@ SGY|Skagway|59.46|-135.317|0.35|a|AM|US|PAGY|13|1082|1|1|Skagway Airport|
 HNS|Haines|59.244|-135.524|0.35|a|AM|US|PAHN|5|1219|1|1|Haines Airport|
 AKP|Anaktuvuk Pass|68.134|-151.743|0.35|a|AM|US|PAKP|641|1463|1|0|Anaktuvuk Pass Airport|
 KOT|Kotlik|63.031|-163.533|0.35|a|AM|US|PFKO|5|1341|1|0|Kotlik Airport|
-MKK|Kaunakakai|21.153|-157.096|0.35|h|OC|US|PHMK|138|1369|2|1|Molokai Airport|
+MKK|Molokai|21.153|-157.096|0.35|h|OC|US|PHMK|138|1369|2|1|Molokai Airport|
 LNY|Lanai City|20.786|-156.951|0.35|h|OC|US|PHNY|399|1524|1|1|Lanai Airport|
 CAW|Campos dos Goytacazes|-21.698|-41.302|0.25|h|AM|BR|SBCP|18|1544|1|1|Bartolomeu Lisandro Airport|
 ATM|Altamira|-3.253|-52.254|0.35|h|AM|BR|SBHT|112|2003|1|1|Altamira Interstate Airport|
@@ -1919,14 +1919,14 @@ PET|Pelotas|-31.717|-52.328|0.35|a|AM|BR|SBPK|18|1979|1|1|João Simões Lopes Ne
 FKQ|Fakfak|-2.921|132.267|0.35|h|AS|ID|WASF|141|1040|1|1|Fakfak Airport|
 LRE|Longreach|-23.432|144.277|0.35|h|OC|AU|YLRE|191|1936|1|1|Longreach Airport|
 IRA|Kirakira|-10.45|161.898|0.35|h|OC|SB|AGGK|16|1334|1|0|Ngorangora Airport|
-INU|Yaren|-0.548|166.92|0.5|h|OC|NR|ANYN|7|2150|1|1|Nauru International Airport|
+INU|Nauru|-0.548|166.92|0.5|h|OC|NR|ANYN|7|2150|1|1|Nauru International Airport|
 MXH|Moro|-6.363|143.238|0.35|h|OC|PG|AYMR|835|1759|1|0|Moro Airport|
 TIZ|Tari|-5.845|142.948|0.35|h|OC|PG|AYTA|1676|1584|1|0|Tari Airport|
 VAI|Vanimo|-2.693|141.303|0.35|h|OC|PG|AYVN|3|1760|1|1|Vanimo Airport|
 JEG|Aasiaat|68.722|-52.785|0.5|a|AM|GL|BGAA|23|798|1|0|Aasiaat Airport|
 NAQ|Qaanaaq|77.489|-69.389|0.35|a|AM|GL|BGQQ|16|1010|1|0|Qaanaaq Airport|
 JHS|Sisimiut|66.951|-53.729|0.5|a|AM|GL|BGSS|10|798|1|1|Sisimiut Airport|
-CZH|Corozal|18.382|-88.412|0.35|h|AM|BZ|MZCZ|12|669|1|1|Corozal Airport|
+CZH|Corozal (Belize)|18.382|-88.412|0.35|h|AM|BZ|MZCZ|12|669|1|1|Corozal Airport|
 INB|Independence|16.535|-88.442|0.25|h|AM|BZ|MZSV|5|0|0|0|Independence Airport|
 ZEL|Bella Bella|52.185|-128.157|0.35|a|AM|CA|CBBC|43|1127|1|1|Bella Bella (Campbell Island) Airport|
 ZAT|Zhaotong|27.206|103.692|0.5|a|AS|CN|ZPZT|0|0|0|0|Zhaotong Zhaoyang Airport|
@@ -1940,7 +1940,7 @@ YGV|Havre-Saint-Pierre|50.282|-63.611|0.35|a|AM|CA|CYGV|38|1371|1|1|Havre-Saint-
 YHI|Ulukhaktok|70.763|-117.806|0.35|a|AM|CA|CYHI|36|1310|1|0|Ulukhaktok Holman Airport|
 YHY|Hay River|60.84|-115.783|0.35|a|AM|CA|CYHY|165|1828|2|1|Hay River / Merlyn Carter Airport|
 YIO|Pond Inlet|72.689|-77.969|0.35|a|AM|CA|CYIO|55|1219|1|0|Pond Inlet Airport|
-YKF|Breslau|43.461|-80.379|0.35|a|AM|CA|CYKF|321|2134|2|1|Region of Waterloo International Airport|
+YKF|Waterloo (Canada)|43.461|-80.379|0.35|a|AM|CA|CYKF|321|2134|2|1|Region of Waterloo International Airport|
 YPJ|Aupaluk|59.297|-69.6|0.35|a|AM|CA|CYLA|36|1073|1|0|Aupaluk Airport|
 YMO|Moosonee|51.291|-80.608|0.35|a|AM|CA|CYMO|9|1219|2|1|Moosonee Airport|
 YMT|Chibougamau|49.772|-74.528|0.35|a|AM|CA|CYMT|387|1979|1|1|Chapais Airport|
@@ -1958,13 +1958,13 @@ POR|Pori|61.462|21.8|0.25|a|EU|FI|EFPO|13|2350|2|1|Pori Airport|
 NRL|North Ronaldsay|59.368|-2.434|0.25|a|EU|GB|EGEN|12|526|3|0|North Ronaldsay Airport|
 PPW|Papa Westray|59.351|-2.9|0.25|a|EU|GB|EGEP|28|526|3|0|Papa Westray Airport|
 ISC|St. Mary's|49.913|-6.292|0.35|a|EU|GB|EGHE|35|694|2|1|St. Mary's Airport|
-MME|Darlington|54.509|-1.429|0.5|a|EU|GB|EGNV|37|2290|1|1|Teesside International Airport|
+MME|Teesside|54.509|-1.429|0.5|a|EU|GB|EGNV|37|2290|1|1|Teesside International Airport|
 LKN|Leknes|68.152|13.609|0.5|a|EU|NO|ENLK|24|878|1|1|Leknes Airport|
 OSY|Namsos|64.472|11.579|0.35|a|EU|NO|ENNM|2|837|1|1|Namsos Airport|
 RVK|Rørvik|64.838|11.146|0.35|a|EU|NO|ENRM|4|879|1|1|Rørvik Airport, Ryum|
 LYR|Longyearbyen|78.246|15.466|0.35|a|EU|NO|ENSB|27|2318|1|1|Svalbard Airport, Longyear|
 SVJ|Svolvær|68.243|14.669|0.35|a|EU|NO|ENSH|8|946|1|1|Svolvær Airport, Helle|
-SRP|Leirvik|59.792|5.341|0.35|a|EU|NO|ENSO|49|1199|1|1|Stord Airport, Sørstokken|
+SRP|Stord|59.792|5.341|0.35|a|EU|NO|ENSO|49|1199|1|1|Stord Airport, Sørstokken|
 VAW|Vardø|70.355|31.045|0.35|a|EU|NO|ENSS|13|1129|1|1|Vardø Airport, Svartnes|
 BZG|Bydgoszcz|53.097|17.978|0.5|a|EU|PL|EPBY|72|2499|1|1|Ignacy Jan Paderewski Bydgoszcz Airport|
 RNB|Ronneby|56.267|15.265|0.35|a|EU|SE|ESDF|58|2331|1|1|Ronneby Airport|
@@ -1972,7 +1972,7 @@ KLR|Kalmar|56.686|16.288|0.35|a|EU|SE|ESMQ|5|2050|2|1|Kalmar Airport|
 SFT|Skellefteå|64.625|21.077|0.35|a|EU|SE|ESNS|48|2520|1|1|Skellefteå Airport|
 OSD|Östersund|63.194|14.504|0.35|a|EU|SE|ESNZ|376|2499|1|1|Åre Östersund Airport|
 AGH|Ängelholm|56.296|12.847|0.35|a|EU|SE|ESTA|21|1944|1|1|Ängelholm-Helsingborg Airport|
-SMS|Vohilava|-17.094|49.816|0.35|h|AF|MG|FMMS|2|1051|1|1|Sainte Marie Airport|
+SMS|Sainte-Marie (Madagascar)|-17.094|49.816|0.35|h|AF|MG|FMMS|2|1051|1|1|Sainte Marie Airport|
 SVB|Sambava|-14.279|50.175|0.35|h|AF|MG|FMNS|6|1395|1|1|Sambava Airport|
 TLE|Toliara|-23.383|43.728|0.35|h|AF|MG|FMST|9|2000|2|1|Toliara Airport|
 NOV|Huambo|-12.809|15.761|0.35|h|AF|AO|FNHU|1703|2659|2|1|Albano Machado Airport|
@@ -1990,13 +1990,13 @@ MQX|Mekele|13.467|39.534|0.35|h|AF|ET|HAMK|2254|3599|1|1|Mekele Alula Aba Nega A
 AKF|Kufra|24.179|23.314|0.35|a|AF|LY|HLKF|417|3659|2|1|Kufra Airport|
 ACV|Arcata|40.978|-124.109|0.5|a|AM|US|KACV|67|1842|2|1|California Redwood Coast-Humboldt County Airport|
 AIA|Alliance|42.053|-102.804|0.35|a|AM|US|KAIA|1198|2805|3|1|Alliance Municipal Airport|
-ATY|Watertown|44.914|-97.155|0.35|a|AM|US|KATY|533|2102|2|1|Watertown Regional Airport|
+ATY|Watertown (Dakota du Sud)|44.914|-97.155|0.35|a|AM|US|KATY|533|2102|2|1|Watertown Regional Airport|
 BQK|Brunswick|31.259|-81.466|0.35|a|AM|US|KBQK|8|2438|1|1|Brunswick Golden Isles Airport|
 BRO|Brownsville|25.907|-97.425|0.35|a|AM|US|KBRO|7|2255|2|1|Brownsville South Padre Island International Airport|
 CDR|Chadron|42.838|-103.095|0.35|a|AM|US|KCDR|1005|1828|2|1|Chadron Municipal Airport|
 CLL|College Station|30.589|-96.364|0.35|a|AM|US|KCLL|98|2133|2|1|Easterwood Field|
 CPR|Casper|42.907|-106.462|0.35|a|AM|US|KCPR|1631|3098|2|1|Casper-Natrona County International Airport|
-CSG|Columbus|32.516|-84.94|0.35|a|AM|US|KCSG|121|2132|2|1|Columbus Airport|
+CSG|Columbus (Géorgie)|32.516|-84.94|0.35|a|AM|US|KCSG|121|2132|2|1|Columbus Airport|
 DHN|Dothan|31.321|-85.45|0.35|a|AM|US|KDHN|122|2590|2|1|Dothan Regional Airport|
 GCC|Gillette|44.349|-105.539|0.35|a|AM|US|KGCC|1330|2286|2|1|Northeast Wyoming Regional Airport|
 GTR|Columbus Golden Triangle|33.45|-88.591|0.35|a|AM|US|KGTR|80|2439|1|1|Golden Triangle Regional Airport|
@@ -2005,14 +2005,14 @@ LBE|Latrobe|40.276|-79.405|0.25|a|AM|US|KLBE|365|2506|1|1|Arnold Palmer Regional
 LCH|Lake Charles|30.126|-93.223|0.35|a|AM|US|KLCH|5|1981|2|1|Lake Charles Regional Airport|
 LNK|Lincoln|40.845|-96.762|0.5|a|AM|US|KLNK|372|3932|3|1|Lincoln Airport|
 LSE|La Crosse|43.879|-91.257|0.35|a|AM|US|KLSE|200|2664|3|1|La Crosse Regional Airport|
-LUK|Cincinnati|39.102|-84.419|0.25|a|AM|US|KLUK|147|1859|3|1|Cincinnati Municipal Airport Lunken Field|
+LUK|Cincinnati Lunken|39.102|-84.419|0.25|a|AM|US|KLUK|147|1859|3|1|Cincinnati Municipal Airport Lunken Field|
 YUM|Yuma|32.651|-114.609|0.35|a|AM|US|KNYL|65|4053|3|1|Yuma International Airport / Marine Corps Air Station Yuma|
 PVU|Provo|40.219|-111.722|0.7|a|AM|US|KPVU|1371|2622|2|1|Provo Municipal Airport|
 RKS|Rock Springs|41.594|-109.065|0.35|a|AM|US|KRKS|2062|3048|2|1|Southwest Wyoming Regional Airport|
-MQT|Gwinn|46.351|-87.396|0.35|a|AM|US|KSAW|372|2765|1|1|Marquette Sawyer Regional Airport|
+MQT|Marquette|46.351|-87.396|0.35|a|AM|US|KSAW|372|2765|1|1|Marquette Sawyer Regional Airport|
 TYR|Tyler|32.354|-95.402|0.35|a|AM|US|KTYR|166|2540|3|1|Tyler Pounds Regional Airport|
 VLD|Valdosta|30.782|-83.277|0.35|a|AM|US|KVLD|62|2439|2|1|Valdosta Regional Airport|
-EAS|Hondarribia|43.356|-1.791|0.7|a|EU|ES|LESO|5|1754|1|1|San Sebastián Airport|
+EAS|Saint-Sébastien|43.356|-1.791|0.7|a|EU|ES|LESO|5|1754|1|1|San Sebastián Airport|
 DCM|Castres|43.556|2.289|0.35|a|EU|FR|LFCK|240|1825|1|1|Castres Mazamet Airport|
 DLE|Dole|47.039|5.428|0.5|a|EU|FR|LFGJ|197|2230|1|1|Dole Tavaux Airport|
 TLN|Hyères|43.097|6.146|0.5|a|EU|FR|LFTH|2|2119|2|1|Toulon-Hyères Airport|
@@ -2022,8 +2022,8 @@ GPA|Patras|38.151|21.426|0.7|a|EU|GR|LGRX|14|3351|1|1|Patras Araxos Agamemnon Ai
 SKU|Skiros Island|38.968|24.487|0.35|a|EU|GR|LGSY|13|3001|1|1|Skiros Airport|
 LMP|Lampedusa|35.498|12.618|0.7|a|EU|IT|LICD|21|1800|1|1|Lampedusa Airport|
 PNL|Pantelleria|36.817|11.969|0.5|a|EU|IT|LICG|191|1734|2|1|Pantelleria Airport|
-SMA|Vila do Porto|36.971|-25.171|0.35|a|EU|PT|LPAZ|94|3048|1|1|Santa Maria Airport|
-PXO|Vila Baleira|33.073|-16.35|0.5|a|EU|PT|LPPS|104|3005|1|1|Porto Santo Airport|
+SMA|Santa Maria (Açores)|36.971|-25.171|0.35|a|EU|PT|LPAZ|94|3048|1|1|Santa Maria Airport|
+PXO|Porto Santo|33.073|-16.35|0.5|a|EU|PT|LPPS|104|3005|1|1|Porto Santo Airport|
 ERC|Erzincan|39.71|39.527|0.35|a|AS|TR|LTCD|1153|3000|1|1|Erzincan Airport|
 KSY|Kars|40.562|43.115|0.5|a|AS|TR|LTCF|1795|3500|1|1|Kars Airport|
 BAL|Batman|37.929|41.117|0.5|a|AS|TR|LTCJ|555|3048|1|1|Batman Airport|
@@ -2062,7 +2062,7 @@ RYK|Rahim Yar Khan|28.384|70.28|0.35|a|AS|PK|OPRK|83|2999|1|1|Shaikh Zaid Airpor
 CYF|Chefornak|60.137|-164.279|0.25|a|AM|US|PACK|15|984|1|0|Chefornak Airport|
 CDV|Cordova|60.492|-145.478|0.35|a|AM|US|PACV|16|2286|2|1|Merle K (Mudhole) Smith Airport|
 DLG|Dillingham|59.045|-158.505|0.5|a|AM|US|PADL|25|1950|1|1|Dillingham Airport|
-DUT|Unalaska|53.899|-166.545|0.5|a|AM|US|PADU|7|1371|1|1|Tom Madsen (Dutch Harbor) Airport|
+DUT|Dutch Harbor|53.899|-166.545|0.5|a|AM|US|PADU|7|1371|1|1|Tom Madsen (Dutch Harbor) Airport|
 KKH|Kongiganak|59.961|-162.881|0.25|a|AM|US|PADY|9|731|1|0|Kongiganak Airport|
 EEK|Eek|60.213|-162.044|0.25|a|AM|US|PAEE|4|988|1|0|Eek Airport|
 ENA|Kenai|60.571|-151.245|0.35|a|AM|US|PAEN|30|2394|3|1|Kenai Municipal Airport|
@@ -2077,7 +2077,7 @@ ANV|Anvik|62.647|-160.191|0.35|a|AM|US|PANV|89|1219|1|0|Anvik Airport|
 OBU|Kobuk|66.912|-156.897|0.35|a|AM|US|PAOB|42|1225|1|0|Kobuk Airport|
 HNH|Hoonah|58.096|-135.41|0.35|a|AM|US|PAOH|6|1026|1|1|Hoonah Airport|
 OOK|Toksook Bay|60.541|-165.087|0.35|a|AM|US|PAOO|18|975|1|0|Toksook Bay Airport|
-STG|St George|56.577|-169.664|0.35|a|AM|US|PAPB|38|1518|1|0|St George Airport|
+STG|St George (Alaska)|56.577|-169.664|0.35|a|AM|US|PAPB|38|1518|1|0|St George Airport|
 SHH|Shishmaref|66.25|-166.089|0.35|a|AM|US|PASH|4|1523|1|1|Shishmaref Airport|
 SIT|Sitka|57.047|-135.362|0.5|a|AM|US|PASI|6|2194|1|1|Sitka Rocky Gutierrez Airport|
 SNP|St Paul Island|57.166|-170.223|0.35|a|AM|US|PASN|19|1981|1|1|St Paul Island Airport|
@@ -2090,12 +2090,12 @@ PNI|Pohnpei Island|6.985|158.21|0.35|h|OC|FM|PTPN|3|2011|1|1|Pohnpei Internation
 OBO|Obihiro|42.733|143.217|0.5|a|AS|JP|RJCB|154|2499|1|1|Tokachi-Obihiro Airport|
 UBJ|Ube|33.93|131.279|0.35|a|AS|JP|RJDC|7|2499|1|1|Yamaguchi Ube Airport|
 TSJ|Tsushima|34.285|129.331|0.35|a|AS|JP|RJDT|65|1900|1|1|Tsushima Airport|
-GAJ|Higashine|38.412|140.371|0.35|a|AS|JP|RJSC|108|1999|1|1|Yamagata Airport|
+GAJ|Yamagata|38.412|140.371|0.35|a|AS|JP|RJSC|108|1999|1|1|Yamagata Airport|
 RSU|Yeosu|34.842|127.617|0.5|a|AS|KR|RKJY|16|2100|1|1|Yeosu Airport|
 HIN|Sacheon|35.089|128.072|0.35|a|AS|KR|RKPS|8|2743|2|1|Sacheon Airport / Sacheon Air Base|
 USN|Ulsan|35.593|129.352|0.35|a|AS|KR|RKPU|14|1999|1|1|Ulsan Airport|
 KPO|Pohang|35.988|129.42|0.35|a|AS|KR|RKTH|21|2133|1|1|Pohang Airport (G-815/K-3)|
-CBO|Datu Odin Sinsuat|7.165|124.21|0.35|h|AS|PH|RPMC|58|1900|1|1|Cotabato (Awang) Airport|
+CBO|Cotabato|7.165|124.21|0.35|h|AS|PH|RPMC|58|1900|1|1|Cotabato (Awang) Airport|
 SUG|Surigao City|9.756|125.481|0.35|h|AS|PH|RPMS|6|1707|1|1|Surigao Airport|
 TUG|Tuguegarao City|17.643|121.733|0.35|h|AS|PH|RPUT|21|1967|1|1|Tuguegarao Airport|
 RXS|Roxas City|11.598|122.752|0.35|h|AS|PH|RPVR|3|1890|1|1|Roxas Airport|
@@ -2103,7 +2103,7 @@ USU|Coron|12.122|120.101|0.5|h|AS|PH|RPVV|45|1005|1|0|Francisco B. Reyes (Busuan
 EQS|Esquel|-42.908|-71.14|0.35|a|AM|AR|SAVE|799|2399|2|1|Esquel Brigadier Antonio Parodi International Airport|
 MDQ|Mar del Plata|-37.934|-57.573|0.5|a|AM|AR|SAZM|22|2200|1|1|Ástor Piazzola International Airport|
 JTC|Bauru|-22.161|-49.07|0.35|h|AM|BR|SBAE|598|2009|1|1|Bauru/Arealva–Moussa Nakhal Tobias State Airport|
-BVB|Boa Vista|2.846|-60.691|0.5|h|AM|BR|SBBV|84|2699|1|1|Atlas Brasil Cantanhede International Airport|
+BVB|Boa Vista (Brésil)|2.846|-60.691|0.5|h|AM|BR|SBBV|84|2699|1|1|Atlas Brasil Cantanhede International Airport|
 CAC|Cascavel|-25.0|-53.501|0.35|h|AM|BR|SBCA|756|1770|1|1|Coronel Adalberto Mendes da Silva Airport|
 CFB|Cabo Frio|-22.921|-42.072|0.35|h|AM|BR|SBCB|7|2549|1|1|Cabo Frio Airport|
 CXJ|Caxias do Sul|-29.197|-51.188|0.35|a|AM|BR|SBCX|753|1669|1|1|Hugo Cantergiani Regional Airport|
@@ -2112,7 +2112,7 @@ FEN|Fernando de Noronha|-3.855|-32.423|0.35|h|AM|BR|SBFN|59|1844|1|1|Fernando de
 IPN|Ipatinga|-19.471|-42.488|0.35|h|AM|BR|SBIP|240|2004|1|1|Usiminas Airport|
 MOC|Montes Claros|-16.707|-43.819|0.35|h|AM|BR|SBMK|668|2100|1|1|Mário Ribeiro Airport|
 MCP|Macapá|0.051|-51.072|0.5|h|AM|BR|SBMQ|17|2100|1|1|Macapá - Alberto Alcolumbre International Airport|
-OPS|Sinop|-11.885|-55.586|0.5|h|AM|BR|SBSI|374|1630|1|1|Presidente João Batista Figueiredo Airport|
+OPS|Sinop (Brésil)|-11.885|-55.586|0.5|h|AM|BR|SBSI|374|1630|1|1|Presidente João Batista Figueiredo Airport|
 SJK|São José Dos Campos|-23.229|-45.861|0.35|h|AM|BR|SBSJ|646|2676|1|1|Professor Urbano Ernesto Stumpf Airport|
 OCC|Coca|-0.457|-76.99|0.35|h|AM|EC|SECO|254|2060|1|1|Francisco de Orellana Airport|
 CUE|Cuenca|-2.889|-78.984|0.35|h|AM|EC|SECU|2532|1900|1|1|Mariscal Lamar Airport|
@@ -2121,7 +2121,7 @@ MTR|Montería|8.824|-75.826|0.5|h|AM|CO|SKMR|12|2297|1|1|Los Garzones Airport|
 MVP|Mitú|1.254|-70.234|0.35|h|AM|CO|SKMU|207|1794|1|1|Fabio Alberto Leon Bentley Airport|
 PCR|Puerto Carreño|6.185|-67.493|0.35|h|AM|CO|SKPC|54|1800|1|1|German Olano Airport|
 PDA|Puerto Inírida|3.854|-67.906|0.35|h|AM|CO|SKPD|140|1801|1|1|Obando Cesar Gaviria Trujillo Airport|
-PSO|Chachagüí|1.397|-77.291|0.5|h|AM|CO|SKPS|1814|2311|1|1|Antonio Nariño Airport|
+PSO|Pasto|1.397|-77.291|0.5|h|AM|CO|SKPS|1814|2311|1|1|Antonio Nariño Airport|
 PEM|Puerto Maldonado|-12.614|-69.229|0.35|h|AM|PE|SPTU|201|3499|1|1|Padre Aldamiz International Airport|
 PDP|Punta del Este|-34.855|-55.094|0.5|a|AM|UY|SULS|29|2132|2|1|Capitan Corbeta CA Curbelo International Airport|
 VIG|El Vigía|8.624|-71.673|0.5|h|AM|VE|SVVG|76|3244|1|1|Juan Pablo Pérez Alfonso Airport|
@@ -2133,14 +2133,14 @@ AZN|Andijan|40.728|72.294|0.5|a|AS|UZ|UZFA|462|3297|1|1|Andijan International Ai
 JLR|Jabalpur|23.178|80.052|0.5|h|AS|IN|VAJB|495|2749|1|1|Jabalpur Airport|
 CXB|Cox's Bazar|21.458|91.963|0.5|h|AS|BD|VGCB|4|2069|1|1|Cox's Bazar Airport|
 JSR|Jashore|23.184|89.161|0.35|h|AS|BD|VGJR|6|2438|1|1|Jessore Airport|
-RJA|Madhurapudi|17.106|81.813|0.5|h|AS|IN|VORY|46|3165|1|1|Rajahmundry Airport|
+RJA|Rajahmundry|17.106|81.813|0.5|h|AS|IN|VORY|46|3165|1|1|Rajahmundry Airport|
 PHS|Phitsanulok|16.783|100.279|0.35|h|AS|TH|VTPP|47|3000|1|1|Phitsanulok Airport|
 UBP|Ubon Ratchathani|15.251|104.87|0.5|h|AS|TH|VTUU|124|3001|1|1|Ubon Ratchathani Airport|
 UIH|Quy Nohn|13.955|109.042|0.35|h|AS|VN|VVPC|24|3051|1|1|Phu Cat Airport|
 PXU|Pleiku|14.005|108.017|0.35|h|AS|VN|VVPK|742|2399|1|1|Pleiku Airport|
 AKY|Sittwe|20.133|92.871|0.35|h|AS|MM|VYSW|8|1829|1|1|Sittwe Airport|
 BMU|Bima|-8.537|118.685|0.35|h|AS|ID|WADB|1|1647|1|1|Sultan Muhammad Salahuddin Airport|
-TMC|Radamata|-9.409|119.243|0.5|h|AS|ID|WATK|49|1799|1|1|Tambolaka Airport|
+TMC|Sumba Tambolaka|-9.409|119.243|0.5|h|AS|ID|WATK|49|1799|1|1|Tambolaka Airport|
 PKY|Palangkaraya|-2.227|113.943|0.5|h|AS|ID|WAGG|25|2499|1|1|Tjilik Riwut Airport|
 MKQ|Merauke|-8.524|140.42|0.5|h|AS|ID|WAKK|3|1850|1|1|Mopah International Airport|
 LUV|Langgur|-5.76|132.759|0.35|h|AS|ID|WAPF|24|2350|1|1|Karel Sadsuitubun Airport|
@@ -2148,11 +2148,11 @@ BEJ|Tanjung Redeb - Borneo Island|2.148|117.431|0.5|h|AS|ID|WAQT|18|1409|1|1|Kal
 MLG|Malang|-7.929|112.714|0.35|h|AS|ID|WARA|526|2499|2|1|Abdul Rachman Saleh Airport|
 LWY|Lawas|4.849|115.408|0.35|h|AS|MY|WBGW|2|686|1|0|Lawas Airport|
 TNJ|Tanjung Pinang-Bintan Island|0.924|104.533|0.35|h|AS|ID|WIDN|16|2249|1|1|Raja Haji Fisabilillah International Airport|
-ALH|Albany|-34.943|117.809|0.35|a|OC|AU|YABA|71|1800|2|1|Albany Airport|
+ALH|Albany (Australie)|-34.943|117.809|0.35|a|OC|AU|YABA|71|1800|2|1|Albany Airport|
 BQB|Busselton|-33.687|115.4|0.35|a|OC|AU|YBLN|17|2460|1|1|Busselton Margaret River Regional Airport|
 PPP|Proserpine|-20.494|148.554|0.5|h|OC|AU|YBPN|25|2072|1|1|Proserpine Whitsunday Coast Airport|
 DMD|Doomadgee|-17.94|138.822|0.35|h|OC|AU|YDMG|47|1655|1|1|Doomadgee Airport|
-GET|Moonyoonooka|-28.796|114.707|0.35|a|OC|AU|YGEL|37|2389|3|1|Geraldton Airport|
+GET|Geraldton|-28.796|114.707|0.35|a|OC|AU|YGEL|37|2389|3|1|Geraldton Airport|
 LDH|Lord Howe Island|-31.538|159.075|0.35|a|OC|AU|YLHI|2|885|1|0|Lord Howe Island Airport|
 MIM|Merimbula|-36.909|149.901|0.35|a|OC|AU|YMER|2|1602|1|1|Merimbula Airport|
 MNG|Maningrida|-12.056|134.234|0.35|h|OC|AU|YMGD|37|1530|1|1|Maningrida Airport|
@@ -2162,13 +2162,13 @@ PBO|Paraburdoo|-23.171|117.745|0.35|h|OC|AU|YPBO|429|2132|1|1|Paraburdoo Airport
 LEA|Exmouth|-22.235|114.09|0.35|h|OC|AU|YPLM|6|3047|1|1|Learmonth Airport|
 RMA|Roma|-26.545|148.775|0.35|h|OC|AU|YROM|315|1503|2|1|Roma Airport|
 DBO|Dubbo|-32.217|148.575|0.5|a|OC|AU|YSDU|285|1708|2|1|Dubbo City Regional Airport|
-WGA|Forest Hill|-35.163|147.468|0.35|a|OC|AU|YSWG|221|1769|2|1|Wagga Wagga Airport|
+WGA|Wagga Wagga|-35.163|147.468|0.35|a|OC|AU|YSWG|221|1769|2|1|Wagga Wagga Airport|
 BWT|Burnie|-40.997|145.726|0.35|a|OC|AU|YWYY|19|1649|2|1|Wynyard Airport|
 KKI|Akiachak|60.914|-161.493|0.25|a|AM|US|PFZK|7|1005|2|0|Akiachak Airport|
 AEB|Baise|23.721|106.96|0.35|h|AS|CN|ZGBS|149|2499|1|1|Baise (Bose) Bama Airport|
 HJJ|Huaihua|27.443|109.705|0.5|a|AS|CN|ZGCJ|269|2200|1|0|Huaihua Zhijiang Airport|
 LLF|Yongzhou|26.339|111.61|0.5|a|AS|CN|ZGLG|104|2599|1|0|Yongzhou Lingling Airport|
-WUZ|Tangbu|23.403|111.093|0.35|h|AS|CN|ZGWZ|109|2499|1|1|Wuzhou Xijiang Airport|
+WUZ|Wuzhou|23.403|111.093|0.35|h|AS|CN|ZGWZ|109|2499|1|1|Wuzhou Xijiang Airport|
 YZY|Zhangye|38.802|100.675|0.5|a|AS|CN|ZLZY|1609|3000|1|0|Zhangye Ganzhou Airport|
 SYM|Pu'er|22.793|100.959|0.5|h|AS|CN|ZPSM|0|2470|1|0|Pu'er Simao Airport|
 BPX|Bangda|30.554|97.108|0.5|a|AS|CN|ZUBD|4334|4500|1|1|Qamdo Bangda Airport|
@@ -2178,7 +2178,7 @@ CHG|Shuangta|41.538|120.435|0.35|a|AS|CN|ZYCY|173|2000|1|0|Chaoyang Airport|
 HEK|Heihe|50.172|127.309|0.5|a|AS|CN|ZYHE|319|2499|1|1|Heihe Aihui Airport|
 OHE|Mohe|52.917|122.423|0.5|a|AS|CN|ZYMH|560|2200|1|1|Mohe Gulian Airport|
 TNK|Tununak|60.57|-165.247|0.35|a|AM|US|4KA|4|1005|2|0|Tununak Airport|
-PND|Punta Gorda|16.102|-88.808|0.35|h|AM|BZ|MZPG|2|722|1|1|Punta Gorda Airport|
+PND|Punta Gorda (Belize)|16.102|-88.808|0.35|h|AM|BZ|MZPG|2|722|1|1|Punta Gorda Airport|
 YAX|Angling Lake|53.849|-89.579|0.35|a|AM|CA|CKB6|217|1097|1|0|Wapekeka Airport|
 WNN|Wunnumin Lake|52.894|-89.289|0.35|a|AM|CA|CKL3|250|1066|1|0|Wunnumin Lake Airport|
 YAG|Fort Frances|48.656|-93.443|0.25|a|AM|CA|CYAG|343|1371|2|1|Fort Frances Municipal Airport|
@@ -2193,18 +2193,18 @@ HVG|Honningsvåg|71.01|25.984|0.35|a|EU|NO|ENHV|13|879|1|1|Honningsvåg Airport,
 SOJ|Sørkjosen|69.787|20.959|0.35|a|EU|NO|ENSR|5|918|1|1|Sørkjosen Airport|
 CAB|Cabinda|-5.598|12.188|0.35|h|AF|AO|FNCA|20|2499|1|1|Cabinda Airport|
 MDK|Mbandaka|0.023|18.289|0.35|h|AF|CD|FZEA|317|2201|1|1|Mbandaka Airport|
-CKB|Bridgeport|39.297|-80.228|0.35|a|AM|US|KCKB|371|2377|1|1|North Central West Virginia Airport|
+CKB|Clarksburg|39.297|-80.228|0.35|a|AM|US|KCKB|371|2377|1|1|North Central West Virginia Airport|
 ELD|El Dorado|33.221|-92.813|0.35|a|AM|US|KELD|84|2011|1|1|South Arkansas Regional Airport at Goodwin Field|
 EWB|New Bedford|41.676|-70.957|0.35|a|AM|US|KEWB|24|1645|2|1|New Bedford Regional Airport|
 HYA|Hyannis|41.669|-70.28|0.5|a|AM|US|KHYA|16|1653|2|1|Cape Cod Gateway Airport|
-SPI|Springfield SPI|39.844|-89.678|0.35|a|AM|US|KSPI|182|2438|3|1|Abraham Lincoln Capital Airport|
+SPI|Springfield (Illinois)|39.844|-89.678|0.35|a|AM|US|KSPI|182|2438|3|1|Abraham Lincoln Capital Airport|
 BOC|Isla Colón|9.341|-82.251|0.35|h|AM|PA|MPBO|3|1499|1|1|Bocas del Toro "Isla Colón" International Airport|
 CYO|Cayo Largo del Sur|21.617|-81.546|0.25|h|AM|CU|MUCL|3|3008|1|1|Vilo Acuña International Airport|
-CYB|West End|19.687|-79.883|0.35|h|AM|KY|MWCB|2|1828|1|1|Charles Kirkconnell International Airport|
+CYB|Cayman Brac|19.687|-79.883|0.35|h|AM|KY|MWCB|2|1828|1|1|Charles Kirkconnell International Airport|
 AIT|Aitutaki|-18.837|-159.761|0.35|h|OC|CK|NCAI|4|1804|1|1|Aitutaki Airport|
 RUR|Rurutu|-22.434|-151.361|0.35|h|OC|PF|NTAR|5|1449|1|1|Rurutu Airport|
 TUB|Tubuai|-23.365|-149.524|0.35|h|OC|PF|NTAT|2|1499|1|1|Tubuai Airport|
-TIH|Tuherahera|-15.12|-148.231|0.35|h|OC|PF|NTGC|2|1199|1|1|Tikehau Airport|
+TIH|Tikehau|-15.12|-148.231|0.35|h|OC|PF|NTGC|2|1199|1|1|Tikehau Airport|
 AHE|Ahe Atoll|-14.428|-146.257|0.35|h|OC|PF|NTHE|3|1239|1|1|Ahe Airport|
 TKX|Takaroa|-14.456|-145.025|0.35|h|OC|PF|NTKR|4|1052|1|1|Takaroa Airport|
 DEA|Dera Ghazi Khan|29.961|70.486|0.25|a|AS|PK|OPDG|150|1980|1|1|Dera Ghazi Khan Airport|
@@ -2213,9 +2213,9 @@ WTK|Noatak|67.561|-162.98|0.35|a|AM|US|PAWN|27|1216|1|0|Noatak Airport|
 AET|Allakaket|66.552|-152.622|0.35|a|AM|US|PFAL|134|1219|1|0|Allakaket Airport|
 CIJ|Cobija|-11.039|-68.783|0.35|h|AM|BO|SLCO|271|2000|1|1|Capitán Aníbal Arab Airport|
 KNG|Kaimana|-3.645|133.695|0.35|h|AS|ID|WASK|6|1599|1|1|Utarom Airport|
-MOF|Waioti|-8.64|122.238|0.35|h|AS|ID|WATC|35|1822|1|1|Frans Xavier Seda Airport|
+MOF|Maumere|-8.64|122.238|0.35|h|AS|ID|WATC|35|1822|1|1|Frans Xavier Seda Airport|
 EPR|Esperance|-33.684|121.823|0.35|a|OC|AU|YESP|143|1499|2|1|Esperance Airport|
-NLK|Burnt Pine|-29.042|167.939|0.35|a|OC|NF|YSNF|113|1950|2|1|Norfolk Island International Airport|
+NLK|Île Norfolk|-29.042|167.939|0.35|a|OC|NF|YSNF|113|1950|2|1|Norfolk Island International Airport|
 NUP|Nunapitchuk|60.906|-162.44|0.25|a|AM|US|PPIT|4|914|2|0|Nunapitchuk Airport|
 ATT|Atmautluak|60.867|-162.273|0.35|a|AM|US|4A2|5|914|1|0|Atmautluak Airport|
 KOZ|Ouzinkie|57.942|-152.464|0.35|a|AM|US|4K5|17|1005|1|0|Ouzinkie Airport|
@@ -2261,7 +2261,7 @@ YOJ|High Level|58.621|-117.165|0.35|a|AM|CA|CYOJ|338|1524|1|1|High Level Airport
 YPN|Port-Menier|49.836|-64.289|0.35|a|AM|CA|CYPN|51|1489|1|1|Port-Menier Airport|
 YPR|Prince Rupert|54.286|-130.445|0.35|a|AM|CA|CYPR|35|1828|1|1|Prince Rupert Airport|
 YPY|Fort Chipewyan|58.767|-111.117|0.35|a|AM|CA|CYPY|232|1524|1|1|Fort Chipewyan Airport|
-YQY|Sydney|46.161|-60.05|0.35|a|AM|CA|CYQY|62|2154|2|1|Sydney / J.A. Douglas McCurdy Airport|
+YQY|Sydney (Canada)|46.161|-60.05|0.35|a|AM|CA|CYQY|62|2154|2|1|Sydney / J.A. Douglas McCurdy Airport|
 YRB|Resolute Bay|74.717|-94.969|0.35|a|AM|CA|CYRB|66|1981|1|0|Resolute Bay Airport|
 YSY|Sachs Harbour|71.994|-125.243|0.25|a|AM|CA|CYSY|86|1219|1|0|Sachs Harbour (David Nasogaluak Jr. Saaryuaq) Airport|
 YTQ|Tasiujaq|58.668|-69.956|0.35|a|AM|CA|CYTQ|37|1072|1|0|Tasiujaq Airport|
@@ -2283,16 +2283,16 @@ TKD|Sekondi-Takoradi|4.896|-1.775|0.35|h|AF|GH|DGTK|6|1751|1|1|Takoradi Airport|
 BNI|Benin|6.317|5.6|0.5|h|AF|NG|DNBE|79|2398|1|1|Benin Airport|
 CBQ|Calabar|4.976|8.347|0.35|h|AF|NG|DNCA|64|2450|1|1|Margaret Ekpo International Airport|
 QOW|Owerri|5.427|7.206|0.5|h|AF|NG|DNIM|114|2699|1|1|Sam Mbakwe International Cargo Airport|
-QRW|Okpe|5.598|5.819|0.5|h|AF|NG|DNSU|74|2093|1|1|Warri Airport|
+QRW|Warri|5.598|5.819|0.5|h|AF|NG|DNSU|74|2093|1|1|Warri Airport|
 ANR|Antwerp|51.191|4.463|0.5|a|EU|BE|EBAW|12|1509|1|1|Antwerp International Airport (Deurne)|
 TAY|Tartu|58.307|26.686|0.35|a|EU|EE|EETU|67|1799|1|1|Tartu Airport|
 KAJ|Kajaani|64.285|27.692|0.35|a|EU|FI|EFKI|147|2499|1|1|Kajaani Airport|
 SVL|Savonlinna|61.943|28.945|0.35|a|EU|FI|EFSA|95|2300|1|1|Savonlinna Airport|
 SOY|Stronsay|59.155|-2.641|0.25|a|EU|GB|EGER|12|514|2|0|Stronsay Airport|
 WRY|Westray|59.35|-2.95|0.25|a|EU|GB|EGEW|9|15|4|1|Westray Airport|
-ACI|Saint Anne|49.706|-2.215|0.35|a|EU|GG|EGJA|88|876|3|1|Alderney Airport|
+ACI|Aurigny|49.706|-2.215|0.35|a|EU|GG|EGJA|88|876|3|1|Alderney Airport|
 WIC|Wick|58.459|-3.093|0.35|a|EU|GB|EGPC|38|1830|1|1|Wick John O'Groats Airport|
-BEB|Balivanich|57.481|-7.363|0.35|a|EU|GB|EGPL|6|1837|2|1|Benbecula Airport|
+BEB|Benbecula|57.481|-7.363|0.35|a|EU|GB|EGPL|6|1837|2|1|Benbecula Airport|
 CFN|Donegal|55.044|-8.341|0.35|a|EU|IE|EIDL|9|1495|1|1|Donegal Airport|
 EBJ|Esbjerg|55.526|8.553|0.35|a|EU|DK|EKEB|30|2599|1|1|Esbjerg Airport|
 HAA|Hasvik|70.487|22.14|0.35|a|EU|NO|ENHK|6|968|1|1|Hasvik Airport|
@@ -2304,7 +2304,7 @@ MXX|Mora|60.958|14.511|0.25|a|EU|SE|ESKM|193|1813|1|1|Mora Airport|
 EVG|Sveg|62.048|14.423|0.25|a|EU|SE|ESND|359|1700|1|1|Sveg Airport|
 AJR|Arvidsjaur|65.59|19.282|0.35|a|EU|SE|ESNX|379|2499|1|1|Arvidsjaur Airport|
 ORB|Örebro|59.224|15.038|0.25|a|EU|SE|ESOE|57|3269|1|1|Örebro Airport|
-HFS|Råda|60.02|13.579|0.25|a|EU|SE|ESOH|144|1509|1|1|Hagfors Airport|
+HFS|Hagfors|60.02|13.579|0.25|a|EU|SE|ESOH|144|1509|1|1|Hagfors Airport|
 KSD|Karlstad|59.445|13.337|0.25|a|EU|SE|ESOK|107|2516|2|1|Karlstad Airport|
 BLE|Borlange|60.422|15.515|0.25|a|EU|SE|ESSD|153|2310|2|1|Dala Airport|
 NRK|Norrköping|58.586|16.251|0.25|a|EU|SE|ESSP|10|2203|2|1|Norrköping Airport|
@@ -2319,7 +2319,7 @@ FTU|Tôlanaro|-25.038|46.956|0.35|h|AF|MG|FMSD|9|1609|1|1|Tôlanaro Airport|
 CBT|Catumbela|-12.479|13.487|0.35|h|AF|AO|FNCT|7|3699|1|1|Catumbela Airport|
 MEG|Malanje|-9.525|16.312|0.25|h|AF|AO|FNMA|1179|2219|1|1|Malanje Airport|
 VXC|Lichinga|-13.274|35.266|0.35|h|AF|MZ|FQLC|1373|2529|1|1|Lichinga Airport|
-MPA|Mpacha|-17.634|24.177|0.35|h|AF|NA|FYKM|958|2292|1|1|Katima Mulilo Airport|
+MPA|Katima Mulilo|-17.634|24.177|0.35|h|AF|NA|FYKM|958|2292|1|1|Katima Mulilo Airport|
 NDU|Rundu|-17.956|19.719|0.25|h|AF|NA|FYRU|1106|3354|1|1|Rundu Airport|
 BUX|Bunia|1.566|30.221|0.25|h|AF|CD|FZKA|1233|2499|1|1|Bunia Airport|
 KND|Kindu|-2.919|25.915|0.35|h|AF|CD|FZOA|497|2200|1|1|Kindu Airport|
@@ -2327,7 +2327,7 @@ MJM|Mbuji Mayi|-6.121|23.569|0.5|h|AF|CD|FZWA|677|1998|1|1|Mbuji Mayi Airport|
 MLW|Monrovia Spriggs Payne|6.289|-10.759|0.25|h|AF|LR|GLMR|8|1828|1|1|Spriggs Payne Airport|
 SNE|Preguiça|16.589|-24.284|0.35|h|AF|CV|GVSN|204|1399|1|1|Preguiça Airport|
 AXU|Axum|14.147|38.773|0.35|h|AF|ET|HAAX|2121|2399|1|1|Axum Airport|
-GDQ|Azezo|12.52|37.434|0.35|h|AF|ET|HAGN|1966|2765|1|1|Gondar Airport|
+GDQ|Gondar|12.52|37.434|0.35|h|AF|ET|HAGN|1966|2765|1|1|Gondar Airport|
 SZE|Semera|11.787|40.992|0.35|h|AF|ET|HASM|424|2499|1|1|Semera Airport|
 ELF|El Fasher|13.615|25.325|0.25|h|AF|SD|HSFS|729|2969|2|1|El Fasher Airport|
 UYL|Nyala|12.053|24.956|0.25|h|AF|SD|HSNN|642|3011|1|1|Nyala Airport|
@@ -2349,7 +2349,7 @@ DEC|Decatur|39.835|-88.866|0.35|a|AM|US|KDEC|208|2589|3|1|Decatur Airport|
 DIK|Dickinson|46.798|-102.802|0.35|a|AM|US|KDIK|790|2225|2|1|Dickinson Theodore Roosevelt Regional Airport|
 DUJ|Dubois|41.178|-78.899|0.35|a|AM|US|KDUJ|554|1677|1|1|DuBois Regional Airport|
 FLG|Flagstaff|35.14|-111.67|0.35|a|AM|US|KFLG|2138|2682|1|1|Flagstaff Pulliam Airport|
-FLO|Florence|34.185|-79.724|0.35|a|AM|US|KFLO|45|1981|2|1|Florence Regional Airport|
+FLO|Florence (Caroline du Sud)|34.185|-79.724|0.35|a|AM|US|KFLO|45|1981|2|1|Florence Regional Airport|
 GCK|Garden City|37.928|-100.724|0.35|a|AM|US|KGCK|881|2224|2|1|Garden City Regional Airport|
 GGG|Longview|32.384|-94.712|0.35|a|AM|US|KGGG|111|3048|2|1|East Texas Regional Airport|
 HGR|Hagerstown|39.709|-77.728|0.35|a|AM|US|KHGR|214|2133|2|1|Hagerstown Regional Richard A Henson Field|
@@ -2382,7 +2382,7 @@ RHI|Rhinelander|45.631|-89.467|0.35|a|AM|US|KRHI|495|2072|2|1|Rhinelander Oneida
 ROW|Roswell|33.302|-104.531|0.35|a|AM|US|KROW|1119|3962|2|1|Roswell Air Center Airport|
 SGU|St George|37.036|-113.51|0.5|a|AM|US|KSGU|896|2834|1|1|St George Regional Airport|
 SJT|San Angelo|31.358|-100.496|0.35|a|AM|US|KSJT|585|2454|3|1|San Angelo Regional Mathis Field|
-SMX|Santa Maria|34.899|-120.457|0.35|a|AM|US|KSMX|80|2439|2|1|Santa Maria Public Airport Captain G Allan Hancock Field|
+SMX|Santa Maria (Californie)|34.899|-120.457|0.35|a|AM|US|KSMX|80|2439|2|1|Santa Maria Public Airport Captain G Allan Hancock Field|
 SPS|Wichita Falls|33.989|-98.492|0.35|a|AM|US|KSPS|311|3992|4|1|Wichita Falls Municipal Airport / Sheppard Air Force Base|
 STC|Saint Cloud|45.547|-94.06|0.35|a|AM|US|KSTC|314|2286|2|1|Saint Cloud Regional Airport|
 SUX|Sioux City|42.398|-96.382|0.35|a|AM|US|KSUX|335|2743|2|1|Sioux Gateway Airport / Brigadier General Bud Day Field|
@@ -2402,10 +2402,10 @@ JSY|Syros Island|37.423|24.951|0.35|a|EU|GR|LGSO|72|1079|1|1|Syros Airport|
 BZO|Bolzano|46.459|11.326|0.9|a|EU|IT|LIPB|240|1739|2|1|Bolzano Airport|
 HFA|Haifa|32.81|35.044|0.5|a|AS|IL|LLHA|9|1317|1|1|Uri Michaeli Haifa International Airport|
 CVU|Corvo|39.672|-31.114|0.35|a|EU|PT|LPCR|19|800|1|1|Corvo Airport|
-SJZ|Velas|38.666|-28.176|0.35|a|EU|PT|LPSJ|95|1412|1|1|São Jorge Airport|
-BAY|Tăuții-Măgherăuș|47.658|23.464|0.35|a|EU|RO|LRBM|184|2150|1|1|Maramureș International Airport|
+SJZ|São Jorge|38.666|-28.176|0.35|a|EU|PT|LPSJ|95|1412|1|1|São Jorge Airport|
+BAY|Baia Mare|47.658|23.464|0.35|a|EU|RO|LRBM|184|2150|1|1|Maramureș International Airport|
 SUJ|Satu Mare|47.703|22.886|0.35|a|EU|RO|LRSM|123|2499|1|1|Satu Mare International Airport|
-LUG|Agno|46.004|8.911|0.25|a|EU|CH|LSZA|279|1414|1|1|Lugano Airport|
+LUG|Lugano|46.004|8.911|0.25|a|EU|CH|LSZA|279|1414|1|1|Lugano Airport|
 ACH|St. Gallen|47.485|9.561|0.35|a|EU|CH|LSZR|398|1455|2|1|Sankt Gallen Altenrhein Airport|
 MZH|Amasya|40.829|35.522|0.35|a|AS|TR|LTAP|536|2926|1|1|Amasya Merzifon Airport|
 ONQ|Zonguldak|41.506|32.089|0.35|a|AS|TR|LTAS|13|2130|1|1|Zonguldak Çaycuma Airport|
@@ -2420,7 +2420,7 @@ CPE|Campeche|19.816|-90.5|0.35|h|AM|MX|MMCP|10|2499|1|1|Ingeniero Alberto Acuña
 CVM|Ciudad Victoria|23.703|-98.956|0.35|h|AM|MX|MMCV|232|2200|1|1|General Pedro Jose Mendez International Airport|
 SLW|Saltillo|25.538|-100.928|0.35|a|AM|MX|MMIO|1456|2897|1|1|Plan de Guadalupe International Airport|
 MAM|Matamoros|25.77|-97.525|0.35|a|AM|MX|MMMA|8|2300|1|1|General Servando Canales International Airport|
-MTT|Cosoleacaque|18.103|-94.581|0.35|h|AM|MX|MMMT|11|2100|1|1|Minatitlán/Coatzacoalcos International Airport|
+MTT|Minatitlán|18.103|-94.581|0.35|h|AM|MX|MMMT|11|2100|1|1|Minatitlán/Coatzacoalcos International Airport|
 PDS|Piedras Negras|28.628|-100.535|0.35|a|AM|MX|MMPG|275|2028|1|1|Piedras Negras International Airport|
 UPN|Uruapan|19.397|-102.039|0.35|h|AM|MX|MMPN|1603|2399|1|1|Uruapan - Licenciado y General Ignacio Lopez Rayon International Airport|
 TAP|Tapachula|14.795|-92.37|0.5|h|AM|MX|MMTP|30|2000|1|1|Tapachula International Airport|
@@ -2433,7 +2433,7 @@ RSD|Rock Sound|24.892|-76.178|0.35|a|AM|BS|MYER|3|2198|1|1|Rock Sound Internatio
 IGA|Matthew Town|20.975|-73.667|0.35|h|AM|BS|MYIG|2|2139|2|1|Inagua Airport|
 LGI|Deadman's Cay|23.179|-75.094|0.35|h|AM|BS|MYLD|3|1219|1|1|Deadman's Cay Airport|
 SML|Stella Maris|23.583|-75.269|0.35|h|AM|BS|MYLS|3|1224|1|1|Stella Maris Airport|
-MYG|Abraham Bay Settlement|22.379|-73.013|0.35|h|AM|BS|MYMM|3|2224|1|1|Mayaguana Airport|
+MYG|Mayaguana|22.379|-73.013|0.35|h|AM|BS|MYMM|3|2224|1|1|Mayaguana Airport|
 KDV|Vunisea|-19.058|178.157|0.35|h|OC|FJ|NFKD|2|0|0|0|Vunisea Airport|
 LBS|Labasa|-16.467|179.34|0.35|h|OC|FJ|NFNL|13|1068|1|1|Labasa Airport|
 RMT|Rimatara Island|-22.637|-152.806|0.35|h|OC|PF|NTAM|18|1391|1|0|Rimatara Airport|
@@ -2444,7 +2444,7 @@ LOD|Longana|-15.307|167.967|0.35|h|OC|VU|NVSG|51|879|1|0|Longana Airport|
 PBJ|Paama Island|-16.432|168.236|0.25|h|OC|VU|NVSI|21|599|1|0|Tavie Airport|
 LPM|Lamap|-16.461|167.829|0.35|h|OC|VU|NVSL|2|0|0|0|Lamap Airport|
 LNB|Lamen Bay|-16.584|168.159|0.35|h|OC|VU|NVSM|2|850|1|0|Lamen Bay Airport|
-FTA|Futuna Island|-19.516|170.232|0.35|h|OC|VU|NVVF|29|700|1|0|Futuna Airport|
+FTA|Futuna (Vanuatu)|-19.516|170.232|0.35|h|OC|VU|NVVF|29|700|1|0|Futuna Airport|
 TGJ|Tiga|-21.096|167.804|0.25|h|OC|NC|NWWA|39|0|0|0|Tiga Airport|
 KOC|Koumac|-20.546|164.256|0.25|h|OC|NC|NWWK|13|1102|1|1|Koumac Airport|
 UVE|Ouvéa|-20.641|166.573|0.35|h|OC|NC|NWWV|7|1100|1|1|Ouvéa Airport|
@@ -2463,7 +2463,7 @@ NSH|Nowshahr|36.664|51.463|0.35|a|AS|IR|OINN|-19|2035|1|1|Nowshahr Airport|
 RZR|Ramsar|36.907|50.687|0.35|a|AS|IR|OINR|-21|2270|2|1|Ramsar Airport|
 CJL|Chitral|35.886|71.8|0.25|a|AS|PK|OPCH|1500|1749|1|1|Chitral Airport|
 PZH|Fort Sandeman|31.358|69.464|0.25|a|AS|PK|OPZB|1441|1829|1|1|Zhob Airport|
-SCT|Mori|12.632|53.906|0.35|h|AS|YE|OYSQ|45|3300|1|1|Socotra Airport|
+SCT|Socotra|12.632|53.906|0.35|h|AS|YE|OYSQ|45|3300|1|1|Socotra Airport|
 BTI|Barter Island|70.134|-143.582|0.35|a|AM|US|PABA|1|1371|1|0|Barter Island Long Range Radar Station Airport|
 CIK|Chalkyitsik|66.645|-143.74|0.25|a|AM|US|PACI|166|1219|1|0|Chalkyitsik Airport|
 MLL|Marshall|61.864|-162.026|0.35|a|AM|US|PADM|31|975|1|0|Marshall Don Hunter Sr Airport|
@@ -2488,7 +2488,7 @@ AIN|Wainwright|70.638|-159.995|0.25|a|AM|US|PAWI|12|1369|1|0|Wainwright Airport|
 YAK|Yakutat|59.509|-139.66|0.35|a|AM|US|PAYA|10|2356|2|1|Yakutat Airport|
 KUK|Kasigluk|60.873|-162.525|0.25|a|AM|US|PFKA|15|914|1|0|Kasigluk Airport|
 KYU|Koyukuk|64.876|-157.727|0.25|a|AM|US|PFKU|45|1219|1|0|Koyukuk Airport|
-JHM|Lahaina|20.963|-156.673|0.35|h|OC|US|PHJH|78|914|1|1|Kapalua Airport|
+JHM|Kapalua|20.963|-156.673|0.35|h|OC|US|PHJH|78|914|1|1|Kapalua Airport|
 PIZ|Point Lay|69.733|-163.005|0.25|a|AM|US|PPIZ|7|1371|1|0|Point Lay LRRS Airport|
 MMJ|Matsumoto|36.167|137.923|0.35|a|AS|JP|RJAF|665|1999|1|1|Shinshu-Matsumoto Airport|
 SHB|Nakashibetsu|43.577|144.96|0.35|a|AS|JP|RJCN|71|1999|1|1|Nakashibetsu Airport|
@@ -2502,9 +2502,9 @@ WNP|Naga|13.585|123.27|0.35|h|AS|PH|RPUN|43|1401|1|1|Naga Airport|
 BSO|Basco|20.451|121.98|0.35|h|AS|PH|RPUO|89|1249|1|1|Basco Airport|
 CRM|Catarman|12.502|124.635|0.35|h|AS|PH|RPVF|2|1349|1|1|Catarman National Airport|
 PRA|Parana|-31.795|-60.48|0.35|a|AM|AR|SAAP|74|2100|1|1|General Urquiza Airport|
-SFN|Santa Fe|-31.712|-60.812|0.35|a|AM|AR|SAAV|17|2325|1|1|Sauce Viejo Airport|
+SFN|Santa Fe (Argentine)|-31.712|-60.812|0.35|a|AM|AR|SAAV|17|2325|1|1|Sauce Viejo Airport|
 AFA|San Rafael|-34.588|-68.404|0.35|a|AM|AR|SAMR|753|2110|1|1|Suboficial Ay Santiago Germano Airport|
-UAQ|San Juan|-31.572|-68.418|0.35|a|AM|AR|SANU|597|2460|1|1|Domingo Faustino Sarmiento Airport|
+UAQ|San Juan (Argentine)|-31.572|-68.418|0.35|a|AM|AR|SANU|597|2460|1|1|Domingo Faustino Sarmiento Airport|
 RGA|Rio Grande|-53.778|-67.749|0.35|a|AM|AR|SAWE|20|2000|1|1|Gobernador Ramón Trejo Noel International Airport|
 ARU|Araçatuba|-21.141|-50.425|0.35|h|AM|BR|SBAU|414|2119|1|1|Araçatuba Airport|
 CLV|Caldas Novas|-17.725|-48.606|0.35|h|AM|BR|SBCN|703|2100|1|1|Nelson Ribeiro Guimarães Airport|
@@ -2517,12 +2517,12 @@ GEL|Santo Ângelo|-28.283|-54.17|0.35|a|AM|BR|SBNM|322|1624|1|1|Santo Ângelo Ai
 PHB|Parnaíba|-2.894|-41.732|0.35|h|AM|BR|SBPB|7|2100|1|1|Parnaíba - Prefeito Doutor João Silva Filho International Airport|
 IZA|Juiz de Fora|-21.513|-43.173|0.35|h|AM|BR|SBZM|411|2524|2|1|Presidente Itamar Franco Airport|
 ZAL|Valdivia|-39.65|-73.086|0.35|a|AM|CL|SCVD|18|2093|1|1|Pichoy Airport|
-GPS|Isla Baltra|-0.454|-90.266|0.5|h|AM|EC|SEGS|63|2400|1|1|Seymour Galapagos Ecological Airport|
+GPS|Galápagos Baltra|-0.454|-90.266|0.5|h|AM|EC|SEGS|63|2400|1|1|Seymour Galapagos Ecological Airport|
 LTX|Latacunga|-0.907|-78.616|0.25|h|AM|EC|SELT|2806|3693|1|1|Cotopaxi International Airport|
-LOH|La Toma|-3.996|-79.372|0.35|h|AM|EC|SECA|1236|2049|1|1|Ciudad de Catamayo Airport|
+LOH|Loja|-3.996|-79.372|0.35|h|AM|EC|SECA|1236|2049|1|1|Ciudad de Catamayo Airport|
 AXM|Armenia|4.453|-75.766|0.5|h|AM|CO|SKAR|1216|2147|1|1|El Eden Airport|
 BUN|Buenaventura|3.82|-76.99|0.35|h|AM|CO|SKBU|15|1202|1|1|Gerardo Tobar López Airport|
-CZU|Corozal|9.333|-75.286|0.35|h|AM|CO|SKCZ|161|1502|1|1|Las Brujas Airport|
+CZU|Corozal (Colombie)|9.333|-75.286|0.35|h|AM|CO|SKCZ|161|1502|1|1|Las Brujas Airport|
 FLA|Florencia|1.589|-75.564|0.35|h|AM|CO|SKFL|245|1499|1|1|Gustavo Artunduaga Paredes Airport|
 GPI|Guapi|2.57|-77.898|0.35|h|AM|CO|SKGP|50|1297|1|1|Guapi Airport|
 NVA|Neiva|2.95|-75.294|0.35|h|AM|CO|SKNV|446|1792|1|1|Benito Salas Airport|
@@ -2579,12 +2579,12 @@ NST|Nakhon Si Thammarat|8.54|99.945|0.35|h|AS|TH|VTSF|4|2100|1|1|Nakhon Si Thamm
 TST|Trang|7.509|99.617|0.35|h|AS|TH|VTST|20|2100|1|1|Trang Airport|
 KKC|Khon Kaen|16.467|102.784|0.5|h|AS|TH|VTUK|204|3050|1|1|Khon Kaen Airport|
 KOP|Nakhon Phanom|17.384|104.643|0.35|h|AS|TH|VTUW|179|2500|1|1|Nakhon Phanom Airport|
-VCL|Tam Nghĩa|15.403|108.706|0.35|h|AS|VN|VVCA|3|3050|1|1|Chu Lai Airport|
+VCL|Chu Lai|15.403|108.706|0.35|h|AS|VN|VVCA|3|3050|1|1|Chu Lai Airport|
 VCS|Con Dao|8.732|106.633|0.35|h|AS|VN|VVCS|6|1830|1|1|Con Dao Airport|
 VDH|Dong Hoi|17.515|106.591|0.5|h|AS|VN|VVDH|18|2399|1|1|Dong Hoi Airport|
 TBB|Tuy Hoa|13.05|109.334|0.35|h|AS|VN|VVTH|6|2901|1|1|Dong Tac Airport|
 TVY|Dawei|14.104|98.204|0.5|h|AS|MM|VYDW|26|3661|1|1|Dawei Airport|
-MGZ|Mkeik|12.44|98.621|0.35|h|AS|MM|VYME|23|2680|1|1|Myeik Airport|
+MGZ|Myeik|12.44|98.621|0.35|h|AS|MM|VYME|23|2680|1|1|Myeik Airport|
 SNW|Thandwe|18.461|94.3|0.25|h|AS|MM|VYTD|6|1677|1|1|Thandwe Airport|
 RCE|Roche Harbor|48.612|-123.139|0.25|a|AM|US|WA09|30|1310|2|1|Roche Harbor Airport|
 KBU|Stagen|-3.295|116.164|0.35|h|AS|ID|WAOK|1|1649|1|1|Gusti Syamsir Alam Airport|
@@ -2619,9 +2619,9 @@ ZNE|Newman|-23.418|119.803|0.35|h|OC|AU|YNWN|525|2072|1|1|Newman Airport|
 PKE|Parkes|-33.131|148.239|0.35|a|OC|AU|YPKS|326|1684|2|1|Parkes Airport|
 PLO|Port Lincoln|-34.605|135.88|0.35|a|OC|AU|YPLC|11|1499|3|1|Port Lincoln Airport|
 EDR|Pormpuraaw|-14.896|141.609|0.35|h|OC|AU|YPMP|3|1360|1|1|Pormpuraaw Airport|
-XCH|Flying Fish Cove|-10.45|105.691|0.35|h|AS|CX|YPXM|279|2103|1|1|Christmas Island International Airport|
+XCH|Île Christmas|-10.45|105.691|0.35|h|AS|CX|YPXM|279|2103|1|1|Christmas Island International Airport|
 ULP|Quilpie|-26.609|144.254|0.35|h|OC|AU|YQLP|200|1492|2|0|Quilpie Airport|
-SGO|St George|-28.05|148.595|0.35|a|OC|AU|YSGE|200|1520|1|1|St George Airport|
+SGO|St George (Australie)|-28.05|148.595|0.35|a|OC|AU|YSGE|200|1520|1|1|St George Airport|
 WNR|Windorah|-25.411|142.668|0.35|h|OC|AU|YWDH|138|1374|1|1|Windorah Airport|
 WIN|Winton|-22.364|143.086|0.35|h|OC|AU|YWTN|194|1402|2|1|Winton Airport|
 ERL|Erenhot|43.424|112.091|0.5|a|AS|CN|ZBER|1006|2799|1|1|Erenhot Saiwusu International Airport|
@@ -2636,7 +2636,7 @@ MXV|Mörön|49.664|100.1|0.35|a|AS|MN|ZMMN|1302|2399|1|1|Mörön Airport|
 BSD|Baoshan Yunrui|25.053|99.168|0.5|a|AS|CN|ZPBS|1662|2399|1|0|Baoshan Yunrui Airport|
 LNJ|Lincang|23.738|100.025|0.35|h|AS|CN|ZPLC|1899|2399|1|0|Lincang Boshang Airport|
 WNH|Wenshan|23.558|104.326|0.5|h|AS|CN|ZPWS|1590|2399|1|0|Wenshan Puzhehei Airport|
-NGQ|Shiquanhe|32.098|80.054|0.5|a|AS|CN|ZUAL|4274|4500|1|1|Ngari Gunsa Airport|
+NGQ|Ngari|32.098|80.054|0.5|a|AS|CN|ZUAL|4274|4500|1|1|Ngari Gunsa Airport|
 AAT|Altay|47.75|88.086|1|a|AS|CN|ZWAT|750|2200|1|1|Altay Xuedu Airport|
 KCA|Kuqa|41.678|82.873|0.7|a|AS|CN|ZWKC|1074|2599|1|1|Kuqa Qiuci Airport|
 KRY|Karamay|45.467|84.953|0.7|a|AS|CN|ZWKM|0|2599|1|0|Karamay Airport|
@@ -2649,7 +2649,7 @@ TFI|Tufi|-9.076|149.32|0.25|h|OC|PG|AYTU|26|879|1|0|Tufi Airport|
 CKD|Crooked Creek|61.87|-158.138|0.35|a|AM|US|PACJ|54|1005|1|0|Crooked Creek Airport|
 QBC|Bella Coola|52.388|-126.596|0.35|a|AM|CA|CYBD|36|1280|1|1|Bella Coola Airport|
 YVZ|Deer Lake|52.656|-94.061|0.35|a|AM|CA|CYVZ|333|1066|1|0|Deer Lake Airport|
-ZBF|South Tetagouche|47.63|-65.739|0.35|a|AM|CA|CZBF|59|1710|1|1|Bathurst Airport|
+ZBF|Bathurst (Canada)|47.63|-65.739|0.35|a|AM|CA|CZBF|59|1710|1|1|Bathurst Airport|
 EOI|Eday|59.191|-2.772|0.25|a|EU|GB|EGED|3|577|2|0|Eday Airport|
 ZIG|Ziguinchor|12.556|-16.283|0.25|h|AF|SN|GOGG|23|1545|1|1|Ziguinchor Airport|
 AMH|Arba Minch|6.039|37.59|0.35|h|AF|ET|HAAM|1189|2795|1|1|Arba Minch Airport|
@@ -2657,19 +2657,19 @@ BJR|Bahir Dar|11.608|37.322|0.35|h|AF|ET|HABD|1822|2999|1|1|Bahir Dar Airport|
 GMB|Gambela|8.129|34.563|0.35|h|AF|ET|HAGM|492|2513|1|1|Gambela Airport|
 JIM|Jimma|7.666|36.817|0.35|h|AF|ET|HAJM|1676|3119|1|1|Jimma Airport|
 ASO|Asosa|10.019|34.586|0.35|h|AF|ET|HASO|1554|2504|1|1|Asosa Airport|
-ASV|Ol Tukai|-2.645|37.253|0.5|h|AF|KE|HKAM|1145|1000|1|1|Amboseli Airport|
+ASV|Amboseli|-2.645|37.253|0.5|h|AF|KE|HKAM|1145|1000|1|1|Amboseli Airport|
 BKW|Beaver Raleigh|37.787|-81.124|0.35|a|AM|US|KBKW|763|2057|2|1|Raleigh County Memorial Airport|
-SHD|Weyers Cave|38.264|-78.896|0.35|a|AM|US|KSHD|366|1829|1|1|Shenandoah Valley Regional Airport|
+SHD|Shenandoah Valley|38.264|-78.896|0.35|a|AM|US|KSHD|366|1829|1|1|Shenandoah Valley Regional Airport|
 PNA|Pamplona|42.77|-1.646|0.5|a|EU|ES|LEPP|458|2207|2|1|Pamplona Airport|
 AIU|Atiu Island|-19.968|-158.119|0.25|h|OC|CK|NCAT|11|1203|1|0|Enua Airport|
-HOI|Otepa|-18.075|-140.946|0.35|h|OC|PF|NTTO|3|3379|1|1|Hao Airport|
+HOI|Hao|-18.075|-140.946|0.35|h|OC|PF|NTTO|3|3379|1|1|Hao Airport|
 BMY|Waala|-19.721|163.661|0.25|h|OC|NC|NWWC|93|600|1|1|Île Art - Waala Airport|
 OLH|Old Harbor|57.218|-153.27|0.35|a|AM|US|OLH|17|838|1|0|Old Harbor Airport|
 ORI|Port Lions|57.885|-152.848|0.35|a|AM|US|ORI|16|670|1|0|Port Lions Airport|
 AAY|Al Ghaydah|16.193|52.174|0.35|h|AS|YE|OYGD|41|2699|1|1|Al Ghaydah International Airport|
 SCM|Scammon Bay|61.845|-165.575|0.35|a|AM|US|PACM|4|914|1|0|Scammon Bay Airport|
 LUQ|San Luis|-33.273|-66.356|0.35|a|AM|AR|SAOU|710|2949|1|1|Brigadier Mayor D Cesar Raul Ojeda Airport|
-SAB|Zion's Hill|17.645|-63.221|0.35|h|AM|BQ|TNCS|18|399|1|1|Juancho E. Yrausquin Airport|
+SAB|Saba|17.645|-63.221|0.35|h|AM|BQ|TNCS|18|399|1|1|Juancho E. Yrausquin Airport|
 SPD|Saidpur|25.759|88.909|0.5|a|AS|BD|VGSD|38|1828|1|1|Saidpur Airport|
 BKQ|Blackall|-24.432|145.43|0.35|h|OC|AU|YBCK|283|1687|2|1|Blackall Airport|
 CUQ|Coen|-13.761|143.113|0.35|h|OC|AU|YCOE|162|1251|1|1|Coen Airport|
@@ -2677,7 +2677,7 @@ FLS|Whitemark|-40.092|147.993|0.35|a|OC|AU|YFLI|3|1719|2|0|Flinders Island Airpo
 MNT|Minto|65.148|-149.369|0.25|a|AM|US|51Z|140|609|1|0|Minto Al Wright Airport|
 CHU|Chuathbaluk|61.579|-159.216|0.35|a|AM|US|PACH|74|1036|1|0|Chuathbaluk Airport|
 KCQ|Chignik Lake|56.255|-158.775|0.25|a|AM|US|A79|15|853|1|0|Chignik Lake Airport|
-SCZ|Santa Cruz|-10.72|165.795|0.35|h|OC|SB|AGGL|5|914|1|0|Santa Cruz/Graciosa Bay/Luova Airport|
+SCZ|Santa Cruz (Îles Salomon)|-10.72|165.795|0.35|h|OC|SB|AGGL|5|914|1|0|Santa Cruz/Graciosa Bay/Luova Airport|
 RUS|Marau|-9.862|160.825|0.25|h|OC|SB|AGGU|1|609|1|0|Marau Airport|
 CMU|Kundiawa|-6.024|144.971|0.25|h|OC|PG|AYCH|1516|1014|1|1|Chimbu Airport|
 LSA|Losuia|-8.506|151.081|0.25|h|OC|PG|AYKA|8|1630|1|0|Losuia Airport|
@@ -2731,13 +2731,13 @@ CAL|Campbeltown|55.437|-5.686|0.35|a|EU|GB|EGEC|13|1412|1|1|Campbeltown Airport|
 LEQ|Land's End|50.103|-5.671|0.35|a|EU|GB|EGHC|121|783|4|1|Land's End Airport|
 ILY|Isle of Islay|55.683|-6.258|0.35|a|EU|GB|EGPI|17|1537|2|1|Islay Airport|
 DND|Dundee|56.452|-3.026|0.35|a|EU|GB|EGPN|5|1399|1|1|Dundee Airport|
-BRR|Eoligarry|57.023|-7.443|0.35|a|EU|GB|EGPR|2|846|3|0|Barra Airport|
-TRE|Balemartine|56.499|-6.869|0.35|a|EU|GB|EGPU|12|1402|3|1|Tiree Airport|
+BRR|Barra|57.023|-7.443|0.35|a|EU|GB|EGPR|2|846|3|0|Barra Airport|
+TRE|Tiree|56.499|-6.869|0.35|a|EU|GB|EGPU|12|1402|3|1|Tiree Airport|
 MPN|Mount Pleasant|-51.823|-58.446|0.35|a|AM|FK|EGYP|74|2589|2|1|Mount Pleasant Airport / RAF Mount Pleasant|
 KRP|Karup|56.297|9.104|0.35|a|EU|DK|EKKA|52|2991|5|1|Midtjyllands Airport / Air Base Karup|
 RNN|Rønne|55.063|14.76|0.35|a|EU|DK|EKRN|16|2001|1|1|Bornholm Airport|
 SGD|Sønderborg|54.964|9.792|0.35|a|EU|DK|EKSB|7|1796|1|1|Sønderborg Airport|
-BDU|Målselv|69.056|18.54|0.35|a|EU|NO|ENDU|77|2442|1|1|Bardufoss Airport|
+BDU|Bardufoss|69.056|18.54|0.35|a|EU|NO|ENDU|77|2442|1|1|Bardufoss Airport|
 OLA|Ørland|63.699|9.604|0.35|a|EU|NO|ENOL|9|3278|1|1|Ørland Airport|
 RRS|Røros|62.578|11.342|0.35|a|EU|NO|ENRO|626|1719|1|1|Røros Airport|
 THN|Trollhättan|58.318|12.345|0.35|a|EU|SE|ESGT|42|1709|1|1|Trollhättan-Vänersborg Airport|
@@ -2748,7 +2748,7 @@ PHW|Phalaborwa|-23.937|31.155|0.25|h|AF|ZA|FAPH|436|1368|1|1|Hendrik Van Eck Air
 PZB|Pietermaritzburg|-29.649|30.399|0.35|a|AF|ZA|FAPM|739|1537|1|1|Pietermaritzburg Airport|
 RCB|Richards Bay|-28.741|32.092|0.35|a|AF|ZA|FARB|33|1299|1|1|Richards Bay Airport|
 UTT|Mthatha|-31.546|28.673|0.35|a|AF|ZA|FAUT|732|2599|2|1|K. D. Matanzima Airport|
-RRG|Port Mathurin|-19.758|63.361|0.35|h|AF|MU|FIMR|29|1287|1|1|Sir Charles Gaetan Duval Airport|
+RRG|Rodrigues|-19.758|63.361|0.35|h|AF|MU|FIMR|29|1287|1|1|Sir Charles Gaetan Duval Airport|
 MVR|Maroua|10.451|14.257|0.25|h|AF|CM|FKKL|424|2100|1|1|Salak Airport|
 NGE|N'Gaoundéré|7.357|13.559|0.25|h|AF|CM|FKKN|1114|2699|1|1|N'Gaoundéré Airport|
 KAA|Kasama|-10.21|31.123|0.35|h|AF|ZM|FLKS|1384|1873|1|0|Kasama Airport|
@@ -2762,7 +2762,7 @@ OMD|Oranjemund|-28.585|16.446|0.25|a|AF|NA|FYOG|4|1600|1|1|Oranjemund Airport|
 GMA|Gemena|3.235|19.771|0.35|h|AF|CD|FZFK|420|1996|1|1|Gemena Airport|
 BNB|Boende|-0.287|20.884|0.25|h|AF|CD|FZGN|356|0|0|0|Boende Airport|
 IRP|Isiro|2.828|27.588|0.35|h|AF|CD|FZJH|743|2499|1|1|Matari Airport|
-GMZ|Alajero|28.03|-17.215|0.35|a|AF|ES|GCGM|218|1499|1|1|La Gomera Airport|
+GMZ|La Gomera|28.03|-17.215|0.35|a|AF|ES|GCGM|218|1499|1|1|La Gomera Airport|
 TTA|Tan Tan|28.448|-11.162|0.35|a|AF|MA|GMAT|199|2000|1|1|Tan Tan Airport|
 AHU|Al Hoceima|35.177|-3.84|0.5|a|AF|MA|GMTA|29|3203|1|1|Cherif Al Idrissi Airport|
 GNU|Goodnews|59.118|-161.575|0.25|a|AM|US|GNU|5|864|1|0|Goodnews Airport|
@@ -2779,9 +2779,9 @@ MBI|Mbeya|-8.92|33.274|0.35|h|AF|TZ|HTGW|1345|3329|1|1|Songwe Airport|
 MYW|Mtwara|-10.336|40.182|0.35|h|AF|TZ|HTMT|113|2258|2|1|Mtwara Airport|
 RUA|Arua|3.049|30.912|0.35|h|AF|UG|HUAR|1204|1706|1|1|Arua Airport|
 BLD|Boulder City|35.947|-114.859|0.35|a|AM|US|KBVU|671|1555|2|1|Boulder City Municipal Airport|
-ABR|Aberdeen|45.449|-98.422|0.35|a|AM|US|KABR|397|2103|2|1|Aberdeen Regional Airport|
+ABR|Aberdeen (Dakota du Sud)|45.449|-98.422|0.35|a|AM|US|KABR|397|2103|2|1|Aberdeen Regional Airport|
 ALW|Walla Walla|46.095|-118.288|0.35|a|AM|US|KALW|364|1989|1|1|Walla Walla Regional Airport|
-APF|Naples|26.153|-81.775|0.35|a|AM|US|KAPF|2|2011|3|1|Naples Municipal Airport|
+APF|Naples (Floride)|26.153|-81.775|0.35|a|AM|US|KAPF|2|2011|3|1|Naples Municipal Airport|
 AUG|Augusta State|44.321|-69.797|0.35|a|AM|US|KAUG|107|1524|2|1|Augusta State Airport|
 BFF|Scottsbluff|41.874|-103.596|0.35|a|AM|US|KBFF|1209|2523|2|1|Western Neb. Rgnl/William B. Heilig Airport|
 BHB|Bar Harbor|44.45|-68.362|0.35|a|AM|US|KBHB|25|1584|2|1|Hancock County-Bar Harbor Airport|
@@ -2790,8 +2790,8 @@ BTM|Butte|45.955|-112.497|0.35|a|AM|US|KBTM|1692|2743|2|1|Bert Mooney Airport|
 CDC|Cedar City|37.701|-113.099|0.35|a|AM|US|KCDC|1714|2637|2|1|Cedar City Regional Airport|
 CEZ|Cortez|37.303|-108.628|0.35|a|AM|US|KCEZ|1804|2196|1|1|Cortez Municipal Airport|
 CGI|Cape Girardeau|37.225|-89.571|0.35|a|AM|US|KCGI|104|1981|2|1|Cape Girardeau Regional Airport|
-CIU|Kincheloe|46.242|-84.462|0.35|a|AM|US|KCIU|244|2195|2|1|Chippewa County International Airport|
-CMX|Hancock|47.168|-88.489|0.35|a|AM|US|KCMX|334|1981|2|1|Houghton County Memorial Airport|
+CIU|Sault Ste. Marie (Michigan)|46.242|-84.462|0.35|a|AM|US|KCIU|244|2195|2|1|Chippewa County International Airport|
+CMX|Houghton|47.168|-88.489|0.35|a|AM|US|KCMX|334|1981|2|1|Houghton County Memorial Airport|
 CNM|Carlsbad|32.338|-104.263|0.35|a|AM|US|KCNM|1004|2393|4|1|Cavern City Air Terminal|
 CNY|Moab|38.755|-109.755|0.35|a|AM|US|KCNY|1389|2243|2|1|Canyonlands Regional Airport|
 CLD|Carlsbad McClellan-Palomar|33.128|-117.28|0.35|a|AM|US|KCRQ|101|1492|1|1|McClellan-Palomar Airport|
@@ -2804,7 +2804,7 @@ ESC|Escanaba|45.723|-87.089|0.35|a|AM|US|KESC|186|1980|2|1|Delta County Airport|
 FRD|Friday Harbor|48.524|-123.025|0.35|a|AM|US|KFHR|34|1036|1|1|Friday Harbor Airport|
 GCN|Grand Canyon - Tusayan|35.952|-112.147|0.35|a|AM|US|KGCN|2014|2742|1|1|Grand Canyon National Park Airport|
 GDV|Glendive|47.138|-104.807|0.35|a|AM|US|KGDV|749|1738|2|1|Dawson Community Airport|
-GGW|Glasgow|48.213|-106.615|0.35|a|AM|US|KGGW|700|1524|2|1|Glasgow Valley County Airport Wokal Field|
+GGW|Glasgow (Montana)|48.213|-106.615|0.35|a|AM|US|KGGW|700|1524|2|1|Glasgow Valley County Airport Wokal Field|
 GLH|Greenville Mid Delta|33.483|-90.986|0.35|a|AM|US|KGLH|40|2438|2|1|Mid Delta Regional Airport|
 GUC|Gunnison|38.535|-106.935|0.35|a|AM|US|KGUC|2341|2865|2|1|Gunnison Crested Butte Regional Airport|
 HDN|Hayden|40.481|-107.218|0.7|a|AM|US|KHDN|2014|3048|1|1|Yampa Valley Airport|
@@ -2831,7 +2831,7 @@ OLF|Wolf Point|48.095|-105.575|0.35|a|AM|US|KOLF|605|1551|1|1|L M Clayton Airpor
 ESD|Eastsound|48.708|-122.91|0.35|a|AM|US|KORS|9|884|1|1|Orcas Island Airport|
 PAH|Paducah|37.061|-88.774|0.35|a|AM|US|KPAH|125|1980|2|1|Barkley Regional Airport|
 PDT|Pendleton|45.695|-118.841|0.35|a|AM|US|KPDT|456|1920|2|1|Eastern Oregon Regional Airport at Pendleton|
-PIB|Moselle|31.467|-89.337|0.35|a|AM|US|KPIB|91|1982|1|1|Hattiesburg Laurel Regional Airport|
+PIB|Hattiesburg-Laurel|31.467|-89.337|0.35|a|AM|US|KPIB|91|1982|1|1|Hattiesburg Laurel Regional Airport|
 PIH|Pocatello|42.91|-112.596|0.35|a|AM|US|KPIH|1357|2761|2|1|Pocatello Regional Airport|
 PKB|Parkersburg|39.345|-81.439|0.35|a|AM|US|KPKB|262|2206|2|1|Mid Ohio Valley Regional Airport|
 PLN|Pellston|45.571|-84.797|0.35|a|AM|US|KPLN|220|1985|2|1|Pellston Regional Airport of Emmet County Airport|
@@ -2854,25 +2854,25 @@ TEB|Teterboro|40.85|-74.061|0.35|a|AM|US|KTEB|3|2132|2|1|Teterboro Airport|
 TVF|Thief River Falls|48.066|-96.185|0.35|a|AM|US|KTVF|341|1982|2|1|Thief River Falls Regional Airport|
 TWF|Twin Falls|42.482|-114.488|0.35|a|AM|US|KTWF|1266|2652|2|1|Joslin Field Magic Valley Regional Airport|
 UIN|Quincy|39.943|-91.195|0.35|a|AM|US|KUIN|234|2163|3|1|Quincy Regional Airport Baldwin Field|
-VCT|Victoria|28.853|-96.919|0.35|a|AM|US|KVCT|35|2777|2|1|Victoria Regional Airport|
+VCT|Victoria (Texas)|28.853|-96.919|0.35|a|AM|US|KVCT|35|2777|2|1|Victoria Regional Airport|
 VEL|Vernal|40.436|-109.512|0.35|a|AM|US|KVEL|1609|2133|1|1|Vernal Regional Airport|
 YKM|Yakima|46.568|-120.544|0.35|a|AM|US|KYKM|335|2317|2|1|Yakima Air Terminal McAllister Field|
-BWK|Gornji Humac|43.284|16.678|0.35|a|EU|HR|LDSB|541|1759|1|1|Brač Airport|
+BWK|Brač|43.284|16.678|0.35|a|EU|HR|LDSB|541|1759|1|1|Brač Airport|
 ILD|Lleida|41.728|0.535|0.35|a|EU|ES|LEDA|351|2496|1|0|Lleida-Alguaire Airport|
-LEN|La Virgen del Camino|42.591|-5.653|0.35|a|EU|ES|LELN|916|3000|1|1|León Airport|
+LEN|León (Espagne)|42.591|-5.653|0.35|a|EU|ES|LELN|916|3000|1|1|León Airport|
 RJL|Logroño|42.461|-2.322|0.35|a|EU|ES|LERJ|354|2200|1|1|Logroño-Agoncillo Airport|
 SLM|Salamanca|40.952|-5.502|0.35|a|EU|ES|LESA|791|2513|2|1|Salamanca Airport|
-LPY|Chaspuzac|45.081|3.763|0.35|a|EU|FR|LFHP|832|1392|2|1|Le Puy-Loudes Airfield|
+LPY|Le Puy-en-Velay|45.081|3.763|0.35|a|EU|FR|LFHP|832|1392|2|1|Le Puy-Loudes Airfield|
 AUR|Aurillac|44.891|2.422|0.35|a|EU|FR|LFLW|639|1699|1|1|Aurillac airport|
-KSO|Argos Orestiko|40.446|21.282|0.35|a|EU|GR|LGKA|661|2698|1|1|Kastoria National Airport Aristotle|
+KSO|Kastoria|40.446|21.282|0.35|a|EU|GR|LGKA|661|2698|1|1|Kastoria National Airport Aristotle|
 BRQ|Brno|49.151|16.694|0.7|a|EU|CZ|LKTB|237|2649|2|1|Brno-Tuřany Airport|
 GRW|Santa Cruz da Graciosa|39.092|-28.03|0.35|a|EU|PT|LPGR|26|1380|1|1|Graciosa Airport|
 ARW|Arad|46.176|21.264|0.35|a|EU|RO|LRAR|107|2000|1|1|Arad International Airport|
 KFS|Kastamonu|41.314|33.796|0.35|a|AS|TR|LTAL|1073|2250|1|1|Kastamonu Airport|
 CKZ|Çanakkale|40.138|26.427|0.35|a|AS|TR|LTBH|7|2350|1|1|Çanakkale Airport|
 TEQ|Çorlu|41.138|27.919|0.35|a|EU|TR|LTBU|175|3000|1|1|Tekirdağ Çorlu Airport|
-KZR|Altıntaş|39.111|30.13|0.35|a|AS|TR|LTBZ|1014|3000|1|1|Zafer Airport|
-NOP|Sinop|42.018|35.072|0.35|a|AS|TR|LTCM|6|1975|1|1|Sinop Airport|
+KZR|Zafer|39.111|30.13|0.35|a|AS|TR|LTBZ|1014|3000|1|1|Zafer Airport|
+NOP|Sinop (Turquie)|42.018|35.072|0.35|a|AS|TR|LTCM|6|1975|1|1|Sinop Airport|
 ISE|Isparta|37.855|30.368|0.35|a|AS|TR|LTFC|864|3000|1|1|Süleyman Demirel International Airport|
 SLX|Salt Cay|21.333|-71.2|0.35|h|AM|TC|MBSY|1|0|0|0|Salt Cay Airport|
 GJA|Guanaja|16.445|-85.907|0.35|h|AM|HN|MHNJ|15|1216|1|1|La Laguna Airport|
@@ -2880,7 +2880,7 @@ CTM|Chetumal|18.505|-88.328|0.5|h|AM|MX|MMCM|12|2207|1|1|Chetumal International 
 NLD|Nuevo Laredo|27.444|-99.571|0.35|a|AM|MX|MMNL|148|2000|1|1|Quetzalcóatl International Airport|
 CHX|Changuinola|9.459|-82.515|0.35|h|AM|PA|MPCH|6|1100|1|1|Changuinola Captain Manuel Niño International Airport|
 NOB|Nicoya|9.976|-85.653|0.35|h|AM|CR|MRNS|10|1000|1|1|Nosara Airport|
-SYQ|San Jose|9.957|-84.14|0.25|h|AM|CR|MRPV|1002|1566|1|1|Tobías Bolaños International Airport|
+SYQ|San José Pavas|9.957|-84.14|0.25|h|AM|CR|MRPV|1002|1566|1|1|Tobías Bolaños International Airport|
 LBP|Long Banga|3.202|115.402|0.35|h|AS|MY|MY-LBP|229|0|0|0|Long Banga Airport|
 MUK|Mauke Island|-20.136|-157.345|0.25|h|OC|CK|NCMK|8|1499|1|0|Mauke Airport|
 MOI|Mitiaro Island|-19.843|-157.703|0.25|h|OC|CK|NCMR|8|0|0|0|Mitiaro Island Airport|
@@ -2889,9 +2889,9 @@ LKB|Lakeba Island|-18.199|-178.817|0.35|h|OC|FJ|NFNK|85|0|0|0|Lakeba Island Airp
 RTA|Rotuma|-12.483|177.071|0.35|h|OC|FJ|NFNR|7|1464|1|0|Rotuma Airport|
 VBV|Vanua Balavu|-17.269|-178.976|0.35|h|OC|FJ|NFVB|23|0|0|0|Vanua Balavu Airport|
 FUN|Funafuti|-8.524|179.197|0.35|h|OC|TV|NGFU|3|1536|1|1|Funafuti International Airport|
-FUT|Futuna Island|-14.312|-178.066|0.35|h|OC|WF|NLWF|6|1100|1|0|Pointe Vele Airport|
+FUT|Futuna (Wallis-et-Futuna)|-14.312|-178.066|0.35|h|OC|WF|NLWF|6|1100|1|0|Pointe Vele Airport|
 GMR|Totegegie|-23.08|-134.89|0.35|h|OC|PF|NTGJ|2|2000|1|1|Totegegie Airport|
-KKR|Raitahiti|-15.663|-146.885|0.35|h|OC|PF|NTGK|3|1079|1|1|Kaukura Airport|
+KKR|Kaukura|-15.663|-146.885|0.35|h|OC|PF|NTGK|3|1079|1|1|Kaukura Airport|
 MKP|Makemo|-16.584|-143.658|0.5|h|OC|PF|NTGM|1|1499|1|1|Makemo Airport|
 TKP|Takapoto|-14.71|-145.246|0.35|h|OC|PF|NTGT|4|919|1|1|Takapoto Airport|
 AXR|Arutua|-15.248|-146.617|0.35|h|OC|PF|NTGU|3|1300|1|1|Arutua Airport|
@@ -2906,7 +2906,7 @@ MEE|Maré|-21.482|168.038|0.35|h|OC|NC|NWWR|43|1000|1|1|Maré Airport|
 TOU|Touho|-20.79|165.26|0.25|h|OC|NC|NWWU|3|1100|1|1|Touho Airport|
 HKK|Hokitika|-42.714|170.985|0.35|a|OC|NZ|NZHK|45|1313|2|1|Hokitika Airfield|
 KKE|Kerikeri|-35.259|173.913|0.35|a|OC|NZ|NZKK|150|1189|3|1|Kerikeri Airport|
-KAT|Awanui|-35.07|173.287|0.25|a|OC|NZ|NZKT|82|1402|2|1|Kaitaia Airport|
+KAT|Kaitaia|-35.07|173.287|0.25|a|OC|NZ|NZKT|82|1402|2|1|Kaitaia Airport|
 TIU|Timaru|-44.303|171.225|0.35|a|OC|NZ|NZTU|27|1280|3|1|Timaru Airport|
 WHK|Whakatāne|-37.922|176.917|0.35|a|OC|NZ|NZWK|6|1280|1|1|Whakatāne Airport|
 WSZ|Westport|-41.737|171.579|0.25|a|OC|NZ|NZWS|4|1280|1|1|Westport Airport|
@@ -2961,27 +2961,27 @@ KVC|King Cove|55.116|-162.266|0.35|a|AM|US|PAVC|47|1066|1|0|King Cove Airport|
 TKJ|Tok|63.329|-142.954|0.35|a|AM|US|PFTO|500|764|1|1|Tok Junction Airport|
 WSN|South Naknek|58.702|-157.005|0.35|a|AM|US|PFWS|49|1010|2|0|South Naknek Number 2 Airport|
 HNM|Hana|20.796|-156.014|0.35|h|OC|US|PHHN|24|1099|1|1|Hana Airport|
-MUE|Waimea|20.001|-155.668|0.35|h|OC|US|PHMU|814|1584|1|1|Waimea Kohala Airport|
+MUE|Kamuela|20.001|-155.668|0.35|h|OC|US|PHMU|814|1584|1|1|Waimea Kohala Airport|
 TTT|Taitung City|22.755|121.102|0.35|h|AS|TW|RCFN|44|2438|1|1|Taitung Airport|
 RDV|Red Devil|61.788|-157.35|0.35|a|AM|US|RDV|53|1469|1|0|Red Devil Airport|
 SHM|Shirahama|33.662|135.364|0.35|a|AS|JP|RJBD|91|1999|1|1|Nanki Shirahama Airport|
 MBE|Monbetsu|44.304|143.404|0.35|a|AS|JP|RJEB|24|2000|1|1|Monbetsu Airport|
-NTQ|Wajima|37.293|136.962|0.35|a|AS|JP|RJNW|219|2000|1|1|Noto Satoyama Airport|
+NTQ|Noto|37.293|136.962|0.35|a|AS|JP|RJNW|219|2000|1|1|Noto Satoyama Airport|
 IZO|Izumo|35.414|132.89|0.5|a|AS|JP|RJOC|5|2000|1|1|Izumo Enmusubi Airport|
 IWK|Iwakuni|34.146|132.247|0.35|a|AS|JP|RJOI|2|2438|2|1|Iwakuni Kintaikyo Airport|
 TTJ|Tottori|35.53|134.165|0.35|a|AS|JP|RJOR|20|2000|1|1|Tottori Sand Dunes Conan Airport|
-IWJ|Masuda|34.676|131.79|0.35|a|AS|JP|RJOW|56|2000|1|1|Iwami Airport|
-ONJ|Kitaakita|40.192|140.371|0.35|a|AS|JP|RJSR|89|2000|1|1|Odate Noshiro Airport|
+IWJ|Iwami|34.676|131.79|0.35|a|AS|JP|RJOW|56|2000|1|1|Iwami Airport|
+ONJ|Odate-Noshiro|40.192|140.371|0.35|a|AS|JP|RJSR|89|2000|1|1|Odate Noshiro Airport|
 SYO|Shonai|38.812|139.787|0.35|a|AS|JP|RJSY|26|1999|1|1|Shonai Airport|
 HAC|Hachijojima|33.115|139.786|0.35|a|AS|JP|RJTH|92|2000|1|1|Hachijojima Airport|
 OIM|Izu Oshima|34.782|139.36|0.25|a|AS|JP|RJTO|40|1799|1|1|Oshima Airport|
 WJU|Wonju|37.437|127.96|0.35|a|AS|KR|RKNW|100|2743|1|1|Wonju Airport / Hoengseong Air Base (K-38/K-46)|
 RMP|Rampart|65.508|-150.141|0.25|a|AM|US|PFMP|92|1072|1|0|Rampart Airport|
 UEO|Kumejima|26.363|126.714|0.35|a|AS|JP|ROKJ|7|2000|1|1|Kumejima Airport|
-CGM|Mambajao|9.254|124.709|0.35|h|AS|PH|RPMH|16|1202|1|1|Camiguin Airport|
+CGM|Camiguin|9.254|124.709|0.35|h|AS|PH|RPMH|16|1202|1|1|Camiguin Airport|
 JOL|Jolo|6.054|121.011|0.25|h|AS|PH|RPMJ|36|1263|1|1|Jolo Airport|
-IAO|Del Carmen|9.859|126.014|0.5|h|AS|PH|RPNS|3|1270|1|1|Siargao Airport|
-SJI|San Jose|12.361|121.047|0.35|h|AS|PH|RPUH|4|1836|1|1|San Jose Airport|
+IAO|Siargao|9.859|126.014|0.5|h|AS|PH|RPNS|3|1270|1|1|Siargao Airport|
+SJI|San Jose (Philippines)|12.361|121.047|0.35|h|AS|PH|RPUH|4|1836|1|1|San Jose Airport|
 VRC|Virac|13.576|124.206|0.35|h|AS|PH|RPUV|37|1559|1|1|Virac Airport|
 CYZ|Cauayan City|16.93|121.753|0.35|h|AS|PH|RPUY|61|2100|1|1|Cauayan Airport|
 CYP|Calbayog City|12.073|124.545|0.35|h|AS|PH|RPVC|4|1476|1|1|Calbayog Airport|
@@ -2996,7 +2996,7 @@ FMA|Formosa|-26.213|-58.228|0.35|h|AM|AR|SARF|59|1799|1|1|Formosa National Airpo
 PSS|Posadas|-27.386|-55.971|0.35|h|AM|AR|SARP|131|2251|1|1|Libertador Gral D Jose De San Martin Airport|
 VDM|Viedma|-40.869|-63.0|0.35|a|AM|AR|SAVV|6|2549|2|1|Gobernador Castello Airport|
 PMY|Puerto Madryn|-42.759|-65.103|0.35|a|AM|AR|SAVY|130|2499|1|1|El Tehuelche Airport|
-RSA|Santa Rosa|-36.588|-64.276|0.35|a|AM|AR|SAZR|192|2300|1|1|Santa Rosa Airport|
+RSA|Santa Rosa (Argentine)|-36.588|-64.276|0.35|a|AM|AR|SAZR|192|2300|1|1|Santa Rosa Airport|
 CPC|Chapelco|-40.075|-71.137|0.35|a|AM|AR|SAZY|783|2500|1|1|Aviador C. Campos Airport|
 AQA|Araraquara|-21.812|-48.133|0.35|h|AM|BR|SBAQ|711|1800|1|1|Araraquara Airport|
 AFL|Alta Floresta|-9.866|-56.106|0.35|h|AM|BR|SBAT|289|2499|1|1|Piloto Osvaldo Marques Dias Airport|
@@ -3015,7 +3015,7 @@ PAV|Paulo Afonso|-9.401|-38.251|0.25|h|AM|BR|SBUF|269|1800|1|1|Paulo Afonso Airp
 URG|Uruguaiana|-29.782|-57.038|0.35|a|AM|BR|SBUG|78|1499|2|1|Rubem Berta Airport|
 BVH|Vilhena|-12.694|-60.098|0.35|h|AM|BR|SBVH|615|2599|1|1|Brigadeiro Camarão Airport|
 ZOS|Osorno|-40.611|-73.061|0.35|a|AM|CL|SCJO|57|1950|1|1|Cañal Bajo Carlos Hott Siebert Airport|
-MHC|Dalcahue|-42.34|-73.716|0.35|a|AM|CL|SCPQ|161|2000|1|1|Mocopulli Airport|
+MHC|Chiloé|-42.34|-73.716|0.35|a|AM|CL|SCPQ|161|2000|1|1|Mocopulli Airport|
 XMS|Macas|-2.299|-78.121|0.25|h|AM|EC|SEMC|1052|2499|1|1|Coronel E Carvajal Airport|
 MEC|Manta|-0.946|-80.679|0.35|h|AM|EC|SEMT|15|2859|1|1|Eloy Alfaro International Airport|
 ETR|Santa Rosa|-3.442|-79.997|0.35|h|AM|EC|SERO|6|2628|1|1|Santa Rosa - Artillery Colonel Victor Larrea International Airport|
@@ -3039,7 +3039,7 @@ JAU|Jauja|-11.783|-75.473|0.35|h|AM|PE|SPJJ|3363|2810|1|1|Francisco Carle Airpor
 TBP|Tumbes|-3.552|-80.381|0.35|h|AM|PE|SPME|35|2499|1|1|Captain Pedro Canga Rodríguez International Airport|
 SRV|Stony River|61.79|-156.589|0.35|a|AM|US|SRV|70|792|1|0|Stony River 2 Airport|
 OAL|Cacoal|-11.496|-61.451|0.35|h|AM|BR|SSKW|237|2101|1|1|Cacoal Airport|
-SRA|Santa Rosa|-27.907|-54.521|0.25|h|AM|BR|SSZR|309|1199|1|1|Luis Alberto Lehr Airport|
+SRA|Santa Rosa (Brésil)|-27.907|-54.521|0.25|h|AM|BR|SSZR|309|1199|1|1|Luis Alberto Lehr Airport|
 CAJ|Canaima|6.232|-62.855|0.35|h|AM|VE|SVCN|442|2154|1|1|Canaima Airport|
 CZE|Coro|11.415|-69.681|0.25|h|AM|VE|SVCR|16|2060|1|1|José Leonardo Chirinos Airport|
 CUM|Cumaná|10.45|-64.13|0.35|h|AM|VE|SVCU|4|3100|1|1|Antonio José de Sucre Airport|
@@ -3052,11 +3052,11 @@ OGL|Ogle|6.806|-58.108|0.5|h|AM|GY|SYEC|3|1280|1|1|Eugene F. Correia Internation
 TCT|Takotna|62.993|-156.029|0.25|a|AM|US|PPCT|251|1005|1|0|Takotna Airport|
 CPX|Culebra|18.313|-65.304|0.35|h|AM|PR|TJCP|15|791|1|1|Benjamin Rivera Noriega Airport|
 MAZ|Mayaguez|18.256|-67.148|0.35|h|AM|PR|TJMZ|9|1523|1|1|Eugenio Maria De Hostos Airport|
-EUX|Oranjestad|17.497|-62.979|0.35|h|AM|BQ|TNCE|39|1299|1|1|F. D. Roosevelt Airport|
+EUX|Saint-Eustache|17.497|-62.979|0.35|h|AM|BQ|TNCE|39|1299|1|1|F. D. Roosevelt Airport|
 SZI|Zaysan|47.487|84.888|0.25|a|AS|KZ|UASZ|572|1505|1|1|Zaysan Airport|
 GBB|Gabala|40.809|47.725|0.25|a|AS|AZ|UBBQ|285|3479|1|1|Gabala International Airport|
 SUK|Batagay-Alyta|67.792|130.394|0.35|a|AS|RU|UEBS|514|0|0|0|Sakkyryr Airport|
-PWE|Apapelgino|69.783|170.597|0.35|a|AS|RU|UHMP|3|2499|1|1|Pevek Airport|
+PWE|Pevek|69.783|170.597|0.35|a|AS|RU|UHMP|3|2499|1|1|Pevek Airport|
 EKS|Shakhtyorsk|49.19|142.083|0.35|a|AS|RU|UHSK|15|1599|1|0|Shakhtyorsk Airport|
 DEE|Yuzhno-Kurilsk|43.961|145.685|0.35|a|AS|RU|UHSM|178|0|0|0|Yuzhno-Kurilsk Mendeleyevo Airport|
 NGK|Nogliki|51.784|143.142|0.35|a|AS|RU|UHSN|33|1749|1|1|Nogliki Airport|
@@ -3080,7 +3080,7 @@ TRR|Trincomalee|8.539|81.181|0.25|h|AS|LK|VCCT|2|2392|1|1|China Bay Airport|
 SHL|Shillong|25.704|91.979|0.35|a|AS|IN|VEBI|887|1828|1|1|Shillong Airport|
 BZL|Barisal|22.801|90.301|0.35|h|AS|BD|VGBR|7|1827|1|1|Barisal Airport|
 RJH|Rajshahi|24.437|88.617|0.35|a|AS|BD|VGRJ|20|1828|1|1|Shah Makhdum Airport|
-KUU|Bhuntar|31.877|77.154|0.35|a|AS|IN|VIBR|1089|1124|1|1|Kullu Manali Airport|
+KUU|Kullu-Manali|31.877|77.154|0.35|a|AS|IN|VIBR|1089|1124|1|1|Kullu Manali Airport|
 KNU|Kanpur|26.404|80.41|0.35|a|AS|IN|VECX|125|2743|1|1|Kanpur Airport|
 GWL|Gwalior|26.293|78.228|0.35|a|AS|IN|VIGR|188|2743|1|1|Gwalior Airport|
 LXG|Luang Namtha|20.967|101.4|0.35|h|AS|LA|VLLN|600|1599|1|1|Luang Namtha Airport|
@@ -3090,13 +3090,13 @@ BHR|Bharatpur|27.678|84.429|0.35|a|AS|NP|VNBP|183|1157|1|1|Bharatpur Airport|
 BDP|Bhadrapur|26.571|88.08|0.35|a|AS|NP|VNCG|91|1208|1|1|Bhadrapur Airport|
 JKR|Janakpur|26.709|85.922|0.35|a|AS|NP|VNJP|78|1005|1|1|Janakpur Airport|
 KEP|Nepalgunj|28.104|81.667|0.35|a|AS|NP|VNNG|165|1504|1|1|Nepalgunj Airport|
-PKR|Pokhara|28.201|83.981|0.25|a|AS|NP|VNPK|827|1438|1|1|Pokhara Domestic Airport|
+PKR|Pokhara (ancien)|28.201|83.981|0.25|a|AS|NP|VNPK|827|1438|1|1|Pokhara Domestic Airport|
 TMI|Tumling Tar|27.315|87.193|0.35|a|AS|NP|VNTR|518|1219|1|0|Tumling Tar Airport|
 BIR|Biratnagar|26.482|87.264|0.35|a|AS|NP|VNVT|72|1504|1|1|Biratnagar Airport|
 AGX|Agatti|10.824|72.176|0.5|h|AS|IN|VOAT|4|1290|1|1|Agatti Airport|
 MYQ|Mysore|12.23|76.654|0.35|h|AS|IN|VOMY|716|1740|1|1|Mysore Airport|
-TCR|Vagaikulam|8.724|78.026|0.35|h|AS|IN|VOTK|39|1351|1|1|Tuticorin Airport|
-TDX|Laem Ngop|12.275|102.319|0.35|h|AS|TH|VTBO|32|1798|1|1|Trat Airport|
+TCR|Tuticorin|8.724|78.026|0.35|h|AS|IN|VOTK|39|1351|1|1|Tuticorin Airport|
+TDX|Trat|12.275|102.319|0.35|h|AS|TH|VTBO|32|1798|1|1|Trat Airport|
 HGN|Mae Hong Son|19.301|97.976|0.25|h|AS|TH|VTCH|283|2000|1|1|Mae Hong Son Airport|
 LPT|Lampang|18.271|99.504|0.35|h|AS|TH|VTCL|247|1970|1|1|Lampang Airport|
 MAQ|Mae Sot|16.7|98.545|0.35|h|AS|TH|VTPM|210|1499|1|1|Mae Sot Airport|
@@ -3140,7 +3140,7 @@ MRZ|Moree|-29.499|149.845|0.35|a|OC|AU|YMOR|214|1613|2|1|Moree Airport|
 ABM|Bamaga|-10.946|142.455|0.35|h|OC|AU|YNPE|10|1837|1|1|Northern Peninsula Airport|
 OLP|Olympic Dam|-30.484|136.877|0.35|a|OC|AU|YOLD|105|1859|1|1|Olympic Dam Airport|
 PUG|Port Augusta|-32.507|137.717|0.25|a|OC|AU|YPAG|17|1649|1|1|Port Augusta Airport|
-RCM|Richmond|-20.702|143.115|0.35|h|OC|AU|YRMD|206|1524|1|1|Richmond Airport|
+RCM|Richmond (Australie)|-20.702|143.115|0.35|h|OC|AU|YRMD|206|1524|1|1|Richmond Airport|
 TMW|Tamworth|-31.078|150.845|0.35|a|OC|AU|YSTW|407|2200|4|1|Tamworth Airport|
 XTG|Thargomindah|-27.986|143.812|0.35|h|OC|AU|YTGM|132|1463|2|1|Thargomindah Airport|
 WYA|Whyalla|-33.059|137.514|0.35|a|OC|AU|YWHA|12|1685|2|1|Whyalla Airport|
@@ -3153,7 +3153,7 @@ ULO|Ulaangom|50.067|91.938|0.35|a|AS|MN|ZMUG|1730|2686|1|1|Ulaangom Airport|
 ULG|Ölgii|48.993|89.923|0.35|a|AS|MN|ZMUL|1747|2399|1|0|Ölgii Mongolei International Airport|
 LCX|Longyan|25.676|116.746|0.35|a|AS|CN|ZSLO|373|2399|1|0|Liancheng Guanzhishan Airport|
 KGT|Kangding|30.142|101.739|0.35|a|AS|CN|ZUKD|4280|3999|1|1|Kangding Airport|
-LLB|Qiannan|25.453|107.962|0.5|a|AS|CN|ZULB|0|2300|1|1|Libo Airport|
+LLB|Libo|25.453|107.962|0.5|a|AS|CN|ZULB|0|2300|1|1|Libo Airport|
 BPL|Bole|44.895|82.3|0.7|a|AS|CN|ZWBL|382|2599|1|0|Bole Alashankou Airport|
 FMI|Kalemie|-5.876|29.25|0.35|h|AF|CD|FZRF|783|1749|1|1|Kalemie Airport|
 KZI|Kozani|40.286|21.841|0.35|a|EU|GR|LGKZ|628|1822|1|1|Kozani National Airport Filippos|
@@ -3162,7 +3162,7 @@ IUE|Alofi|-19.08|-169.923|0.35|h|OC|NU|NIUE|64|2334|1|1|Niue International Airpo
 KYK|Karluk|57.566|-154.454|0.35|a|AM|US|PAKY|42|609|1|0|Karluk Airport|
 TUA|Tulcán|0.81|-77.708|0.25|h|AM|EC|SETU|2941|2460|1|1|Lieutenant Colonel Luis A. Mantilla International Airport|
 BVS|Breves|-1.637|-50.444|0.35|h|AM|BR|SNVS|30|1599|1|1|Breves Airport|
-PTJ|Portland|-38.318|141.471|0.25|a|OC|AU|YPOD|81|1616|2|1|Portland Airport|
+PTJ|Portland (Australie)|-38.318|141.471|0.25|a|OC|AU|YPOD|81|1616|2|1|Portland Airport|
 DLZ|Dalanzadgad|43.609|104.368|0.35|a|AS|MN|ZMDZ|1459|2299|1|1|Dalanzadgad Airport|
 UTK|Utirik Island|11.222|169.851|0.25|h|OC|MH|03N|1|731|1|0|Utirik Airport|
 BYW|Blakely Island|48.579|-122.824|0.25|a|AM|US|38WA|20|670|1|1|Blakely Island Airport|
@@ -3170,7 +3170,7 @@ PDB|Pedro Bay|59.797|-154.13|0.35|a|AM|US|4K0|14|915|1|0|Pedro Bay Airport|
 WKK|Aleknagik|59.283|-158.618|0.25|a|AM|US|5A8|20|618|1|0|Aleknagik / New Airport|
 CWS|Center Island|48.49|-122.832|0.25|a|AM|US|78WA|35|487|1|0|Center Island Airport|
 TEK|Tatitlek|60.871|-146.69|0.25|a|AM|US|PAKA|19|2438|2|0|Tatitlek Airport|
-SSW|Friday Harbor SSW|48.673|-123.175|0.25|a|AM|US|7WA5|3|609|1|0|Stuart Island Airpark|
+SSW|Stuart Island|48.673|-123.175|0.25|a|AM|US|7WA5|3|609|1|0|Stuart Island Airpark|
 WDN|Eastsound Waldron|48.711|-123.018|0.25|a|AM|US|90WA|43|822|1|0|Waldron Airstrip|
 TWA|Twin Hills|59.075|-160.275|0.25|a|AM|US|A63|25|914|1|0|Twin Hills Airport|
 BBQ|Codrington|17.621|-61.798|0.25|h|AM|AG|TAPB|9|1859|1|1|Burton-Nibbs International Airport|
@@ -3208,7 +3208,7 @@ YFX|St. Lewis|52.373|-55.674|0.25|a|AM|CA|CCK4|23|670|1|0|St. Lewis (Fox Harbour
 YHA|Port Hope Simpson|52.528|-56.286|0.25|a|AM|CA|CCP4|106|762|1|0|Port Hope Simpson Airport|
 BZX|Bazhong|31.738|106.645|0.7|a|AS|CN|ZUBZ|550|2599|1|1|Bazhong Enyang Airport|
 HSC|Shaoguan|24.979|113.421|0.5|a|AS|CN|ZGSG|85|2799|1|0|Shaoguan Danxia Airport|
-JNH|Xiuzhou|30.698|120.663|0.7|a|AS|CN|ZSJX|5|3400|1|0|Jiaxing Nanhu Airport|
+JNH|Jiaxing|30.698|120.663|0.7|a|AS|CN|ZSJX|5|3400|1|0|Jiaxing Nanhu Airport|
 DDR|Shigatse Tingri|28.605|86.798|0.35|a|AS|CN|ZUDR|4300|4500|1|1|Shigatse Tingri Airport|
 HQL|Tashikuergan|37.661|75.289|0.35|a|AS|CN|ZWTK|3200|3799|1|0|Tashikuergan Hongqilafu Airport|
 LSG|Leshan|29.439|103.749|0.25|a|AS|CN|CN-0249|362|0|0|0|Leshan Airport|
@@ -3235,7 +3235,7 @@ YIV|Island Lake|53.857|-94.654|0.25|a|AM|CA|CYIV|235|1219|1|0|Island Lake Airpor
 LAK|Aklavik|68.223|-135.006|0.35|a|AM|CA|CYKD|7|915|1|0|Aklavik/Freddie Carmichael Airport|
 YLK|Barrie|44.485|-79.555|0.25|a|AM|CA|CYLS|296|1829|1|1|Barrie-Lake Simcoe Regional Airport|
 YMH|Mary's Harbour|52.303|-55.847|0.25|a|AM|CA|CYMH|12|762|1|0|Mary's Harbour Airport|
-YMX|Montréal Montreal Mirabel|45.68|-74.039|0.25|a|AM|CA|CYMX|82|3657|2|1|Montreal Mirabel International Airport|
+YMX|Montréal Mirabel|45.68|-74.039|0.25|a|AM|CA|CYMX|82|3657|2|1|Montreal Mirabel International Airport|
 YND|Gatineau|45.522|-75.564|0.35|a|AM|CA|CYND|64|1828|1|1|Ottawa / Gatineau Airport|
 YNE|Norway House|53.958|-97.844|0.25|a|AM|CA|CYNE|224|1189|1|0|Norway House Airport|
 YNL|Points North Landing|58.277|-104.082|0.35|a|AM|CA|CYNL|489|1828|1|0|Points North Landing Airport|
@@ -3245,7 +3245,7 @@ YPA|Prince Albert|53.214|-105.673|0.5|a|AM|CA|CYPA|428|1524|2|1|Prince Albert Gl
 YPE|Peace River|56.227|-117.447|0.25|a|AM|CA|CYPE|571|1524|1|1|Peace River Airport|
 YPQ|Peterborough|44.232|-78.362|0.25|a|AM|CA|CYPQ|191|2135|2|1|Peterborough Regional Airport|
 YPZ|Burns Lake|54.376|-125.951|0.25|a|AM|CA|CYPZ|714|1524|1|1|Burns Lake Airport|
-YQA|Gravenhurst|44.975|-79.307|0.25|a|AM|CA|CYQA|282|1828|1|1|Muskoka Airport|
+YQA|Muskoka|44.975|-79.307|0.25|a|AM|CA|CYQA|282|1828|1|1|Muskoka Airport|
 YQH|Watson Lake|60.117|-128.822|0.25|a|AM|CA|CYQH|687|1677|1|1|Watson Lake Airport|
 YQN|Nakina|50.183|-86.696|0.25|a|AM|CA|CYQN|322|1066|1|1|Nakina Airport|
 YRJ|Roberval|48.52|-72.266|0.25|a|AM|CA|CYRJ|179|1524|1|1|Roberval Airport|
@@ -3274,7 +3274,7 @@ TMX|Timimoun|29.237|0.276|0.5|a|AF|DZ|DAUT|313|3000|1|1|Timimoun Airport|
 DEX|Dekai|-4.856|139.482|0.35|h|AS|ID|WAVD|60|1950|1|1|Nop Goliat Dekai Airport|
 BYK|Bouaké|7.739|-5.074|0.35|h|AF|CI|DIBK|375|3300|1|1|Bouaké Airport|
 HGO|Korhogo|9.387|-5.557|0.35|h|AF|CI|DIKO|370|2100|1|1|Korhogo Airport|
-SPY|San Pedro|4.747|-6.661|0.35|h|AF|CI|DISP|8|1900|1|1|San Pedro Airport|
+SPY|San Pedro (Côte d’Ivoire)|4.747|-6.661|0.35|h|AF|CI|DISP|8|1900|1|1|San Pedro Airport|
 DLR|Dalnerechensk|45.88|133.738|0.25|a|AS|RU|DLR|83|0|0|0|Dalnerechensk Airport|
 DKA|Katsina|13.008|7.66|0.35|h|AF|NG|DNKT|506|3460|1|1|Umaru Musa Yar'adua Airport|
 AKR|Akure|7.247|5.301|0.35|h|AF|NG|DNAK|335|2802|1|1|Akure Airport|
@@ -3289,17 +3289,17 @@ BMK|Borkum|53.596|6.709|0.25|a|EU|DE|EDWR|1|1000|3|1|Borkum Airport|
 NOD|Norddeich|53.633|7.19|0.25|a|EU|DE|EDWS|1|719|1|1|Norden-Norddeich Airport|
 NRD|Norderney|53.707|7.23|0.25|a|EU|DE|EDWY|2|1000|1|1|Norderney Airport|
 BMR|Baltrum|53.725|7.373|0.25|a|EU|DE|EDWZ|2|359|1|1|Baltrum Airport|
-HEI|Oesterdeichstrich|54.153|8.902|0.25|a|EU|DE|EDXB|2|719|1|1|Heide-Büsum Airport|
+HEI|Büsum|54.153|8.902|0.25|a|EU|DE|EDXB|2|719|1|1|Heide-Büsum Airport|
 HGL|Helgoland|54.185|7.916|0.25|a|EU|DE|EDXH|2|479|3|1|Helgoland-Düne Airport|
 KDL|Kärdla|58.991|22.831|0.35|a|EU|EE|EEKA|5|1520|1|1|Kärdla Airport|
 EPU|Pärnu|58.419|24.473|0.25|a|EU|EE|EEPU|14|1969|1|1|Pärnu Airport|
 ENF|Enontekio|68.363|23.424|0.25|a|EU|FI|EFET|306|2001|1|1|Enontekio Airport|
 FIE|Fair Isle|59.535|-1.629|0.35|a|EU|GB|EGEF|68|536|1|0|Fair Isle Airport|
 COL|Coll Island|56.602|-6.618|0.35|a|EU|GB|EGEL|6|499|1|1|Coll Airport|
-OBN|North Connel|56.464|-5.4|0.35|a|EU|GB|EGEO|6|1264|1|1|Oban Airport|
+OBN|Oban|56.464|-5.4|0.35|a|EU|GB|EGEO|6|1264|1|1|Oban Airport|
 LWK|Lerwick / Tingwall|60.192|-1.244|0.35|a|EU|GB|EGET|13|1763|1|1|Lerwick / Tingwall Airport|
 CSA|Colonsay|56.057|-6.243|0.35|a|EU|GB|EGEY|13|500|1|1|Colonsay Airstrip|
-NNR|Inverin|53.23|-9.468|0.25|a|EU|IE|EICA|21|599|1|0|Connemara Regional Airport|
+NNR|Connemara|53.23|-9.468|0.25|a|EU|IE|EICA|21|599|1|0|Connemara Regional Airport|
 IOR|Inis Mór|53.107|-9.654|0.25|a|EU|IE|EIIM|7|158|1|0|Inishmore Aerodrome|
 INQ|Inis Oírr|53.065|-9.511|0.25|a|EU|IE|EIIR|12|519|1|0|Inisheer Aerodrome|
 IIA|Inis Meáin|53.093|-9.568|0.25|a|EU|IE|EIMN|5|545|2|1|Inishmaan Aerodrome|
@@ -3307,8 +3307,8 @@ EJT|Enejit Island|6.04|171.985|0.25|h|OC|MH|EJT|9|0|0|0|Enejit Airport|
 BYR|Læsø|57.277|11.0|0.35|a|EU|DK|EKLS|8|928|1|1|Læsø Airport|
 RKE|Roskilde|55.586|12.131|0.35|a|EU|DK|EKRK|45|1740|2|1|Copenhagen Roskilde Airport|
 RDO|Radom|51.389|21.215|0.35|a|EU|PL|EPRA|186|2499|1|1|Warsaw Radom Airport|
-SZY|Szymany|53.482|20.938|0.35|a|EU|PL|EPSY|141|2499|1|1|Olsztyn-Mazury Airport|
-IEG|Nowe Kramsko|52.139|15.799|0.35|a|EU|PL|EPZG|59|2499|1|1|Zielona Góra-Babimost Airport|
+SZY|Olsztyn-Mazury|53.482|20.938|0.35|a|EU|PL|EPSY|141|2499|1|1|Olsztyn-Mazury Airport|
+IEG|Zielona Góra|52.139|15.799|0.35|a|EU|PL|EPZG|59|2499|1|1|Zielona Góra-Babimost Airport|
 FCN|Wurster Nordseeküste|53.768|8.659|0.25|a|EU|DE|ETMN|23|2439|1|1|Sea-Airport Cuxhaven/Nordholz / Nordholz Naval Airbase|
 MBD|Mafeking|-25.798|25.548|0.25|h|AF|ZA|FAMM|1274|4619|1|1|George Dick Montshioa Airport|
 MZQ|Mkuze|-27.626|32.044|0.25|h|AF|ZA|FAMU|122|1850|1|1|Mkuze Airport|
@@ -3346,7 +3346,7 @@ PFR|Ilebo|-4.33|20.59|0.25|h|AF|CD|FZVS|442|1254|1|0|Ilebo Airport|
 GAX|Gamba|-2.785|10.047|0.35|h|AF|GA|FOGX|9|1800|1|1|Gamba Airport|
 GAQ|Gao|16.248|-0.005|0.25|h|AF|ML|GAGO|265|2499|1|1|Gao International Airport|
 KYS|Kayes|14.483|-11.399|0.25|h|AF|ML|GAKD|50|2699|1|1|Kayes Dag Dag Airport|
-MZI|Sévaré|14.513|-4.08|0.25|h|AF|ML|GAMB|276|2542|1|1|Mopti Airport|
+MZI|Mopti|14.513|-4.08|0.25|h|AF|ML|GAMB|276|2542|1|1|Mopti Airport|
 FOA|Foula|60.122|-2.053|0.35|a|EU|GB|GB-FOA|46|381|1|0|Foula Airfield|
 UAR|Bouarfa|32.514|-1.983|0.25|a|AF|MA|GMFB|1106|3200|1|1|Bouarfa Airport|
 ERH|Errachidia|31.948|-4.398|0.35|a|AF|MA|GMFK|1045|3200|1|1|Moulay Ali Cherif Airport|
@@ -3364,7 +3364,7 @@ GID|Gitega|-3.417|29.911|0.25|h|AF|BI|HBBE|1750|989|1|0|Gitega Airport|
 KRE|Kirundo|-2.545|30.095|0.25|h|AF|BI|HBBO|1375|1000|1|0|Kirundo Airport|
 BLW|Beledweyne|4.767|45.239|0.25|h|AF|SO|HCMN|170|2200|1|0|Beledweyne Airport|
 GGR|Garowe|8.458|48.568|0.5|h|AF|SO|HCGR|447|2000|1|1|Garowe Airport|
-CCE|New Cairo|30.065|31.84|0.25|a|AF|EG|HECP|232|3651|3|1|Capital International Airport|
+CCE|Le Caire Capital|30.065|31.84|0.25|a|AF|EG|HECP|232|3651|3|1|Capital International Airport|
 TCP|Taba|29.594|34.776|0.25|a|AS|EG|HETB|739|3999|1|1|Taba International Airport|
 JJM|Meru-Kinna|0.165|38.195|0.25|h|AF|KE|HKMK|680|1000|1|1|Mulika Lodge Airport|
 SEB|Sabha|26.992|14.466|0.35|a|AF|LY|HLLS|435|3589|1|1|Sabha Airport|
@@ -3375,7 +3375,7 @@ MAK|Malakal|9.559|31.652|0.25|h|AF|SS|HSSM|393|2000|1|1|Malakal International Ai
 WUU|Wau|7.726|27.975|0.25|h|AF|SS|HSWW|466|2499|1|1|Wau Airport|
 DOD|Dodoma|-6.171|35.756|0.35|h|AF|TZ|HTDO|1120|2042|1|1|Dodoma Airport|
 TKQ|Kigoma|-4.886|29.671|0.35|h|AF|TZ|HTKA|823|1766|1|0|Kigoma Airport|
-MFA|Kilindoni|-7.917|39.669|0.35|h|AF|TZ|HTMA|18|1630|1|1|Mafia Airport|
+MFA|Mafia|-7.917|39.669|0.35|h|AF|TZ|HTMA|18|1630|1|1|Mafia Airport|
 MUZ|Musoma|-1.503|33.802|0.35|h|AF|TZ|HTMU|1160|1599|1|0|Musoma Airport|
 SEU|Seronera|-2.458|34.822|0.5|h|AF|TZ|HTSN|1548|2279|1|0|Seronera Airport|
 SHY|Shinyanga|-3.609|33.504|0.25|h|AF|TZ|HTSY|1158|2068|1|0|Shinyanga Airport|
@@ -3388,9 +3388,9 @@ DHX|Kediri|-7.75|111.947|0.35|h|AS|ID|WARD|116|3300|1|1|Dhoho International Airp
 KRC|Sungai Penuh|-2.094|101.47|0.25|h|AS|ID|WIJI|792|1800|1|1|Departi Parbo Airport|
 RKI|Sipura Island|-2.1|99.704|0.25|h|AS|ID|WIEB|8|1499|1|1|Mentawai Airport|
 UGU|Bilogai|-3.74|137.031|0.25|h|AS|ID|ID-ZGP|2240|600|1|1|Bilorai Airport|
-AYJ|Faizabad|26.748|82.164|0.5|a|AS|IN|VEAY|102|2249|1|1|Maharshi Valmiki International Airport|
+AYJ|Ayodhya|26.748|82.164|0.5|a|AS|IN|VEAY|102|2249|1|1|Maharshi Valmiki International Airport|
 AVR|Amravati|20.815|77.718|0.35|h|AS|IN|VAAM|343|1850|1|1|Amravati  Airport|
-SDW|Chipi|16.003|73.53|0.35|h|AS|IN|VOSR|62|2499|1|1|Sindhudurg Airport|
+SDW|Sindhudurg|16.003|73.53|0.35|h|AS|IN|VOSR|62|2499|1|1|Sindhudurg Airport|
 HGI|Hollongi|26.967|93.639|0.5|a|AS|IN|VEHO|100|2300|1|1|Itanagar Donyi Polo Hollongi Airport|
 AHA|Ambikapur|22.988|83.196|0.35|h|AS|IN|VEAP|588|1919|1|1|Maa Mahamaya Airport|
 JGB|Jagdalpur|19.074|82.037|0.35|h|AS|IN|VEJR|555|0|0|0|Jagdalpur Airport|
@@ -3432,7 +3432,7 @@ TSM|Taos|36.452|-105.677|0.35|a|AM|US|KSKX|2163|2621|2|1|Taos Regional Airport|
 SLE|Salem|44.91|-123.003|0.25|a|AM|US|KSLE|65|1771|2|1|Salem-Willamette Valley Airport/McNary Field|
 SMN|Salmon|45.122|-113.882|0.25|a|AM|US|KSMN|1232|1679|1|1|Lemhi County Airport|
 SQL|San Carlos|37.513|-122.251|0.25|a|AM|US|KSQL|2|798|1|1|San Carlos Airport|
-SUN|Hailey|43.504|-114.296|0.5|a|AM|US|KSUN|1621|2301|1|1|Friedman Memorial Airport|
+SUN|Sun Valley|43.504|-114.296|0.5|a|AM|US|KSUN|1621|2301|1|1|Friedman Memorial Airport|
 SWO|Stillwater|36.162|-97.086|0.35|a|AM|US|KSWO|305|2255|2|1|Stillwater Regional Airport|
 TEX|Telluride|37.954|-107.908|0.35|a|AM|US|KTEX|2765|2167|1|1|Telluride Regional Airport|
 TIW|Tacoma|47.267|-122.577|0.25|a|AM|US|KTIW|90|1524|1|1|Tacoma Narrows Airport|
@@ -3442,22 +3442,22 @@ VRB|Vero Beach|27.656|-80.418|0.7|a|AM|US|KVRB|7|2229|3|1|Vero Beach Regional Ai
 WST|Westerly|41.35|-71.803|0.25|a|AM|US|KWST|25|1222|2|1|Westerly State Airport|
 WYS|West Yellowstone|44.688|-111.118|0.35|a|AM|US|KWYS|2027|2560|1|1|Yellowstone Airport|
 XWA|Williston|48.261|-103.751|0.35|a|AM|US|KXWA|714|2286|2|1|Williston Basin International Airport|
-BOR|Ton Phueng|20.324|100.165|0.35|h|AS|LA|VLBK|358|2699|1|1|Bokeo International Airport|
-ODB|Córdoba|37.842|-4.849|0.35|a|EU|ES|LEBA|91|2240|1|1|Córdoba Airport|
+BOR|Houayxay|20.324|100.165|0.35|h|AS|LA|VLBK|358|2699|1|1|Bokeo International Airport|
+ODB|Cordoue|37.842|-4.849|0.35|a|EU|ES|LEBA|91|2240|1|1|Córdoba Airport|
 CDT|Castellón de la Plana|40.214|0.073|0.7|a|EU|ES|LECH|360|2699|1|1|Castellón-Costa Azahar Airport|
 LEU|La Seu d'Urgell Pyrenees and Andorra|42.339|1.409|0.35|a|EU|ES|LESU|800|1267|1|1|Pirineus - la Seu d'Urgel Airport|
-VIT|Alava|42.883|-2.724|0.5|a|EU|ES|LEVT|513|3500|1|1|Vitoria Airport|
-OUI|Ushant|48.463|-5.064|0.25|a|EU|FR|LFEC|43|833|1|1|Ouessant Airport|
+VIT|Vitoria|42.883|-2.724|0.5|a|EU|ES|LEVT|513|3500|1|1|Vitoria Airport|
+OUI|Ouessant|48.463|-5.064|0.25|a|EU|FR|LFEC|43|833|1|1|Ouessant Airport|
 CMF|Chambéry|45.638|5.88|0.5|a|EU|FR|LFLB|237|2020|2|1|Chambéry Aix les Bains airport|
 NCY|Annecy|45.929|6.099|0.25|a|EU|FR|LFLP|464|1630|2|1|Annecy Meythet airport|
 GNB|Grenoble|45.363|5.329|0.9|a|EU|FR|LFLS|397|3050|2|1|Grenoble Alpes Isère Airport|
 LTT|Saint-Tropez|43.205|6.482|0.35|a|EU|FR|LFTZ|18|1071|1|1|La Môle Airport|
 MQC|Miquelon|47.096|-56.38|0.25|a|AM|PM|LFVM|3|999|1|1|Miquelon Airport|
-SOB|Sármellék|46.686|17.159|0.25|a|EU|HU|LHSM|124|2499|1|1|Hévíz–Balaton Airport|
-CRV|Isola di Capo Rizzuto|38.997|17.08|0.5|a|EU|IT|LIBC|159|2000|1|1|Crotone Sant'Anna Pythagoras Airport|
+SOB|Hévíz-Balaton|46.686|17.159|0.25|a|EU|HU|LHSM|124|2499|1|1|Hévíz–Balaton Airport|
+CRV|Crotone|38.997|17.08|0.5|a|EU|IT|LIBC|159|2000|1|1|Crotone Sant'Anna Pythagoras Airport|
 FOG|Foggia|41.434|15.535|0.5|a|EU|IT|LIBF|81|1734|1|1|Foggia Gino Lisa Airport|
 FRL|Forlì|44.195|12.07|0.35|a|EU|IT|LIPK|30|2560|1|1|Forlì-Luigi Ridolfi International Airport|
-VBS|Montichiari|45.429|10.331|0.25|a|EU|IT|LIPO|108|2990|1|1|Brescia Gabriele d'Annunzio Airport|
+VBS|Brescia|45.429|10.331|0.25|a|EU|IT|LIPO|108|2990|1|1|Brescia Gabriele d'Annunzio Airport|
 QSR|Salerno|40.62|14.911|0.7|a|EU|IT|LIRI|37|1961|1|1|Salerno Costa d'Amalfi Airport|
 MBX|Maribor|46.48|15.686|0.25|a|EU|SI|LJMB|267|2499|2|1|Maribor Edvard Rusjan Airport|
 BGC|Bragança|41.858|-6.707|0.35|a|EU|PT|LPBG|683|1706|1|1|Bragança Airport|
@@ -3493,7 +3493,7 @@ RNP|Rongelap Island|11.157|166.887|0.25|h|OC|MH|MH-RNP|0|0|0|0|Rongelap Island A
 UIT|Jabor Jaluit Atoll|5.909|169.637|0.25|h|OC|MH|MH-UIT|1|1524|1|0|Jaluit Airport|
 WTE|Wotje|9.458|170.239|0.25|h|OC|MH|MH-WTE|1|1303|1|0|Wotje Airport|
 WTO|Wotho Island|10.173|166.003|0.25|h|OC|MH|MH-WTO|0|0|0|0|Wotho Island Airport|
-OCJ|Boscobel|18.404|-76.97|0.35|h|AM|JM|MKBS|27|1453|1|1|Ian Fleming International Airport|
+OCJ|Ocho Rios|18.404|-76.97|0.35|h|AM|JM|MKBS|27|1453|1|1|Ian Fleming International Airport|
 KTP|Tinson Pen|17.989|-76.824|0.25|h|AM|JM|MKTP|5|1310|1|1|Tinson Pen Airport|
 MIJ|Mili Island|6.085|171.731|0.25|h|OC|MH|MLIP|1|868|1|0|Mili Island Airport|
 CUA|Comondú|25.054|-111.615|0.25|a|AM|MX|MMDA|65|1599|1|0|Ciudad Constitución National Airport|
@@ -3518,9 +3518,9 @@ JEE|Carrefour Sanon|18.663|-74.17|0.25|h|AM|HT|MTJE|45|0|0|0|Jérémie Airport|
 BCA|Baracoa|20.365|-74.506|0.25|h|AM|CU|MUBA|8|1850|1|1|Gustavo Rizo Airport|
 BYM|Bayamo|20.396|-76.621|0.25|h|AM|CU|MUBY|62|2099|1|1|Carlos Manuel de Cespedes Airport|
 CFG|Cienfuegos|22.15|-80.414|0.25|h|AM|CU|MUCF|31|2399|1|1|Jaime Gonzalez Airport|
-MZO|Manzanillo|20.289|-77.088|0.25|h|AM|CU|MUMZ|34|2400|1|1|Sierra Maestra International Airport|
+MZO|Manzanillo (Cuba)|20.289|-77.088|0.25|h|AM|CU|MUMZ|34|2400|1|1|Sierra Maestra International Airport|
 GER|Nueva Gerona|21.835|-82.784|0.35|h|AM|CU|MUNG|24|2499|2|1|Rafael Cabrera Airport|
-TND|Trinidad|21.788|-79.997|0.25|h|AM|CU|MUTD|38|1801|1|1|Alberto Delgado Airport|
+TND|Trinidad (Cuba)|21.788|-79.997|0.25|h|AM|CU|MUTD|38|1801|1|1|Alberto Delgado Airport|
 VTU|Las Tunas|20.988|-76.936|0.25|h|AM|CU|MUVT|100|1819|1|1|Hermanos Ameijeiras Airport|
 FMT|Faresmaathodaa|0.193|73.197|0.35|h|AS|MV|VRQF|0|0|0|0|Faresmaathoda Airport|
 ASD|Andros Town|24.698|-77.796|0.25|a|AM|BS|MYAF|2|1236|1|1|Andros Town Airport|
@@ -3532,7 +3532,7 @@ MHX|Manihiki Island|-10.381|-160.999|0.25|h|OC|CK|NCMH|3|1199|1|0|Manihiki Islan
 PTF|Malolo Lailai Island|-17.778|177.197|0.25|h|OC|FJ|NFFO|3|0|0|0|Malolo Lailai Island Airport|
 MNF|Mana Island|-17.673|177.099|0.25|h|OC|FJ|NFMA|0|0|0|0|Mana Island Airport|
 MFJ|Moala|-18.567|179.951|0.25|h|OC|FJ|NFMO|4|0|0|0|Moala Airport|
-LEV|Bureta|-17.711|178.759|0.25|h|OC|FJ|NFNB|3|0|0|0|Levuka Airfield|
+LEV|Levuka|-17.711|178.759|0.25|h|OC|FJ|NFNB|3|0|0|0|Levuka Airfield|
 NGI|Ngau|-18.116|179.34|0.25|h|OC|FJ|NFNG|15|0|0|0|Ngau Airport|
 KXF|Koro Island|-17.346|179.422|0.35|h|OC|FJ|NFNO|109|0|0|0|Koro Island Airport|
 YAS|Yasawa Island|-16.759|177.545|0.25|h|OC|FJ|NFSW|9|594|1|0|Yasawa Island Airport|
@@ -3556,9 +3556,9 @@ FHZ|Fakahina|-15.992|-140.165|0.35|h|OC|PF|NTKH|1|0|0|0|Fakahina Airport|
 NIU|Naiu Atoll|-16.119|-146.369|0.35|h|OC|PF|NTKN|15|0|0|0|Naiu Airport|
 RRR|Raroia|-16.05|-142.477|0.35|h|OC|PF|NTKO|5|0|0|0|Raroia Airport|
 OLJ|Olpoi|-14.882|166.558|0.25|h|OC|VU|NVSZ|15|719|1|0|North West Santo Airport|
-CHT|Te One|-43.812|-176.465|0.35|a|OC|NZ|NZCI|13|1360|1|1|Inia William Tuuta Memorial Airport|
-GBZ|Claris|-36.241|175.472|0.25|a|OC|NZ|NZGB|6|929|2|0|Great Barrier Aerodrome|
-PCN|Koromiko|-41.346|173.956|0.35|a|OC|NZ|NZPN|49|839|1|0|Picton Aerodrome|
+CHT|Îles Chatham|-43.812|-176.465|0.35|a|OC|NZ|NZCI|13|1360|1|1|Inia William Tuuta Memorial Airport|
+GBZ|Great Barrier Island|-36.241|175.472|0.25|a|OC|NZ|NZGB|6|929|2|0|Great Barrier Aerodrome|
+PCN|Picton|-41.346|173.956|0.35|a|OC|NZ|NZPN|49|839|1|0|Picton Aerodrome|
 WKA|Wanaka|-44.722|169.246|0.25|a|OC|NZ|NZWF|348|1199|2|1|Wanaka Airport|
 FBD|Fayzabad|37.122|70.52|0.25|a|AS|AF|OAFZ|1180|1843|1|1|Fayzabad Airport|
 KHT|Khost|33.285|69.807|0.35|a|AS|AF|OAKS|1281|2663|1|1|Khost International Airport|
@@ -3570,7 +3570,7 @@ SNX|Semnan|35.591|53.495|0.25|a|AS|IR|OIIS|1117|3578|1|1|Semnan Municipal Airpor
 RJN|Rafsanjan|30.298|56.049|0.25|a|AS|IR|OIKR|1615|2991|1|1|Rafsanjan Airport|
 JSK|Bandar-e-Jask|25.655|57.802|0.35|a|AS|IR|OIZJ|6|0|0|0|Jask Airport|
 OHS|Suhar|24.386|56.625|0.35|a|AS|OM|OOSH|6|4015|1|1|Suhar International Airport|
-HDD|Hyderabad|25.318|68.366|0.25|a|AS|PK|OPKD|40|2132|1|1|Hyderabad Airport|
+HDD|Hyderabad (Pakistan)|25.318|68.366|0.25|a|AS|PK|OPKD|40|2132|1|1|Hyderabad Airport|
 KDD|Khuzdar|27.791|66.647|0.25|a|AS|PK|OPKH|1223|1829|1|0|Khuzdar Airport|
 MFG|Muzaffarabad|34.339|73.509|0.25|a|AS|PK|OPMF|820|914|1|1|Muzaffarabad Airport|
 WNS|Nawabashah|26.219|68.39|0.25|a|AS|PK|OPNH|29|2742|1|1|Shaheed Benazirabad Airport|
@@ -3597,21 +3597,21 @@ ENT|Eniwetok Atoll|11.341|162.328|0.25|h|OC|MH|PKMA|4|2346|1|1|Eniwetok Airport|
 AWK|Wake Island|19.282|166.637|0.25|h|OC|UM|PWAK|4|3000|1|1|Wake Island Airfield|
 KIO|Kili Island|5.644|169.125|0.25|h|OC|MH|Q51|2|1341|1|0|Kili Airport|
 LZN|Matsu|26.16|119.958|0.5|a|AS|TW|RCFG|71|1578|1|1|Matsu Nangan Airport|
-CYI|Shuishang|23.463|120.391|0.35|h|AS|TW|RCKU|26|3050|2|1|Chiayi Airport|
+CYI|Chiayi|23.463|120.391|0.35|h|AS|TW|RCKU|26|3050|2|1|Chiayi Airport|
 KYD|Orchid Island|22.027|121.535|0.25|h|AS|TW|RCLY|13|1174|1|1|Lanyu Airport|
 MFK|Matsu Beigan|26.224|120.003|0.35|a|AS|TW|RCMT|12|1150|1|1|Matsu Beigan Airport|
 RHT|Badanjilin|39.225|101.546|0.25|a|AS|CN|ZBAR|1420|2399|1|0|Alxa Right Banner Badanjilin Airport|
-TJH|Toyooka|35.513|134.787|0.35|a|AS|JP|RJBT|178|1199|1|1|Konotori Tajima Airport|
+TJH|Tajima|35.513|134.787|0.35|a|AS|JP|RJBT|178|1199|1|1|Konotori Tajima Airport|
 OKD|Sapporo Okadama|43.117|141.381|0.7|a|AS|JP|RJCO|8|1499|1|1|Sapporo Okadama Airport|
 AXJ|Amakusa|32.482|130.159|0.35|a|AS|JP|RJDA|104|1000|1|1|Amakusa Airport|
 OIR|Okushiri Island|42.072|139.433|0.35|a|AS|JP|RJEO|49|1500|1|1|Okushiri Airport|
 RIS|Rishiri|45.242|141.186|0.35|a|AS|JP|RJER|34|1800|1|1|Rishiri Airport|
 KUM|Yakushima|30.386|130.659|0.35|a|AS|JP|RJFC|38|1499|1|1|Yakushima Airport|
 TNE|Tanegashima|30.605|130.991|0.35|a|AS|JP|RJFG|234|2000|1|1|New Tanegashima Airport|
-OKE|Wadomari|27.432|128.706|0.35|a|AS|JP|RJKB|31|1350|1|1|Okinoerabu Airport|
+OKE|Okinoerabu|27.432|128.706|0.35|a|AS|JP|RJKB|31|1350|1|1|Okinoerabu Airport|
 KKX|Kikai|28.321|129.928|0.35|a|AS|JP|RJKI|6|1312|1|1|Kikai Airport|
-TKN|Amagi|27.836|128.881|0.35|a|AS|JP|RJKN|5|1999|1|1|Tokunoshima Airport|
-OKI|Okinoshima|36.178|133.324|0.35|a|AS|JP|RJNO|95|2000|1|1|Oki Global Geopark Airport|
+TKN|Tokunoshima|27.836|128.881|0.35|a|AS|JP|RJKN|5|1999|1|1|Tokunoshima Airport|
+OKI|Îles Oki|36.178|133.324|0.35|a|AS|JP|RJNO|95|2000|1|1|Oki Global Geopark Airport|
 SDS|Sado|38.06|138.414|0.25|a|AS|JP|RJSD|27|890|1|1|Sado Airport|
 MYE|Miyakejima|34.074|139.56|0.25|a|AS|JP|RJTQ|20|1199|1|1|Miyakejima Airport|
 MMD|Minamidaito|25.846|131.263|0.35|a|AS|JP|ROMD|51|1499|1|1|Minamidaito Airport|
@@ -3624,7 +3624,7 @@ OGN|Yonaguni|24.467|122.98|0.35|a|AS|JP|ROYN|21|2000|1|1|Yonaguni Airport|
 ENI|El Nido|11.202|119.416|0.5|h|AS|PH|RPEN|0|999|1|1|El Nido Airport|
 BSI|Balesin|14.419|122.039|0.25|h|AS|PH|RPLE|8|1527|1|1|Balesin Island Airport|
 CYU|Cuyo|10.858|121.069|0.25|h|AS|PH|RPLO|0|0|0|0|Cuyo Airport|
-TWT|Bongao|5.048|119.743|0.35|h|AS|PH|RPMN|5|1859|1|1|Sanga Sanga Airport|
+TWT|Tawi-Tawi|5.048|119.743|0.35|h|AS|PH|RPMN|5|1859|1|1|Sanga Sanga Airport|
 SWL|San Vicente|10.524|119.273|0.25|h|AS|PH|RPSV|7|1802|1|1|San Vicente Airport|
 TBH|Tablas Island|12.311|122.085|0.35|h|AS|PH|RPVU|3|1389|1|1|Tugdan Airport|
 TKM|Taksimo|56.362|114.93|0.35|a|AS|RU|RU-0056|498|0|0|0|Taksimo Airport|
@@ -3639,8 +3639,8 @@ RYO|Rio Turbio|-51.605|-72.22|0.25|a|AM|AR|SAWT|277|1932|1|1|28 de Noviembre Air
 SST|Santa Teresita|-36.542|-56.722|0.25|a|AM|AR|SAZL|3|1499|1|1|Santa Teresita Airport|
 NEC|Necochea|-38.491|-58.816|0.25|a|AM|AR|SAZO|22|1499|3|1|Necochea Airport|
 JJG|Jaguaruna|-28.675|-49.06|0.35|a|AM|BR|SBJA|37|2499|1|1|Humberto Ghizzo Bortoluzzi Regional Airport|
-JJD|Cruz|-2.906|-40.357|0.35|h|AM|BR|SBJE|27|2200|1|1|Comandante Ariston Pessoa Airport|
-JDF|Juiz de Fora JDF|-21.791|-43.386|0.25|h|AM|BR|SBJF|911|1534|1|1|Francisco de Assis Airport|
+JJD|Jericoacoara|-2.906|-40.357|0.35|h|AM|BR|SBJE|27|2200|1|1|Comandante Ariston Pessoa Airport|
+JDF|Juiz de Fora Serrinha|-21.791|-43.386|0.25|h|AM|BR|SBJF|911|1534|1|1|Francisco de Assis Airport|
 LAJ|Lages|-27.782|-50.282|0.25|h|AM|BR|SBLJ|934|1531|1|1|Lages Airport|
 MVF|Mossoró|-5.202|-37.364|0.35|h|AM|BR|SBMS|23|2000|1|1|Dix-Sept Rosado Airport|
 MNX|Manicoré|-5.811|-61.278|0.35|h|AM|BR|SBMY|53|1279|1|1|Manicoré Airport|
@@ -3649,7 +3649,7 @@ PTO|Pato Branco|-26.217|-52.694|0.35|h|AM|BR|SBPO|822|1620|1|1|Juvenal Loureiro 
 PMG|Ponta Porã|-22.55|-55.703|0.35|h|AM|BR|SBPP|657|2000|1|1|Ponta Porã Airport|
 SMT|Sorriso|-12.479|-55.672|0.35|h|AM|BR|SBSO|386|1699|1|1|Adolino Bedin Regional Airport|
 UNA|Una|-15.354|-38.999|0.35|h|AM|BR|SBTC|7|1900|1|1|Una-Comandatuba Airport|
-TOW|Toledo|-24.686|-53.697|0.25|h|AM|BR|SBTD|562|1669|1|1|Toledo - Luiz Dalcanale Filho Municipal Airport|
+TOW|Toledo (Brésil)|-24.686|-53.697|0.25|h|AM|BR|SBTD|562|1669|1|1|Toledo - Luiz Dalcanale Filho Municipal Airport|
 TJL|Três Lagoas|-20.753|-51.682|0.25|h|AM|BR|SBTG|324|2000|1|1|Plínio Alarcom Airport|
 ESR|El Salvador|-26.311|-69.765|0.25|h|AM|CL|SCES|1597|2300|1|1|Ricardo García Posada Airport|
 PNT|Puerto Natales|-51.671|-72.529|0.35|a|AM|CL|SCNT|66|1763|1|1|Lieutenant Julio Gallardo Airport|
@@ -3699,12 +3699,12 @@ TGQ|Tangará da Serra|-14.662|-57.444|0.25|h|AM|BR|SWTS|449|1499|1|1|Tangará da
 KAI|Kaieteur Falls|5.177|-59.489|0.25|h|AM|GY|SYKA|463|615|1|1|Kaieteur Airport|
 LTM|Lethem|3.373|-59.789|0.35|h|AM|GY|SYLT|107|1824|1|1|Lethem Airport|
 DCF|Canefield|15.337|-61.392|0.25|h|AM|DM|TDCF|4|954|1|1|Canefield Airport|
-DSD|Grande Anse|16.297|-61.084|0.25|h|AM|GP|TFFA|3|605|1|1|La Désirade Airport|
+DSD|La Désirade|16.297|-61.084|0.25|h|AM|GP|TFFA|3|605|1|1|La Désirade Airport|
 BBR|Basse-Terre|16.014|-61.743|0.25|h|AM|GP|TFFB|18|0|0|0|Basse-Terre Baillif Airport|
 SFC|St-François|16.258|-61.263|0.25|h|AM|GP|TFFC|3|0|0|0|St-François Airport|
-GBJ|Grand-Bourg|15.869|-61.27|0.25|h|AM|GP|TFFM|5|1239|1|1|Marie-Galante Airport|
+GBJ|Marie-Galante|15.869|-61.27|0.25|h|AM|GP|TFFM|5|1239|1|1|Marie-Galante Airport|
 CRU|Carriacou Island|12.476|-61.473|0.25|h|AM|GD|TGPZ|2|800|1|1|Lauriston Airport|
-SIG|San Juan SIG|18.457|-66.098|0.35|h|AM|PR|TJIG|3|1688|1|1|Fernando Luis Ribas Dominicci Airport|
+SIG|San Juan Isla Grande|18.457|-66.098|0.35|h|AM|PR|TJIG|3|1688|1|1|Fernando Luis Ribas Dominicci Airport|
 NRR|Ceiba|18.247|-65.64|0.35|h|AM|PR|TJRV|12|3352|1|1|José Aponte de la Torre Airport|
 BKN|Balkanabat|39.681|54.206|0.5|a|AS|TM|UTAN|-8|3200|1|1|Balkanabat International Airport|
 BQU|Bequia|12.988|-61.262|0.25|h|AM|VC|TVSB|5|1100|1|1|J F Mitchell Airport|
@@ -3789,7 +3789,7 @@ TEZ|Tezpur|26.709|92.785|0.25|a|AS|IN|VETZ|73|2746|1|1|Tezpur Airport|
 UKE|Bhawanipatna|20.098|83.183|0.35|h|AS|IN|VEUK|209|914|1|1|Utkela Airport|
 AIP|Adampur|31.434|75.759|0.35|a|AS|IN|VIAX|236|2755|1|1|Adampur Airport|
 BEK|Bareilly|28.422|79.451|0.35|a|AS|IN|VIBY|177|2743|1|1|Bareilly Air Force Station|
-HDO|Ghaziabad|28.708|77.359|0.5|a|AS|IN|VIDX|213|2743|1|1|Hindon Airport / Hindon Air Force Station|
+HDO|Delhi Hindon|28.708|77.359|0.5|a|AS|IN|VIDX|213|2743|1|1|Hindon Airport / Hindon Air Force Station|
 JSA|Jaisalmer|26.889|70.865|0.35|a|AS|IN|VIJR|229|2743|1|1|Jaisalmer Airport|
 KQH|Ajmer|26.591|74.813|0.5|a|AS|IN|VIKG|0|2151|1|1|Kishangarh Airport Ajmer|
 MZS|Moradabad|28.817|78.922|0.25|a|AS|IN|VIMB|194|0|0|0|Moradabad Airport|
@@ -3809,7 +3809,7 @@ CDP|Kadapa|14.513|78.769|0.35|h|AS|IN|VOCP|131|2000|1|1|Kadapa Airport|
 GBI|Kalaburagi|17.308|76.965|0.35|h|AS|IN|VOGB|479|3175|1|1|Kalaburagi Airport|
 KJB|Orvakal|15.716|78.169|0.35|h|AS|IN|VOKU|280|2000|1|1|Kurnool Airport|
 PNY|Puducherry|11.968|79.812|0.35|h|AS|IN|VOPC|41|1499|1|1|Pondicherry Airport|
-BUT|Jakar|27.562|90.747|0.35|a|AS|BT|VQBT|2586|1199|1|1|Bathpalathang Airport|
+BUT|Bumthang|27.562|90.747|0.35|a|AS|BT|VQBT|2586|1199|1|1|Bathpalathang Airport|
 YON|Yongphulla|27.256|91.515|0.35|a|AS|BT|VQTY|2743|1266|1|1|Yongphulla Airport|
 HRF|Hoarafushi|6.97|72.896|0.35|h|AS|MV|VRAH|0|0|0|0|Hoarafushi Airport|
 HDK|Kulhudhuffushi|6.631|73.068|0.35|h|AS|MV|VRBK|0|0|0|0|Kulhudhuffushi Airport|
@@ -3830,7 +3830,7 @@ MOG|Mong Hsat|20.517|99.257|0.25|h|AS|MM|VYMS|572|1524|1|1|Mong Hsat Airport|
 MWQ|Magway|20.166|94.941|0.35|h|AS|MM|VYMW|85|2599|1|1|Magway Airport|
 BSX|Pathein|16.815|94.78|0.25|h|AS|MM|VYPN|6|1341|1|1|Pathein Airport|
 SWQ|Sumbawa Besar|-8.489|117.412|0.35|h|AS|ID|WADS|5|1800|1|1|Sultan Muhammad Kaharuddin III Airport|
-BWX|Rogojampi|-8.31|114.34|0.35|h|AS|ID|WADY|34|1399|1|1|Banyuwangi Airport|
+BWX|Banyuwangi|-8.31|114.34|0.35|h|AS|ID|WADY|34|1399|1|1|Banyuwangi Airport|
 TRT|Toraja|-3.184|119.919|0.35|h|AS|ID|WAFB|879|2000|1|1|Toraja Airport|
 LLO|Palopo|-3.082|120.245|0.35|h|AS|ID|WAFD|4|1399|1|1|Bua - Palopo Lagaligo Airport|
 TLI|Toli Toli-Celebes Island|1.123|120.794|0.35|h|AS|ID|WAFL|5|1399|1|1|Sultan Bantilan Airport|
@@ -3857,7 +3857,7 @@ RJM|Waisai|-0.425|130.774|0.25|h|AS|ID|WASN|3|1339|1|1|Marinda Airport|
 ABU|Atambua|-9.075|124.903|0.35|h|AS|ID|WATA|313|1199|1|1|AA Bere Tallo (Haliwen) Airport|
 RTG|Satar Tacik|-8.596|120.478|0.35|h|AS|ID|WATG|1070|1275|1|1|Frans Sales Lega Airport|
 LKA|Tiwatobi|-8.274|123.002|0.35|h|AS|ID|WATL|19|900|1|1|Larantuka Gewayentana Airport|
-ARD|Kabola|-8.132|124.597|0.35|h|AS|ID|WATM|3|1397|1|1|Alor Island - Mali Airport|
+ARD|Alor|-8.132|124.597|0.35|h|AS|ID|WATM|3|1397|1|1|Alor Island - Mali Airport|
 RTI|Ba'a - Rote Island|-10.766|123.076|0.35|h|AS|ID|WATR|143|1649|1|1|David Constantijn Saudale Airport|
 WNI|Wangi-wangi Island|-5.292|123.636|0.35|h|AS|ID|WAWD|27|2121|1|1|Matahora Airport|
 KSR|Benteng|-6.179|120.437|0.35|h|AS|ID|WAWH|4|0|0|0|Selayar - Haji Aroeppala Airport|
@@ -3869,7 +3869,7 @@ CJN|Cijulang|-7.72|108.489|0.25|h|AS|ID|WICN|5|1386|1|1|Nusawiru Airport|
 MPC|Muko Muko|-2.541|101.088|0.25|h|AS|ID|WIPU|7|0|0|0|Muko Muko Airport|
 LSW|Lhok Seumawe-Sumatra Island|5.227|96.95|0.35|h|AS|ID|WIMA|27|1850|1|1|Malikus Saleh Airport|
 GNS|Gunungsitoli|1.166|97.705|0.35|h|AS|ID|WIMB|6|1354|1|1|Binaka Airport|
-DTB|Siborong-Borong|2.26|98.992|0.35|h|AS|ID|WIMN|1433|2400|1|1|Silangit Airport|
+DTB|Lac Toba Silangit|2.26|98.992|0.35|h|AS|ID|WIMN|1433|2400|1|1|Silangit Airport|
 FLZ|Sibolga|1.557|98.887|0.35|h|AS|ID|WIMS|10|1723|1|1|Dr. Ferdinand Lumban Tobing Airport|
 LSR|Kutacane|3.391|97.864|0.25|h|AS|ID|WIMU|128|1633|1|1|Alas Leuser Airport|
 NPO|Nanga Pinoh-Borneo Island|-0.349|111.746|0.25|h|AS|ID|WIOG|37|997|1|1|Nanga Pinoh Airport|
@@ -3927,7 +3927,7 @@ NAA|Narrabri|-30.319|149.827|0.35|a|OC|AU|YNBR|240|1769|2|1|Narrabri Airport|
 PMK|Palm Island|-18.755|146.581|0.35|h|OC|AU|YPAM|9|1136|1|1|Palm Island Airport|
 PXH|Mount Eba|-29.716|135.524|0.25|a|OC|AU|YPMH|227|2200|1|0|Prominent Hill Airport|
 RAM|Ramingining|-12.356|134.898|0.25|h|OC|AU|YRNG|63|1470|1|0|Ramingining Airport|
-MJK|Denham|-25.897|113.576|0.35|h|OC|AU|YSHK|34|1690|1|1|Shark Bay Airport|
+MJK|Shark Bay|-25.897|113.576|0.35|h|OC|AU|YSHK|34|1690|1|1|Shark Bay Airport|
 SBR|Saibai Island|-9.378|142.625|0.35|h|OC|AU|YSII|5|639|1|0|Saibai Island Airport|
 SNB|Milikapiti|-11.418|130.648|0.25|h|OC|AU|YSNK|53|1442|1|1|Snake Bay Airport|
 THG|Biloela|-24.495|150.578|0.25|h|OC|AU|YTNG|196|1521|2|1|Thangool Airport|
@@ -4001,39 +4001,39 @@ QSZ|Shache|38.245|77.056|0.7|a|AS|CN|ZWSC|1290|2999|1|0|Shache Airport|
 TLQ|Turpan|43.031|89.099|0.9|a|AS|CN|ZWTL|285|2799|1|0|Turpan Jiaohe Airport|
 YTW|Hotan Yutian Wanfang|36.809|81.783|0.5|a|AS|CN|ZWYT|1442|3200|1|0|Yutian Wanfang Airport|
 DBC|Baicheng|45.505|123.02|0.35|a|AS|CN|ZYBA|146|2499|1|0|Baicheng Chang'an Airport|
-CNI|Dalian CNI|39.266|122.667|0.25|a|AS|CN|ZYCH|24|800|1|1|Changhai Dachangshandao Airport|
+CNI|Changhai|39.266|122.667|0.25|a|AS|CN|ZYCH|24|800|1|1|Changhai Dachangshandao Airport|
 DTU|Heihe Wudalianchi Dedu|48.441|126.128|0.35|a|AS|CN|ZYDU|300|2499|1|0|Wudalianchi Dedu Airport|
 FYJ|Fuyuan|48.197|134.363|0.35|a|AS|CN|ZYFY|0|2499|1|0|Fuyuan Dongji Airport|
 JSJ|Jiansanjiang|47.108|132.658|0.35|a|AS|CN|ZYJS|0|2499|1|1|Jiansanjiang Shidi Airport|
 YSQ|Qian Gorlos Mongol Autonomous County|44.931|124.552|0.35|a|AS|CN|ZYSQ|140|2499|1|0|Songyuan Chaganhu Airport|
 TNH|Tonghua|42.048|125.734|0.35|a|AS|CN|ZYTN|411|2300|1|0|Tonghua Sanyuanpu Airport|
 YKH|Yingkou|40.543|122.359|0.35|a|AS|CN|ZYYK|0|2499|1|0|Yingkou Lanqi Airport|
-ECN|Tymbou|35.153|33.507|0.7|a|AS|CY|LCEN|123|2755|2|1|Ercan International Airport|
+ECN|Nicosie Ercan|35.153|33.507|0.7|a|AS|CY|LCEN|123|2755|2|1|Ercan International Airport|
 RGK|Gorno-Altaysk|51.969|85.837|0.7|a|EU|RU|UNBG|294|2300|1|1|Gorno-Altaysk Airport|
 GUF|Gulf Shores|30.291|-87.672|0.5|a|AM|US|KJKA|5|2122|2|1|Jack Edwards National Airport|
 TBF|Tabiteuea North|-1.224|174.776|0.5|h|OC|KI|NGTE|2|1025|1|0|Tabiteuea North Airport|
 TLK|Talakan Oil Field|59.876|111.044|0.5|a|EU|RU|UECT|405|3099|1|1|Talakan Airport|
 UKA|Ukunda|-4.293|39.571|0.5|h|AF|KE|HKUK|30|1173|1|0|Ukunda Airstrip|
-ZSA|San Salvador|24.063|-74.523|0.5|a|AM|BS|MYSM|7|2438|1|1|San Salvador International Airport|
-IBR|Omitama|36.181|140.414|0.5|a|AS|JP|RJAH|32|2699|2|1|Ibaraki Airport|
+ZSA|San Salvador (Bahamas)|24.063|-74.523|0.5|a|AM|BS|MYSM|7|2438|1|1|San Salvador International Airport|
+IBR|Ibaraki|36.181|140.414|0.5|a|AS|JP|RJAH|32|2699|2|1|Ibaraki Airport|
 MYC|Maracay|10.25|-67.649|0.5|h|AM|VE|SVBS|408|2086|2|1|Escuela Mariscal Sucre Airport|
 OAG|Orange|-33.382|149.131|0.5|a|OC|AU|YORG|949|1676|2|1|Orange Airport|
-DTX|Dallas DTX|33.178|-96.591|0.5|a|AM|US|KTKI|178|2134|1|1|McKinney National Airport|
+DTX|Dallas McKinney|33.178|-96.591|0.5|a|AM|US|KTKI|178|2134|1|1|McKinney National Airport|
 EGM|Sege|-8.579|157.876|0.5|h|OC|SB|AGGS|0|915|1|0|Sege Airport|
 HOX|Hommalinn|24.9|94.914|0.5|a|AS|MM|VYHL|163|3648|1|1|Hommalinn Airport|
 LKY|Lake Manyara National Park|-3.376|35.818|0.5|h|AF|TZ|HTLM|1265|1220|1|1|Lake Manyara Airport|
-SXV|Salem|11.783|78.066|0.5|h|AS|IN|VOSM|307|1805|1|1|Salem Airport|
-AHJ|Ngawa AHJ|32.532|102.352|0.35|a|AS|CN|ZUHY|3536|3599|1|1|Hongyuan Airport|
+SXV|Salem (Inde)|11.783|78.066|0.5|h|AS|IN|VOSM|307|1805|1|1|Salem Airport|
+AHJ|Hongyuan|32.532|102.352|0.35|a|AS|CN|ZUHY|3536|3599|1|1|Hongyuan Airport|
 CZR|Chara|56.914|118.27|0.35|a|AS|RU|UIAR|671|1799|1|1|Chara Airport|
 DEZ|Deir ez-Zor|35.285|40.176|0.35|a|AS|SY|OSDZ|213|3000|1|1|Deir ez-Zor Airport|
-PMA|Chake Chake|-5.257|39.811|0.35|h|AF|TZ|HTPE|24|1524|1|1|Pemba Airport|
+PMA|Pemba (Tanzanie)|-5.257|39.811|0.35|h|AF|TZ|HTPE|24|1524|1|1|Pemba Airport|
 AEH|Abeche|13.847|20.844|0.35|h|AF|TD|FTTC|545|2799|1|1|Abeche Airport|
 AYK|Arkalyk|50.319|66.953|0.35|a|AS|KZ|UAUR|386|2494|1|1|Arkalyk North Airport|
 FPR|Fort Pierce|27.495|-80.368|0.35|a|AM|US|KFPR|7|1978|3|1|Treasure Coast International Airport|
 GVN|Sovetskaya Gavan|48.925|140.035|0.35|a|AS|RU|UHKM|234|2999|1|1|Sovetskaya Gavan (Maygatka) Airport|
 HCQ|Halls Creek|-18.234|127.67|0.35|h|OC|AU|YHLC|410|1474|2|1|Halls Creek Airport|
 KMV|Kalemyo|23.189|94.051|0.35|h|AS|MM|VYKL|134|1677|1|1|Kalay Airport|
-LLI|Girany Amba|11.975|38.98|0.35|h|AF|ET|HALL|1983|2435|1|1|Lalibela Airport|
+LLI|Lalibela|11.975|38.98|0.35|h|AF|ET|HALL|1983|2435|1|1|Lalibela Airport|
 LUW|Luwok|-1.036|122.774|0.35|h|AS|ID|WAFW|17|1850|1|1|Syukuran Aminuddin Amir Airport|
 MUM|Muli|2.911|73.584|0.35|h|AS|MV|MV-0013|0|1199|1|1|Muli Airport|
 NMB|Daman|20.434|72.843|0.35|h|AS|IN|VADN|10|1801|2|1|Daman Airport|
@@ -4041,10 +4041,10 @@ PTX|Pitalito|1.858|-76.086|0.35|h|AM|CO|SKPI|1284|1497|1|1|Pitalito Airport|
 SUA|Stuart|27.182|-80.221|0.35|a|AM|US|KSUA|5|1776|3|1|Witham Field|
 TEI|Tezu|27.941|96.134|0.35|a|AS|IN|VETJ|244|1371|1|0|Tezu Airport|
 TID|Tiaret|35.341|1.463|0.35|a|AF|DZ|DAOB|989|3000|1|1|Abdelhafid Boussouf Bou Chekif Airport|
-UAS|Isiolo West|0.534|37.532|0.35|h|AF|KE|HKSB|1004|807|1|0|Samburu Airport|
+UAS|Samburu|0.534|37.532|0.35|h|AF|KE|HKSB|1004|807|1|0|Samburu Airport|
 ACZ|Zabol|31.098|61.544|0.35|a|AS|IR|OIZB|496|3001|1|1|Zabol Airport|
 AJY|Agadez|16.966|8.0|0.35|h|AF|NE|DRZA|505|3000|1|1|Mano Dayak International Airport|
-AOT|Saint-Christophe|45.739|7.368|0.35|a|EU|IT|LIMW|546|1246|1|1|Aosta Corrado Gex Airport|
+AOT|Aoste|45.739|7.368|0.35|a|EU|IT|LIMW|546|1246|1|1|Aosta Corrado Gex Airport|
 ARX|Aracati|-4.569|-37.805|0.35|h|AM|BR|SBAC|39|1800|1|1|Aracati Dragão do Mar Regional Airport|
 BBL|Ballera|-27.406|141.809|0.35|h|OC|AU|YLLE|117|1800|1|1|Ballera Airport|
 BGS|Boguchany|58.381|97.472|0.35|a|AS|RU|UNKB|136|1200|1|1|Boguchany Airport|
@@ -4068,7 +4068,7 @@ KSE|Kasese|0.183|30.1|0.35|h|AF|UG|HUKS|959|1570|1|0|Kasese Airport|
 KTR|Tindal|-14.521|132.378|0.35|h|OC|AU|YPTN|135|2744|1|1|Tindal Airport|
 LFR|La Fria|8.239|-72.271|0.35|h|AM|VE|SVLF|93|2024|1|1|La Fria Airport|
 LOK|Lodwar|3.122|35.609|0.35|h|AF|KE|HKLO|523|1000|2|1|Lodwar Airport|
-LYB|Blossom Village|19.66|-80.089|0.35|h|AM|KY|MWCL|1|998|1|0|Edward Bodden Little Cayman Airfield|
+LYB|Little Cayman|19.66|-80.089|0.35|h|AM|KY|MWCL|1|998|1|0|Edward Bodden Little Cayman Airfield|
 MJC|Man|7.272|-7.587|0.35|h|AF|CI|DIMN|332|2050|1|1|Man Airport|
 MJU|Mamuju|-2.59|119.025|0.35|h|AS|ID|WAFJ|15|1950|1|1|Tampa Padang Airport|
 MQQ|Moundou|8.629|16.074|0.35|h|AF|TD|FTTD|429|1800|1|1|Moundou Airport|
@@ -4081,7 +4081,7 @@ PYB|Jeypore|18.88|82.552|0.35|h|AS|IN|VEJP|595|1199|1|1|Jeypore Airport|
 RLO|Merlo|-32.385|-65.187|0.35|a|AM|AR|SAOS|616|2549|1|1|Valle Del Conlara International Airport|
 RYL|Lower Zambezi River|-15.725|29.304|0.35|h|AF|ZM|FLRZ|379|1698|1|0|Royal Zambezi Lodge Airstrip|
 SAR|Sparta|38.149|-89.699|0.35|a|AM|US|KSAR|164|1219|2|1|Sparta Community Airport - Hunter Field|
-SLV|Jubbarhatti|31.082|77.068|0.35|a|AS|IN|VISM|1546|1229|1|1|Shimla Airport|
+SLV|Shimla|31.082|77.068|0.35|a|AS|IN|VISM|1546|1229|1|1|Shimla Airport|
 SVP|Kuito|-12.405|16.947|0.35|h|AF|AO|FNKU|1712|2499|1|1|Kuito Airport|
 SXZ|Siirt|37.979|41.84|0.35|a|AS|TR|LTCL|610|1799|1|1|Siirt Airport|
 TBW|Tambov|52.806|41.483|0.35|a|EU|RU|UUOT|126|2099|1|1|Donskoye Airport|
@@ -4091,7 +4091,7 @@ ZGU|Gaua Island|-14.218|167.587|0.35|h|OC|VU|NVSQ|30|854|1|0|Gaua Island Airport
 AIR|Aripuanã|-10.187|-59.457|0.35|h|AM|BR|SSOU|230|1399|1|0|Aripuanã Airport|
 AJK|Araak|34.138|49.847|0.35|a|AS|IR|OIHR|1658|2990|1|1|Arak Airport|
 APJ|Burang Town|30.398|81.133|0.35|a|AS|CN|ZUPL|4250|4572|1|1|Ali Pulan Airport|
-ATA|Anta|-9.347|-77.598|0.35|h|AM|PE|SPHZ|2773|3050|1|1|Comandante FAP German Arias Graziani Airport|
+ATA|Huaraz|-9.347|-77.598|0.35|h|AM|PE|SPHZ|2773|3050|1|1|Comandante FAP German Arias Graziani Airport|
 AUY|Anatom Island|-20.249|169.771|0.35|h|OC|VU|NVVA|2|609|1|0|Aneityum Airport|
 BAT|Barretos|-20.585|-48.594|0.35|h|AM|BR|SBBT|580|1800|1|1|Chafei Amsei Airport|
 BJI|Bemidji|47.509|-94.934|0.35|a|AM|US|KBJI|424|2134|2|1|Bemidji Regional Airport|
@@ -4113,19 +4113,19 @@ DRB|Derby|-17.372|123.662|0.35|h|OC|AU|YDBY|7|1736|2|1|Derby Airport|
 DRK|Puntarenas|8.719|-83.642|0.35|h|AM|CR|MRDK|4|750|1|1|Drake Bay Airport|
 DTI|Diamantina|-18.232|-43.65|0.35|h|AM|BR|SNDT|1355|1609|1|1|Juscelino Kubitschek Airport|
 EBG|El Bagre|7.596|-74.809|0.35|h|AM|CO|SKEB|55|1313|1|1|El Bagre Airport|
-EBU|Andrézieux-Bouthéon|45.541|4.296|0.35|a|EU|FR|LFMH|404|2300|1|1|Saint-Étienne-Bouthéon Airport|
+EBU|Saint-Étienne|45.541|4.296|0.35|a|EU|FR|LFMH|404|2300|1|1|Saint-Étienne-Bouthéon Airport|
 EEA|Correia Pinto|-27.634|-50.358|0.35|h|AM|BR|SNCP|880|1801|1|1|Planalto Serrano Regional Airport|
 EMN|Néma|16.622|-7.317|0.35|h|AF|MR|GQNI|227|2100|1|1|Néma Airport|
-FGI|Apia FGI|-13.849|-171.74|0.35|h|OC|WS|NSFI|40|669|1|1|Fagali'i Airport|
+FGI|Apia Fagalii|-13.849|-171.74|0.35|h|OC|WS|NSFI|40|669|1|1|Fagali'i Airport|
 FMN|Farmington|36.741|-108.23|0.35|a|AM|US|KFMN|1678|2043|2|1|Four Corners Regional Airport|
 FRC|Franca|-20.592|-47.383|0.35|h|AM|BR|SIMK|1003|2000|1|1|Tenente Lund Pressoto Airport|
 GAO|Guantánamo|20.085|-75.158|0.35|h|AM|CU|MUGT|17|2446|1|1|Mariana Grajales Airport|
-GCW|Peach Springs|35.986|-113.817|0.35|a|AM|US|K1G4|1471|1524|1|1|Grand Canyon West Airport|
+GCW|Grand Canyon West|35.986|-113.817|0.35|a|AM|US|K1G4|1471|1524|1|1|Grand Canyon West Airport|
 GHC|Bullocks Harbour|25.738|-77.84|0.35|a|AM|BS|MYBG|5|1382|1|1|Great Harbour Cay Airport|
 GOR|Gore|8.161|35.553|0.35|h|AF|ET|HAGR|2006|1188|2|0|Gore Airport|
 HAY|Aguachica|8.247|-73.581|0.35|h|AM|CO|SKAG|166|1199|1|1|Hacaritama Airport|
 HEZ|Natchez|31.615|-91.297|0.35|a|AM|US|KHEZ|83|1981|2|1|Natchez–Adams County Airport / Hardy-Anders Field|
-IAL|Salinas|-16.208|-42.322|0.35|h|AM|BR|SNSS|763|1480|1|1|Salinas Municipal Airport|
+IAL|Salinas (Californie)|-16.208|-42.322|0.35|h|AM|BR|SNSS|763|1480|1|1|Salinas Municipal Airport|
 IIL|Ilam|33.587|46.405|0.35|a|AS|IR|OICI|1342|2798|1|1|Ilam Airport|
 INF|In Guezzam|19.561|5.749|0.35|h|AF|DZ|DATG|400|2200|1|1|In Guezzam Airport|
 IVR|Inverell|-29.888|151.144|0.35|a|OC|AU|YIVL|813|2114|2|1|Inverell Airport|
@@ -4149,7 +4149,7 @@ LWE|Lewoleba|-8.362|123.439|0.35|h|AS|ID|WATW|8|900|1|1|Wonopito Airport|
 LZR|Lizard Island|-14.673|145.455|0.35|h|OC|AU|YLZI|21|925|1|1|Lizard Island Airport|
 MBZ|Maués|-3.372|-57.725|0.35|h|AM|BR|SWMW|21|1199|1|1|Maués Airport|
 MEA|Macaé|-22.343|-41.766|0.35|h|AM|BR|SBME|2|1199|1|1|Macaé Benedito Lacerda Airport|
-MEU|Almeirim MEU|-0.89|-52.602|0.35|h|AM|BR|SBMD|206|1800|1|1|Monte Dourado - Serra do Areão Airport|
+MEU|Monte Dourado|-0.89|-52.602|0.35|h|AM|BR|SBMD|206|1800|1|1|Monte Dourado - Serra do Areão Airport|
 MFQ|Maradi|13.502|7.127|0.35|h|AF|NE|DRRM|378|1850|1|1|Maradi Airport|
 MNB|Muanda|-5.931|12.351|0.35|h|AF|CD|FZAG|27|1482|1|1|Muanda Airport|
 MOO|Moomba|-28.099|140.197|0.35|a|OC|AU|YOOM|44|1717|1|1|Moomba Airport|
@@ -4157,7 +4157,7 @@ MSH|Masirah|20.675|58.89|0.35|h|AS|OM|OOMA|20|3049|2|1|RAFO Masirah|
 MTB|Montelíbano|7.972|-75.433|0.35|h|AM|CO|SKML|49|1085|1|1|Montelibano Airport|
 MTV|Ablow|-13.666|167.712|0.35|h|OC|VU|NVSA|19|900|1|0|Mota Lava Airport|
 MWF|Maewo Island|-14.997|168.081|0.35|h|OC|VU|NVSN|155|850|1|0|Maewo-Naone Airport|
-MXQ|Cairu|-13.389|-38.91|0.35|h|AM|BR|SNCL|1|804|1|1|Lorenzo Airport|
+MXQ|Morro de São Paulo|-13.389|-38.91|0.35|h|AM|BR|SNCL|1|804|1|1|Lorenzo Airport|
 MZA|Mazamari|-11.325|-74.536|0.35|h|AM|PE|SPMF|685|1760|1|1|Mayor PNP Nancy Flores Paucar Airport|
 NNL|Nondalton|59.98|-154.839|0.35|a|AM|US|PANO|96|853|1|0|Nondalton Airport|
 NRE|Namrole|-3.855|126.701|0.35|h|AS|ID|WAPG|9|900|1|1|Namrole Airport|
@@ -4182,9 +4182,9 @@ RGT|Rengat-Sumatra Island|-0.353|102.335|0.35|h|AS|ID|WIBJ|19|1299|1|1|Japura Ai
 RKA|Aratika Nord|-15.486|-145.465|0.35|h|OC|PF|NTKK|3|1264|1|1|Aratika Nord Airport|
 RNA|Arona|-9.861|161.98|0.35|h|OC|SB|AGAR|12|860|1|0|Ulawa Airport|
 RRK|Rourkela|22.257|84.815|0.35|h|AS|IN|VERK|201|1824|1|1|Rourkela Airport|
-RUI|Alto|33.463|-105.535|0.35|a|AM|US|KSRR|2077|2474|2|1|Sierra Blanca Regional Airport|
+RUI|Ruidoso|33.463|-105.535|0.35|a|AM|US|KSRR|2077|2474|2|1|Sierra Blanca Regional Airport|
 SES|Svetlogorsk|66.84|88.403|0.35|a|AS|RU|UOIG|120|1599|1|1|Svetlogorsk Airport|
-SFF|Spokane SFF|47.683|-117.322|0.35|a|AM|US|KSFF|595|1371|3|1|Felts Field|
+SFF|Spokane Felts Field|47.683|-117.322|0.35|a|AM|US|KSFF|595|1371|3|1|Felts Field|
 SIR|Sion|46.219|7.327|0.35|a|EU|CH|LSGS|482|2000|2|1|Sion Airport|
 SNR|Saint-Nazaire|47.311|-2.153|0.35|a|EU|FR|LFRZ|4|2399|1|1|Saint-Nazaire-Montoir Airport|
 SRX|Sirt|31.059|16.597|0.35|a|AF|LY|HLGD|81|3598|2|1|Sirt International Airport / Ghardabiya Airbase|
@@ -4199,12 +4199,12 @@ TFL|Teófilo Otoni|-17.892|-41.514|0.35|h|AM|BR|SNTO|480|1189|1|1|Juscelino Kubi
 TGC|Belawai|2.178|111.202|0.35|h|AS|MY|WBTM|5|1497|1|1|Tanjung Manis Airport|
 TGI|Tingo Maria|-9.29|-76.005|0.35|h|AM|PE|SPGM|654|2100|1|0|Tingo Maria Airport|
 TNO|Tamarindo|10.314|-85.815|0.35|h|AM|CR|MRTM|12|800|1|0|Tamarindo Airport|
-TOH|Loh|-13.328|166.638|0.35|h|OC|VU|NVSD|23|850|1|0|Torres Airstrip|
+TOH|Torres|-13.328|166.638|0.35|h|OC|VU|NVSD|23|850|1|0|Torres Airstrip|
 UBU|Kalumburu|-14.288|126.633|0.35|h|OC|AU|YKAL|9|1041|2|0|Kalumburu Airport|
 UIK|Ust-Ilimsk|58.135|102.556|0.35|a|AS|RU|UIBS|408|3000|1|1|Ust-Ilimsk Airport|
 UTA|Mutare|-18.997|32.627|0.35|h|AF|ZW|FVMU|1039|950|1|1|Mutare Airport|
 VAG|Varginha|-21.591|-45.474|0.35|h|AM|BR|SBVG|922|2100|1|1|Major Brigadeiro Trompowsky Airport|
-VDY|Toranagallu|15.176|76.633|0.35|h|AS|IN|VOJV|509|1538|1|1|Jindal Vijaynagar Airport|
+VDY|Vijayanagar|15.176|76.633|0.35|h|AS|IN|VOJV|509|1538|1|1|Jindal Vijaynagar Airport|
 VGZ|Villa Garzón|0.979|-76.606|0.35|h|AM|CO|SKVG|380|1316|1|1|Villa Garzón Airport|
 VHC|Saurimo|-9.689|20.432|0.35|h|AF|AO|FNSA|1092|3400|1|1|Saurimo Airport|
 WPR|Porvenir|-53.254|-70.319|0.35|a|AM|CL|SCFM|32|2499|2|1|Captain Fuentes Martinez Airport|
