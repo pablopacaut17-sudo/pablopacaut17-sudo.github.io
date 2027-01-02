@@ -2313,3 +2313,25 @@ Cất cánh đạt 60 điểm trở lên
 Chạm đường băng dưới 300 feet mỗi phút
 Không nghiêng quá 30°
 Đưa hành khách đến tận cửa
+Đổi máy quay
+Quanh máy bay
+Góc nhìn hành khách
+Nhìn từ đài kiểm soát
+Bay ngang qua
+Chỉ cho tôi
+Làm giúp tôi
+Bỏ qua tất cả
+Đẩy lùi
+Chạm {0}. {1}
+Xe kéo đang đẩy bạn lùi lại.
+Ắc quy
+Các màn hình sáng lên.
+Động cơ phụ
+Nó cấp điện và khí để khởi động.
+Bơm nhiên liệu
+Nhiên liệu chảy tới động cơ.
+Đèn chống va chạm
+Nó báo cho những người dưới mặt đất.
+Khởi động động cơ
+Từng cái một: nghe vòng quay tăng dần.
+Khởi động máy bay: ắc quy, bơm, động cơ, rồi xe kéo đẩy bạn lùi lại.

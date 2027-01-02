@@ -2313,3 +2313,25 @@ Ein Start mit mindestens 60 Punkten
 Mit weniger als 300 Fuß pro Minute aufsetzen
 Nie mehr als 30° Schräglage
 Die Passagiere bis zum Gate bringen
+Kamera wechseln
+Rund ums Flugzeug
+Passagiersicht
+Blick vom Tower
+Vorbeiflug
+Zeig es mir
+Mach es
+Alles überspringen
+Zurückstoßen
+Berühre {0}. {1}
+Der Schlepper schiebt dich zurück.
+Batterien
+Die Bildschirme gehen an.
+Hilfstriebwerk
+Es liefert Strom und Luft zum Anlassen.
+Treibstoffpumpen
+Der Treibstoff erreicht die Triebwerke.
+Kollisionswarnlicht
+Es warnt die Leute am Boden.
+Triebwerksstart
+Eins nach dem anderen: Hör, wie sie hochlaufen.
+Starte das Flugzeug: Batterien, Pumpen, Triebwerke, dann schiebt dich der Schlepper zurück.

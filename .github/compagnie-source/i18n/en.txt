@@ -2313,3 +2313,25 @@ A take-off rated 60 or more
 Touch down at less than 300 feet per minute
 Never bank more than 30°
 Bring the passengers to the gate
+Change camera
+Around the aircraft
+Passenger view
+Tower view
+Flyby
+Show me
+Do it
+Skip all
+Pushback
+Touch {0}. {1}
+The tug is pushing you back.
+Batteries
+The screens come on.
+Auxiliary power unit
+It provides power and air for starting.
+Fuel pumps
+Fuel reaches the engines.
+Anti-collision light
+It warns people on the ground.
+Engine start
+One at a time: listen to the engines spool up.
+Start up the aircraft: batteries, pumps, engines, then the tug pushes you back.

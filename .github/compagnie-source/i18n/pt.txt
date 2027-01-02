@@ -2313,3 +2313,25 @@ Uma decolagem com nota 60 ou mais
 Tocar a pista a menos de 300 pés por minuto
 Nunca inclinar mais de 30°
 Levar os passageiros até o portão
+Mudar de câmera
+Em volta do avião
+Vista do passageiro
+Vista da torre
+Passagem
+Mostre-me
+Faça isso
+Pular tudo
+Pushback
+Toque em {0}. {1}
+O trator está empurrando você para trás.
+Baterias
+As telas acendem.
+Unidade auxiliar
+Ela fornece energia e ar para a partida.
+Bombas de combustível
+O combustível chega aos motores.
+Luz anticolisão
+Ela avisa as pessoas no solo.
+Partida dos motores
+Um de cada vez: ouça a rotação subir.
+Ligue o avião: baterias, bombas, motores, e depois o trator empurra você para trás.

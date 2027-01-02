@@ -2313,3 +2313,25 @@ Lepas landas bernilai 60 atau lebih
 Menyentuh landasan kurang dari 300 kaki per menit
 Tidak pernah miring lebih dari 30°
 Antar penumpang sampai gerbang
+Ganti kamera
+Mengitari pesawat
+Pandangan penumpang
+Pandangan dari menara
+Terbang lintas
+Tunjukkan
+Lakukan
+Lewati semua
+Dorong mundur
+Sentuh {0}. {1}
+Traktor mendorongmu mundur.
+Baterai
+Layar menyala.
+Unit daya bantu
+Memberi listrik dan udara untuk menyalakan mesin.
+Pompa bahan bakar
+Bahan bakar mengalir ke mesin.
+Lampu antitabrakan
+Memberi peringatan kepada orang di darat.
+Menyalakan mesin
+Satu per satu: dengarkan putarannya naik.
+Nyalakan pesawat: baterai, pompa, mesin, lalu traktor mendorongmu mundur.

@@ -2313,3 +2313,25 @@ Un décollage noté 60 ou plus
 Toucher la piste à moins de 300 pieds par minute
 Ne jamais s’incliner à plus de 30°
 Amener les passagers jusqu’à la porte
+Changer de caméra
+Autour de l’avion
+Vue du passager
+Vue de la tour
+Survol
+Montre-moi
+Fais-le
+Tout passer
+Repoussage
+Touche {0}. {1}
+Le tracteur te pousse en arrière.
+Batteries
+Les écrans s’allument.
+Groupe auxiliaire
+Il donne le courant et l’air pour démarrer.
+Pompes à carburant
+Le carburant arrive aux moteurs.
+Feu anticollision
+Il prévient les gens au sol.
+Démarrage des moteurs
+Un par un : écoute le régime monter.
+Mets l’avion en route : batteries, pompes, moteurs, puis le tracteur te recule.

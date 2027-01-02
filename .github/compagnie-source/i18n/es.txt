@@ -2313,3 +2313,25 @@ Un despegue con nota de 60 o más
 Tocar la pista a menos de 300 pies por minuto
 No inclinarse nunca más de 30°
 Llevar a los pasajeros hasta la puerta
+Cambiar de cámara
+Alrededor del avión
+Vista del pasajero
+Vista desde la torre
+Pasada
+Muéstrame
+Hazlo
+Saltar todo
+Retroceso
+Toca {0}. {1}
+El tractor te empuja hacia atrás.
+Baterías
+Las pantallas se encienden.
+Grupo auxiliar
+Da la corriente y el aire para arrancar.
+Bombas de combustible
+El combustible llega a los motores.
+Luz anticolisión
+Avisa a la gente en tierra.
+Arranque de los motores
+Uno a uno: escucha cómo suben de régimen.
+Pon en marcha el avión: baterías, bombas, motores, y luego el tractor te empuja hacia atrás.
