@@ -6,6 +6,7 @@ import android.content.pm.ApplicationInfo;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -27,6 +28,7 @@ public class MainActivity extends ComponentActivity {
     private static final String ACCUEIL = "https://" + HOTE + "/assets/index.html";
     private WebView page;
     private Pont pont;
+    private boolean relance;
 
     @Override
     protected void onCreate(Bundle etat) {
@@ -69,6 +71,14 @@ public class MainActivity extends ComponentActivity {
             }
 
             @Override
+            public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                // Mémoire pleine ou carte graphique en panne : on rouvre le jeu, la partie est enregistrée
+                relance = true;
+                recreate();
+                return true;
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest q) {
                 Uri u = q.getUrl();
                 if (HOTE.equals(u.getHost())) return false;
@@ -101,7 +111,7 @@ public class MainActivity extends ComponentActivity {
     @Override
     protected void onSaveInstanceState(Bundle etat) {
         super.onSaveInstanceState(etat);
-        page.saveState(etat);
+        if (!relance) page.saveState(etat);
     }
 
     @Override
