@@ -2450,3 +2450,7 @@ Una avería que resolver, como en los simuladores de las aerolíneas. 3 estrella
 Qué hacer
 ¡Todos a salvo!
 Otra emergencia
+Rutas
+Escuela
+Qué hacer ahora
+Vuelo completo en una de mis rutas
