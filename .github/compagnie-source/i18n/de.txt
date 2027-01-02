@@ -2336,3 +2336,44 @@ Triebwerksstart
 Eins nach dem anderen: Hör, wie sie hochlaufen.
 Starte das Flugzeug: Batterien, Pumpen, Triebwerke, dann schiebt dich der Schlepper zurück.
 Schau auf die Anzeige: Folge dem roten Pfeil und halte an, wenn alles rot ist.
+im Gewitter
+Gewitter
+<b>Unerwartetes Ereignis</b><br>{0}
+✅ Gute Entscheidung
+❌ Schlechte Entscheidung
+Ein Gewitter versperrt den Weg, genau voraus.
+Umfliegen
+Hindurchfliegen
+Piloten umfliegen ein Gewitter immer, mit mindestens 35 km Abstand: Hagel, Blitze und starke Turbulenzen.
+„TRAFFIC! CLIMB!“ Der Alarm sagt steigen. Die Flugsicherung sagt sinken.
+Steigen, wie der Alarm
+Sinken, wie die Flugsicherung
+Der Kollisionsalarm geht immer vor. Die beiden Flugzeuge bekommen entgegengesetzte Anweisungen.
+Der Kabinendruck fällt.
+Masken aufsetzen und sinken
+Zuerst den Fehler suchen
+In dieser Höhe wird man in weniger als einer Minute bewusstlos. Zuerst die Masken, dann auf 3.000 m sinken.
+Dichte Wolken und −5 °C: Eis bildet sich.
+Enteisung einschalten
+Die Kabine heizen
+Eis verformt den Flügel und verringert den Auftrieb. Die Enteisung wärmt Flügel und Triebwerke.
+Der Öldruck eines Triebwerks fällt.
+Dieses Triebwerk drosseln und beobachten
+Ihm mehr Schub geben
+Ohne Öl überhitzt ein Triebwerk und fällt aus. Man schont es, und ein Verkehrsflugzeug fliegt auch mit einem Triebwerk weniger sehr gut.
+Einem Passagier geht es sehr schlecht. Ein Arzt an Bord kümmert sich.
+Vorrangige Ankunft anfordern
+Der Flugsicherung nichts sagen
+Die Flugsicherung lässt das Flugzeug vor, und Rettungskräfte warten am Gate.
+Das Funkgerät ist ausgefallen. Niemand antwortet.
+7600 am Transponder einstellen
+Ohne Meldung umkehren
+7600 bedeutet weltweit „Funkausfall“. Die Flugsicherung versteht und macht dir Platz.
+Der Gegenwind ist stärker als geplant und der Treibstoff sinkt schnell.
+Höhe ändern
+Beschleunigen, um früher anzukommen
+Schneller fliegen verbraucht viel mehr. In einer anderen Höhe ist der Wind oft schwächer.
+Komfort der Passagiere: {0} %
+Reiseflug: Schau hinaus, beschleunige die Zeit. Achtung, es kann etwas Unerwartetes passieren.
+Bei unerwarteten Ereignissen richtig entscheiden
+Den Komfort der Passagiere bei mindestens 80 % halten

@@ -2336,3 +2336,44 @@ Engine start
 One at a time: listen to the engines spool up.
 Start up the aircraft: batteries, pumps, engines, then the tug pushes you back.
 Watch the sign: follow the red arrow, and stop when it is all red.
+in a thunderstorm
+Thunderstorm
+<b>Unexpected event</b><br>{0}
+✅ Good decision
+❌ Bad decision
+A thunderstorm blocks the route, straight ahead.
+Go around it
+Fly through it
+Pilots always go around a storm, by at least 35 km: hail, lightning and severe turbulence.
+“TRAFFIC! CLIMB!” The alarm says climb. Air traffic control says descend.
+Climb, as the alarm says
+Descend, as control says
+The anti-collision alarm always comes before air traffic control. The two planes get opposite orders.
+Cabin pressure is dropping.
+Put on masks and descend
+Look for the fault first
+At this altitude, you pass out in under a minute. Masks first, then descend to 3,000 m.
+Thick cloud and −5 °C: ice is forming.
+Turn on anti-ice
+Heat the cabin
+Ice changes the wing’s shape and cuts its lift. Anti-ice heats the wings and engines.
+Oil pressure is dropping in one engine.
+Reduce that engine and monitor it
+Give it more thrust
+Without oil, an engine overheats and fails. You go easy on it, and an airliner flies very well with one engine less.
+A passenger is seriously ill. A doctor on board is helping.
+Request a priority arrival
+Say nothing to control
+Control lets the plane go ahead of the others, and medics wait at the gate.
+The radio has stopped working. Nobody answers.
+Set 7600 on the transponder
+Turn back without warning
+7600 means “radio failure” all over the world. Control understands and makes room for you.
+The headwind is stronger than planned and fuel is dropping fast.
+Change altitude
+Speed up to arrive sooner
+Flying faster burns much more. At another altitude, the wind is often weaker.
+Passenger comfort: {0}%
+Cruise: look outside, speed up time. Careful, something unexpected may happen.
+Make the right decisions when something unexpected happens
+Keep passenger comfort at 80% or more

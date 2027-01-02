@@ -2336,3 +2336,44 @@ Démarrage des moteurs
 Un par un : écoute le régime monter.
 Mets l’avion en route : batteries, pompes, moteurs, puis le tracteur te recule.
 Regarde le panneau : suis la flèche rouge, et arrête-toi quand tout est rouge.
+sous l’orage
+Orage
+<b>Imprévu</b><br>{0}
+✅ Bonne décision
+❌ Mauvaise décision
+Un orage barre la route, droit devant.
+Le contourner
+Passer au travers
+Un pilote contourne toujours un orage, d’au moins 35 km : grêle, foudre et fortes secousses.
+« TRAFFIC ! CLIMB ! » L’alarme dit de monter. La tour, elle, dit de descendre.
+Monter, comme l’alarme
+Descendre, comme la tour
+L’alarme anticollision passe toujours avant la tour. Les deux avions reçoivent des ordres opposés.
+La pression baisse dans la cabine.
+Mettre les masques et descendre
+Chercher la panne d’abord
+À cette altitude, on perd connaissance en moins d’une minute. Les masques d’abord, puis la descente vers 3 000 m.
+Nuage épais et température de −5 °C : du givre se forme.
+Allumer l’antigivrage
+Chauffer la cabine
+Le givre déforme l’aile et la fait moins porter. L’antigivrage chauffe les ailes et les moteurs.
+La pression d’huile d’un moteur baisse.
+Réduire ce moteur et surveiller
+Lui donner plus de gaz
+Sans huile, un moteur chauffe et casse. On le ménage, et un avion de ligne vole très bien avec un moteur en moins.
+Un passager fait un malaise grave. Un médecin à bord s’en occupe.
+Demander une arrivée prioritaire
+Ne rien dire à la tour
+La tour fait passer l’avion devant les autres, et les secours attendent à la porte.
+La radio ne marche plus. Plus personne ne répond.
+Afficher 7600 au transpondeur
+Faire demi-tour sans prévenir
+7600 veut dire « panne radio » partout dans le monde. La tour comprend et te fait de la place.
+Le vent de face est plus fort que prévu et le carburant baisse vite.
+Changer d’altitude
+Accélérer pour arriver plus tôt
+Aller plus vite brûle beaucoup plus. À une autre altitude, le vent est souvent plus faible.
+Confort des passagers : {0} %
+Croisière : regarde dehors, accélère le temps. Attention, un imprévu peut arriver.
+Prendre les bonnes décisions en cas d’imprévu
+Garder le confort des passagers à 80 % ou plus

@@ -2336,3 +2336,44 @@ Khởi động động cơ
 Từng cái một: nghe vòng quay tăng dần.
 Khởi động máy bay: ắc quy, bơm, động cơ, rồi xe kéo đẩy bạn lùi lại.
 Nhìn bảng: đi theo mũi tên đỏ và dừng khi tất cả chuyển đỏ.
+trong giông bão
+Giông bão
+<b>Tình huống bất ngờ</b><br>{0}
+✅ Quyết định đúng
+❌ Quyết định sai
+Một cơn giông chắn đường ngay phía trước.
+Bay vòng tránh
+Bay xuyên qua
+Phi công luôn bay tránh giông ít nhất 35 km: mưa đá, sét và rung lắc mạnh.
+“TRAFFIC! CLIMB!” Cảnh báo bảo bay lên. Kiểm soát không lưu lại bảo hạ xuống.
+Bay lên theo cảnh báo
+Hạ xuống theo kiểm soát
+Cảnh báo chống va chạm luôn được ưu tiên. Hai máy bay nhận lệnh ngược nhau.
+Áp suất khoang hành khách đang giảm.
+Đeo mặt nạ và hạ độ cao
+Tìm hỏng hóc trước
+Ở độ cao này, người ta bất tỉnh trong chưa đầy một phút. Đeo mặt nạ trước, rồi hạ xuống 3.000 m.
+Mây dày và −5 °C: băng đang hình thành.
+Bật chống băng
+Sưởi khoang hành khách
+Băng làm cánh biến dạng và giảm lực nâng. Hệ thống chống băng sưởi cánh và động cơ.
+Áp suất dầu của một động cơ đang giảm.
+Giảm động cơ đó và theo dõi
+Tăng ga cho nó
+Không có dầu, động cơ nóng lên và hỏng. Ta giảm tải cho nó, và máy bay vẫn bay rất tốt khi thiếu một động cơ.
+Một hành khách nguy kịch. Một bác sĩ trên máy bay đang chăm sóc.
+Xin hạ cánh ưu tiên
+Không báo cho kiểm soát
+Kiểm soát cho máy bay đi trước, và đội cấp cứu đợi ở cửa.
+Radio không hoạt động. Không ai trả lời.
+Đặt mã 7600 trên bộ phát đáp
+Quay lại mà không báo
+7600 nghĩa là “hỏng radio” trên toàn thế giới. Kiểm soát hiểu và nhường chỗ cho bạn.
+Gió ngược mạnh hơn dự kiến và nhiên liệu giảm nhanh.
+Đổi độ cao
+Tăng tốc để đến sớm hơn
+Bay nhanh hơn tốn nhiên liệu hơn nhiều. Ở độ cao khác, gió thường yếu hơn.
+Sự thoải mái của hành khách: {0}%
+Bay bằng: nhìn ra ngoài, tăng tốc thời gian. Chú ý, có thể có tình huống bất ngờ.
+Quyết định đúng khi có tình huống bất ngờ
+Giữ sự thoải mái của hành khách từ 80% trở lên

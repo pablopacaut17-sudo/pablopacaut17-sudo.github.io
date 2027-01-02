@@ -43,7 +43,7 @@ function departC(V){
   const vr=F.vref*KT*Math.sqrt(m),w=[V.vent[1]*KT,V.vent[0]],face=Math.cos((w[1]-b.h)*RD)*w[0],va=vr+borne(face/3,F.he?2:2.5,7.7);
   const but=b.L<1000?b.L*.16:b.L<1500?250:b.L<2400?300:400,s={V,F,ap,b,gs,m,n,sig,rs:Math.sqrt(sig),va,vr,but,w,t:0,x:0,y:0,z:0,vx:0,vy:0,vz:0,th:0,ph:0,ps:b.h,q:0,p:0,n1:.2,lev:0,rev:0,vol:0,volR:0,tr:1,trR:1,ab:0,abR:0,arm:1,fa:2,brk:0,pal:0,sp:0,sr:0,ap_:0,at:0,loc:0,gsc:0,sol:0,nez:0,td:null,fin:null,tu:[0,0,0],tt:[0,0,0],gH:null,al:0,be:0,nz:1,st:null,bo:0,ev:[],pan:0,dec:0};
   const pose=(a,z,v)=>{const R=b;s.x=R.x+R.s*(a+R.d);s.y=R.y+R.c*(a+R.d);s.z=z;s.vt=v};
-  if(V.ph==='dec'){const vs=vsol(F,m,iDec(F));s.v2=1.13*vs;s.vrot=s.v2-2*(F.he?1:2);s.v1=s.vrot-2.5;s.but=0;s.dec=1;pose(40-b.d,0,0);s.vol=s.volR=iDec(F);s.nez=s.sol=1;s.z=(40-b.d)*b.pp/100;s.fa=0;s.arm=0;s.ias=s.tas=s.gsol=s.gam=s.h=s.am=s.tmx=0;return s}
+  if(V.ph==='dec'){const vs=vsol(F,m,iDec(F));s.v2=1.13*vs;s.vrot=s.v2-2*(F.he?1:2);s.v1=s.vrot-2.5;s.but=0;s.dec=1;pose(40-b.d,0,0);s.vol=s.volR=iDec(F);s.nez=s.sol=1;s.z=solZ(s,40-b.d);s.fa=0;s.arm=0;s.ias=s.tas=s.gsol=s.gam=s.h=s.am=s.tmx=0;return s}
   const loin=V.ph==='app',i=loin?Math.min(1,n):n,v=(loin?vCible(F,m,i,va):va)/s.rs,D=V.D||(loin?borne(v*205,7500,17500):borne(v*92,2600,6500));
   let z=(D+but)*Math.tan(gs*RD);if(loin)z=Math.min(z*.92,914);pose(-D,z,v);s.vol=s.volR=i;s.tr=s.trR=loin?0:1;
   if(loin){const d=(V.dev??700)*D/17500;s.x+=b.c*d;s.y-=b.s*d;s.ps=b.h-Math.sign(d)*12}

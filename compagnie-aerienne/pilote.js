@@ -94,8 +94,8 @@ function en3D(V){ // les données des pistes doivent être chargées
   const cap=ap.P[f[0]].h+(f[1]?180:0);d=(cap+(h(2)-.5)*(V.k==='lic'?20+n*4:90)+360)%360;
   Object.assign(W,{r:f[0],e:f[1],vent:[Math.round(d),Math.round(kt)],as:V.k==='lic'?(n<7?0:n<20?1:2):nvPi,ph:V.k==='lic'?(n>3&&n%5===4?'dec':n>5&&n%3===2?'app':'fin'):'fin',m:.9,raf:Math.min(3,V.raf*.62),pp:V.pp||null});if(V.brume){W.base=110;W.vis=2600}return W;
 }
-const TEMPS={reel:{ciel:'jour'},jour:{ciel:'jour'},soir:{ciel:'soir'},nuit:{ciel:'nuit'},gris:{ciel:'gris'},pluie:{ciel:'gris',mouille:1,vis:9e3,base:420},brouillard:{ciel:'gris',vis:1500,base:85},neige:{ciel:'gris',mouille:1,glace:1,vis:3200,base:260}},VENTS={calme:[3,.1],moyen:[12,.9],fort:[24,2],tempete:[36,3]};
-const txtMeteo=m=>{const v=Meteo.vol(m),T={jour:TR(2121),soir:TR(2122),aube:TR(2230),nuit:TR(1831),gris:TR(2123),pluie:TR(2124),neige:TR(2125),brouillard:TR(2126)};return TR(2231,T[v.te],v.tp,v.vent[0],v.vent[1])};
+const TEMPS={reel:{ciel:'jour'},jour:{ciel:'jour'},soir:{ciel:'soir'},nuit:{ciel:'nuit'},gris:{ciel:'gris'},pluie:{ciel:'gris',mouille:1,vis:9e3,base:420},brouillard:{ciel:'gris',vis:1500,base:85},neige:{ciel:'gris',mouille:1,glace:1,vis:3200,base:260},orage:{ciel:'gris',mouille:1,vis:11e3,base:750,orage:1}},VENTS={calme:[3,.1],moyen:[12,.9],fort:[24,2],tempete:[36,3]};
+const txtMeteo=m=>{const v=Meteo.vol(m),T={jour:TR(2121),soir:TR(2122),aube:TR(2230),nuit:TR(1831),gris:TR(2123),pluie:TR(2124),neige:TR(2125),brouillard:TR(2126),orage:TR(2338)};return TR(2231,T[v.te],v.tp,v.vent[0],v.vent[1])};
 function volLibre(o){ // o : t, c, r, e, ph, te, ve, as, pn
   const ap=aeroport(o.c),F=ficheVol(o.t),re=o.te==='reel'&&o.mt?.[o.c]?Meteo.vol(o.mt[o.c]):null,[kt,raf]=VENTS[o.ve],g=i=>{const v=Math.sin((o.g||1)*3.7+i*17.1)*9871.3;return v-Math.floor(v)};let r=o.r,e=o.e,d;if(re&&(r==null||!ap.P[r]))[r,e]=faceVent(ap,re.vent[0],F.A.p*.6);else if(r==null||!ap.P[r]){const p=ap.P.reduce((a,p,i)=>p.l>ap.P[a].l?i:a,0);r=p;e=g(1)<.5?0:1}
   d=(ap.P[r].h+(e?180:0)+(g(2)-.5)*(o.ve==='calme'?120:90)+360)%360;const pente=CELEBRES.find(c=>c[0]===o.c);

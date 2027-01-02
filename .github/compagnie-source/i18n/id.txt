@@ -2336,3 +2336,44 @@ Menyalakan mesin
 Satu per satu: dengarkan putarannya naik.
 Nyalakan pesawat: baterai, pompa, mesin, lalu traktor mendorongmu mundur.
 Lihat papan: ikuti panah merah, dan berhenti saat semuanya merah.
+dalam badai petir
+Badai petir
+<b>Kejadian tak terduga</b><br>{0}
+✅ Keputusan bagus
+❌ Keputusan buruk
+Badai petir menghalangi rute, tepat di depan.
+Menghindarinya
+Menembusnya
+Pilot selalu menghindari badai, minimal 35 km: hujan es, petir, dan guncangan kuat.
+“TRAFFIC! CLIMB!” Alarm menyuruh naik. Pengatur lalu lintas menyuruh turun.
+Naik, sesuai alarm
+Turun, sesuai pengatur
+Alarm antitabrakan selalu didahulukan. Kedua pesawat menerima perintah yang berlawanan.
+Tekanan kabin menurun.
+Pakai masker dan turun
+Cari kerusakannya dulu
+Di ketinggian ini, orang pingsan dalam waktu kurang dari satu menit. Masker dulu, lalu turun ke 3.000 m.
+Awan tebal dan −5 °C: es mulai terbentuk.
+Nyalakan anti-es
+Hangatkan kabin
+Es mengubah bentuk sayap dan mengurangi gaya angkat. Anti-es memanaskan sayap dan mesin.
+Tekanan oli satu mesin menurun.
+Kurangi mesin itu dan pantau
+Beri tenaga lebih besar
+Tanpa oli, mesin kepanasan dan rusak. Mesin itu diringankan, dan pesawat tetap terbang baik dengan satu mesin lebih sedikit.
+Seorang penumpang sakit parah. Dokter di pesawat menanganinya.
+Minta kedatangan prioritas
+Tidak memberi tahu pengatur
+Pengatur mendahulukan pesawat ini, dan tim medis menunggu di gerbang.
+Radio tidak berfungsi. Tidak ada yang menjawab.
+Pasang 7600 di transponder
+Putar balik tanpa memberi tahu
+7600 berarti “radio rusak” di seluruh dunia. Pengatur mengerti dan memberimu ruang.
+Angin dari depan lebih kuat dari perkiraan dan bahan bakar cepat berkurang.
+Ganti ketinggian
+Percepat agar tiba lebih awal
+Terbang lebih cepat jauh lebih boros. Di ketinggian lain, angin sering lebih lemah.
+Kenyamanan penumpang: {0}%
+Jelajah: lihat ke luar, percepat waktu. Hati-hati, hal tak terduga bisa terjadi.
+Mengambil keputusan tepat saat ada kejadian tak terduga
+Menjaga kenyamanan penumpang 80% atau lebih

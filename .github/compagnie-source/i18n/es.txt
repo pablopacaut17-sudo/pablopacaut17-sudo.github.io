@@ -2336,3 +2336,44 @@ Arranque de los motores
 Uno a uno: escucha cómo suben de régimen.
 Pon en marcha el avión: baterías, bombas, motores, y luego el tractor te empuja hacia atrás.
 Mira el panel: sigue la flecha roja y detente cuando todo esté rojo.
+en plena tormenta
+Tormenta
+<b>Imprevisto</b><br>{0}
+✅ Buena decisión
+❌ Mala decisión
+Una tormenta bloquea la ruta, justo delante.
+Rodearla
+Atravesarla
+Un piloto siempre rodea una tormenta, a 35 km como mínimo: granizo, rayos y fuertes sacudidas.
+«TRAFFIC! CLIMB!» La alarma dice subir. El control, en cambio, dice bajar.
+Subir, como la alarma
+Bajar, como el control
+La alarma anticolisión siempre va antes que el control. Los dos aviones reciben órdenes opuestas.
+La presión de la cabina baja.
+Ponerse las máscaras y bajar
+Buscar primero la avería
+A esta altitud se pierde el conocimiento en menos de un minuto. Primero las máscaras y luego bajar a 3000 m.
+Nube espesa y −5 °C: se forma hielo.
+Encender el antihielo
+Calentar la cabina
+El hielo deforma el ala y le quita sustentación. El antihielo calienta las alas y los motores.
+Baja la presión de aceite de un motor.
+Reducir ese motor y vigilarlo
+Darle más gas
+Sin aceite, un motor se calienta y se rompe. Se le cuida, y un avión de línea vuela muy bien con un motor menos.
+Un pasajero está grave. Un médico a bordo lo atiende.
+Pedir una llegada prioritaria
+No decir nada al control
+El control hace pasar al avión antes que a los demás, y los sanitarios esperan en la puerta.
+La radio ya no funciona. Nadie responde.
+Poner 7600 en el transpondedor
+Dar la vuelta sin avisar
+7600 significa «fallo de radio» en todo el mundo. El control lo entiende y te hace sitio.
+El viento en contra es más fuerte de lo previsto y el combustible baja rápido.
+Cambiar de altitud
+Acelerar para llegar antes
+Ir más rápido gasta mucho más. A otra altitud, el viento suele ser más débil.
+Comodidad de los pasajeros: {0} %
+Crucero: mira fuera, acelera el tiempo. Cuidado, puede surgir un imprevisto.
+Tomar las decisiones correctas ante un imprevisto
+Mantener la comodidad de los pasajeros al 80 % o más

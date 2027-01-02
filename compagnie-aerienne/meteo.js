@@ -10,7 +10,7 @@ const Meteo=(()=>{
       const i=k.data.instant.details,p=k.data.next_1_hours||k.data.next_6_hours||{},e=Date.parse(r.headers.get('expires')||''),o={c,tp:+i.air_temperature,dir:Math.round(+i.wind_from_direction)||0,kt:Math.round(+i.wind_speed*1.94384),nu:+i.cloud_area_fraction||0,hu:+i.relative_humidity||0,pl:+(p.details?.precipitation_amount||0),sy:String(p.summary?.symbol_code||''),h:soleil(+v[1],+v[2]),fin:Math.max(n+6e5,Math.min(n+36e5,e||0))};M.set(c,o);return o}finally{clearTimeout(t)}
   }
   function vol(m){ // en conditions de vol : ciel, piste mouillée, visibilité, plafond, vent
-    const nuit=m.h<-5,bas=m.h<7,hiver=m.tp<1.3,te=/fog/.test(m.sy)?'brouillard':m.pl>.05||/rain|sleet|snow/.test(m.sy)?(/snow/.test(m.sy)||hiver?'neige':'pluie'):m.nu>82?'gris':nuit?'nuit':bas?(new Date().getUTCHours()+VILLES[m.c][2]/15+24)%24<12?'aube':'soir':'jour',T={...(TEMPS[te]||{ciel:te})};
+    const nuit=m.h<-5,bas=m.h<7,hiver=m.tp<1.3,te=/thunder/.test(m.sy)?'orage':/fog/.test(m.sy)?'brouillard':m.pl>.05||/rain|sleet|snow/.test(m.sy)?(/snow/.test(m.sy)||hiver?'neige':'pluie'):m.nu>82?'gris':nuit?'nuit':bas?(new Date().getUTCHours()+VILLES[m.c][2]/15+24)%24<12?'aube':'soir':'jour',T={...(TEMPS[te]||{ciel:te})};
     if(nuit)T.ciel='nuit';if(te==='pluie'&&m.pl>2)T.vis=5e3;return{te,...T,vent:[m.dir,Math.min(45,m.kt)],raf:Math.min(3,Math.max(.1,(m.kt-4)/13)),tp:Math.round(m.tp)};
   }
   return{lire,vol,soleil};

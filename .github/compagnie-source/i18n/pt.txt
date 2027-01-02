@@ -2336,3 +2336,44 @@ Partida dos motores
 Um de cada vez: ouça a rotação subir.
 Ligue o avião: baterias, bombas, motores, e depois o trator empurra você para trás.
 Olhe o painel: siga a seta vermelha e pare quando tudo ficar vermelho.
+na tempestade
+Tempestade
+<b>Imprevisto</b><br>{0}
+✅ Boa decisão
+❌ Má decisão
+Uma tempestade bloqueia a rota, bem à frente.
+Contornar
+Atravessar
+Um piloto sempre contorna uma tempestade, a pelo menos 35 km: granizo, raios e fortes sacudidas.
+“TRAFFIC! CLIMB!” O alarme manda subir. Já o controle manda descer.
+Subir, como o alarme
+Descer, como o controle
+O alarme anticolisão sempre vem antes do controle. Os dois aviões recebem ordens opostas.
+A pressão da cabine está caindo.
+Colocar as máscaras e descer
+Procurar a falha primeiro
+Nesta altitude, perde-se a consciência em menos de um minuto. Primeiro as máscaras, depois descer a 3.000 m.
+Nuvem densa e −5 °C: está se formando gelo.
+Ligar o antigelo
+Aquecer a cabine
+O gelo deforma a asa e reduz a sustentação. O antigelo aquece as asas e os motores.
+A pressão do óleo de um motor está caindo.
+Reduzir esse motor e vigiar
+Dar mais potência a ele
+Sem óleo, um motor esquenta e quebra. Ele é poupado, e um avião comercial voa muito bem com um motor a menos.
+Um passageiro passa muito mal. Um médico a bordo cuida dele.
+Pedir chegada prioritária
+Não dizer nada ao controle
+O controle passa o avião à frente dos outros, e o socorro espera no portão.
+O rádio parou de funcionar. Ninguém responde.
+Colocar 7600 no transponder
+Dar meia-volta sem avisar
+7600 quer dizer “falha de rádio” no mundo todo. O controle entende e abre espaço para você.
+O vento contrário está mais forte que o previsto e o combustível cai rápido.
+Mudar de altitude
+Acelerar para chegar antes
+Ir mais rápido gasta muito mais. Em outra altitude, o vento costuma ser mais fraco.
+Conforto dos passageiros: {0}%
+Cruzeiro: olhe lá fora, acelere o tempo. Atenção, pode acontecer um imprevisto.
+Tomar as decisões certas em caso de imprevisto
+Manter o conforto dos passageiros em 80% ou mais
