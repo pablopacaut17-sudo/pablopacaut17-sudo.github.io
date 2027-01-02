@@ -117,3 +117,7 @@ Correction : liste « Tous ses pays » des pages continent.
 ## Version 44
 
 Pages « Vrai ou faux ? » (ID44) et petits colis ; débat sur les petits colis ; questions taille des pays et Chine ; une trentaine de recherches corrigées.
+
+## Version 45
+
+Pages BYD contre Tesla, pétrole et gaz américains, frontière du Mexique, entreprises françaises ; impôts de 143 pays (thème 32, i32.dat) ; g-usa.dat ; filtre en haut des grands menus ; recherche : œ = oe.
