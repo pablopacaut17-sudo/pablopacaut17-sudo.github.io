@@ -2479,3 +2479,18 @@ Lande in {0}: Dein Ruf steigt, und die Werbung ist gratis, wenn es gut klappt.
 <b>Alle Tasten</b>
 Kino
 Räder
+Geplatzter Reifen
+Beim Start ist ein Reifen geplatzt. Am Boden zieht dein Flugzeug zur Seite.
+Setz sanft auf, genau in der Mitte der Bahn.
+Sobald die Räder aufsetzen, zieht das Flugzeug nach rechts: Drück den Knüppel nach links.
+Bremse und halte die Mittellinie bis zum Stillstand.
+Keine Geschwindigkeit angezeigt
+Die Sonden sind vereist: Deine Geschwindigkeit ist vom Bildschirm verschwunden.
+Schau auf GS, deine Geschwindigkeit über Grund, oben rechts: Sie geht noch.
+Halte sie zwischen 130 und 150, mit etwa halbem Schub.
+Nase zu hoch, du wirst langsamer. Nase zu tief, du wirst schneller. Kleine Bewegungen.
+Gesprungene Frontscheibe
+Ein Vogel hat die Scheibe vor dir zerbrochen. Du siehst die Bahn kaum.
+Folge den grünen Balken auf deinem Bildschirm bis ganz unten.
+Neig den Kopf: Wisch mit dem Finger, um seitlich zu schauen.
+Höhenansagen: Bei 30 sanft ziehen.

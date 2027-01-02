@@ -2479,3 +2479,18 @@ Pose-toi à {0} : ta réputation monte, et la publicité est offerte si tu réus
 <b>Tous les boutons</b>
 Cinéma
 Roues
+Un pneu a éclaté
+Un pneu a éclaté au décollage. Au sol, ton avion va partir sur le côté.
+Pose-toi en douceur, bien au milieu de la piste.
+Dès que les roues touchent, l’avion tire à droite : pousse le manche à gauche.
+Freine et garde l’axe jusqu’à l’arrêt complet.
+Plus de vitesse affichée
+Les sondes sont gelées : ta vitesse a disparu de l’écran.
+Regarde GS, ta vitesse au sol, en haut à droite : elle marche encore.
+Garde-la entre 130 et 150, avec les gaz autour de la moitié.
+Nez trop haut, tu ralentis. Nez trop bas, tu accélères. Petits gestes.
+Pare-brise fissuré
+Un oiseau a fendu la vitre devant toi. Tu vois très mal la piste.
+Suis les barres vertes de ton écran jusqu’en bas.
+Penche la tête : glisse le doigt pour regarder par le côté.
+Annonces de hauteur : à 30, tire doucement.

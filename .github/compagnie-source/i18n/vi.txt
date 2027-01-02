@@ -2479,3 +2479,18 @@ Hạ cánh ở {0}: danh tiếng tăng, và được quảng cáo miễn phí n�
 <b>Tất cả các nút</b>
 Điện ảnh
 Bánh xe
+Nổ lốp
+Một lốp bị nổ khi cất cánh. Trên mặt đất, máy bay sẽ lệch sang một bên.
+Hạ cánh nhẹ nhàng, đúng giữa đường băng.
+Ngay khi bánh chạm đất, máy bay kéo sang phải: đẩy cần lái sang trái.
+Phanh và giữ trục đường băng đến khi dừng hẳn.
+Mất hiển thị tốc độ
+Cảm biến bị đóng băng: tốc độ đã biến mất khỏi màn hình.
+Nhìn GS, tốc độ so với mặt đất, ở góc trên bên phải: vẫn hoạt động.
+Giữ trong khoảng 130 đến 150, với cần ga khoảng một nửa.
+Mũi quá cao, bạn chậm lại. Mũi quá thấp, bạn nhanh lên. Thao tác nhỏ.
+Kính buồng lái bị nứt
+Một con chim làm nứt kính trước mặt bạn. Bạn hầu như không thấy đường băng.
+Theo các thanh xanh trên màn hình cho đến khi chạm đất.
+Nghiêng đầu: vuốt ngón tay để nhìn từ bên cạnh.
+Thông báo độ cao: ở 30, kéo nhẹ.

@@ -2479,3 +2479,18 @@ Land in {0}: your reputation rises, and advertising is free if you do well.
 <b>All the buttons</b>
 Cinema
 Wheels
+Burst tyre
+A tyre burst on take-off. On the ground, your aircraft will pull to one side.
+Touch down gently, right in the middle of the runway.
+As soon as the wheels touch, the aircraft pulls right: push the stick left.
+Brake and hold the centreline until you stop completely.
+No airspeed shown
+The probes are frozen: your speed has vanished from the screen.
+Look at GS, your ground speed, top right: it still works.
+Keep it between 130 and 150, with the throttle around half.
+Nose too high, you slow down. Nose too low, you speed up. Small moves.
+Cracked windshield
+A bird cracked the window in front of you. You can hardly see the runway.
+Follow the green bars on your screen all the way down.
+Lean your head: slide your finger to look from the side.
+Height callouts: at 30, pull gently.

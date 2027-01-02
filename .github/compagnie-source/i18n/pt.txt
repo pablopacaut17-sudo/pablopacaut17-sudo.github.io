@@ -2479,3 +2479,18 @@ Pousa em {0}: a tua reputação sobe e a publicidade é oferecida se correr bem.
 <b>Todos os botões</b>
 Cinema
 Rodas
+Pneu rebentado
+Um pneu rebentou na descolagem. No chão, o teu avião vai fugir para o lado.
+Pousa com suavidade, bem no meio da pista.
+Assim que as rodas tocam, o avião puxa para a direita: empurra o manche para a esquerda.
+Trava e mantém o eixo até parares por completo.
+Sem velocidade no ecrã
+As sondas congelaram: a tua velocidade desapareceu do ecrã.
+Olha para GS, a tua velocidade no solo, em cima à direita: ainda funciona.
+Mantém-na entre 130 e 150, com os gases perto de metade.
+Nariz muito alto, abrandas. Nariz muito baixo, aceleras. Gestos pequenos.
+Para-brisas rachado
+Um pássaro rachou o vidro à tua frente. Mal vês a pista.
+Segue as barras verdes do teu ecrã até ao chão.
+Inclina a cabeça: desliza o dedo para olhar pelo lado.
+Avisos de altura: aos 30, puxa devagar.

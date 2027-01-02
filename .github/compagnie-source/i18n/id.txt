@@ -2479,3 +2479,18 @@ Mendarat di {0}: reputasimu naik, dan iklan gratis jika hasilnya bagus.
 <b>Semua tombol</b>
 Sinema
 Roda
+Ban pecah
+Satu ban pecah saat lepas landas. Di darat, pesawatmu akan tertarik ke samping.
+Mendaratlah dengan lembut, tepat di tengah landasan.
+Begitu roda menyentuh, pesawat tertarik ke kanan: dorong tuas ke kiri.
+Rem dan jaga garis tengah sampai berhenti total.
+Kecepatan tidak tampil
+Sensor membeku: kecepatanmu hilang dari layar.
+Lihat GS, kecepatan di darat, di kanan atas: masih berfungsi.
+Jaga antara 130 dan 150, dengan gas sekitar setengah.
+Hidung terlalu tinggi, kamu melambat. Terlalu rendah, kamu melaju. Gerakan kecil.
+Kaca depan retak
+Seekor burung meretakkan kaca di depanmu. Landasan hampir tidak terlihat.
+Ikuti garis hijau di layarmu sampai ke bawah.
+Miringkan kepala: geser jari untuk melihat dari samping.
+Pengumuman ketinggian: pada 30, tarik pelan.

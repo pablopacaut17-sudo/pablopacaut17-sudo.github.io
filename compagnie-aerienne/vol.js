@@ -105,7 +105,7 @@ function pasC(s,dt,rnd=Math.random){
     N=Math.max(0,70*pen-9*vn);if(!s.sol){s.sol=1;s.ta=s.t;if(!s.td||s.dec){const fpm=Math.round(-(b.pp>3?vn*.45+s.vz*.55:vn)*196.85);if(!s.dec||s.air)toucher(s,R,fpm,V,F)}else if(-vn>.9){s.bo++;s.td.fpm=Math.max(s.td.fpm,Math.round(-vn*196.85));if(-vn>5.2)s.fin='dur'}if(s.fin)return}
     A[2]+=N;const wr=Math.min(1.3,N/g0),gl=V.mouille?.55:V.glace?.3:1,sa=b.p.s==='a'||b.p.s==='c'?1:.62;
     const fx=[sp,cp],rx=[cp,-sp],vl=s.vx*fx[0]+s.vy*fx[1],vt=s.vx*rx[0]+s.vy*rx[1];
-    let fb=0;const cib=[0,1.5,2.6,3.6][s.fa]||0;if(s.brk)fb=4.3;else if(cib&&!s.dec&&s.t-s.ta>1.2&&vl>2&&s.lev<.15)fb=Math.max(0,cib-Math.max(0,(D-T)));fb=Math.min(fb,4.6*gl*sa*wr);if(s.dec&&s.brk)fb=4*gl*wr;if(V.urg==='freins')fb=0;if(V.urg==='train')fb=3.1*wr;
+    let fb=0;const cib=[0,1.5,2.6,3.6][s.fa]||0;if(s.brk)fb=4.3;else if(cib&&!s.dec&&s.t-s.ta>1.2&&vl>2&&s.lev<.15)fb=Math.max(0,cib-Math.max(0,(D-T)));fb=Math.min(fb,4.6*gl*sa*wr);if(s.dec&&s.brk)fb=4*gl*wr;if(V.urg==='freins')fb=0;if(V.urg==='pneu')fb*=.75;if(V.urg==='train')fb=3.1*wr;
     const roule=(.13+(sa<1?.25:0))*wr+(Math.abs(R.t)>b.p.w/2?1.5:0),fl=(fb+roule)*Math.sign(vl)*Math.min(1,Math.abs(vl)),ft=borne(vt*4,-5.5*gl*wr,5.5*gl*wr);s.frR=fb;
     A[0]-=fx[0]*fl+rx[0]*ft;A[1]-=fx[1]*fl+rx[1]*ft;
   }else if(pen<-.25&&s.sol){s.sol=0;s.nez=0;if(s.dec&&!s.air){s.air=1;s.tl={a:R.a,v:s.ias}}}
@@ -128,7 +128,7 @@ function pasC(s,dt,rnd=Math.random){
   if(s.pan&&!s.sol)pc+=F.nm>1?1.3*s.n1*(F.fbw?.3:1):0;if(s.dcr)pc+=(rnd()-.5)*40;
   if(s.sol)pc=-s.ph*3;s.p+=(pc-s.p)*Math.min(1,dt*3.2);s.ph=borne(s.ph+s.p*dt,-75,75);
   if(V.as<2&&!s.sol&&!s.dec&&h<9&&R.a>-250)pal=borne(ang(b.h-s.ps)*.09,-1,1); // débutant et pilote : le palonnier remet l'avion dans l'axe
-  let yc;if(s.sol){const di=Math.abs(sR)>Math.abs(pal)?sR:pal;yc=di*Math.min(9,40/(1+s.gsol*.16));if(s.pan)yc+=.5*s.n1;yc+=be*.02;if(V.as===0&&s.gsol>12)yc+=borne(ang(b.h-borne(R.t*.25,-5,5)-s.ps)*.9,-3,3)*(Math.abs(di)<.1?1:.3);if(s.gsol<1)yc*=s.gsol}
+  let yc;if(s.sol){const di=Math.abs(sR)>Math.abs(pal)?sR:pal;yc=di*Math.min(9,40/(1+s.gsol*.16));if(s.pan)yc+=.5*s.n1;yc+=be*.02;if(V.urg==='pneu')yc+=1.5*Math.min(1,s.gsol/20);if(V.as===0&&s.gsol>12)yc+=borne(ang(b.h-borne(R.t*.25,-5,5)-s.ps)*.9,-3,3)*(Math.abs(di)<.1?1:.3);if(s.gsol<1)yc*=s.gsol}
   else yc=g0*Math.tan(borne(s.ph,-60,60)*RD)/va/RD*(Math.cos(s.th*RD))+(be+pal*13)*.8+(s.pan&&F.nm>1?(F.fbw?.15:.9)*s.n1:0);
   s.ps=(s.ps+yc*dt+360)%360;
   // automanette

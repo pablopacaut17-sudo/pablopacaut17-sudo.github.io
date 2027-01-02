@@ -2479,3 +2479,18 @@ Aterriza en {0}: tu reputación sube y la publicidad es gratis si lo haces bien.
 <b>Todos los botones</b>
 Cine
 Ruedas
+Neumático reventado
+Un neumático reventó en el despegue. En el suelo, tu avión se irá hacia un lado.
+Aterriza con suavidad, justo en el centro de la pista.
+En cuanto las ruedas tocan, el avión tira a la derecha: empuja la palanca a la izquierda.
+Frena y mantén el eje hasta detenerte por completo.
+Sin velocidad en pantalla
+Las sondas están congeladas: tu velocidad ha desaparecido de la pantalla.
+Mira GS, tu velocidad sobre el suelo, arriba a la derecha: aún funciona.
+Mantenla entre 130 y 150, con los gases hacia la mitad.
+Morro muy alto, frenas. Morro muy bajo, aceleras. Gestos pequeños.
+Parabrisas agrietado
+Un pájaro ha agrietado el cristal delante de ti. Apenas ves la pista.
+Sigue las barras verdes de tu pantalla hasta abajo.
+Inclina la cabeza: desliza el dedo para mirar por un lado.
+Avisos de altura: a 30, tira suavemente.
