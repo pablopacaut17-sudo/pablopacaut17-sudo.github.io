@@ -76,3 +76,6 @@ Treize pages : relief, catastrophes, poles, especes, patrimoine, capitales, fete
 
 ## Version 32
 Pages convertisseur (BCE), inflation, revenus, limites, amazonie, elnino ; tableaux femmes, enfants, propre ; trois questions et cinq débats de plus ; « 100 euros en roupies » dans la recherche. Données `g-actuel.dat` et `i25.dat` (`plus32.py`). Avant de créer un fichier de données, vérifier que son nom n'existe pas déjà.
+
+## Version 33
+Fiche pays en onglets (`onglets33`), recherche qui montre d'abord la bonne page (`VED`, à compléter pour chaque nouveau sujet), page `definition`.
