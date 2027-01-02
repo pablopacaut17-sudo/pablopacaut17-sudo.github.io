@@ -94,3 +94,6 @@ Pages : peche, ocean, assiette, vivres, cafe-cacao, carburants, maladies, corrup
 
 ## Version 38
 Pages : prets-chine, defauts, dette-usa, budget-ue, taxes-usa, logistique, petrole, energie-maison, chaleur, paysage, elevage, volcans, langues-danger, salaires, greves, prisons, droits-femmes, europe, mariages, ia. Questions : chineprets, chaud, langues. Bilan d'un pays et records complétés avec les versions 37 et 38. Données : `plus38.py` -> g-dettes.dat, g-planete.dat, g-societe.dat, i27.dat, i28.dat. Liste complète des jeux de données libres de DataHub : https://datahub.io/sitemap.xml (chemins `/core/…`).
+
+## Version 39
+Douze thèmes au lieu de dix (`THM`) : La nourriture et L'Europe en plus. Pages : progres, electrique, morts-europe, regions, courses, trains, poubelles, nuits, inventeurs, acceleration, nouveautes. Accueil : bloc « Nouveau » (`NV39`, à compléter en tête à chaque version). Fiche pays : « Au quotidien » (`quoti39`). Données : `plus39.py` -> g-europe.dat, g-mieux.dat, i29.dat.
