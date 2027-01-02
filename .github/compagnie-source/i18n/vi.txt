@@ -2467,3 +2467,13 @@ Xuyên châu Phi
 Từ Cairo đến Cape Town, qua Sahara, Kilimanjaro và thác Victoria.
 Các đảo san hô Thái Bình Dương
 Tahiti, Bora Bora và Tuamotu: đường băng nằm trên san hô.
+✈️ Lái chuyến bay đầu tiên
+Lái chuyến bay đầu tiên
+Chuyến bay khai trương
+<b>🎀 Chuyến bay khai trương</b>
+Tự hạ cánh chuyến bay đầu tiên đến {0}.
++{0} danh tiếng
+🎀 Đường bay đến {0} đã khai trương. Hành khách vỗ tay.
+Cần 50 điểm để khai trương đường bay. Thử lại khi nào bạn muốn.
+Hạ cánh ở {0}: danh tiếng tăng, và được quảng cáo miễn phí nếu bạn làm tốt.
+<b>Tất cả các nút</b>

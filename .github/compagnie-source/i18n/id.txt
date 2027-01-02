@@ -2467,3 +2467,13 @@ Melintasi Afrika
 Dari Kairo ke Cape Town, melewati Sahara, Kilimanjaro, dan Air Terjun Victoria.
 Atol-atol Pasifik
 Tahiti, Bora Bora, dan Tuamotu: landasan di atas karang.
+✈️ Terbangkan penerbangan pertama
+Terbangkan penerbangan pertama
+Penerbangan perdana
+<b>🎀 Penerbangan perdana</b>
+Daratkan sendiri penerbangan pertama ke {0}.
++{0} reputasi
+🎀 Rute ke {0} resmi dibuka. Para penumpang bertepuk tangan.
+Perlu 50 poin untuk meresmikan rute. Ulangi kapan saja.
+Mendarat di {0}: reputasimu naik, dan iklan gratis jika hasilnya bagus.
+<b>Semua tombol</b>

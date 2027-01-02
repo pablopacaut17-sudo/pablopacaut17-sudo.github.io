@@ -2467,3 +2467,13 @@ La traversée de l’Afrique
 Du Caire au Cap, entre le Sahara, le Kilimandjaro et les chutes Victoria.
 Les atolls du Pacifique
 Tahiti, Bora-Bora et les Tuamotu : des pistes posées sur le corail.
+✈️ Piloter le premier vol
+Piloter le premier vol
+Vol inaugural
+<b>🎀 Vol inaugural</b>
+Pose toi-même le premier vol vers {0}.
++{0} de réputation
+🎀 La ligne vers {0} est inaugurée. Les passagers applaudissent.
+Il faut 50 points pour inaugurer la ligne. Recommence quand tu veux.
+Pose-toi à {0} : ta réputation monte, et la publicité est offerte si tu réussis bien.
+<b>Tous les boutons</b>

@@ -873,7 +873,7 @@ Dein bestes Ergebnis: <b>{0}</b>.
 Besser machen
 Tagesherausforderung spielen
 Ein vorgegebener Start, ein Ziel und eine Medaille je nach Tempo. Jede Herausforderung gründet eine neue Airline: deine bleiben unberührt.
-Challenges
+Herausforderungen
 Start: {0}. Gold in {1} Monaten, Silber in {2}, Bronze in {3}.
 Annehmen
 Geschafft
@@ -2467,3 +2467,13 @@ Quer durch Afrika
 Von Kairo nach Kapstadt, vorbei an Sahara, Kilimandscharo und Victoriafällen.
 Die Atolle des Pazifiks
 Tahiti, Bora Bora und die Tuamotus: Landebahnen auf Korallen.
+✈️ Ersten Flug fliegen
+Ersten Flug fliegen
+Eröffnungsflug
+<b>🎀 Eröffnungsflug</b>
+Lande den ersten Flug nach {0} selbst.
++{0} Ruf
+🎀 Die Strecke nach {0} ist eröffnet. Die Passagiere applaudieren.
+Du brauchst 50 Punkte, um die Strecke zu eröffnen. Versuch es jederzeit noch einmal.
+Lande in {0}: Dein Ruf steigt, und die Werbung ist gratis, wenn es gut klappt.
+<b>Alle Tasten</b>

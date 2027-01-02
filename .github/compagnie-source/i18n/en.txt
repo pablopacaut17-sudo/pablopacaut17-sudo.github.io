@@ -2467,3 +2467,13 @@ Across Africa
 From Cairo to Cape Town, past the Sahara, Kilimanjaro and Victoria Falls.
 The Pacific atolls
 Tahiti, Bora Bora and the Tuamotus: runways laid on coral.
+✈️ Fly the first flight
+Fly the first flight
+Inaugural flight
+<b>🎀 Inaugural flight</b>
+Land the first flight to {0} yourself.
++{0} reputation
+🎀 The route to {0} is open. The passengers applaud.
+You need 50 points to open the route. Try again whenever you like.
+Land in {0}: your reputation rises, and advertising is free if you do well.
+<b>All the buttons</b>

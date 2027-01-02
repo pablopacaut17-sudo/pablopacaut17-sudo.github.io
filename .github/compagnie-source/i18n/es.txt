@@ -2467,3 +2467,13 @@ La travesía de África
 De El Cairo a Ciudad del Cabo, entre el Sahara, el Kilimanjaro y las cataratas Victoria.
 Los atolones del Pacífico
 Tahití, Bora Bora y las Tuamotu: pistas sobre el coral.
+✈️ Pilotar el primer vuelo
+Pilotar el primer vuelo
+Vuelo inaugural
+<b>🎀 Vuelo inaugural</b>
+Aterriza tú mismo el primer vuelo a {0}.
++{0} de reputación
+🎀 La ruta a {0} queda inaugurada. Los pasajeros aplauden.
+Hacen falta 50 puntos para inaugurar la ruta. Repite cuando quieras.
+Aterriza en {0}: tu reputación sube y la publicidad es gratis si lo haces bien.
+<b>Todos los botones</b>
