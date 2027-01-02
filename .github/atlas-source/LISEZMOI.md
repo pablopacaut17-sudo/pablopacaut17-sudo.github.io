@@ -91,3 +91,6 @@ Trois sources écrasées par des homonymes corrigées (`wri`, `cofer`, `onuv`). 
 
 ## Version 37
 Pages : peche, ocean, assiette, vivres, cafe-cacao, carburants, maladies, corruption, peine-mort, essais, debris, incertitude, deficit, accidents. Débats : viande, equitable, impot, ia. Questions : essence, poissons, viande. Parcours : assiette. Données : `plus37.py` -> g-mers.dat, g-table.dat, g-suivi.dat, i26.dat (thème 26). Recherche : deux pays avec « comparer », « contre », « et » ; viande mangée ou vendue.
+
+## Version 38
+Pages : prets-chine, defauts, dette-usa, budget-ue, taxes-usa, logistique, petrole, energie-maison, chaleur, paysage, elevage, volcans, langues-danger, salaires, greves, prisons, droits-femmes, europe, mariages, ia. Questions : chineprets, chaud, langues. Bilan d'un pays et records complétés avec les versions 37 et 38. Données : `plus38.py` -> g-dettes.dat, g-planete.dat, g-societe.dat, i27.dat, i28.dat. Liste complète des jeux de données libres de DataHub : https://datahub.io/sitemap.xml (chemins `/core/…`).
