@@ -2454,3 +2454,8 @@ Tours
 École
 À faire maintenant
 Vol complet sur une de mes lignes
+Terminer
+{0} de billets
+Publicité offerte 2 mois vers {0}
+Recette du mois déjà gagnée. Tu peux voler autant que tu veux.
+Réussis-le et ta compagnie garde l’argent des billets, une fois par mois.

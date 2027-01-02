@@ -2454,3 +2454,8 @@ Hành trình
 Trường
 Làm ngay bây giờ
 Bay trọn chuyến trên một đường bay của tôi
+Kết thúc
+{0} tiền vé
+Quảng cáo miễn phí 2 tháng đến {0}
+Đã nhận doanh thu tháng này. Bạn có thể bay bao nhiêu tùy thích.
+Thành công thì hãng của bạn giữ tiền vé, mỗi tháng một lần.

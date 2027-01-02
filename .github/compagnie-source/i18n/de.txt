@@ -2454,3 +2454,8 @@ Touren
 Schule
 Jetzt zu tun
 Kompletter Flug auf einer meiner Strecken
+Beenden
+{0} aus Tickets
+2 Monate kostenlose Werbung für {0}
+Einnahme dieses Monats schon verdient. Flieg, so viel du willst.
+Schaffst du es, behält deine Airline das Ticketgeld, einmal im Monat.

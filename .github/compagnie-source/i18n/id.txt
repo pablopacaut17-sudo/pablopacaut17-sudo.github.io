@@ -2454,3 +2454,8 @@ Tur
 Sekolah
 Lakukan sekarang
 Penerbangan lengkap di salah satu ruteku
+Selesai
+{0} dari tiket
+Iklan gratis 2 bulan ke {0}
+Pendapatan bulan ini sudah didapat. Terbanglah sepuasnya.
+Berhasil, dan maskapaimu menyimpan uang tiketnya, sekali sebulan.

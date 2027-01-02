@@ -2454,3 +2454,8 @@ Rutas
 Escuela
 Qué hacer ahora
 Vuelo completo en una de mis rutas
+Terminar
+{0} en billetes
+Publicidad gratis 2 meses hacia {0}
+Ingreso del mes ya ganado. Puedes volar cuanto quieras.
+Hazlo bien y tu compañía se queda el dinero de los billetes, una vez al mes.

@@ -2454,3 +2454,8 @@ Tours
 School
 Do this now
 Full flight on one of my routes
+Finish
+{0} in tickets
+2 months of free advertising for {0}
+This month’s revenue is already earned. Fly as much as you like.
+Succeed and your airline keeps the ticket money, once a month.

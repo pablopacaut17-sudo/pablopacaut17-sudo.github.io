@@ -2454,3 +2454,8 @@ Voltas
 Escola
 Faça agora
 Voo completo em uma das minhas rotas
+Terminar
+{0} em passagens
+Publicidade grátis por 2 meses para {0}
+Receita do mês já ganha. Voe o quanto quiser.
+Consiga e sua companhia fica com o dinheiro das passagens, uma vez por mês.
