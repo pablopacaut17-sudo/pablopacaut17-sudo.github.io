@@ -129,3 +129,7 @@ La page « Ce qui a changé » affiche d'abord les chiffres, puis charge le comm
 ## Version 47
 
 Page crise-ormuz (chronologie, Brent jour par jour, navires par jour) ; nouvelles du 2 janvier au soir ; « En ce moment » en haut de l'accueil ; recherche dans les questions et les débats ; recherche « ormuz », « crise pétrole ».
+
+## Version 48
+
+Pages robots, liquide, porte-avions, armes-feu, crise-1929, amerique-nord, animaux ; débats robots et argent liquide ; courbe de la France dans « La montée de la Chine » ; recherches ajoutées.
