@@ -70,3 +70,6 @@ Pauvreté, IDH, PIB, inégalités, santé, école, libertés, armées, hard powe
 
 ## Version 30
 Toutes les pages rangées en dix thèmes (`THM`), pages `themes`, `menu-…` et `az`, lien vers le thème en haut de chaque page et pages voisines en bas (`situer`). Milliards au lieu de billions, drapeaux, page `nobel` (base CC0, `plus30.py`). Toute nouvelle page doit être ajoutée dans `THM`.
+
+## Version 31
+Treize pages : relief, catastrophes, poles, especes, patrimoine, capitales, fetes, coups, tension, asile, logement, quotidien, abonnes. Données `g-terre.dat`, `g-etats.dat`, `i23.dat`, `i24.dat` (`plus31.py`, dépôts DataHub et Factbook). Base des famines (World Peace Foundation) écartée : droits réservés.
