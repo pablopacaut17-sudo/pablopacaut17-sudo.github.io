@@ -2415,3 +2415,38 @@ Toque mais suave
 Últimos aeroportos
 Pouse uma vez para preencher seu mapa.
 Meu diário e meu mapa
+Os dois motores parados
+Sem nenhum empuxo: seu avião é um planador. Uma única tentativa.
+Mantenha a velocidade em roxo: lento demais, você cai.
+Mire o início da pista. Alto demais? Baixe o trem e depois dois pontos de flape, não mais.
+Baixo demais? Mantenha tudo recolhido o máximo possível.
+O trem não desce
+As rodas estão travadas: é preciso pousar de barriga.
+Desça como sempre, com todos os flapes.
+Toque o mais suave possível, bem no meio da pista.
+A barriga freia sozinha: mantenha o avião reto.
+Os flapes estão travados
+Sem flapes, é preciso chegar muito mais rápido que o normal.
+Não reduza: mantenha a velocidade em roxo.
+Pouse no início da pista, sem esperar.
+Inverta o empuxo e freie assim que as rodas tocarem.
+Os freios não funcionam
+Restam o reverso e os freios aerodinâmicos para parar.
+Toque cedo e não muito rápido: cada metro conta.
+Manete toda para baixo para inverter o empuxo.
+Mantenha para baixo até parar.
+Telas pretas
+Sem eletricidade: todas as telas estão apagadas. Voe a olho.
+Olhe a pista: ela deve manter a mesma forma ao crescer.
+As quatro luzes: duas brancas, duas vermelhas.
+Mexa no gás o mínimo possível.
+Um motor a menos na tempestade
+Um motor vai parar durante a aproximação, com chuva, raios e rajadas.
+Quando o motor para, o avião vira: corrija na hora.
+Dê mais potência para manter a velocidade.
+Se balançar demais, arremeta e tente de novo.
+Emergências
+Uma pane para resolver, como nos simuladores das companhias. 3 estrelas na primeira vez.
+O que fazer
+Todos a salvo!
+Outra emergência

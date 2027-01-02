@@ -2415,3 +2415,38 @@ Sanftestes Aufsetzen
 Letzte Flughäfen
 Lande einmal, um deine Karte zu füllen.
 Mein Flugbuch und meine Karte
+Beide Triebwerke ausgefallen
+Kein Schub mehr: Dein Flugzeug ist ein Segler. Nur ein Versuch.
+Halte die violett angezeigte Geschwindigkeit: Zu langsam, und du stürzt ab.
+Ziele auf den Bahnanfang. Zu hoch? Fahrwerk raus, dann zwei Stufen Klappen, nicht mehr.
+Zu tief? Lass alles so lange wie möglich eingefahren.
+Das Fahrwerk fährt nicht aus
+Die Räder klemmen: Du musst auf dem Bauch landen.
+Sinke wie gewohnt, mit vollen Klappen.
+Setze so sanft wie möglich auf, genau in der Bahnmitte.
+Der Bauch bremst von allein: Halte das Flugzeug gerade.
+Die Klappen klemmen
+Ohne Klappen musst du viel schneller ankommen als sonst.
+Nicht verlangsamen: Halte die violett angezeigte Geschwindigkeit.
+Lande am Bahnanfang, ohne zu warten.
+Schubumkehr und bremsen, sobald die Räder aufsetzen.
+Die Bremsen sind ausgefallen
+Zum Anhalten bleiben nur Schubumkehr und Störklappen.
+Früh und nicht zu schnell aufsetzen: Jeder Meter zählt.
+Hebel ganz nach unten für Schubumkehr.
+Halte ihn unten bis zum Stillstand.
+Dunkle Bildschirme
+Kein Strom mehr: Alle Bildschirme sind aus. Flieg nach Sicht.
+Beobachte die Bahn: Sie soll beim Größerwerden die gleiche Form behalten.
+Die vier Lichter: zwei weiße, zwei rote.
+Bewege den Schubhebel so wenig wie möglich.
+Ein Triebwerk weniger im Gewitter
+Ein Triebwerk fällt mitten im Anflug aus, bei Regen, Blitzen und Böen.
+Wenn das Triebwerk ausfällt, dreht das Flugzeug: Korrigiere sofort.
+Gib mehr Schub, um die Geschwindigkeit zu halten.
+Wackelt es zu sehr, starte durch und versuche es erneut.
+Notfälle
+Eine Panne meistern, wie im Simulator der Airlines. 3 Sterne beim ersten Mal.
+Was tun
+Alle sind in Sicherheit!
+Ein anderer Notfall

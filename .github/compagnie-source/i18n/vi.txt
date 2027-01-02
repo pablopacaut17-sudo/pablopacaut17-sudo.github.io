@@ -2415,3 +2415,38 @@ Chạm đất êm nhất
 Sân bay gần đây
 Hạ cánh một lần để điền bản đồ.
 Sổ bay và bản đồ của tôi
+Cả hai động cơ đều tắt
+Không còn lực đẩy: máy bay của bạn là tàu lượn. Chỉ một lần thử.
+Giữ tốc độ màu tím: quá chậm là rơi.
+Nhắm vào đầu đường băng. Quá cao? Thả càng, rồi hai nấc cánh tà, không hơn.
+Quá thấp? Giữ mọi thứ thu vào càng lâu càng tốt.
+Càng không hạ được
+Bánh xe bị kẹt: phải hạ cánh bằng bụng.
+Hạ độ cao như bình thường, với cánh tà mở hết.
+Chạm đất thật nhẹ, ngay giữa đường băng.
+Bụng máy bay tự hãm: giữ máy bay thẳng.
+Cánh tà bị kẹt
+Không có cánh tà, phải đến nhanh hơn bình thường nhiều.
+Đừng giảm tốc: giữ tốc độ màu tím.
+Hạ cánh ngay đầu đường băng, đừng chờ.
+Đảo lực đẩy và phanh ngay khi bánh chạm đất.
+Phanh bị hỏng
+Chỉ còn đảo lực đẩy và cánh cản để dừng lại.
+Chạm đất sớm và không quá nhanh: từng mét đều quý.
+Kéo cần ga xuống hết để đảo lực đẩy.
+Giữ ở dưới cho đến khi dừng.
+Màn hình tối đen
+Mất điện: mọi màn hình đều tắt. Bay bằng mắt.
+Nhìn đường băng: nó phải giữ nguyên hình dạng khi lớn dần.
+Bốn đèn: hai trắng, hai đỏ.
+Chạm vào cần ga càng ít càng tốt.
+Mất một động cơ trong giông
+Một động cơ sẽ tắt khi đang tiếp cận, có mưa, sét và gió giật.
+Khi động cơ tắt, máy bay xoay: chỉnh ngay.
+Tăng ga để giữ tốc độ.
+Nếu rung lắc quá, bay lại vòng nữa.
+Tình huống khẩn cấp
+Một sự cố cần xử lý, như ở buồng lái mô phỏng của hãng bay. 3 sao cho lần đầu.
+Cần làm gì
+Mọi người đều an toàn!
+Tình huống khác

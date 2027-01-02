@@ -51,7 +51,7 @@ function departC(V){
   if(!loin){ // déjà corrigé du vent de travers
     const tr=Math.sin((w[1]-b.h)*RD)*Math.hypot(...vw)/v;s.ps=b.h+Math.asin(borne(tr,-.5,.5))/RD;const g=v*Math.cos(Math.asin(borne(tr,-.5,.5)))-face*(Math.hypot(...vw)/Math.max(.1,w[0]));s.vx=b.s*g;s.vy=b.c*g;s.vz=-g*Math.tan(gs*RD);
   }else s.vz=0;
-  const C=cfg(F,i),cl=F.clm*m*(F.vref*KT/(F.c?1.3:1.23)/(v*s.rs))**2;s.th=(cl-C.cl0)/PENTE(F)+ga;s.gH=ga;s.lev=loin?.3:.42;s.n1=.2+.8*s.lev;s.at=V.as<2?1:0;s.ap_=loin&&V.as<2?1:0;s.ias=v*s.rs;s.tas=v;s.gsol=Math.hypot(s.vx,s.vy);s.gam=ga;s.h=s.z;return s;
+  const C=cfg(F,i),cl=F.clm*m*(F.vref*KT/(F.c?1.3:1.23)/(v*s.rs))**2;s.th=(cl-C.cl0)/PENTE(F)+ga;s.gH=ga;s.lev=loin?.3:.42;s.n1=.2+.8*s.lev;s.at=V.as<2?1:0;s.ap_=loin&&V.as<2?1:0;s.ias=v*s.rs;s.tas=v;s.gsol=Math.hypot(s.vx,s.vy);s.gam=ga;s.h=s.z;if(V.urg)Urg.depart(s);return s;
 }
 const iDec=F=>F.V.length<2?0:F.airbus?1:/^Boeing 7/.test(F.nom)?2:1;
 function ventH(s,z){const k=s.w[0]*Math.min(1.7,(Math.max(3,z)/10)**.14);return[-Math.sin(s.w[1]*RD)*k,-Math.cos(s.w[1]*RD)*k]}
@@ -77,7 +77,7 @@ function eauEn(ap,x,y){const i=Math.floor(x/1e3+20),j=Math.floor(y/1e3+20);retur
 
 // ---------- un pas de temps
 function pasC(s,dt,rnd=Math.random){
-  if(s.fin)return;const F=s.F,V=s.V,b=s.b,g0=9.81;s.t+=dt;const R=posPiste(s),gz=solZ(s,R.a),h=s.z-gz;s.h=h;s.a=R.a;s.tv=R.t;
+  if(s.fin)return;const F=s.F,V=s.V,b=s.b,g0=9.81;s.t+=dt;const R=posPiste(s),gz=solZ(s,R.a)-(V.urg==='train'?F.A.D*.38:0),h=s.z-gz;if(V.urg)Urg.pas(s);s.h=h;s.a=R.a;s.tv=R.t;
   // vent et turbulence
   if(Math.floor(s.t/.9)!==Math.floor((s.t-dt)/.9)){const q=(V.raf||0)*Math.min(1,(h+10)/60)*(s.sol?.35:1);s.tt=[(rnd()-.5)*2.6*q,(rnd()-.5)*2.6*q,(rnd()-.5)*2*q]}
   for(let i=0;i<3;i++)s.tu[i]+=(s.tt[i]-s.tu[i])*dt*1.3;
@@ -93,9 +93,9 @@ function pasC(s,dt,rnd=Math.random){
   const q=(ias/(F.vref*KT/(F.c?1.3:1.23)))**2/s.m/F.clm*g0,cd=(F.c?.018:.02)+cdv+.02*s.trR+.03*Math.min(1,s.abR)+(s.abR>1?.05:0)+(F.c?.14:.042)*cl*cl*(1-.35*env)+.0009*Math.abs(be);
   // moteurs
   if(V.panne&&!s.pan&&(s.dec?s.ias>s.v1+1:h<330&&h>60)){s.pan=1;s.ev.push('ENGINE FAILURE')}
-  const nmin=s.rev&&s.sol?.2+.65*s.rev:.2+.8*s.lev;s.n1+=(nmin-s.n1)*Math.min(1,dt*(F.he?1.7:.28+1.25*s.n1**1.3));
-  const sg=s.sig**.75,fr=((s.n1-.2)/.8)**1.7,tm=F.tw*sg/s.m*(F.he?Math.min(1,46/Math.max(20,va))*1.12:1-.0016*va),pa=s.pan?(F.nm-1)/F.nm:1;
-  const inv=s.rev>.02&&s.sol;let T=(inv?-.42*fr*(F.inv?1:0):.018*(F.he?-.2:1)+fr)*tm*g0*pa;s.poussee=T/g0;
+  const nmin=s.rev&&s.sol?.2+.65*s.rev:.2+.8*s.lev;s.n1+=((V.urg==='plane'?.06:nmin)-s.n1)*Math.min(1,dt*(F.he?1.7:.28+1.25*s.n1**1.3));
+  const sg=s.sig**.75,fr=Math.max(0,(s.n1-.2)/.8)**1.7,tm=F.tw*sg/s.m*(F.he?Math.min(1,46/Math.max(20,va))*1.12:1-.0016*va),pa=s.pan?(F.nm-1)/F.nm:1;
+  const inv=s.rev>.02&&s.sol;let T=(inv?-.42*fr*(F.inv?1:0):.018*(F.he?-.2:1)+fr)*tm*g0*pa;if(V.urg==='plane')T=0;s.poussee=T/g0;
   // forces
   const L=q*cl,D=q*cd,vh=[ax/va,ay/va,az/va],uv=u[0]*vh[0]+u[1]*vh[1]+u[2]*vh[2],ld=u.map((v,i)=>v-uv*vh[i]),nl=Math.hypot(...ld)||1,Y=-q*.016*be;
   let A=[0,1,2].map(i=>ld[i]/nl*L-vh[i]*D+f[i]*T+r[i]*Y);A[2]-=g0;
@@ -105,7 +105,7 @@ function pasC(s,dt,rnd=Math.random){
     N=Math.max(0,70*pen-9*vn);if(!s.sol){s.sol=1;s.ta=s.t;if(!s.td||s.dec){const fpm=Math.round(-(b.pp>3?vn*.45+s.vz*.55:vn)*196.85);if(!s.dec||s.air)toucher(s,R,fpm,V,F)}else if(-vn>.9){s.bo++;s.td.fpm=Math.max(s.td.fpm,Math.round(-vn*196.85));if(-vn>5.2)s.fin='dur'}if(s.fin)return}
     A[2]+=N;const wr=Math.min(1.3,N/g0),gl=V.mouille?.55:V.glace?.3:1,sa=b.p.s==='a'||b.p.s==='c'?1:.62;
     const fx=[sp,cp],rx=[cp,-sp],vl=s.vx*fx[0]+s.vy*fx[1],vt=s.vx*rx[0]+s.vy*rx[1];
-    let fb=0;const cib=[0,1.5,2.6,3.6][s.fa]||0;if(s.brk)fb=4.3;else if(cib&&!s.dec&&s.t-s.ta>1.2&&vl>2&&s.lev<.15)fb=Math.max(0,cib-Math.max(0,(D-T)));fb=Math.min(fb,4.6*gl*sa*wr);if(s.dec&&s.brk)fb=4*gl*wr;
+    let fb=0;const cib=[0,1.5,2.6,3.6][s.fa]||0;if(s.brk)fb=4.3;else if(cib&&!s.dec&&s.t-s.ta>1.2&&vl>2&&s.lev<.15)fb=Math.max(0,cib-Math.max(0,(D-T)));fb=Math.min(fb,4.6*gl*sa*wr);if(s.dec&&s.brk)fb=4*gl*wr;if(V.urg==='freins')fb=0;if(V.urg==='train')fb=3.1*wr;
     const roule=(.13+(sa<1?.25:0))*wr+(Math.abs(R.t)>b.p.w/2?1.5:0),fl=(fb+roule)*Math.sign(vl)*Math.min(1,Math.abs(vl)),ft=borne(vt*4,-5.5*gl*wr,5.5*gl*wr);s.frR=fb;
     A[0]-=fx[0]*fl+rx[0]*ft;A[1]-=fx[1]*fl+rx[1]*ft;
   }else if(pen<-.25&&s.sol){s.sol=0;s.nez=0;if(s.dec&&!s.air){s.air=1;s.tl={a:R.a,v:s.ias}}}
@@ -144,12 +144,12 @@ function pasC(s,dt,rnd=Math.random){
   if(s.sol&&!s.dec&&s.td&&s.gsol<3)s.fin='pose';
   if(!s.dec&&!s.sol&&R.a>b.L+1500)s.fin='remise';if(s.dec&&s.air&&(h>457||R.a>b.L+9e3))s.fin=h>200?'envol':'bas';if(s.dec&&!s.air&&s.brk&&s.gsol<1&&s.t>4)s.fin='stop';
   if(Math.abs(R.t)>9e3||s.t>900)s.fin=s.fin||'perdu';
-  if(!s.st&&!s.dec&&h<(V.ph==='app'?305:152)&&R.a<0){const d=ecarts(s);s.st={gs:Math.abs(d.g)<1,loc:Math.abs(d.l)<1,v:s.ias>s.va-2.6&&s.ias<s.va+6,tr:s.tr===1,vo:s.vol>=s.n-(s.n>2?1:0),vz:s.vz>-6.2};s.ok=Object.values(s.st).every(v=>v);s.ev.push(s.ok?'STABLE':'UNSTABLE')}
+  if(!s.st&&!s.dec&&h<(V.ph==='app'?305:152)&&R.a<0){const d=ecarts(s);s.st={gs:Math.abs(d.g)<1,loc:Math.abs(d.l)<1,v:s.ias>s.va-2.6&&s.ias<s.va+6,tr:s.tr===1||V.urg==='train',vo:s.vol>=s.n-(s.n>2?1:0),vz:s.vz>-6.2};s.ok=Object.values(s.st).every(v=>v);s.ev.push(s.ok?'STABLE':'UNSTABLE')}
 }
 function toucher(s,R,fpm,V,F){
   if(s.dec&&s.air){s.fin='dur';return}
   s.td={x:R.a,t:R.t,fpm,v:s.ias,p:s.th,ph:s.ph,de:ang(s.ps-s.b.h),nz:0};
-  if(s.trR<.95)s.fin='ventre';else if(R.a<-s.b.d)s.fin='court';else if(R.a>s.b.L)s.fin='long';else if(fpm>(s.b.pp>3?1400:1000))s.fin='dur';else if(Math.abs(R.t)>s.b.p.w/2)s.fin='sortie';else if(s.th<-.6)s.fin='nez';
+  if(s.trR<.95&&V.urg!=='train')s.fin='ventre';else if(R.a<-s.b.d)s.fin='court';else if(R.a>s.b.L)s.fin='long';else if(fpm>(s.b.pp>3?1400:1000))s.fin='dur';else if(Math.abs(R.t)>s.b.p.w/2)s.fin='sortie';else if(s.th<-.6)s.fin='nez';
 }
 function ecarts(s){const R=posPiste(s),d=s.but-R.a,da=s.b.L+300-R.a;return{g:(Math.atan2(s.z-0,Math.max(30,d))/RD-s.gs)/.35,l:Math.atan2(R.t,Math.max(300,da))/RD/(Math.min(3,Math.atan(107/Math.max(900,s.b.L+300))/RD)/2),d:(-R.a)/1852}} // en points : pente .35° par point, axe réglé à 107 m au seuil
 function automate(s,R,h,gam){ // pilote automatique : maintien d'altitude, capture de l'axe et de la pente

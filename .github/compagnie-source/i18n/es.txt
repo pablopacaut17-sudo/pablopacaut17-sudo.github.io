@@ -2415,3 +2415,38 @@ Toma más suave
 Últimos aeropuertos
 Aterriza una vez para llenar tu mapa.
 Mi libro y mi mapa
+Los dos motores parados
+Ya no hay empuje: tu avión es un planeador. Un solo intento.
+Mantén la velocidad indicada en violeta: si vas demasiado lento, caes.
+Apunta al inicio de la pista. ¿Demasiado alto? Saca el tren y luego dos puntos de flaps, no más.
+¿Demasiado bajo? Mantén todo recogido el mayor tiempo posible.
+El tren no baja
+Las ruedas están bloqueadas: hay que aterrizar de panza.
+Desciende como siempre, con todos los flaps.
+Toca lo más suave posible, en el centro de la pista.
+La panza frena sola: mantén el avión recto.
+Los flaps están bloqueados
+Sin flaps, hay que llegar mucho más rápido de lo normal.
+No frenes: mantén la velocidad indicada en violeta.
+Aterriza al inicio de la pista, sin esperar.
+Invierte el empuje y frena en cuanto toquen las ruedas.
+Los frenos no funcionan
+Solo te quedan el empuje inverso y los aerofrenos para parar.
+Toca pronto y no muy rápido: cada metro cuenta.
+Palanca abajo del todo para invertir el empuje.
+Mantenla abajo hasta parar.
+Pantallas negras
+Sin electricidad: todas tus pantallas están apagadas. Vuela a ojo.
+Mira la pista: debe conservar la misma forma al crecer.
+Las cuatro luces: dos blancas, dos rojas.
+Toca el gas lo menos posible.
+Un motor menos en la tormenta
+Un motor se parará en plena aproximación, con lluvia, rayos y ráfagas.
+Cuando el motor se para, el avión gira: corrige enseguida.
+Da más gas para mantener la velocidad.
+Si se mueve demasiado, frustra y vuelve a intentarlo.
+Emergencias
+Una avería que resolver, como en los simuladores de las aerolíneas. 3 estrellas la primera vez.
+Qué hacer
+¡Todos a salvo!
+Otra emergencia

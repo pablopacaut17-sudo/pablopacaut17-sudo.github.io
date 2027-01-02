@@ -2415,3 +2415,38 @@ Sentuhan paling halus
 Bandara terakhir
 Mendaratlah sekali untuk mengisi petamu.
 Buku catatan dan petaku
+Kedua mesin mati
+Tak ada dorongan sama sekali: pesawatmu jadi pesawat layang. Hanya satu kesempatan.
+Jaga kecepatan berwarna ungu: terlalu pelan, kamu jatuh.
+Arahkan ke awal landasan. Terlalu tinggi? Turunkan roda, lalu dua tingkat flap, jangan lebih.
+Terlalu rendah? Biarkan semuanya masuk selama mungkin.
+Roda tidak mau turun
+Roda macet: kamu harus mendarat dengan perut pesawat.
+Turun seperti biasa, dengan flap penuh.
+Sentuh selembut mungkin, tepat di tengah landasan.
+Perut pesawat mengerem sendiri: jaga pesawat tetap lurus.
+Flap macet
+Tanpa flap, kamu harus datang jauh lebih cepat dari biasanya.
+Jangan melambat: jaga kecepatan berwarna ungu.
+Mendarat di awal landasan, jangan menunggu.
+Balikkan dorongan dan rem begitu roda menyentuh.
+Rem tidak berfungsi
+Hanya ada pembalik dorongan dan spoiler untuk berhenti.
+Sentuh lebih awal dan jangan terlalu cepat: setiap meter penting.
+Tuas ke paling bawah untuk membalik dorongan.
+Tahan di bawah sampai berhenti.
+Layar mati
+Tak ada listrik: semua layarmu mati. Terbang dengan mata.
+Lihat landasan: bentuknya harus tetap sama saat membesar.
+Empat lampu: dua putih, dua merah.
+Sentuh tuas gas sesedikit mungkin.
+Satu mesin mati di tengah badai
+Satu mesin akan mati saat mendekat, dengan hujan, petir, dan angin kencang.
+Saat mesin mati, pesawat berbelok: segera koreksi.
+Tambah gas untuk menjaga kecepatan.
+Kalau terlalu goyang, naik lagi dan ulangi.
+Keadaan darurat
+Kerusakan yang harus diatasi, seperti di simulator maskapai. 3 bintang pertama kali.
+Apa yang harus dilakukan
+Semua selamat!
+Darurat lainnya

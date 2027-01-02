@@ -2415,3 +2415,38 @@ Toucher le plus doux
 Derniers aéroports
 Pose-toi une fois pour remplir ta carte.
 Mon carnet et ma carte
+Les deux moteurs coupés
+Plus aucune poussée : ton avion est un planeur. Une seule tentative.
+Garde la vitesse indiquée en violet : si tu ralentis trop, tu tombes.
+Vise le début de la piste. Trop haut ? Sors le train, puis deux crans de volets, pas plus.
+Trop bas ? Garde tout rentré le plus longtemps possible.
+Le train ne sort pas
+Les roues restent bloquées : il faut se poser sur le ventre.
+Descends comme d’habitude, avec tous les volets.
+Touche le plus doucement possible, bien au milieu de la piste.
+Le ventre freine tout seul : garde l’avion droit.
+Les volets sont bloqués
+Sans volets, il faut arriver beaucoup plus vite que d’habitude.
+Ne ralentis pas : garde la vitesse indiquée en violet.
+Pose-toi au début de la piste, sans attendre.
+Inverse la poussée et freine dès que les roues touchent.
+Les freins ne marchent plus
+Il reste l’inversion de poussée et les aérofreins pour t’arrêter.
+Touche tôt et pas trop vite : chaque mètre compte.
+Manette tout en bas pour inverser la poussée.
+Garde-la en bas jusqu’à l’arrêt.
+Écrans noirs
+Plus d’électricité : tous tes écrans sont éteints. Vole à l’œil.
+Regarde la piste : elle doit garder la même forme en grossissant.
+Les quatre lumières : deux blanches, deux rouges.
+Touche les gaz le moins possible.
+Un moteur en moins dans l’orage
+Un moteur va s’arrêter en pleine approche, avec pluie, éclairs et rafales.
+Quand le moteur s’arrête, l’avion tourne : corrige tout de suite.
+Mets plus de gaz pour garder ta vitesse.
+Si tout bouge trop, remets les gaz et recommence.
+Situations d’urgence
+Une panne à gérer, comme au simulateur des compagnies. 3 étoiles la première fois.
+Que faire
+Tout le monde est sauf !
+Une autre urgence

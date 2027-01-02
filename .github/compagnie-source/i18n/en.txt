@@ -2415,3 +2415,38 @@ Softest touchdown
 Latest airports
 Land once to fill your map.
 My logbook and map
+Both engines out
+No thrust at all: your plane is a glider. One attempt only.
+Hold the speed shown in purple: too slow, and you fall.
+Aim for the start of the runway. Too high? Lower the gear, then two notches of flaps, no more.
+Too low? Keep everything retracted as long as you can.
+The gear won’t come down
+The wheels are stuck: you have to land on the belly.
+Descend as usual, with full flaps.
+Touch down as gently as possible, right in the middle of the runway.
+The belly brakes by itself: keep the plane straight.
+The flaps are stuck
+Without flaps, you have to arrive much faster than usual.
+Don’t slow down: hold the speed shown in purple.
+Land at the start of the runway, without waiting.
+Reverse thrust and brake as soon as the wheels touch.
+The brakes have failed
+You only have reverse thrust and spoilers to stop.
+Touch down early and not too fast: every metre counts.
+Throttle all the way down to reverse thrust.
+Keep it down until you stop.
+Dark screens
+No more electricity: all your screens are off. Fly by eye.
+Watch the runway: it should keep the same shape as it grows.
+The four lights: two white, two red.
+Touch the throttle as little as possible.
+One engine down in the storm
+An engine will stop during the approach, with rain, lightning and gusts.
+When the engine stops, the plane turns: correct at once.
+Add thrust to keep your speed.
+If it shakes too much, go around and try again.
+Emergencies
+A failure to handle, as in airline simulators. 3 stars the first time.
+What to do
+Everyone is safe!
+Another emergency
