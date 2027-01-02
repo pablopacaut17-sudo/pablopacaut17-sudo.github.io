@@ -277,8 +277,8 @@ function causeL(S,l){ // pourquoi cette ligne perd, et quoi faire
 function diagnostic(S,p=calculMois(S)){
   const C=[],petits=[],seuil=Math.max(2e4,Math.abs(p.net)*.06),aj=(v,t,d,a,k,b)=>{if(v>0)(v>seuil?C:petits).push({v,t,d,a,k,b})},sans=o=>calculMois(Object.assign(Object.create(S),o)).net-p.net;
   if(!p.pax){C.push({v:-p.net,t:'Aucun avion ne vole',d:'Les frais courent, mais rien ne rentre. Affecte un avion à une ligne.',a:'onglet',k:'lignes',b:'Voir mes lignes'});return C}
-  p.lignes.filter(r=>r.places&&r.net<0).sort((x,y)=>x.net-y.net).slice(0,4).forEach(r=>{const l=ligne(S,r.k);aj(-r.net,nomL(l)+' perd '+mtP(-r.net)+' par mois',causeL(S,l),'ligne',r.k,'Régler la ligne')});
-  p.lignes.filter(r=>r.places&&r.net>=0).sort((x,y)=>y.places-x.places).slice(0,8).forEach(r=>{const l=ligne(S,r.k),b=reglage(S,l),t=b.net-r.net>seuil?mieux(l,b,prixRef(r.d),r.rot):'';if(t)aj(b.net-r.net,nomL(l)+' pourrait rapporter '+mtP(b.net-r.net)+' de plus',t,'ligne',r.k,'Régler la ligne')});
+  p.lignes.filter(r=>r.places&&r.net<0&&ligne(S,r.k)).sort((x,y)=>x.net-y.net).slice(0,4).forEach(r=>{const l=ligne(S,r.k);aj(-r.net,nomL(l)+' perd '+mtP(-r.net)+' par mois',causeL(S,l),'ligne',r.k,'Régler la ligne')});
+  p.lignes.filter(r=>r.places&&r.net>=0&&ligne(S,r.k)).sort((x,y)=>y.places-x.places).slice(0,8).forEach(r=>{const l=ligne(S,r.k),b=reglage(S,l),t=b.net-r.net>seuil?mieux(l,b,prixRef(r.d),r.rot):'';if(t)aj(b.net-r.net,nomL(l)+' pourrait rapporter '+mtP(b.net-r.net)+' de plus',t,'ligne',r.k,'Régler la ligne')});
   const sol=S.avions.filter(x=>!x.l&&!x.vs&&!x.achat).reduce((x,y)=>x+AVIONS[y.t].l,0)*B.loyer(S);
   aj(sol,'Des avions dorment au sol','Tu paies leur loyer pour rien : '+mtP(sol)+' par mois. Affecte-les à une ligne ou rends-les.','onglet','flotte','Voir mes avions');
   const fx=S.fx.length?sans({fx:[]}):0;

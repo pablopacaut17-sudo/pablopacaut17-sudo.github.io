@@ -277,8 +277,8 @@ function causeL(S,l){ // pourquoi cette ligne perd, et quoi faire
 function diagnostic(S,p=calculMois(S)){
   const C=[],petits=[],seuil=Math.max(2e4,Math.abs(p.net)*.06),aj=(v,t,d,a,k,b)=>{if(v>0)(v>seuil?C:petits).push({v,t,d,a,k,b})},sans=o=>calculMois(Object.assign(Object.create(S),o)).net-p.net;
   if(!p.pax){C.push({v:-p.net,t:TR(977),d:TR(978),a:'onglet',k:'lignes',b:TR(979)});return C}
-  p.lignes.filter(r=>r.places&&r.net<0).sort((x,y)=>x.net-y.net).slice(0,4).forEach(r=>{const l=ligne(S,r.k);aj(-r.net,TR(980,nomL(l),mtP(-r.net)),causeL(S,l),'ligne',r.k,TR(512))});
-  p.lignes.filter(r=>r.places&&r.net>=0).sort((x,y)=>y.places-x.places).slice(0,8).forEach(r=>{const l=ligne(S,r.k),b=reglage(S,l),t=b.net-r.net>seuil?mieux(l,b,prixRef(r.d),r.rot):'';if(t)aj(b.net-r.net,TR(1012,nomL(l),mtP(b.net-r.net)),t,'ligne',r.k,TR(512))});
+  p.lignes.filter(r=>r.places&&r.net<0&&ligne(S,r.k)).sort((x,y)=>x.net-y.net).slice(0,4).forEach(r=>{const l=ligne(S,r.k);aj(-r.net,TR(980,nomL(l),mtP(-r.net)),causeL(S,l),'ligne',r.k,TR(512))});
+  p.lignes.filter(r=>r.places&&r.net>=0&&ligne(S,r.k)).sort((x,y)=>y.places-x.places).slice(0,8).forEach(r=>{const l=ligne(S,r.k),b=reglage(S,l),t=b.net-r.net>seuil?mieux(l,b,prixRef(r.d),r.rot):'';if(t)aj(b.net-r.net,TR(1012,nomL(l),mtP(b.net-r.net)),t,'ligne',r.k,TR(512))});
   const sol=S.avions.filter(x=>!x.l&&!x.vs&&!x.achat).reduce((x,y)=>x+AVIONS[y.t].l,0)*B.loyer(S);
   aj(sol,TR(981),TR(982,mtP(sol)),'onglet','flotte',TR(983));
   const fx=S.fx.length?sans({fx:[]}):0;

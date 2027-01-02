@@ -2459,3 +2459,11 @@ Terminer
 Publicité offerte 2 mois vers {0}
 Recette du mois déjà gagnée. Tu peux voler autant que tu veux.
 Réussis-le et ta compagnie garde l’argent des billets, une fois par mois.
+Le tour de France
+De Paris à Paris, par les Alpes, la Corse, les Pyrénées et la Bretagne.
+Le tour de l’Inde
+Delhi, le Rajasthan, Bombay, Goa, le Kerala, puis le Gange jusqu’à Varanasi.
+La traversée de l’Afrique
+Du Caire au Cap, entre le Sahara, le Kilimandjaro et les chutes Victoria.
+Les atolls du Pacifique
+Tahiti, Bora-Bora et les Tuamotu : des pistes posées sur le corail.

@@ -2459,3 +2459,11 @@ Beenden
 2 Monate kostenlose Werbung für {0}
 Einnahme dieses Monats schon verdient. Flieg, so viel du willst.
 Schaffst du es, behält deine Airline das Ticketgeld, einmal im Monat.
+Rund um Frankreich
+Von Paris nach Paris, über Alpen, Korsika, Pyrenäen und Bretagne.
+Rund um Indien
+Delhi, Rajasthan, Mumbai, Goa, Kerala, dann der Ganges bis Varanasi.
+Quer durch Afrika
+Von Kairo nach Kapstadt, vorbei an Sahara, Kilimandscharo und Victoriafällen.
+Die Atolle des Pazifiks
+Tahiti, Bora Bora und die Tuamotus: Landebahnen auf Korallen.

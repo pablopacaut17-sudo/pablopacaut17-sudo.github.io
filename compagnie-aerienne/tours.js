@@ -4,7 +4,11 @@ const TOURS=[
   {id:'antilles',n:TR(2384),a:'De Havilland DHC-6 Twin Otter',d:TR(2385),L:'SJU STT EIS SXM SBH SAB SKB ANU PTP DOM FDF SLU SVD BGI GND'},
   {id:'andes',n:TR(2386),a:'Airbus A319',d:TR(2387),L:'BOG UIO LIM CUZ LPB AQP ARI CJC SCL MDZ BRC FTE USH'},
   {id:'nord',n:TR(2388),a:'De Havilland Dash 8-100',d:TR(2389),L:'TRF BGO FAE AES SVJ LKN TOS ALF LYR'},
-  {id:'himalaya',n:TR(2390),a:'De Havilland DHC-6 Twin Otter',d:TR(2391),L:'PKR JMO KTM LUA BIR BDP PBH'}
+  {id:'himalaya',n:TR(2390),a:'De Havilland DHC-6 Twin Otter',d:TR(2391),L:'PKR JMO KTM LUA BIR BDP PBH'},
+  {id:'france',n:TR(2461),a:'ATR 72-600',d:TR(2462),L:'ORY LIL SXB LYS NCE BIA AJA MRS MPL TLS BIQ BOD NTE BES RNS ORY'},
+  {id:'inde',n:TR(2463),a:'Airbus A320neo',d:TR(2464),L:'DEL JAI JDH UDR BOM GOI COK TRV MAA BLR HYD CCU VNS DEL'},
+  {id:'afrique',n:TR(2465),a:'Boeing 737-800',d:TR(2466),L:'CAI LXR ASW KRT ADD NBO JRO ZNZ DAR LLW VFA JNB CPT'},
+  {id:'pacifique',n:TR(2467),a:'ATR 42-600',d:TR(2468),L:'PPT MOZ HUH RFP BOB MAU RGI FAV XMH MKP PPT'}
 ].map(t=>({...t,L:t.L.split(' ')}));
 const Tour={
   de:id=>TOURS.find(t=>t.id===id),av:t=>Object.keys(AVIONS).find(k=>AVIONS[k].nom===t.a),n:t=>t.L.length-1,

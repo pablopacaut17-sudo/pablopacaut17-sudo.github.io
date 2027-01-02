@@ -2459,3 +2459,11 @@ Terminar
 Publicidad gratis 2 meses hacia {0}
 Ingreso del mes ya ganado. Puedes volar cuanto quieras.
 Hazlo bien y tu compañía se queda el dinero de los billetes, una vez al mes.
+La vuelta a Francia
+De París a París, por los Alpes, Córcega, los Pirineos y Bretaña.
+La vuelta a la India
+Delhi, Rajastán, Bombay, Goa, Kerala y luego el Ganges hasta Benarés.
+La travesía de África
+De El Cairo a Ciudad del Cabo, entre el Sahara, el Kilimanjaro y las cataratas Victoria.
+Los atolones del Pacífico
+Tahití, Bora Bora y las Tuamotu: pistas sobre el coral.

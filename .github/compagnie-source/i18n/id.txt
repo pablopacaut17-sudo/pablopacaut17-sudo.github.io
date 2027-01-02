@@ -2459,3 +2459,11 @@ Selesai
 Iklan gratis 2 bulan ke {0}
 Pendapatan bulan ini sudah didapat. Terbanglah sepuasnya.
 Berhasil, dan maskapaimu menyimpan uang tiketnya, sekali sebulan.
+Keliling Prancis
+Dari Paris ke Paris, lewat Alpen, Korsika, Pirenia, dan Bretagne.
+Keliling India
+Delhi, Rajasthan, Mumbai, Goa, Kerala, lalu Sungai Gangga hingga Varanasi.
+Melintasi Afrika
+Dari Kairo ke Cape Town, melewati Sahara, Kilimanjaro, dan Air Terjun Victoria.
+Atol-atol Pasifik
+Tahiti, Bora Bora, dan Tuamotu: landasan di atas karang.

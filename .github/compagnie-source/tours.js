@@ -4,7 +4,11 @@ const TOURS=[
   {id:'antilles',n:'Les îles des Antilles',a:'De Havilland DHC-6 Twin Otter',d:'D’île en île en petit avion, avec Saint-Barth et Saba, la piste la plus courte du monde.',L:'SJU STT EIS SXM SBH SAB SKB ANU PTP DOM FDF SLU SVD BGI GND'},
   {id:'andes',n:'La route des Andes',a:'Airbus A319',d:'De Bogota à Ushuaia, avec La Paz et Cusco, à plus de 3 000 m d’altitude.',L:'BOG UIO LIM CUZ LPB AQP ARI CJC SCL MDZ BRC FTE USH'},
   {id:'nord',n:'Le Grand Nord',a:'De Havilland Dash 8-100',d:'Fjords, îles Féroé et Spitzberg : vent, neige et pistes courtes.',L:'TRF BGO FAE AES SVJ LKN TOS ALF LYR'},
-  {id:'himalaya',n:'Les pistes de l’Himalaya',a:'De Havilland DHC-6 Twin Otter',d:'Lukla, Jomsom, Paro : les approches les plus dures du monde.',L:'PKR JMO KTM LUA BIR BDP PBH'}
+  {id:'himalaya',n:'Les pistes de l’Himalaya',a:'De Havilland DHC-6 Twin Otter',d:'Lukla, Jomsom, Paro : les approches les plus dures du monde.',L:'PKR JMO KTM LUA BIR BDP PBH'},
+  {id:'france',n:'Le tour de France',a:'ATR 72-600',d:'De Paris à Paris, par les Alpes, la Corse, les Pyrénées et la Bretagne.',L:'ORY LIL SXB LYS NCE BIA AJA MRS MPL TLS BIQ BOD NTE BES RNS ORY'},
+  {id:'inde',n:'Le tour de l’Inde',a:'Airbus A320neo',d:'Delhi, le Rajasthan, Bombay, Goa, le Kerala, puis le Gange jusqu’à Varanasi.',L:'DEL JAI JDH UDR BOM GOI COK TRV MAA BLR HYD CCU VNS DEL'},
+  {id:'afrique',n:'La traversée de l’Afrique',a:'Boeing 737-800',d:'Du Caire au Cap, entre le Sahara, le Kilimandjaro et les chutes Victoria.',L:'CAI LXR ASW KRT ADD NBO JRO ZNZ DAR LLW VFA JNB CPT'},
+  {id:'pacifique',n:'Les atolls du Pacifique',a:'ATR 42-600',d:'Tahiti, Bora-Bora et les Tuamotu : des pistes posées sur le corail.',L:'PPT MOZ HUH RFP BOB MAU RGI FAV XMH MKP PPT'}
 ].map(t=>({...t,L:t.L.split(' ')}));
 const Tour={
   de:id=>TOURS.find(t=>t.id===id),av:t=>Object.keys(AVIONS).find(k=>AVIONS[k].nom===t.a),n:t=>t.L.length-1,
