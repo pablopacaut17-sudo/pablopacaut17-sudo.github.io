@@ -109,3 +109,7 @@ Pages OTAN, Brexit, impôts, milliardaires, piraterie, homosexualité, jeunes ; 
 ## Version 42
 
 Pages gaz en réserve, loyers, dettes d'Europe, cerisiers de Kyoto (plus42.py crée g-hiver.dat) ; 3 débats (Airbnb, OGM, murs), 4 questions, 2 parcours ; bilan d'un pays et recherche complétés.
+
+## Version 43
+
+Correction : liste « Tous ses pays » des pages continent.
