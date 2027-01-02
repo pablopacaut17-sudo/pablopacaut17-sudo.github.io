@@ -2381,3 +2381,26 @@ Ton dernier vol : <b>{0} images par seconde</b>, netteté {1} %. {2}
 C’est fluide.
 C’est correct.
 C’est lent : essaie Rapide.
+Paris, l’Himalaya, Tokyo, l’Alaska, les Andes, New York, puis retour à Paris.
+Les îles des Antilles
+D’île en île en petit avion, avec Saint-Barth et Saba, la piste la plus courte du monde.
+La route des Andes
+De Bogota à Ushuaia, avec La Paz et Cusco, à plus de 3 000 m d’altitude.
+Le Grand Nord
+Fjords, îles Féroé et Spitzberg : vent, neige et pistes courtes.
+Les pistes de l’Himalaya
+Lukla, Jomsom, Paro : les approches les plus dures du monde.
+Les grands tours
+De vrais trajets, étape par étape. Il faut 50 sur 100 pour passer à la suivante.
+Revoir le tour
+Partir
+Étape {0} sur {1}
+Tour terminé, moyenne {0}/100
+Étapes réussies
+Faire l’atterrissage
+Faire le vol complet
+<b>🏆 Tour terminé : {0} !</b>
+Étape réussie.
+Il faut 50 points pour valider cette étape.
+Voir le tour
+Étape suivante

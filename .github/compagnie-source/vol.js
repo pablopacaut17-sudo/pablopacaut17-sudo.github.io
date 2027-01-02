@@ -30,7 +30,7 @@ function aeroport(c){
   if(!P.length)P=[{n:['',''],h:90,l:v[7]?.piste||1500,w:30,s:'a',lum:0,x:0,y:0,d:[0,0],pp:0,inc:1}];
   const B='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',M=new Uint8Array(1600).fill(1);if(L[1]){let k=0;for(let i=0;i<L[1].length;i+=2){const n=B.indexOf(L[1][i+1]);M.fill(+L[1][i],k,k+=n)}}
   let R=null;if(L[2]){const[lo,hi,z]=L[2].split(',');R=new Float32Array(576);for(let i=0;i<576;i++)R[i]=+lo+B.indexOf(z[i])/63*(hi-lo)}
-  return PST[c]={c,P,M,R,al,nom:nomV(c)};
+  const r={c,P,M,R,al,nom:nomV(c)};if(window.PISTES)PST[c]=r;return r;
 }
 function bout(ap,r,e){ // repère d'atterrissage : seuil, cap, pente
   const p=ap.P[r],h=(p.h+(e?180:0))%360,s=Math.sin(h*RD),c=Math.cos(h*RD),d=p.d[e];return{p,r,e,n:p.n[e],h,s,c,x:p.x-s*p.l/2,y:p.y-c*p.l/2,d,L:p.l-d,pp:(e?-1:1)*p.pp};

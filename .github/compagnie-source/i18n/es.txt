@@ -2381,3 +2381,26 @@ Tu último vuelo: <b>{0} imágenes por segundo</b>, nitidez {1} %. {2}
 Va fluido.
 Es aceptable.
 Va lento: prueba Rápido.
+París, el Himalaya, Tokio, Alaska, los Andes, Nueva York y vuelta a París.
+Las islas del Caribe
+De isla en isla en avioneta, con San Bartolomé y Saba, la pista más corta del mundo.
+La ruta de los Andes
+De Bogotá a Ushuaia, con La Paz y Cusco, a más de 3000 m de altitud.
+El Gran Norte
+Fiordos, islas Feroe y Spitsbergen: viento, nieve y pistas cortas.
+Las pistas del Himalaya
+Lukla, Jomsom, Paro: las aproximaciones más difíciles del mundo.
+Las grandes vueltas
+Trayectos reales, etapa por etapa. Necesitas 50 sobre 100 para pasar a la siguiente.
+Ver la vuelta de nuevo
+Salir
+Etapa {0} de {1}
+Vuelta terminada, media {0}/100
+Etapas superadas
+Hacer el aterrizaje
+Hacer el vuelo completo
+<b>🏆 Vuelta terminada: {0}</b>
+Etapa superada.
+Necesitas 50 puntos para validar esta etapa.
+Ver la vuelta
+Etapa siguiente

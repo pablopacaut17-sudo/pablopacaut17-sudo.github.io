@@ -2381,3 +2381,26 @@ Seu último voo: <b>{0} imagens por segundo</b>, nitidez {1}%. {2}
 Está fluido.
 Está aceitável.
 Está lento: tente Rápido.
+Paris, o Himalaia, Tóquio, o Alasca, os Andes, Nova York e volta a Paris.
+As ilhas do Caribe
+De ilha em ilha em avião pequeno, com São Bartolomeu e Saba, a pista mais curta do mundo.
+A rota dos Andes
+De Bogotá a Ushuaia, com La Paz e Cusco, a mais de 3.000 m de altitude.
+O Grande Norte
+Fiordes, Ilhas Faroé e Spitsbergen: vento, neve e pistas curtas.
+As pistas do Himalaia
+Lukla, Jomsom, Paro: as aproximações mais difíceis do mundo.
+As grandes voltas
+Trajetos reais, etapa por etapa. É preciso 50 de 100 para passar à próxima.
+Rever a volta
+Partir
+Etapa {0} de {1}
+Volta concluída, média {0}/100
+Etapas concluídas
+Fazer o pouso
+Fazer o voo completo
+<b>🏆 Volta concluída: {0}!</b>
+Etapa concluída.
+São necessários 50 pontos para validar esta etapa.
+Ver a volta
+Próxima etapa

@@ -2381,3 +2381,26 @@ Penerbangan terakhirmu: <b>{0} gambar per detik</b>, ketajaman {1}%. {2}
 Lancar.
 Cukup baik.
 Lambat: coba Cepat.
+Paris, Himalaya, Tokyo, Alaska, Andes, New York, lalu kembali ke Paris.
+Pulau-pulau Karibia
+Dari pulau ke pulau dengan pesawat kecil, termasuk Saint-Barth dan Saba, landasan terpendek di dunia.
+Rute Andes
+Dari Bogota ke Ushuaia, lewat La Paz dan Cusco, di atas 3.000 m.
+Utara Jauh
+Fyord, Kepulauan Faroe, dan Spitsbergen: angin, salju, dan landasan pendek.
+Landasan Himalaya
+Lukla, Jomsom, Paro: pendekatan tersulit di dunia.
+Tur besar
+Rute nyata, tahap demi tahap. Perlu 50 dari 100 untuk lanjut.
+Lihat tur lagi
+Berangkat
+Tahap {0} dari {1}
+Tur selesai, rata-rata {0}/100
+Tahap yang berhasil
+Lakukan pendaratan
+Lakukan penerbangan lengkap
+<b>🏆 Tur selesai: {0}!</b>
+Tahap berhasil.
+Perlu 50 poin untuk menyelesaikan tahap ini.
+Lihat tur
+Tahap berikutnya

@@ -2381,3 +2381,26 @@ Dein letzter Flug: <b>{0} Bilder pro Sekunde</b>, Schärfe {1} %. {2}
 Es läuft flüssig.
 Es ist in Ordnung.
 Es ist langsam: Probiere Schnell.
+Paris, der Himalaya, Tokio, Alaska, die Anden, New York und zurück nach Paris.
+Die Inseln der Karibik
+Von Insel zu Insel im kleinen Flugzeug, mit Saint-Barth und Saba, der kürzesten Landebahn der Welt.
+Die Anden-Route
+Von Bogotá nach Ushuaia, mit La Paz und Cusco, über 3.000 m Höhe.
+Der hohe Norden
+Fjorde, Färöer und Spitzbergen: Wind, Schnee und kurze Landebahnen.
+Die Landebahnen des Himalaya
+Lukla, Jomsom, Paro: die schwierigsten Anflüge der Welt.
+Die großen Touren
+Echte Strecken, Etappe für Etappe. Du brauchst 50 von 100, um weiterzukommen.
+Tour noch einmal ansehen
+Starten
+Etappe {0} von {1}
+Tour beendet, Durchschnitt {0}/100
+Geschaffte Etappen
+Die Landung fliegen
+Den ganzen Flug fliegen
+<b>🏆 Tour beendet: {0}!</b>
+Etappe geschafft.
+Du brauchst 50 Punkte, um diese Etappe zu schaffen.
+Tour ansehen
+Nächste Etappe

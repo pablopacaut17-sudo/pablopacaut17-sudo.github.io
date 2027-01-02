@@ -2381,3 +2381,26 @@ Your last flight: <b>{0} frames per second</b>, sharpness {1}%. {2}
 It’s smooth.
 It’s acceptable.
 It’s slow: try Fast.
+Paris, the Himalayas, Tokyo, Alaska, the Andes, New York, then back to Paris.
+The islands of the Caribbean
+Island hopping in a small plane, with Saint-Barth and Saba, the shortest runway in the world.
+The Andes route
+From Bogota to Ushuaia, with La Paz and Cusco, above 3,000 m.
+The Far North
+Fjords, the Faroe Islands and Spitsbergen: wind, snow and short runways.
+The runways of the Himalayas
+Lukla, Jomsom, Paro: the hardest approaches in the world.
+The grand tours
+Real routes, leg by leg. You need 50 out of 100 to move on.
+See the tour again
+Start
+Leg {0} of {1}
+Tour complete, average {0}/100
+Completed legs
+Fly the landing
+Fly the whole flight
+<b>🏆 Tour complete: {0}!</b>
+Leg completed.
+You need 50 points to complete this leg.
+See the tour
+Next leg

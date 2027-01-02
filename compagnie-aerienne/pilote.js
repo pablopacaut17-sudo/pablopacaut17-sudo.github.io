@@ -97,8 +97,9 @@ function en3D(V){ // les données des pistes doivent être chargées
 const TEMPS={reel:{ciel:'jour'},jour:{ciel:'jour'},soir:{ciel:'soir'},nuit:{ciel:'nuit'},gris:{ciel:'gris'},pluie:{ciel:'gris',mouille:1,vis:9e3,base:420},brouillard:{ciel:'gris',vis:1500,base:85},neige:{ciel:'gris',mouille:1,glace:1,vis:3200,base:260},orage:{ciel:'gris',mouille:1,vis:11e3,base:750,orage:1}},VENTS={calme:[3,.1],moyen:[12,.9],fort:[24,2],tempete:[36,3]};
 const txtMeteo=m=>{const v=Meteo.vol(m),T={jour:TR(2121),soir:TR(2122),aube:TR(2230),nuit:TR(1831),gris:TR(2123),pluie:TR(2124),neige:TR(2125),brouillard:TR(2126),orage:TR(2338)};return TR(2231,T[v.te],v.tp,v.vent[0],v.vent[1])};
 function volLibre(o){ // o : t, c, r, e, ph, te, ve, as, pn
-  const ap=aeroport(o.c),F=ficheVol(o.t),re=o.te==='reel'&&o.mt?.[o.c]?Meteo.vol(o.mt[o.c]):null,[kt,raf]=VENTS[o.ve],g=i=>{const v=Math.sin((o.g||1)*3.7+i*17.1)*9871.3;return v-Math.floor(v)};let r=o.r,e=o.e,d;if(re&&(r==null||!ap.P[r]))[r,e]=faceVent(ap,re.vent[0],F.A.p*.6);else if(r==null||!ap.P[r]){const p=ap.P.reduce((a,p,i)=>p.l>ap.P[a].l?i:a,0);r=p;e=g(1)<.5?0:1}
-  d=(ap.P[r].h+(e?180:0)+(g(2)-.5)*(o.ve==='calme'?120:90)+360)%360;const pente=CELEBRES.find(c=>c[0]===o.c);
+  const pente=CELEBRES.find(c=>c[0]===o.c);
+  const ap=aeroport(o.c),F=ficheVol(o.t),re=o.te==='reel'&&o.mt?.[o.c]?Meteo.vol(o.mt[o.c]):null,[kt,raf]=VENTS[o.ve],g=i=>{const v=Math.sin((o.g||1)*3.7+i*17.1)*9871.3;return v-Math.floor(v)};let r=o.r,e=o.e,d;if(re&&(r==null||!ap.P[r]))[r,e]=faceVent(ap,re.vent[0],F.A.p*.6);else if(r==null||!ap.P[r]){const p=ap.P.reduce((a,p,i)=>p.l>ap.P[a].l?i:a,0);r=p;const q=BOUTC[o.c],P=ap.P[p];e=q&&P.n[1].startsWith(q)?1:q&&P.n[0].startsWith(q)?0:g(1)<.5?0:1;if(q&&pente?.[3]&&/^(dec|tout|roul)$/.test(o.ph))e=1-e}
+  d=(ap.P[r].h+(e?180:0)+(g(2)-.5)*(o.ve==='calme'?120:90)+360)%360;
   return{k:'libre',c:o.c,t:o.t,r,e,ph:o.ph==='tout'||o.ph==='roul'?'dec':o.ph,porte:o.ph==='tout'||o.ph==='roul'?1:0,as:o.as,vent:[Math.round(d),kt],raf,...TEMPS[o.te],...(re||{}),panne:o.pn,gs:pente?pente[2]:3,pp:pente&&pente[3]?(ap.P[r].n[e].startsWith(BOUTC[o.c])?1:-1)*pente[3]:null,m:o.ph==='dec'||o.ph==='roul'||o.ph==='tout'?1.08:.92,o};
 }
 const pisteCourte=(t,l,dec)=>l<AVIONS[t].p*(dec?.8:.62);

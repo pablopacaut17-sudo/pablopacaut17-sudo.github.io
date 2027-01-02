@@ -2381,3 +2381,26 @@ Chuyến bay gần nhất: <b>{0} khung hình mỗi giây</b>, độ nét {1}%. 
 Rất mượt.
 Chấp nhận được.
 Hơi chậm: thử Nhanh.
+Paris, Himalaya, Tokyo, Alaska, dãy Andes, New York, rồi trở về Paris.
+Các đảo vùng Caribe
+Từ đảo này sang đảo khác bằng máy bay nhỏ, có Saint-Barth và Saba, đường băng ngắn nhất thế giới.
+Tuyến đường Andes
+Từ Bogota đến Ushuaia, qua La Paz và Cusco, ở độ cao trên 3.000 m.
+Miền Cực Bắc
+Vịnh hẹp, quần đảo Faroe và Spitsbergen: gió, tuyết và đường băng ngắn.
+Những đường băng Himalaya
+Lukla, Jomsom, Paro: những lần tiếp cận khó nhất thế giới.
+Những chuyến đi lớn
+Hành trình thật, từng chặng một. Cần 50 trên 100 để sang chặng tiếp theo.
+Xem lại hành trình
+Khởi hành
+Chặng {0} trên {1}
+Hoàn thành hành trình, trung bình {0}/100
+Các chặng đã hoàn thành
+Bay phần hạ cánh
+Bay trọn chuyến
+<b>🏆 Hoàn thành hành trình: {0}!</b>
+Hoàn thành chặng.
+Cần 50 điểm để hoàn thành chặng này.
+Xem hành trình
+Chặng tiếp theo
