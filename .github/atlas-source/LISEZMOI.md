@@ -105,3 +105,7 @@ Pages OTAN, Brexit, impôts, milliardaires, piraterie, homosexualité, jeunes ; 
 ## Version 41
 
 17 pages : continents (et une page par continent), Airbnb, géants du numérique, enseignes, faillites, cyberattaques, OGM, Jeux olympiques, épidémies, murs, Lune, ponts et tours, quatre tableaux sur l'Europe, fruits et poisson. Données : plus41.py crée g-villes.dat, i30.dat et i31.dat (thèmes 30 et 31). Route ajoutée : continent-<nom>.
+
+## Version 42
+
+Pages gaz en réserve, loyers, dettes d'Europe, cerisiers de Kyoto (plus42.py crée g-hiver.dat) ; 3 débats (Airbnb, OGM, murs), 4 questions, 2 parcours ; bilan d'un pays et recherche complétés.
