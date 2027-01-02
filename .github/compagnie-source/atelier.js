@@ -88,7 +88,7 @@ function eclairMois(S,r,rnd){
 const DURSV=10,BUTS_S=3;
 function offreS(S,rnd=Math.random){
   const x=S.x,o=alea(S.hubs,rnd),T=Object.create(S);T.fx=[];let b=null;
-  const C=Object.keys(VILLES).filter(c=>c!==o&&!S.hubs.includes(c)&&!S.lignes.some(l=>l.k===cle(o,c)||l.k===cle(c,o))&&dist(o,c)>300&&dist(o,c)<3000+rang(S)*1800&&VILLES[c][3]>=1);
+  const pris=new Set(S.lignes.map(l=>l.k)),C=Object.keys(VILLES).filter(c=>c!==o&&!S.hubs.includes(c)&&!pris.has(cle(o,c))&&!pris.has(cle(c,o))&&dist(o,c)>300&&dist(o,c)<3000+rang(S)*1800&&VILLES[c][3]>=1);
   for(let i=0;i<14&&C.length;i++){const c=C.splice(Math.floor(rnd()*C.length),1)[0],m=meilleurs(T,{...nouvelleLigne(o,c),age:3},1)[0];if(m&&m.net>15e3&&(!b||m.net<b.q))b={c,q:m.net}}
   x.sv=b?{...x.sv,o,c:b.c,n:DURSV,f:0,w:0}:{...x.sv,o:'',c:'',n:0,f:0,w:3};x.sv.ok??=0;
 }

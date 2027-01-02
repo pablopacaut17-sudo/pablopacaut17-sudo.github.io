@@ -157,7 +157,7 @@ function direction(S){ // renvoie [prix ajustés, vols modifiés, lignes relanc�
   // à partir d'ici, plus aucun avion ne change de ligne : la flotte n'est lue qu'une fois (bloc)
   bloc(()=>{
   if(dirA(S,'tarif')){const base=60+SERVICES[S.service].rep+B.rep(S)+(a(S,'salon')?8:0)+(a(S,'bio')?6:0),Q=Object.create(S);
-    for(const l of L){const ref=prixRef(dist(l.o,l.c)),p0=l.prix;let b=-1e15,p=p0;for(let r=.7;r<1.75;r+=.05){Q.rep=Math.max(8,Math.min(97,base-80*(r-1)));l.prix=Math.round(ref*r);const n=calculLigne(Q,l).net;if(n>b){b=n;p=l.prix}}l.prix=p;if(Math.abs(p-p0)>p0*.02)N[0]++}}
+    for(const l of L){const ref=prixRef(dist(l.o,l.c)),p0=l.prix,pot=potentiel(Q,l.o,l.c);let b=-1e15,p=p0;for(let r=.7;r<1.75;r+=.05){Q.rep=Math.max(8,Math.min(97,base-80*(r-1)));l.prix=Math.round(ref*r);const n=calculLigne(Q,l,1,pot).net;if(n>b){b=n;p=l.prix}}l.prix=p;if(Math.abs(p-p0)>p0*.02)N[0]++}}
   if(dirA(S,'vols'))for(const l of L){const f0=l.f;let b=calculLigne(S,l).net+Math.abs(calculLigne(S,l).net)*.01,f=f0;for(const q of[.3,.45,.6,.75,.9,1]){l.f=q;const n=calculLigne(S,l).net;if(n>b){b=n;f=q}}l.f=f;if(f!==f0)N[1]++}
   if(dirA(S,'pub')){const res=Math.max(2e6,(S.der?.rec||0)*.2);for(const l of [...L].sort((p,q)=>q.age-p.age)){const c=coutPub(S,l);if(l.age>30&&!l.pub&&S.caisse-c>res){S.caisse-=c;l.pub=3;l.age=6;N[2]++}}}
   })();

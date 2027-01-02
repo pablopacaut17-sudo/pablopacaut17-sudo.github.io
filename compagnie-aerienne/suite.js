@@ -296,26 +296,27 @@ function diagnostic(S,p=calculMois(S)){
 // ================= prévenir avant : ce qu'une ligne ou un avion changerait, en moyenne sur un an, une fois la ligne connue
 const prudent=g=>g>0?g*.75:g; // concurrence, révisions et imprévus rognent environ un quart du bénéfice théorique (mesuré par simulation)
 const mures=L=>L.map(l=>({...l,age:Math.max(3,l.age)}));
-function moyenne(S,lignes,avions,n=12){let t=0;for(let i=0;i<12;i+=12/n)t+=calculMois(Object.assign(Object.create(S),{lignes,avions,fx:[],mois:S.mois+i})).net/n;return t}
-function projet(S,o,c,rapide){ // meilleur avion pour une ligne pas encore ouverte
-  const ref=prixRef(dist(o,c)),l={...nouvelleLigne(o,c),age:3},L=[...mures(S.lignes),l],T=Object.assign(Object.create(S),{fx:[],lignes:L,caisse:S.caisse-REGLES.ouverture});
+function moyenne(S,lignes,avions,n=12,deja,garde){let t=0;for(let i=0;i<12;i+=12/n){const r=calculMois(Object.assign(Object.create(S),{lignes,avions,fx:[],mois:S.mois+i}),undefined,deja?.[i]);if(garde)garde[i]=r.lignes;t+=r.net/n}return t}
+function projet(S,o,c,rapide,M={}){ // meilleur avion pour une ligne pas encore ouverte
+  const ref=prixRef(dist(o,c)),l={...nouvelleLigne(o,c),age:3},m0=M.m??=mures(S.lignes),L=[...m0,l],T=Object.assign(Object.create(S),{fx:[],lignes:L,caisse:S.caisse-REGLES.ouverture});
   const X=[...S.avions.filter(x=>!x.l&&!x.vs&&peut(x.t,o,c)).slice(0,3).map(x=>({x,t:x.t})),...meilleurs(T,l,rapide?2:4).map(m=>({t:m.t}))];if(!X.length)return null;
-  const base=moyenne(S,mures(S.lignes),S.avions,4);let b=null;
+  // ouvrir une ligne ne change que les lignes du même hub : les autres comptes sont gardés
+  if(!M.g){M.g={};M.b=moyenne(S,m0,S.avions,4,null,M.g)}const base=M.b,D={};for(const i in M.g)D[i]=M.g[i].map((r,k)=>m0[k].o===o?null:r);let b=null;
   for(const q of X){const av=q.x?S.avions.map(y=>y===q.x?{...y,l:l.k}:y):[...S.avions,{t:q.t,l:l.k,cab:'S',age:0,u:0}];
-    for(const r of[1,1.1,1.2]){l.prix=Math.round(ref*r);const g=moyenne(S,L,av,4)-base;if(!b||g>b.net+Math.abs(b.net)*(r>1?.05:0))b={t:q.t,x:q.x,net:g,prix:l.prix}}}
+    for(const r of[1,1.1,1.2]){l.prix=Math.round(ref*r);const g=moyenne(S,L,av,4,D)-base;if(!b||g>b.net+Math.abs(b.net)*(r>1?.05:0))b={t:q.t,x:q.x,net:g,prix:l.prix}}}
   b.net=prudent(b.net);return b;
 }
 const memI={};
 function idees(S,o){ // les trois lignes les plus rentables à ouvrir depuis un hub
   const cl=[S.pid,S.nom,o,S.mois,S.lignes.map(l=>l.k),S.avions.length,Math.round(S.caisse/2e5)].join();if(memI.cl===cl)return memI.v;
-  const pris=c=>S.lignes.some(l=>l.o===o&&l.c===c||l.o===c&&l.c===o);
+  const pr=new Set(S.lignes.map(l=>l.o+l.c)),pris=c=>pr.has(o+c)||pr.has(c+o),M={};
   const V=Object.keys(VILLES).filter(c=>c!==o&&!S.hubs.includes(c)&&!pris(c)).map(c=>[c,dist(o,c)]).filter(x=>x[1]>300&&x[1]<6500).map(([c,d])=>[c,potentiel(S,o,c)*Math.min(prixRef(d),260)]).sort((a,b)=>b[1]-a[1]).slice(0,10)
     .map(([c])=>[c,meilleurs(S,{...nouvelleLigne(o,c),age:3},1)[0]?.net||0]).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  memI.cl=cl;return memI.v=V.map(([c])=>({c,...projet(S,o,c,1)})).filter(x=>x.net>0).sort((a,b)=>b.net-a.net).slice(0,3);
+  memI.cl=cl;return memI.v=V.map(([c])=>({c,...projet(S,o,c,1,M)})).filter(x=>x.net>0).sort((a,b)=>b.net-a.net).slice(0,3);
 }
-function apports(S,x,L){ // idem pour plusieurs lignes : seuls la ligne, les ventes et le siège bougent
+function apports(S,x,L,M){ // idem pour plusieurs lignes : seuls la ligne, les ventes et le siège bougent
   const sans=Object.assign(Object.create(S),{fx:[],avions:S.avions.filter(y=>y!==x)}),G=L.map(()=>0);
-  for(let i=0;i<12;i+=3){sans.mois=S.mois+i;const b=calculMois(sans),e=b.rec+b.fret,adm=q=>q*.16*(1-Math.exp(-q/8.5e7));
+  for(let i=0;i<12;i+=3){sans.mois=S.mois+i;const b=M&&!S.avions.includes(x)?M[i]??=calculMois(sans):calculMois(sans),e=b.rec+b.fret,adm=q=>q*.16*(1-Math.exp(-q/8.5e7));
     L.forEach((l0,k)=>{const l={...l0,age:Math.max(3,l0.age)},T=Object.create(sans);T.avions=[...sans.avions,{...x,l:l.k}];const u=calculLigne(sans,l),v=calculLigne(T,l);
       G[k]+=(v.net-u.net-(adm(e+v.rec+v.fret-u.rec-u.fret)-adm(e))-(siege(T)-siege(sans)))/4})}
   return G.map(prudent);
