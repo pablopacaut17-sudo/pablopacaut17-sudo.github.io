@@ -121,3 +121,7 @@ Pages « Vrai ou faux ? » (ID44) et petits colis ; débat sur les petits colis 
 ## Version 45
 
 Pages BYD contre Tesla, pétrole et gaz américains, frontière du Mexique, entreprises françaises ; impôts de 143 pays (thème 32, i32.dat) ; g-usa.dat ; filtre en haut des grands menus ; recherche : œ = oe.
+
+## Version 46
+
+La page « Ce qui a changé » affiche d'abord les chiffres, puis charge le commerce. Traits de légende dessinés au lieu d'être écrits.
