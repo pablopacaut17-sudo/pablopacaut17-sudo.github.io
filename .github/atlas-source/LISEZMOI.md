@@ -73,3 +73,6 @@ Toutes les pages rangées en dix thèmes (`THM`), pages `themes`, `menu-…` et 
 
 ## Version 31
 Treize pages : relief, catastrophes, poles, especes, patrimoine, capitales, fetes, coups, tension, asile, logement, quotidien, abonnes. Données `g-terre.dat`, `g-etats.dat`, `i23.dat`, `i24.dat` (`plus31.py`, dépôts DataHub et Factbook). Base des famines (World Peace Foundation) écartée : droits réservés.
+
+## Version 32
+Pages convertisseur (BCE), inflation, revenus, limites, amazonie, elnino ; tableaux femmes, enfants, propre ; trois questions et cinq débats de plus ; « 100 euros en roupies » dans la recherche. Données `g-actuel.dat` et `i25.dat` (`plus32.py`). Avant de créer un fichier de données, vérifier que son nom n'existe pas déjà.
