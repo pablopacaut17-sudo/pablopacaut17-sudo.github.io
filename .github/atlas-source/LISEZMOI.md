@@ -113,3 +113,7 @@ Pages gaz en réserve, loyers, dettes d'Europe, cerisiers de Kyoto (plus42.py cr
 ## Version 43
 
 Correction : liste « Tous ses pays » des pages continent.
+
+## Version 44
+
+Pages « Vrai ou faux ? » (ID44) et petits colis ; débat sur les petits colis ; questions taille des pays et Chine ; une trentaine de recherches corrigées.
