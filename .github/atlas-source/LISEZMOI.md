@@ -125,3 +125,7 @@ Pages BYD contre Tesla, pétrole et gaz américains, frontière du Mexique, entr
 ## Version 46
 
 La page « Ce qui a changé » affiche d'abord les chiffres, puis charge le commerce. Traits de légende dessinés au lieu d'être écrits.
+
+## Version 47
+
+Page crise-ormuz (chronologie, Brent jour par jour, navires par jour) ; nouvelles du 2 janvier au soir ; « En ce moment » en haut de l'accueil ; recherche dans les questions et les débats ; recherche « ormuz », « crise pétrole ».
