@@ -64,3 +64,6 @@ Ordre : `grand/plus26.py` (g-pays, g-foot, i22), `grand/plus27.py` (g-avenir), `
 
 ## Version 28
 Accueil court (Mes rubriques au choix, rubriques repliées), pages `actualite`, `mes-rubriques`, `manques` (recherches sans réponse, gardées sur l appareil). Actualités : tableau `actu` de rubriques.js, complété dans plus.js.
+
+## Version 29
+Pauvreté, IDH, PIB, inégalités, santé, école, libertés, armées, hard power, soft power, bilan par pays. `grand/plus29.py` (après tous les autres plusNN.py) écrit g-niveau.dat : dernier chiffre connu depuis 2012.
